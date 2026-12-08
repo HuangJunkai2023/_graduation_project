@@ -87,6 +87,8 @@ Week 10新增：[WEEK_10.md](WEEK_10.md)，recorded_through为2026-11-10，状�
 | 11 | [WEEK_11.md](WEEK_11.md) | 2026-11-17 | Draft, current-week recheck | Not confirmed |
 | 12 | [WEEK_12.md](WEEK_12.md) | 2026-11-17 | Draft, advance preparation for 23–29 November | Not confirmed |
 | 13 | [WEEK_13.md](WEEK_13.md) | 2026-11-17 | Draft, advance preparation for 30 November–6 December | Not confirmed |
+| 14 | [WEEK_14.md](WEEK_14.md) | 2026-12-08 | Draft, current-week functional recheck | Not confirmed |
+| 15 | [WEEK_15.md](WEEK_15.md) | 2026-12-08 | Draft, advance preparation for 14–20 December | Not confirmed |
 
 Add future rows only with the corresponding actual draft/activity. Student approval of wording is `Approved for posting`; actual posting confirmed by the student permits `Published` and an actual date. Neither a generated file nor a Git commit establishes publication.
 
@@ -122,7 +124,7 @@ The [Week 10 draft](WEEK_10.md) retains seven first-person English sections and 
 ## 10 November clarification — revised journal basis
 
 - **E10-04:** The student explicitly confirmed that the project is largely complete and asked for a journal organised around `Proposal_English_Final.pdf`, rather than inferred from repository files. This supports the broad completion context, not specific test figures or dates of past implementation.
-- **E10-05:** Proposal pp.2–5 and 7 were reviewed on 10 November. T05 covers Weeks 9–10, T06 Weeks 9–11, and M2 is Week 11. [proposal_alignment.json](proposal_alignment.json) retains the source fingerprint and mapping.
+- **E10-05:** Proposal pp.2–5 and 7 were reviewed on 10 November. T05 covers Weeks 9–10, T06 Weeks 9–11, and M2 is Week 11. [proposal_alignment.json](evidence/week10/proposal_alignment.json) retains the source fingerprint and mapping.
 - The revised Week 10 body reviews document processing, chunking, source tracing and edition metadata against that plan. It does not describe all components as newly implemented this week. The earlier assertion that presentation work displaced unfinished engineering is withdrawn: missing repository evidence does not establish non-completion.
 - E10-01–03 and the presentation audit remain supporting preparation records. Presentation checks and the slide-5 note discrepancy are not the technical focus of the revised journal.
 - The added Week 10 deviation checkpoint was removed from WEEKLY_PLAN.md; the original schedule is retained. No milestone, Proposal or prior-week journal was changed.
@@ -164,3 +166,18 @@ Scheduled Week 13 covers 30 November–6 December. Its complete draft was prepar
 The [Week 13 draft](WEEK_13.md) has seven English sections and 434 rendered whitespace-delimited words including its title and evidence. No new weight selection or formal experiment was undertaken during journal preparation. The current check used zero API requests, accessed no formal test questions and preserved the selected parameters and research results. The check executor was Codex. The draft awaits student review, actual-week updates and publication confirmation.
 
 The signed Proposal, WEEKLY_PLAN.md, Weeks 8–10 journals and SUPERVISION_LOG.md were unchanged by the 17 November journal preparation. No new meeting, supervisor approval or actual working hours were added.
+
+## 8 December 2026 — project checkpoint, Week 14 review and Week 15 preparation
+
+The [shared receipt](evidence/week14/verification.json) records the actual 8 December check by Codex. The Week 15 entry cites advance preparation and the prior experiment. Both entries retain Draft status. Work hours, supervision events and publication remain unconfirmed.
+
+| ID | Source and date | Observation and scope |
+| --- | --- | --- |
+| E14-01 | [Read-only BM25 scenarios](evidence/week14/verification.json), 8 December | Available TB/T 2073-2020 returned two matching passages. An absent year and a follow-up changing to that year returned missing-edition statuses. Conflicting cues prompted clarification. The admitted collection had zero families with two dated editions. |
+| E14-02 | 8 December full regression run, 109 passed | Fixtures covered edition ambiguity, A1 family matching, year-changing follow-ups and duplicate imports. Fixture results are functional evidence. |
+| E14-03 | 8 December integrity check of the [November experiment](../../outputs/research/closing-experiment/measured_results.json) | The freeze verified and all 400 primary records matched the five recorded file hashes. Archived wrong-edition counts were 0/68 for both B3 and A1. |
+| E15-01 | 8 December synthetic preparation cases | At the frozen thresholds, the lexical and raw-cosine boundary cases survived and a passage below both failed. Disabling the gate retained all three. |
+| E15-02 | Same 8 December regression run | Seven cases specifically covered token coverage, refusal, valid and invalid citations, retained citation validation with the gate disabled, and error handling. |
+| E15-03 | [Frozen November comparison](../../outputs/research/closing-experiment/measured_results.json), reviewed 8 December | B3 and A2 each retained 1/80 unsupported answers, 14/16 justified refusals and 0/64 false refusals. |
+
+The checkpoint used zero external model requests. It verified the existing frozen inputs, primary result files, and the report, Viva and synthetic narration preview against their receipts. New checks appear once by their actual date, with Week 15 citing the relevant preparation. The planned work and earlier journal entries retain their original dates.

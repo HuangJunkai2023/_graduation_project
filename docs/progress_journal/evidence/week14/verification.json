@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-12-08T20:54:33+08:00",
+  "verification_actor": "Codex",
+  "checked_git": "3414385d09f0e4c62d0bbd6731728f3cc0b695b8",
+  "api_requests": 0,
+  "tests_passed": 109,
+  "freeze_sha256": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "freeze_created_at": "2026-11-12T10:13:29.515660+00:00",
+  "documents": 25,
+  "chunks": 3341,
+  "vectors": 3341,
+  "benchmark": {
+    "dev": 20,
+    "test": 80
+  },
+  "verified_primary_slots_by_configuration": {
+    "B1": 80,
+    "B2": 80,
+    "B3": 80,
+    "A1": 80,
+    "A2": 80
+  },
+  "report_viva_and_preview_hashes_match": true,
+  "edition_functional_checks": {
+    "multi_year_admitted_families": 0,
+    "bm25_cases": {
+      "available_2020": {
+        "status": "retrieval_only",
+        "passages": 2
+      },
+      "unavailable_2010": {
+        "status": "missing_edition",
+        "passages": 0
+      },
+      "conflicting_year_cues": {
+        "status": "clarify_edition",
+        "passages": 0
+      },
+      "follow_up_changes_year": {
+        "status": "missing_edition",
+        "passages": 0
+      }
+    },
+    "passed_functional_tests": [
+      "test_a1_retains_family_but_disables_year_missing_ambiguity",
+      "test_conflicting_bare_edition_clarifies_but_a1_keeps_its_ablation",
+      "test_multiple_editions_request_clarification",
+      "test_follow_up_resolution_and_reset",
+      "test_docx_tables_positions_and_dedup"
+    ]
+  },
+  "gate_advance_preparation_checks": {
+    "synthetic_signals": [
+      {
+        "source": 1,
+        "id": "coverage_boundary",
+        "lexical_coverage": 0.2,
+        "vector_score": 0.1
+      },
+      {
+        "source": 2,
+        "id": "raw_cosine_boundary",
+        "lexical_coverage": 0.0,
+        "vector_score": 0.5
+      },
+      {
+        "source": 3,
+        "id": "below_both",
+        "lexical_coverage": 0.19,
+        "vector_score": 0.49,
+        "dense_normalized": 1.0
+      }
+    ],
+    "gate_on": [
+      "coverage_boundary",
+      "raw_cosine_boundary"
+    ],
+    "gate_off": [
+      "coverage_boundary",
+      "raw_cosine_boundary",
+      "below_both"
+    ],
+    "passed_functional_tests": [
+      "test_gate_uses_distinct_exact_tokens_and_empty_is_zero",
+      "test_unrelated_question_refuses_and_does_not_call",
+      "test_generation_checks_quotes_and_sources",
+      "test_hallucinated_citation_blocked[client0]",
+      "test_hallucinated_citation_blocked[client1]",
+      "test_a2_still_blocks_invalid_citations",
+      "test_timeout_is_error_not_refusal"
+    ]
+  },
+  "archived_rq2": {
+    "B3": {
+      "numerator": 0,
+      "denominator": 68,
+      "value": 0.0
+    },
+    "A1": {
+      "numerator": 0,
+      "denominator": 68,
+      "value": 0.0
+    }
+  },
+  "archived_rq3": {
+    "B3": {
+      "unsupported_answer_incidence": {
+        "numerator": 1,
+        "denominator": 80,
+        "value": 0.0125
+      },
+      "refusal_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "value": 0.875
+      },
+      "false_refusal": {
+        "numerator": 0,
+        "denominator": 64,
+        "value": 0.0
+      }
+    },
+    "A2": {
+      "unsupported_answer_incidence": {
+        "numerator": 1,
+        "denominator": 80,
+        "value": 0.0125
+      },
+      "refusal_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "value": 0.875
+      },
+      "false_refusal": {
+        "numerator": 0,
+        "denominator": 64,
+        "value": 0.0
+      }
+    }
+  }
+}
