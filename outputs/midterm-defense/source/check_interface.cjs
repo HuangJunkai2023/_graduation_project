@@ -66,4 +66,34 @@ async function run() {
     console.log(JSON.stringify(result));
   }
 }
-run().catch(e=>{console.error(e.message);process.exitCode=1;});
+async function checkDefaultEntry() {
+  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN ||
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+  try {
+    const page=await browser.newPage();
+    const url='http://127.0.0.1:8501';
+    await page.goto(url);
+    await page.getByRole('tab',{name:'知识库',exact:true}).click();
+    const counts=page.locator('[data-testid="stMetricValue"]');
+    await counts.nth(2).waitFor();
+    const values=(await counts.allTextContents()).map(v=>Number(v.replaceAll(',','')));
+    if (values.join(',')!=='25,3341,3341') throw new Error('Unexpected collection on the normal entry point: '+values);
+    await page.getByRole('tab',{name:'规范问答',exact:true}).click();
+    if (await page.getByLabel('使用 DeepSeek 生成答案',{exact:true}).isChecked()) throw new Error('Generation unexpectedly enabled');
+    const field=page.getByPlaceholder('输入标准号、年份或具体问题',{exact:true});
+    await field.fill('依据 TB/T 2074-2020，紧固力矩试验用扭矩测试仪的精度要求是什么？');
+    await field.press('Enter');
+    await page.getByText(/状态：retrieval_only/).first().waitFor({timeout:60000});
+    const source=page.locator('[data-testid="stChatMessage"] details').first();
+    const locator=await source.locator('summary').innerText();
+    if (!locator.includes('PDF第10页')) throw new Error('Unexpected first source: '+locator);
+    await source.locator('summary').click();
+    await source.getByRole('button',{name:'查看 PDF 原文页'}).click();
+    await page.locator('[data-testid="stImage"] img').first().waitFor();
+    const receipt={url,checked_at:new Date().toISOString(),corpus_counts:values,mode:'BM25 retrieval only',first_pdf_file_page:10,original_page_opened:true,remote_calls:0};
+    fs.writeFileSync(path.join(root,'outputs/midterm-defense/validation/demo_entry.json'),JSON.stringify(receipt,null,2)+'\n');
+    console.log(JSON.stringify(receipt));
+  } finally {await browser.close();}
+}
+
+(process.argv.includes('--check-default') ? checkDefaultEntry() : run()).catch(e=>{console.error(e.message);process.exitCode=1;});

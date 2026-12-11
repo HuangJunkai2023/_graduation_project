@@ -1,0 +1,185 @@
+# 中期答辩问答 · Viva practice
+
+每题先用粗体问题下面的一两句话作答。评委继续追问时，再给分母、案例或限制。括号页码对应正式 PPT。
+
+### 01　这个系统到底帮谁做什么？ / Who is the system for?（第 4–8 页）
+
+**答**　它给学习接触网技术标准的人当查阅助手。读者指定一本标准及其年份，系统整理与问题相关的原文，并让读者打开相应页核对。
+
+**English**　It helps readers study overhead contact system standards. They can ask about a named edition and inspect the original passage behind an answer.
+
+**追问 / Follow-up**　能直接用于现场验收吗？ / Can an engineer use it for acceptance decisions?
+
+限于技术学习与查询。铁路认证、验收和运行决策需要有资质人员按正式文件办理。 / Its scope is learning and document consultation. Certification, acceptance and operational decisions require the authorised procedures and personnel.
+
+### 02　为什么不能直接问 DeepSeek？ / Why add retrieval to DeepSeek?（第 5、8 页）
+
+**答**　同一份标准里就可能有好几个扭矩数值。直接问模型，很难核对它讲的是装配公差还是测试仪精度。加上原文定位，读者能检查模型究竟引用了谁的指标。
+
+**English**　One standard can give several torque values for different objects. Retrieval gives the reader the passage, the edition and the page needed to check which one the model used.
+
+**追问 / Follow-up**　测过裸模型和 RAG 的差值吗？ / Did you measure the gain over a bare model?
+
+本次五组实验研究三种检索和两个控制开关。裸模型对照需要另作实验。 / The five configurations test retrieval and two controls. A numerical gain over a bare model would need a separate comparison.
+
+### 03　为什么选 RAG 而不微调？ / Why choose RAG over fine-tuning?（第 7 页）
+
+**答**　这里最难的是找到指定版本的原话，并在标准更新时换到新资料。RAG 可以更新索引、保留原页位置，无需每次更新模型权重。
+
+**English**　The requirement is to locate wording in a particular edition and update it when a standard changes. An index can be updated while preserving the identities and locations of its sources.
+
+**追问 / Follow-up**　文档会发给外部服务吗？ / What leaves the machine?
+
+原件与密钥保存在本机。在线向量化会发送获准文本，在线生成会发送问题及选中的片段。受限资料必须遵守具体授权。 / Originals and credentials stay local. Enabled cloud services receive permitted text for embedding or the question and selected passages for generation. Document permissions govern those transfers.
+
+### 04　你的研究贡献是什么？ / What is your contribution?（第 7、10–14 页）
+
+**答**　我把“能查到、查对版本、证据够不够”拆成三个能单独检验的问题，又把答错的例子追到原页和具体软件行为。成果包括可点击原页的系统、冻结的对照实验，以及能复现的失败记录。
+
+**English**　I made retrieval, edition selection and evidence sufficiency separately testable in one traceable system. The deliverables include a source-linked interface, controlled comparisons and failures that can be reproduced.
+
+**追问 / Follow-up**　提出了新基础模型吗？ / Is there a new foundation model?
+
+模型沿用 DeepSeek 和 BGE-M3，贡献落在这个标准查询场景的设计、实证比较和错误定位。 / The system uses existing models. The contribution is the domain-specific design, the comparison and the analysis of failures.
+
+### 05　BM25、Dense、Hybrid 有什么区别？ / How do the three retrievers differ?（第 7、11、18 页）
+
+**答**　BM25 擅长找原文里相同的词，Dense 用向量找意思接近的段落，Hybrid 把两边分数归一化后加权。三者解决的都是先把哪几段交给读者或模型。
+
+**English**　BM25 ranks word matches. Dense ranks passages by embedding similarity. Hybrid combines the two normalised scores. Each chooses the passages available to the next stage.
+
+**追问 / Follow-up**　为什么混合未必更好？ / Why can the combination lose?
+
+标准号、仪器名若已非常精确，意思相近但对象不同的段落也可能被抬高。本实验前五命中是 62、49、61，分母同为 64。这个解释还需要逐题核查。 / Exact terms can already be strong, and semantic neighbours can refer to a different object. The observed counts are 62, 49 and 61 out of 64. The mechanism should be checked case by case.
+
+### 06　检索命中与回答正确有什么区别？ / Can the answer still be wrong after a retrieval hit?（第 5、11 页）
+
+**答**　找到了那一页，模型仍可能从页内挑错数值。Hybrid 在 64 道可答题中有 61 道前五包含正确证据，完整回答正确的是 57 道。
+
+**English**　Finding relevant evidence is only one step. Hybrid retrieved gold evidence for 61 of 64 answerable items and gave a fully correct answer for 57.
+
+**追问 / Follow-up**　这能作为两个错误数直接相减吗？ / Can we subtract those two numbers to classify errors?
+
+逐题配对后才能归因。两个总数只表示各自达标的题量。 / Error attribution requires matching the outcomes question by question. The marginal counts describe two different criteria.
+
+### 07　如何验证标准版本？ / How did you test edition handling?（第 12、19 页）
+
+**答**　先从提问解析系列和年份，返回片段也保留这一身份。正式 68 个明确请求里两组都没有错版，但冻结库每个系列只有一个可用年份。我另核对两个系列的 2010 和 2020 版原页，用八道题专门让两个年份竞争。
+
+**English**　The question and each passage carry the standard family and year. Both formal arms had zero wrong-year answers in 68 explicit requests. I separately tested two real 2010/2020 pairs so the two years could compete.
+
+**追问 / Follow-up**　8/8 对 2/8 的分母是什么？ / What does 8/8 versus 2/8 count?
+
+八道书目检索题的首位是否为目标卡。每版只有封面和一条引用两张卡，还没有形成旧版完整正文问答评估。 / It counts eight bibliographic retrieval questions with the correct target card ranked first. Each edition supplied two cards. Full-text generation is a different endpoint.
+
+### 08　Evidence Gate 能消除幻觉吗？ / What does the Evidence Gate actually establish?（第 12、18 页）
+
+**答**　它只检查问题词语的覆盖度或原始余弦相似度。归档 Hybrid 的 370 段候选有 348 段留下，开关两组仍各有 1/80 个无支持回答。一个门槛无法判断数字、单位和适用条件是否说对。
+
+**English**　The gate checks term coverage or raw cosine similarity. It retained 348 of 370 passages. Both arms still had one unsupported answer in 80. Values, units and applicability require source-based assessment.
+
+**追问 / Follow-up**　为什么保留这个环节？ / Why keep the gate?
+
+它能在候选很弱时停止生成，行为也能被审计。阈值的实际价值要同时看无支持回答和误拒答，本次没有看到这两项改善。 / It provides an auditable early stop. Its value depends on unsupported answers and false refusals. Neither outcome improved here.
+
+### 09　100 道题够吗？ / What can 100 questions establish?（第 10、11、15 页）
+
+**答**　20 道用于选参数，80 道用于比较同一批题上的行为。64 道可答测试题只落在 5 份 PDF，结果能描述这批题。为看覆盖以外的表现，我另用四份材料预定了 12 个目标，BM25 命中 9 个。
+
+**English**　Twenty items were for tuning and 80 for testing. The 64 answerable test items draw on five PDFs. A separate diagnostic located nine of 12 predeclared targets in four other documents.
+
+**追问 / Follow-up**　400 次等于 400 道不同的题吗？ / Are there 400 distinct test questions?
+
+是同样的 80 题做 5 次成对配置比较。题组才是区间重采样单位。 / The same 80 questions ran in five configurations. Grouped questions are the resampling units for intervals.
+
+### 10　五组比较如何保持公平？ / What makes the five arms comparable?（第 10、17 页）
+
+**答**　同一冻结题集、语料、提示词和模型设置，B1/B2/B3 改检索器，A1 从 B3 关闭年份检查，A2 从 B3 关闭门控。失败的首次记录也进分析。
+
+**English**　The arms share the frozen questions, corpus, prompts and model settings. B1/B2/B3 change retrieval. A1 removes the year check and A2 the gate. Failed first attempts remain in the analysis.
+
+**追问 / Follow-up**　A1、A2 各自保留什么？ / What stays active?
+
+A1 保留标准系列限制。A2 保留提示词、引用校验和错误处理。重复在线请求仍有波动，所以会核对门控前排序。 / A1 retains the family filter. A2 retains the prompt, citation validation and error handling. Online outputs can vary across runs.
+
+### 11　参数怎么选，是否偷看了测试题？ / How were the settings chosen?（第 18 页）
+
+**答**　只用开发集，在 0.25、0.50、0.75 中比较 Hybrid 权重。先看 Recall@5，再看 MRR@5，再用中间值打破并列。最终权重 0.50，门控为词项覆盖率至少 0.20 或原始余弦至少 0.50。
+
+**English**　Only development items selected the weight and thresholds. Recall@5, MRR@5 and the middle-weight tie rule selected 0.50. The gate uses coverage of at least 0.20 or raw cosine of at least 0.50.
+
+**追问 / Follow-up**　为什么用成组 bootstrap？ / Why bootstrap groups?
+
+同一事实和相关追问可能并非独立。在 50 个题组上做同组配置的成对抽样，种子 3801、2,000 次，并报告差值区间。 / Related questions can share a fact. The paired bootstrap resampled 50 groups 2,000 times with seed 3801 and reported intervals for differences.
+
+### 12　引用支持率这么高，算是可靠了吗？ / How should we interpret citation support?（第 5、17 页）
+
+**答**　Hybrid 的 140/141 以展示出来且带引用的陈述为分母。某句话得到引用支持，也可能答错了提问对象。还要看整题正确、覆盖、合理拒答和失败。
+
+**English**　Hybrid's 140/141 counts displayed cited claims. A supported statement can address the wrong object. Whole-answer correctness, coverage, refusals and failures add different information.
+
+**追问 / Follow-up**　评分是否独立？ / Was assessment independent?
+
+制题与原文评分使用同一助手工作流，评分时隐藏了配置身份，296 个去重输出元组映射回 400 个首次槽位。专家独立复核仍待进行。 / Preparation and scoring shared an assistant workflow. Configuration labels were masked, and 296 unique tuples mapped to 400 primary slots. Independent expert review remains outstanding.
+
+### 13　这个阶段实际完成了什么？ / What is demonstrably working?（第 8、14、15 页）
+
+**答**　有 25 份文档、3,341 个块和同数向量、可打开原页的界面、冻结的五组实验和逐题评分。12 月从归档重算结果，并在真实浏览器验证来源跳转和多标准追问修复；114 项回归测试通过。
+
+**English**　The system has 25 documents, 3,341 passages and matching vectors, a source-linked interface, frozen runs and item-level grading. The December recheck reproduced the results and exercised the clarification fix. All 114 regression tests passed.
+
+**追问 / Follow-up**　修复后的分数提高了多少？ / What gain followed the fix?
+
+修复验证的是指定交互。正式分数仍归属原来冻结版本，尚无修复后独立对照分数。 / The fix was verified on the interaction. The frozen scores still belong to the original implementation. A new controlled comparison would be required to quantify a gain.
+
+### 14　如果现场断网或 Embedding API 不可用？ / What if a service is unavailable?（第 7、8、14 页）
+
+**答**　可切换 BM25 并关闭生成，在本地展示命中的片段和原页。已存在的文档向量仍在本地，但新的 Dense 查询通常还要得到查询向量。现场也备有实际操作截图。
+
+**English**　BM25 can show local passages and sources with generation disabled. Stored document vectors remain available, but a new Dense query normally still needs a query embedding. Captures of the verified interface are available offline.
+
+**追问 / Follow-up**　系统会把接口错误说成“标准里没有”吗？ / Does a timeout mean the document has no answer?
+
+软件另报接口错误。用本地注入的超时验证了 api_error，证据不足走另一条流程。 / A simulated transport timeout produced api_error. Insufficient evidence follows a separate path.
+
+### 15　“该标准”这样的追问发生了什么？ / How did the follow-up fail?（第 14 页）
+
+**答**　上一轮提了两个标准，冻结版本在指代不清时挑了一本给出表值。现在系统保存原问题并要求选择，读者回复标准号或一个明确选项后继续。若读者明确要比较两本，仍可比较。
+
+**English**　Two standards were active. The frozen run chose one despite the ambiguous reference. The revised interface saves the pending question, asks for a choice and resumes it. An explicit comparison still uses both.
+
+**追问 / Follow-up**　如何说明并非只修了演示语句？ / How was the fix checked beyond one wording?
+
+回归覆盖明确标准、编号选项、同系列不同年份、复数比较及含糊选择。真实浏览器也走过比较、澄清、选定和恢复的连续步骤。 / Regression cases cover explicit identifiers, ordinal choices, years, plural comparisons and unclear replies. A browser also exercised the complete sequence.
+
+### 16　版本资料或 OCR 质量仍不足怎么办？ / What if editions or extraction quality are insufficient?（第 11、15、19 页）
+
+**答**　两份旧版是扫描件，本轮只核对封面和指定引用页。扩展正文要按页核对 OCR、条款、数字及单位，优先选少量确有变化且能定位的条款。四份额外资料中还发现 Word 术语与定义被分段。
+
+**English**　The older editions are scans. Extending beyond the checked metadata requires page-level verification, especially of numbers and units. The separate diagnostic also exposed Word terms split from their definitions.
+
+**追问 / Follow-up**　三个漏检要怎样改？ / How would you investigate the three misses?
+
+分别重看材料名与提问的词差、相邻 Word 段落、PDF 的异常文字层，先锁新题再比较修复前后。 / Examine vocabulary mismatch, adjacent Word paragraphs and the distorted PDF text layer. Predeclare new targets before comparing revisions.
+
+### 17　为什么要保留 9 次失败？ / Why retain the nine failures?（第 10、17 页）
+
+**答**　真实读者第一次遇到引用校验失败，就是一次失败体验。主分析保留这些记录，另外列出九次恢复，以便区分首次可靠性和补救后的表现。
+
+**English**　A failed first response is what the user initially experiences. All nine first-attempt citation failures remain in the primary analysis. Recovery attempts have separate identities.
+
+**追问 / Follow-up**　恢复成功了多少？ / How many retries displayed an answer?
+
+9 次恢复中 5 次返回可展示答案，4 次仍未通过引用校验。 / Five recovery attempts displayed an answer, and four again failed citation validation.
+
+### 18　中期以后最值得做的一件事？ / What is the most valuable next step?（第 15 页）
+
+**答**　让独立读者拿原页分别评一批成功、失败和拒答。他能指出我在制题或理解条件时可能带入的偏差。随后把两组版本从书目小卡扩展到真实变化的正文条款。
+
+**English**　Have an independent reader grade a sample of successful answers, failures and refusals against the original pages. Then extend the two edition pairs from bibliographic facts to changed substantive clauses.
+
+**追问 / Follow-up**　你的工作怎样超出搭界面？ / Where is the research beyond the interface?
+
+界面回答“能否用”，冻结的比较回答“哪种设置在这些问题上更好、证据到哪里为止”。两者由每道题的原页和日志连起来。 / The interface demonstrates use. The frozen comparisons test which choices help under stated conditions. Each question connects them through its source and run record.
+
+完整数据见[正式结果与分母](../../closing/Results_Supplement_EN.md)、[中期补充研究](../research/研究核验与补充实验.md)及[软件验证记录](../validation/software.json)。

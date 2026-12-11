@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:8501",
+  "checked_at": "2026-12-11T08:13:21.571Z",
+  "corpus_counts": [
+    25,
+    3341,
+    3341
+  ],
+  "mode": "BM25 retrieval only",
+  "first_pdf_file_page": 10,
+  "original_page_opened": true,
+  "remote_calls": 0
+}

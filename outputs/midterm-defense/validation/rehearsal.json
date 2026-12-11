@@ -1,0 +1,472 @@
+{
+  "method": "Measured PCM WAVE concatenation from local SAPI speech plus explicit timed visual cues. Single-language rehearsal, no student audio.",
+  "voices": {
+    "zh": 1,
+    "en": -1,
+    "method": "Windows SAPI Zira / Huihui; local pacing aid"
+  },
+  "routes": {
+    "en_full": {
+      "seconds": 461.95,
+      "voice_seconds": 452.95,
+      "pointing_seconds": 9,
+      "pages": [
+        {
+          "page": 1,
+          "start": 0,
+          "end": 18.23,
+          "speech_seconds": 18.23,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 2,
+          "start": 18.23,
+          "end": 28.41,
+          "speech_seconds": 10.18,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 3,
+          "start": 28.41,
+          "end": 32.38,
+          "speech_seconds": 3.97,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 4,
+          "start": 32.38,
+          "end": 65.55,
+          "speech_seconds": 33.17,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 5,
+          "start": 65.55,
+          "end": 112.81,
+          "speech_seconds": 45.26,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 6,
+          "start": 112.81,
+          "end": 116.45,
+          "speech_seconds": 3.63,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 7,
+          "start": 116.45,
+          "end": 159.1,
+          "speech_seconds": 42.65,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 8,
+          "start": 159.1,
+          "end": 195.57,
+          "speech_seconds": 34.47,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 9,
+          "start": 195.57,
+          "end": 201.39,
+          "speech_seconds": 5.82,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 10,
+          "start": 201.39,
+          "end": 249.26,
+          "speech_seconds": 47.87,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 11,
+          "start": 249.26,
+          "end": 303.37,
+          "speech_seconds": 52.11,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 12,
+          "start": 303.37,
+          "end": 358.47,
+          "speech_seconds": 53.1,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 13,
+          "start": 358.47,
+          "end": 363.29,
+          "speech_seconds": 4.82,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 14,
+          "start": 363.29,
+          "end": 406.6,
+          "speech_seconds": 42.31,
+          "pointing_seconds": 1
+        },
+        {
+          "page": 15,
+          "start": 406.6,
+          "end": 450.16,
+          "speech_seconds": 43.56,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 16,
+          "start": 450.16,
+          "end": 461.95,
+          "speech_seconds": 11.79,
+          "pointing_seconds": 0
+        }
+      ]
+    },
+    "en_short": {
+      "seconds": 289.27,
+      "voice_seconds": 264.27,
+      "pointing_seconds": 25,
+      "pages": [
+        {
+          "page": 1,
+          "start": 0,
+          "end": 12.74,
+          "speech_seconds": 12.74,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 2,
+          "start": 12.74,
+          "end": 17.69,
+          "speech_seconds": 4.95,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 3,
+          "start": 17.69,
+          "end": 20.76,
+          "speech_seconds": 3.07,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 4,
+          "start": 20.76,
+          "end": 50.83,
+          "speech_seconds": 28.07,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 5,
+          "start": 50.83,
+          "end": 82.58,
+          "speech_seconds": 27.75,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 6,
+          "start": 82.58,
+          "end": 85.97,
+          "speech_seconds": 3.39,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 8,
+          "start": 85.97,
+          "end": 122.28,
+          "speech_seconds": 32.31,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 9,
+          "start": 122.28,
+          "end": 125.25,
+          "speech_seconds": 2.97,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 10,
+          "start": 125.25,
+          "end": 159.18,
+          "speech_seconds": 30.92,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 11,
+          "start": 159.18,
+          "end": 189.4,
+          "speech_seconds": 27.22,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 12,
+          "start": 189.4,
+          "end": 227.36,
+          "speech_seconds": 33.96,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 13,
+          "start": 227.36,
+          "end": 230.14,
+          "speech_seconds": 2.79,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 14,
+          "start": 230.14,
+          "end": 254.9,
+          "speech_seconds": 21.75,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 15,
+          "start": 254.9,
+          "end": 282.87,
+          "speech_seconds": 25.98,
+          "pointing_seconds": 2
+        },
+        {
+          "page": 16,
+          "start": 282.87,
+          "end": 289.27,
+          "speech_seconds": 6.4,
+          "pointing_seconds": 0
+        }
+      ]
+    },
+    "zh_full": {
+      "seconds": 457.96,
+      "voice_seconds": 418.96,
+      "pointing_seconds": 39,
+      "pages": [
+        {
+          "page": 1,
+          "start": 0,
+          "end": 16.5,
+          "speech_seconds": 16.5,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 2,
+          "start": 16.5,
+          "end": 26.82,
+          "speech_seconds": 10.32,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 3,
+          "start": 26.82,
+          "end": 30.76,
+          "speech_seconds": 3.95,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 4,
+          "start": 30.76,
+          "end": 67.51,
+          "speech_seconds": 32.75,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 5,
+          "start": 67.51,
+          "end": 110.06,
+          "speech_seconds": 37.55,
+          "pointing_seconds": 5
+        },
+        {
+          "page": 6,
+          "start": 110.06,
+          "end": 114.13,
+          "speech_seconds": 4.07,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 7,
+          "start": 114.13,
+          "end": 156.72,
+          "speech_seconds": 37.59,
+          "pointing_seconds": 5
+        },
+        {
+          "page": 8,
+          "start": 156.72,
+          "end": 193.49,
+          "speech_seconds": 31.76,
+          "pointing_seconds": 5
+        },
+        {
+          "page": 9,
+          "start": 193.49,
+          "end": 198.93,
+          "speech_seconds": 5.44,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 10,
+          "start": 198.93,
+          "end": 244.14,
+          "speech_seconds": 42.22,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 11,
+          "start": 244.14,
+          "end": 294.93,
+          "speech_seconds": 46.78,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 12,
+          "start": 294.93,
+          "end": 351.93,
+          "speech_seconds": 51.0,
+          "pointing_seconds": 6
+        },
+        {
+          "page": 13,
+          "start": 351.93,
+          "end": 356.63,
+          "speech_seconds": 4.7,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 14,
+          "start": 356.63,
+          "end": 398.15,
+          "speech_seconds": 37.52,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 15,
+          "start": 398.15,
+          "end": 446.63,
+          "speech_seconds": 45.48,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 16,
+          "start": 446.63,
+          "end": 457.96,
+          "speech_seconds": 11.33,
+          "pointing_seconds": 0
+        }
+      ]
+    },
+    "zh_short": {
+      "seconds": 290.71,
+      "voice_seconds": 252.71,
+      "pointing_seconds": 38,
+      "pages": [
+        {
+          "page": 1,
+          "start": 0,
+          "end": 11.87,
+          "speech_seconds": 11.87,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 2,
+          "start": 11.87,
+          "end": 16.7,
+          "speech_seconds": 4.83,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 3,
+          "start": 16.7,
+          "end": 19.39,
+          "speech_seconds": 2.69,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 4,
+          "start": 19.39,
+          "end": 48.73,
+          "speech_seconds": 25.34,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 5,
+          "start": 48.73,
+          "end": 81.74,
+          "speech_seconds": 27.01,
+          "pointing_seconds": 6
+        },
+        {
+          "page": 6,
+          "start": 81.74,
+          "end": 83.99,
+          "speech_seconds": 2.25,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 8,
+          "start": 83.99,
+          "end": 123.26,
+          "speech_seconds": 33.28,
+          "pointing_seconds": 6
+        },
+        {
+          "page": 9,
+          "start": 123.26,
+          "end": 126.22,
+          "speech_seconds": 2.96,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 10,
+          "start": 126.22,
+          "end": 157.73,
+          "speech_seconds": 28.51,
+          "pointing_seconds": 3
+        },
+        {
+          "page": 11,
+          "start": 157.73,
+          "end": 188.95,
+          "speech_seconds": 27.22,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 12,
+          "start": 188.95,
+          "end": 227.56,
+          "speech_seconds": 32.61,
+          "pointing_seconds": 6
+        },
+        {
+          "page": 13,
+          "start": 227.56,
+          "end": 230.22,
+          "speech_seconds": 2.67,
+          "pointing_seconds": 0
+        },
+        {
+          "page": 14,
+          "start": 230.22,
+          "end": 255.18,
+          "speech_seconds": 19.96,
+          "pointing_seconds": 5
+        },
+        {
+          "page": 15,
+          "start": 255.18,
+          "end": 283.57,
+          "speech_seconds": 24.39,
+          "pointing_seconds": 4
+        },
+        {
+          "page": 16,
+          "start": 283.57,
+          "end": 290.71,
+          "speech_seconds": 7.13,
+          "pointing_seconds": 0
+        }
+      ]
+    }
+  }
+}

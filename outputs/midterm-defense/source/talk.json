@@ -1,0 +1,162 @@
+[
+  {
+    "page": 1,
+    "title": "Midterm defence",
+    "zh": "各位老师好，我是西南交通大学利兹学院的黄俊凯，指导教师是黄德青教授。我研究的是如何在接触网标准里找到能核对的答案。今天我从一道实际答错过的题讲起。",
+    "en": "Good morning. I am Junkai Huang, supervised by Professor Deqing Huang. My project helps readers check answers against overhead contact system standards. I will start with a question that one of our systems actually answered incorrectly.",
+    "short_zh": "各位老师好，我是黄俊凯，导师是黄德青教授。我用一道答错过的题，说明这个接触网标准问答项目为什么值得做。",
+    "short_en": "Good morning. I am Junkai Huang, supervised by Professor Deqing Huang. One real mistake will help explain why a standards assistant needs to show its evidence."
+  },
+  {
+    "page": 2,
+    "title": "Contents",
+    "zh": "我会顺着这道题讲四件事。它难在哪里，系统怎么查，实验看到了什么，以及我据此做了哪些改进。",
+    "en": "I will follow the question through four steps: the reading problem, the working system, the experimental evidence and the changes made for this review.",
+    "short_zh": "我按问题、系统、实测和改进四部分汇报。",
+    "short_en": "I will cover the problem, the system, the evidence and the revisions."
+  },
+  {
+    "page": 3,
+    "title": "Part 01 • The reading problem",
+    "zh": "先看读者真正需要从标准里查到什么。",
+    "en": "First, what does a reader need from a standard?",
+    "short_zh": "先看真实的查阅问题。",
+    "short_en": "First, the reading problem."
+  },
+  {
+    "page": 4,
+    "title": "What exactly is the reader asking for?",
+    "zh": "照片里，列车上方的接触网给列车供电。我的研究对象是描述这些部件和试验的技术标准。想象一位同学第一次读试验方法。他搜“扭矩”，会看到仪器、紧固力矩和公差。几段话用词都很像，但回答前还要分清楚，问题在问哪个对象、指定哪一版，以及读者要回哪一页确认。系统服务的就是这样的学习和查阅场景。",
+    "en": "The photograph shows the overhead line that supplies electricity to the train. My research concerns the documents about its components and tests. Imagine a student searching a test standard for the word torque. The search can bring up a measuring instrument, an assembly procedure and several tolerances. Before giving a number, the reader must identify the object being measured, the edition being consulted and the page that supports the answer. This is a document-learning task.",
+    "short_zh": "照片里是接触网。我研究的是它的标准文件。读者搜“扭矩”，会同时看到仪器精度和装配公差。一次有用的查询要把对象、版次和出处三个信息对在一起。比如，要求写给部件还是写给检测仪器，单位是百分数还是力矩单位，答案会完全不同。",
+    "short_en": "This is the overhead contact system. I study its documents. A search for torque can return both instrument precision and assembly tolerance. A useful answer has to match the object, the requested edition and a traceable source. A percentage describes one kind of requirement. A torque unit describes another. That distinction matters before any number can be used."
+  },
+  {
+    "page": 5,
+    "title": "A citation can support the wrong answer",
+    "zh": "这就是正式测试里的第 41 题。问的是 2020 版 TB/T 2074 对扭矩测试仪精度的要求。Dense 找到了装配时允许的力矩误差，引用也能在原文找到，可那是在说螺栓拧紧时允许差多少。题目问的是仪器本身测得准不准。Hybrid 这次给出了仪器精度要求，用文件第 10 页的 5.6.2 条可以复查。评判答案时，我因此分开问两次：引用支持这句话吗？这句话答中了题目吗？",
+    "en": "In frozen test question forty-one, the reader asks for the precision of the torque instrument in the 2020 edition of TB/T 2074. Dense returned allowable assembly torque errors. Its cited passage really does discuss those errors. A student following that citation would nevertheless learn how much the assembly torque may vary, while still missing the instrument specification. In this case Hybrid returned the requested precision. We can check it on PDF file page ten, clause 5.6.2. This is why the evaluation asks separately whether a citation supports the claim and whether the claim answers the question.",
+    "short_zh": "第 41 题问仪器精度。Dense 答的是装配公差，引用是真的，对象却错了。Hybrid 这次答到仪器，并能回到 PDF 第 10 页 5.6.2 条。这就是为什么“有出处”和“整题答对”要分别评分。这里先请看两个单位，再看右边的原页位置。评委也可以用同样的方法核查回答。",
+    "short_en": "Test question forty-one asks how precise the instrument must be. Dense cited a real passage about assembly torque tolerance. Hybrid found the instrument requirement on PDF page ten. The citation and the answer have to pass two different checks. Look at the two units, then at the file-page reference. A reader can repeat this check without trusting the wording of either answer."
+  },
+  {
+    "page": 6,
+    "title": "Part 02 • From question to page",
+    "zh": "接下来，把同一道题放进实际系统。",
+    "en": "Now let us trace that question through the system.",
+    "short_zh": "再看系统怎么查。",
+    "short_en": "Next, how does the system work?"
+  },
+  {
+    "page": 7,
+    "title": "How a question reaches its source",
+    "zh": "入库时，我把获准使用的 PDF 或 Word 拆成可检索的片段，每段都带标准号、年份和原始位置。用户提问后先确定要查哪份文件，再从候选中找最相关的五段。Evidence Gate 用词项覆盖和原始余弦相似度筛选材料，DeepSeek 根据保留下来的证据组织答案，程序还会核对引用编号和摘录。读者最后在 Streamlit 里点回原页。任何一步走偏，都可能出现刚才那种有出处却答错对象的答案。",
+    "en": "When a permitted PDF or Word document enters the system, its passages keep the standard number, edition and original location. A question first narrows the search to the requested document. A retriever ranks up to five passages. The Evidence Gate uses word coverage or raw cosine similarity to screen them. DeepSeek then drafts an answer from the remaining evidence. The software checks each citation number and quoted span before showing the answer in Streamlit. The reader can go back to the PDF page or the Word paragraph or table row. Each step can be inspected when something goes wrong.",
+    "short_zh": "",
+    "short_en": ""
+  },
+  {
+    "page": 8,
+    "title": "The reader can open the cited page",
+    "zh": "这里是本机真实界面。上面保留用户问法，中间是带来源编号的回答，下面能展开证据并打开 PDF。在这次复核里，我实际走通了在线生成、展开来源和打开原页。现场即使网络临时有问题，也能用保存的同一轮画面带大家看到证据落在哪里。这个界面用于资料查询；工程认证和运营决策需要相应的专业程序。",
+    "en": "This is the local interface used in the midterm check. The reader can see the original question, the answer and the numbered sources. Opening a source leads to the evidence and the original PDF page. I checked that route with a real model call. The same screens are saved for an offline demonstration. For a student reading a standard, the practical benefit is being able to inspect the source without repeating the entire search. The application is intended for learning and document consultation.",
+    "short_zh": "看实际界面就能理解 RAG。系统先在获准使用的文件里找证据，按年份筛选，让 DeepSeek 根据候选片段作答，再核对引文。这里是实测屏幕，可以从答案点回 PDF。缺版本就说明缺哪一版，证据不足时可以拒答。演示时可以先展开“来源1”，再点“查看 PDF 原文页”。光有页面链接还不够，仍要看这一行是否真的在说仪器。",
+    "short_en": "The live interface shows what retrieval-augmented generation means here. The system selects the edition, retrieves evidence, asks DeepSeek to draft an answer, and checks the citations. In the recorded session I could open the original PDF from the answer. An absent edition and insufficient evidence have separate responses. I can expand source one and open its page. The final check is to read the sentence and see whether the instrument is its subject."
+  },
+  {
+    "page": 9,
+    "title": "Part 03 • What the experiments show",
+    "zh": "系统能运行之后，还要检验每个模块到底贡献了什么。",
+    "en": "A working interface leaves a research question: which parts actually helped?",
+    "short_zh": "下面看每一步的实际贡献。",
+    "short_en": "What did each component contribute?"
+  },
+  {
+    "page": 10,
+    "title": "One benchmark tests three questions",
+    "zh": "三个问题分别是：关键词和语义结合以后更容易找到依据吗？检查年份能减少错版吗？先筛证据能减少无支持回答吗？我用了 100 道题。20 道开发题用来选参数，然后冻结设置。剩下的 80 道题里，64 道可回答，16 道应拒答或澄清。相同的 80 题跑五组，所以是 400 个首次结果。前三组只换检索方式，后两组从 Hybrid 各关掉一个检查。失败的首次也保留，避免挑出好看的答案再算成绩。",
+    "en": "Three questions guide the study. Does combining word and meaning improve retrieval? Does checking editions reduce answers from the wrong year? Does screening evidence reduce unsupported answers at an acceptable refusal cost? Twenty development questions selected the settings. The fixed test set then contained sixty-four answerable questions and sixteen that needed a refusal or clarification. All eighty went through five configurations, giving four hundred first attempts. Three configurations change the retriever. The other two switch off one Hybrid safeguard at a time. First-attempt failures stay in the analysis. Recovery attempts have their own record.",
+    "short_zh": "20 道开发题选参数，冻结后用同一批 80 道测试题跑五组，得到 400 个首次记录。三组比较检索，两组在 Hybrid 上分别关闭年份检查或门控。64 道可答题看能否找到并答对，16 道另外检查拒答和澄清。调参只看开发题；测试开始后，提问、提示词和模型设置都固定。",
+    "short_en": "Twenty development questions selected the settings. Eighty held-out questions then ran in five configurations, giving four hundred first attempts. Three compare retrieval methods. Two turn off either the edition check or the gate. The sixty-four answerable and sixteen unanswerable items have different scoring denominators. The settings were chosen before testing. The same questions and prompts went to every configuration."
+  },
+  {
+    "page": 11,
+    "title": "BM25 led on the frozen questions",
+    "zh": "先看检索。前五段中有指定依据就算命中。64 道可回答题里，BM25 命中 62 道，Dense 49 道，Hybrid 61 道。混合检索比纯语义多找回 12 道，和关键词基线相比少一道。因此当前默认用 BM25。回到刚才的例子，Hybrid 能救回一道题，不能据此说它总体最好。为了解这条建议的边界，我又从原题集没覆盖的四份资料预先指定了 12 个位置，BM25 找到 9 个。有一题的术语和释义落在不同 Word 段落。这提示下一步应看证据是怎么切开的。",
+    "en": "For retrieval, a hit means that the designated evidence appears in the first five passages. Out of sixty-four answerable questions, BM25 found sixty-two, Dense forty-nine, and Hybrid sixty-one. Hybrid recovered twelve more than Dense but one fewer than BM25. That supports using BM25 as the default for this collection. The torque example illustrates one Hybrid success, while the overall comparison tells us how common that success was. I also fixed twelve new targets in four previously untested documents. BM25 located nine. One missed definition sits in a separate Word paragraph from the term. That gives us a concrete reason to examine how passages are split.",
+    "short_zh": "BM25 找到 62/64，Dense 为 49/64，Hybrid 为 61/64。当前语料我选 BM25 作为默认。额外四份资料的 12 道新题只有 9 道命中，所以这个建议有范围。检索到出处以后，仍要检查答案问对了对象。这三个数的分母都是 64，可直接比较。",
+    "short_en": "BM25 found sixty-two of sixty-four targets, Dense forty-nine, and Hybrid sixty-one. BM25 is the best-supported default for this collection. On twelve new targets in four other documents it found nine. That follow-up check helps show where the recommendation may stop holding. The shared denominator is sixty-four, so the three bars can be compared directly."
+  },
+  {
+    "page": 12,
+    "title": "Edition and evidence checks have different limits",
+    "zh": "冻结库里每个系列只有一个可用年份，版本检查开关两组都是 0/68 错版。后来从本地找到两份旧扫描件，把两个系列的 2010 和 2020 版封面和引用页对上。在单独的小测试里，问同一个书目信息、只换版次，开检查 8 次都把目标排第一，关闭时是 2 次。这是检索结果。再看门控：正式实验的 370 段候选被筛到 348 段，变化集中在 5 道题。最终两组仍各有一个无支持回答，都是 14/16 合理拒答、0/64 误拒答。门控会改变材料，但它无法判断一句话是否回答了正确对象。",
+    "en": "The frozen corpus contained one admitted edition per family. Both settings produced zero wrong-edition answers in sixty-eight eligible requests. I later checked two older scans against both 2020 originals. In a separate eight-question check of bibliographic facts, the requested source card came first eight times with the year filter and twice without it. Those are retrieval observations. For the Evidence Gate, five frozen questions accounted for a reduction from 370 candidate passages to 348. Both settings still produced one unsupported answer in eighty, fourteen appropriate refusals in sixteen and zero false refusals in sixty-four. The gate changed the evidence but showed no incremental benefit on those final measures.",
+    "short_zh": "冻结库缺双版本，两组都为 0/68 错版。补充测试核对了两对真实标准，用 8 个书目问题看检索，首位正确分别为 8 次和 2 次。门控将 370 段筛到 348 段，但开关两组都出现了 1/80 的无支持回答。它能筛材料，语义是否支撑仍要另评。正式实验出的答案与补充测试返回的书目卡，用各自的分母报告。",
+    "short_en": "Both settings gave zero wrong-edition answers in the original single-edition corpus. A separate test used two real edition pairs. Correct first-ranked cards were eight of eight with filtering and two without. The gate reduced 370 passages to 348, yet both settings produced one unsupported answer in eighty. Screening evidence and judging its meaning are separate steps. The first study counts answers. The supplementary study counts source cards."
+  },
+  {
+    "page": 13,
+    "title": "Part 04 • Progress and next checks",
+    "zh": "最后看一个已经能复现、也已经改过的问题。",
+    "en": "One reproducible failure led to a specific software change.",
+    "short_zh": "最后看一次实际改进。",
+    "short_en": "One failure led to a change."
+  },
+  {
+    "page": 14,
+    "title": "An ambiguous follow-up now asks for a choice",
+    "zh": "上一轮同时提到两份标准，再问“那该标准的最小长度呢”，人也得先确认指哪一本。归档系统却从其中一本展开了长度表格。现在程序会先列出两个标准，请用户选择；用户回复“后者”或明确的编号后，会带着原来的问题继续。两份都要比较时也能保留两份。现场界面和回归都检查了这些路径。这次修复改善的是工程行为，之前那次回答和它的失分完整保存在正式记录中。",
+    "en": "After a discussion of two standards, test question seventy-nine asked about the minimum length in that standard. The archived system supplied values from one document although the reference was ambiguous. The revised interface now lists the possible standards and asks which one the reader means. A short selection resumes the pending question. An explicit request to compare both still uses both. The checks cover clarification, selection and continuing the conversation. The archived failure stays in the original score, so we can show precisely what prompted the change and what the new software now does.",
+    "short_zh": "上文有两份标准，再问“该标准的最小长度”，旧系统会选一本列数值。现在它先让用户选，指定标准后再接着原问题查。这是由真实失败驱动的修复。修复做了回归，原来的失败仍在原实验里。",
+    "short_en": "After two standards had been mentioned, the old system answered an ambiguous minimum-length question using one of them. The new system asks the reader to choose, then carries the pending question forward. We tested both a single choice and an explicit comparison. The old failure remains in the original study."
+  },
+  {
+    "page": 15,
+    "title": "What remains before the final defence",
+    "zh": "和开题计划对照，资料、原型、参数冻结和五组首次实验都有可复算的记录。从中期到结题，还有三项直接影响结论可信度的工作。第一，请独立评阅者对一组答案连同原页复核，比较分歧。第二，把真实版对的小测试扩展到更多正文条款，并核对扫描页。第三，把遗漏释义、文字提取偏差、指代不清这些失败写成可重现的案例。正式结果里可答题来自五份 PDF，这个覆盖局限和评分者身份会一并写入报告，便于老师判断结论能推广多远。",
+    "en": "Against the proposal, the corpus, integrated system, frozen settings and five primary runs now have reproducible records. Three tasks matter most before the final defence. I would seek independent review of a sample against its original pages, extend the edition check from bibliographic facts to substantive clauses, and document how paragraph boundaries and imperfect PDF text affect retrieval. The sixty-four answerable test questions came from five PDFs, and the same assistant workflow helped prepare and score the benchmark. These limits are visible in the report so that the panel can judge how far the findings extend.",
+    "short_zh": "正式实验和修复都有证据。下一阶段优先做独立原页复核，把两组版本的验证扩展到更多条款，并检查 Word 分段和 PDF 文字误识。正式可答题只来自五份 PDF，因此需要保留覆盖范围和评分方法的限制。这些是中期之后能够逐条验收的任务。",
+    "short_en": "The primary study and the follow-up fix both have records. Next I would seek independent source review, extend edition checks to substantive clauses and investigate paragraph splitting and noisy PDF text. The answerable test items came from only five PDFs, so the limits of coverage matter. Each remaining task has evidence we can check at the next review."
+  },
+  {
+    "page": 16,
+    "title": "Questions",
+    "zh": "这项研究让读者能从一句回答走回指定版本的原文，也让我们能看清它在哪一步答错。谢谢各位老师，欢迎提问。",
+    "en": "A reader can trace the answer back to the requested source, and we can trace a failure back to the step that caused it. Thank you. I welcome your questions.",
+    "short_zh": "希望读者能查回原文，也能看懂系统为什么答错。谢谢各位老师。",
+    "short_en": "Readers can check the source, and we can investigate failures. Thank you."
+  },
+  {
+    "page": 17,
+    "title": "Controlled comparisons and denominators",
+    "zh": "B1、B2、B3 分别使用关键词、语义和混合检索。A1 保留系列约束。A2 保留提示词、引用校验与错误处理。只有分母相同且评价对象相同的指标可以直接对读。",
+    "en": "B1, B2 and B3 change the retriever. A1 retains family filtering. A2 retains prompting, citation validation and error handling. Read each result against its own denominator.",
+    "short_zh": "",
+    "short_en": ""
+  },
+  {
+    "page": 18,
+    "title": "Hybrid scoring and the Evidence Gate",
+    "zh": "按查询在可选块中分别归一化词面分和语义分，开发集从三个候选权重中选中 0.50。门控使用覆盖率或原始余弦。归一化的排序分数不会进入余弦阈值判断。",
+    "en": "The two ranking scores are normalised over eligible chunks for each query. Development data selected the weight. The gate instead reads coverage or the raw cosine score. Source checking judges semantic support.",
+    "short_zh": "",
+    "short_en": ""
+  },
+  {
+    "page": 19,
+    "title": "What changed between the two editions?",
+    "zh": "两对扫描件和新版原件都已核对。2073 的两版引用了不同年份的普通螺纹公差标准。2074 的两版列出的拉伸试验标准编号也不同。八张卡都能定位到封面或规范性引用文件页。",
+    "en": "The two 2073 editions list different years for the thread-tolerance reference. The two 2074 editions list different tensile-test identifiers. Each of the eight cards points to a PDF cover or normative references page.",
+    "short_zh": "",
+    "short_en": ""
+  },
+  {
+    "page": 20,
+    "title": "Sources, scoring and reproducibility",
+    "zh": "正式实验保留 400 个首次记录。296 个匿名输出元组映射回这些记录，恢复尝试单列。制题和评分共用助手原文核查流程，目前还没有独立专家一致性数据。照片作者、许可和实验文件入口列在配套材料里。",
+    "en": "The study retains four hundred first attempts, mapped to 296 blinded output tuples. Recovery attempts are separate. The shared source-review workflow limits reviewer independence. The package includes the image credit and paths to the measured records.",
+    "short_zh": "",
+    "short_en": ""
+  }
+]
