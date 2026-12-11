@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-11T07:49:35+00:00",
+  "full_regression": {
+    "passed": 114,
+    "failures": 0,
+    "junit_seconds": 28.158
+  },
+  "pipeline_sha256": "4583327411beb998a5cd4c872babeb77f8d0a837a9879eb8148f3df73a5d4334",
+  "live": {
+    "time": "2026-12-11T07:44:49.816Z",
+    "flows": [
+      {
+        "label": "normal",
+        "expected": [
+          "answered",
+          "partial"
+        ],
+        "actual": "answered",
+        "passed": true
+      },
+      {
+        "label": "original PDF page",
+        "passed": true
+      }
+    ]
+  },
+  "browser_offline": {
+    "observations": [
+      {
+        "label": "comparison",
+        "expected": [
+          "retrieval_only"
+        ],
+        "actual": "retrieval_only",
+        "passed": true
+      },
+      {
+        "label": "clarification",
+        "expected": [
+          "clarify_context"
+        ],
+        "actual": "clarify_context",
+        "passed": true
+      },
+      {
+        "label": "resumed",
+        "expected": [
+          "retrieval_only"
+        ],
+        "actual": "retrieval_only",
+        "passed": true
+      },
+      {
+        "label": "missing",
+        "expected": [
+          "missing_edition"
+        ],
+        "actual": "missing_edition",
+        "passed": true
+      },
+      {
+        "label": "weather-distractor",
+        "expected": [
+          "retrieval_only",
+          "insufficient_evidence"
+        ],
+        "actual": "retrieval_only",
+        "passed": true
+      },
+      {
+        "label": "no-overlap",
+        "expected": [
+          "insufficient_evidence"
+        ],
+        "actual": "insufficient_evidence",
+        "passed": true
+      }
+    ],
+    "captured_at": "2026-12-11T07:46:13.815Z",
+    "passed": true
+  },
+  "exception_check": {
+    "transport": "local httpx timeout injection",
+    "status": "api_error",
+    "error_code": "timeout"
+  },
+  "live_calls": 1,
+  "reported_tokens": 2145,
+  "offline_assets": {
+    "normal-screen.png": "b0862356a8ecd69c0dd1fe32650ab758196fa4f394b0984abd371314dd551e95",
+    "normal.png": "935b33069d5da533e43b04e3c206222837a81cc67dfabfd432545c90725a63e1",
+    "clarification.png": "422b59405ffabd6417b4580d1c73ced32ca21f45f302f69d61c5796be3630654",
+    "resumed.png": "9619e03620aa13518b15998aa46b81a498f42b1d145a5658b366c869144d6103",
+    "missing.png": "ff132da1e9b681f787ff6fcf359c2d7746757396a0efbce559f8e95fb2a2f0e5",
+    "no-overlap.png": "99ba660c5bde869b4366cf4d3287ee18b3696be803dbea06bf9b5b8bb61a4bfe",
+    "page.png": "7f48187d03f9fb1b20c3b4f07353c187f627b61c6ad2d9f73c92bbcab970939c"
+  },
+  "observed_limit": "A weather distractor with overlapping terms returned passages in retrieval-only mode. No generated answer was requested or graded for it."
+}

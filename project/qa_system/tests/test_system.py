@@ -148,6 +148,47 @@ def test_follow_up_resolution_and_reset():
     assert resolve_query("GB146.2-2020 建筑限界",history)[0]=="GB146.2-2020 建筑限界"
 
 
+@pytest.mark.parametrize("reply", ["我指的是 TB/T 2073-2020", "前者呢？", "2020年版"])
+def test_scope_question_and_short_selection_restore_original_topic(store, tmp_path, reply):
+    store.ingest(document(tmp_path,"TB 10075-2000.docx","另一本标准的样例。"+TEXT))
+    client = FakeClient()
+    pipeline = Pipeline(store, client)
+    history = [{"question":"比较TB/T 2073-2020和TB 10075-2000的规定"}]
+    pending = "那它对表面缺陷的要求呢？"
+    paused = pipeline.answer(pending, history=history, generate=True)
+    assert paused["status"] == "clarify_context" and paused["sources"] == [] and not client.calls
+    assert paused["clarification_options"] == ["TBT2073-2020","TB10075-2000"]
+    still_paused = pipeline.answer("就是它",history=[paused])
+    assert still_paused["pending_question"] == pending
+    resumed = pipeline.answer(reply,history=[still_paused])
+    assert resumed["status"] == "retrieval_only" and pending in resumed["resolved_query"]
+    assert {s["document"]["standard"] for s in resumed["sources"]} == {"TBT2073"}
+
+
+def test_explicit_comparison_and_new_topic_after_clarification(store, tmp_path):
+    store.ingest(document(tmp_path,"TB 10075-2000.docx","另一本标准的样例。"+TEXT))
+    pipeline = Pipeline(store, FakeClient())
+    prior = [{"question":"比较TB/T 2073-2020和TB 10075-2000"}]
+    for q in ["两者分别怎样规定表面缺陷？","那两份标准各自怎样描述表面？"]:
+        result = pipeline.answer(q,history=prior,evidence_check=False)
+        assert {s["document"]["standard"] for s in result["sources"]} == {"TBT2073","TB10075"}
+    paused = pipeline.answer("它对表面缺陷有什么要求？",history=prior)
+    assert pipeline.answer("该标准分别对表面和外形有什么要求？",history=prior)["status"] == "clarify_context"
+    paired = pipeline.answer("两者都查",history=[paused],evidence_check=False)
+    assert {s["document"]["standard"] for s in paired["sources"]} == {"TBT2073","TB10075"}
+    new_topic = "依据TB 10075-2000，查阅表面光洁度。"
+    assert resolve_query(new_topic,[paused]) == (new_topic,None)
+
+
+def test_scope_choice_preserves_edition_ambiguity_and_explicit_year_change():
+    previous = {"status":"clarify_context","clarification_options":["TBT2073-2010","TBT2073-2020"],
+                "pending_question":"它怎样规定表面质量？","resolved_query":"它怎样规定表面质量？"}
+    assert resolve_query("TB/T2073",[previous])[1] == "clarify_context"
+    assert resolve_query("2030版",[previous])[1] == "clarify_context"
+    assert resolve_query("后者",[previous]) == ("TBT2073-2020 它怎样规定表面质量？",None)
+    assert resolve_query("那2010年版呢？",[{"resolved_query":"TBT2073-2020 表面质量"}])[0].startswith("TBT2073-2010")
+
+
 def test_embedding_resume_and_model_identity(store):
     client=FakeClient()
     assert store.embed_pending(client)["embedded"]==1
