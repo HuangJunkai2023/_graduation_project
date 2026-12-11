@@ -1,0 +1,52 @@
+{
+  "method": "A separate local bibliography-card index. Two source-checked metadata records per real PDF, one from its cover and one from its normative references. Text presented to BM25 is an analyst-constructed search card. The cover/section-2 values and PDF page numbers were read visually from all four originals. No full-text OCR or cloud generation.",
+  "reviewer": "Codex",
+  "method_id": "assistant_source_review",
+  "sources": [
+    {
+      "standard": "TBT2073",
+      "year": "2010",
+      "sha256": "a82dbcfb72cb273aa4d8c73b34c683e11790ad6473b70a092d00e26d61ff79ed",
+      "cover_page": 1,
+      "replaces": "TB/T 2073-2003",
+      "reference_page": 4,
+      "reference_subject": "普通螺纹 公差",
+      "reference_id": "GB/T 197-2003"
+    },
+    {
+      "standard": "TBT2073",
+      "year": "2020",
+      "sha256": "266e6982a8052e275e40904cd2345d8b17b24059f2429f54feaefcd7458a44c7",
+      "cover_page": 1,
+      "replaces": "TB/T 2073-2010",
+      "reference_page": 4,
+      "reference_subject": "普通螺纹 公差",
+      "reference_id": "GB/T 197-2018"
+    },
+    {
+      "standard": "TBT2074",
+      "year": "2010",
+      "sha256": "a9713486cdf268a040918b2424f7fdccffe0b42156c2926fad2f27171ea8432d",
+      "cover_page": 1,
+      "replaces": "TB/T 2074-2003",
+      "reference_page": 4,
+      "reference_subject": "金属材料 拉伸试验",
+      "reference_id": "GB/T 228-2002"
+    },
+    {
+      "standard": "TBT2074",
+      "year": "2020",
+      "sha256": "dff8634e3a3bac436997bfffa8cf9a9675ff38594b06d6a264e2825534b94925",
+      "cover_page": 1,
+      "replaces": "TB/T 2074-2010",
+      "reference_page": 5,
+      "reference_subject": "金属材料 拉伸试验",
+      "reference_id": "GB/T 228.1"
+    }
+  ],
+  "catalogues": [
+    "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=C362972134A593E4E05397BE0A0AB3B2",
+    "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=C362972134A693E4E05397BE0A0AB3B2",
+    "https://www.nra.gov.cn/jglz/bzgf/jsbz/202105/t20210510_199701.shtml"
+  ]
+}

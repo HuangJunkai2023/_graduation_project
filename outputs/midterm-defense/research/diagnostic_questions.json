@@ -1,0 +1,116 @@
+{
+  "protocol": "midterm-source-location-v1",
+  "design": "Twelve pre-specified, edition-specified queries; four admitted sources unused by the frozen benchmark. Success = the designated original-source chunk occurs within the un-gated BM25 Top 5. Read the original page/paragraph for semantics. No generation or tuning. All twelve are retained.",
+  "review_method": "assistant_source_review",
+  "reviewer": "Codex",
+  "questions": [
+    {
+      "id": "M01",
+      "standard": "TBT2809",
+      "year": "2017",
+      "question": "TB/T 2809-2017 中，产品标记应包括哪几类信息？",
+      "location": "段落114",
+      "chunk": "2050c35024a22527020ec1ac280ebb85",
+      "source_fact": "Product marking components"
+    },
+    {
+      "id": "M02",
+      "standard": "TBT2809",
+      "year": "2017",
+      "question": "TB/T 2809-2017 对接触线用铜的最低原料等级有何规定？",
+      "location": "段落116",
+      "chunk": "c0191fe7c235f2f4cad0153df51ca9e4",
+      "source_fact": "Copper feedstock grade"
+    },
+    {
+      "id": "M03",
+      "standard": "TBT2809",
+      "year": "2017",
+      "question": "TB/T 2809-2017 里，哪一种接触线不用设置合金识别沟槽？",
+      "location": "段落126",
+      "chunk": "1463590fa65861ffa9ea76841f9c2617",
+      "source_fact": "Identification groove exception"
+    },
+    {
+      "id": "M04",
+      "standard": "TBT3329",
+      "year": "2013",
+      "question": "TB/T 3329-2013 将隧道里用来固定吊柱和附加导线支架的预埋构件定义成什么？",
+      "location": "段落129",
+      "chunk": "589468b8c9b756e6b7a0912e34d2622e",
+      "source_fact": "Definition of the embedded channel"
+    },
+    {
+      "id": "M05",
+      "standard": "TBT3329",
+      "year": "2013",
+      "question": "在 TB/T 3329-2013 里，T 型螺栓连接的是哪两个部件？",
+      "location": "段落135",
+      "chunk": "00a405eeda25278a6451b771aee08fa6",
+      "source_fact": "T-bolt connection endpoints"
+    },
+    {
+      "id": "M06",
+      "standard": "TBT3329",
+      "year": "2013",
+      "question": "按 TB/T 3329-2013 的术语，燕尾勾部的斜角用来做什么？",
+      "location": "段落141",
+      "chunk": "40f1f07843600ee8c0606770aec79a34",
+      "source_fact": "Dovetail slope function"
+    },
+    {
+      "id": "M07",
+      "standard": "TB10421",
+      "year": "2018",
+      "question": "TB 10421-2018 中，单位工程完成后由谁提出验收申请、由谁组织验收？",
+      "location": "PDF第12页",
+      "chunk": "fdb708bc7884921f926d0dece1b5f405",
+      "source_fact": "Unit project acceptance roles, 3.4.4"
+    },
+    {
+      "id": "M08",
+      "standard": "TB10421",
+      "year": "2018",
+      "question": "按 TB 10421-2018，金属结构件进场时要查看哪些表面缺陷？",
+      "location": "PDF第15页",
+      "chunk": "0724889b59ee6b34b69b9149d6ec17a6",
+      "source_fact": "Surface checks for metalwork, 4.2.5"
+    },
+    {
+      "id": "M09",
+      "standard": "TB10421",
+      "year": "2018",
+      "question": "TB 10421-2018 在哪一条说明安装前绝缘子的试验种类？",
+      "location": "PDF第18页",
+      "chunk": "800abaa09d49590a47a1c97141c73f6e",
+      "source_fact": "Pre-installation insulator tests, 4.2.15"
+    },
+    {
+      "id": "M10",
+      "standard": "QCR9658",
+      "year": "2017",
+      "question": "Q/CR 9658-2017 的术语章节引用了哪一本铁路工程术语标准？",
+      "location": "PDF第12页",
+      "chunk": "ae59429a4d7afce3426dbd558a72782c",
+      "source_fact": "Terminology reference, 2.0.1"
+    },
+    {
+      "id": "M11",
+      "standard": "QCR9658",
+      "year": "2017",
+      "question": "Q/CR 9658-2017 要求设计单位提供哪种与临时过渡有关的资料？",
+      "location": "PDF第15页",
+      "chunk": "0f94e56f06d0b9736ef64d49d36702e6",
+      "source_fact": "Design unit responsibility, 3.3.4"
+    },
+    {
+      "id": "M12",
+      "standard": "QCR9658",
+      "year": "2017",
+      "question": "按 Q/CR 9658-2017，施工定测和复测要留下什么记录、现场要做什么？",
+      "location": "PDF第18页",
+      "chunk": "0a08a727eb6e3027a85f3d6887728619",
+      "source_fact": "Survey and resurvey record, 4.1.9"
+    }
+  ]
+}

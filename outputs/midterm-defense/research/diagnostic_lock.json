@@ -1,0 +1,8 @@
+{
+  "locked_before_retrieval_at": "2026-12-11T15:37:44+08:00",
+  "items": {
+    "diagnostic_questions.json": "04c4b4061609b89e50bd8c9b1cd47e9f4e8b302c8d4cb9f7376ada1bb20d8bd9",
+    "edition_cards.json": "8ef016c53e5f16ca1452256a0fe25dfa16d0264b8539ac9967f329c799618e1e"
+  },
+  "ranking": "BM25, top 5, original preprocessing and corpus. Target chunk fixed before ranking. Edition probe also reports first-source correctness and candidate purity."
+}
