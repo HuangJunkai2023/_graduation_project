@@ -236,6 +236,88 @@
       "a2_status": "insufficient_evidence"
     }
   ],
+  "fixed_rank_gate_replay": {
+    "unit": "candidate occurrences per archived ranking, not unique passages or independent samples",
+    "scope": "Post hoc threshold replay. No retrieval, tuning or generation.",
+    "min_coverage": 0.2,
+    "min_cosine": 0.5,
+    "arms": {
+      "B3": {
+        "answerable": {
+          "questions": 64,
+          "off": 320,
+          "both": 299,
+          "coverage_only": 0,
+          "cosine_only": 21,
+          "neither": 0,
+          "on": 320,
+          "removed_by_item": {},
+          "zero_input": []
+        },
+        "unanswerable": {
+          "questions": 16,
+          "off": 50,
+          "both": 9,
+          "coverage_only": 7,
+          "cosine_only": 12,
+          "neither": 22,
+          "on": 28,
+          "removed_by_item": {
+            "test-072": 5,
+            "test-073": 5,
+            "test-074": 5,
+            "test-075": 5,
+            "test-076": 2
+          },
+          "zero_input": [
+            "test-065",
+            "test-066",
+            "test-067",
+            "test-068",
+            "test-077",
+            "test-078"
+          ]
+        }
+      },
+      "A2": {
+        "answerable": {
+          "questions": 64,
+          "off": 320,
+          "both": 299,
+          "coverage_only": 0,
+          "cosine_only": 21,
+          "neither": 0,
+          "on": 320,
+          "removed_by_item": {},
+          "zero_input": []
+        },
+        "unanswerable": {
+          "questions": 16,
+          "off": 50,
+          "both": 9,
+          "coverage_only": 7,
+          "cosine_only": 12,
+          "neither": 22,
+          "on": 28,
+          "removed_by_item": {
+            "test-072": 5,
+            "test-073": 5,
+            "test-074": 5,
+            "test-075": 5,
+            "test-076": 2
+          },
+          "zero_input": [
+            "test-065",
+            "test-066",
+            "test-067",
+            "test-068",
+            "test-077",
+            "test-078"
+          ]
+        }
+      }
+    }
+  },
   "B3_A2_rank_diff": [
     "test-006",
     "test-069"

@@ -54,6 +54,56 @@ def load():
     return baseline,slots,runs
 
 
+def replay_thresholds(baseline,runs):
+    """Evaluate both gate decisions on each archived list, without retrieving or generating."""
+    folder=DATA/'freezes/closing-v1'
+    manifest=json.loads((folder/'manifest.json').read_text(encoding='utf8'))
+    calibration=json.loads((folder/'calibration.json').read_text(encoding='utf8'))
+    assert canonical(manifest)==baseline['freeze_sha256']
+    assert canonical(calibration)==manifest['calibration_sha256']
+    settings=calibration['selected']
+    assert all(manifest['config'][k]==settings[k] for k in ('min_coverage','min_cosine'))
+    audit={'unit':'candidate occurrences per archived ranking, not unique passages or independent samples',
+           'scope':'Post hoc threshold replay. No retrieval, tuning or generation.',
+           'min_coverage':settings['min_coverage'],'min_cosine':settings['min_cosine'],'arms':{}}
+    for arm in ('B3','A2'):
+        totals={}
+        for answerable,key in ((True,'answerable'),(False,'unanswerable')):
+            counts=Counter()
+            removed={}
+            no_candidates=[]
+            for q,row in runs[arm].items():
+                if row['answerable']!=answerable:continue
+                counts['questions']+=1
+                res=row['result']
+                before=res.get('retrieved_sources',[])
+                after=res.get('sources',[])
+                kept=[]
+                if not before:no_candidates.append(q)
+                for s in before:
+                    lexical=s['lexical_coverage']>=settings['min_coverage']
+                    cosine=s['vector_score'] is not None and s['vector_score']>=settings['min_cosine']
+                    bucket=('both' if lexical and cosine else 'coverage_only' if lexical
+                            else 'cosine_only' if cosine else 'neither')
+                    counts[bucket]+=1
+                    if lexical or cosine:kept.append(s)
+                counts['off']+=len(before)
+                counts['on']+=len(kept)
+                if len(kept)!=len(before):removed[q]=len(before)-len(kept)
+                expected=kept if arm=='B3' else before
+                assert [s['id'] for s in expected]==[s['id'] for s in after],(arm,q)
+            assert counts['on']+counts['neither']==counts['off']
+            assert counts['on']==counts['both']+counts['coverage_only']+counts['cosine_only']
+            totals[key]={k:counts[k] for k in ('questions','off','both','coverage_only','cosine_only','neither','on')}
+            totals[key].update(removed_by_item=removed,zero_input=no_candidates)
+        audit['arms'][arm]=totals
+    assert audit['arms']['B3']==audit['arms']['A2']
+    a,u=totals['answerable'],totals['unanswerable']
+    assert (a['off'],a['on'],a['cosine_only'],u['off'],u['on'])==(320,320,21,50,28)
+    assert u['removed_by_item']=={f'test-{n:03}':5 if n<76 else 2 for n in range(72,77)}
+    return audit
+
+
 def diagnose(baseline,slots,runs):
     c=runs['B3']
     q=[i for i,r in c.items() if r['answerable']]
@@ -92,6 +142,7 @@ def diagnose(baseline,slots,runs):
                 'b3_call':bool(c[i]['result'].get('usage')),'a2_call':bool(runs['A2'][i]['result'].get('usage')),
                 'b3_status':c[i]['result']['status'],'a2_status':runs['A2'][i]['result']['status']})
     out['gate_changes']=filtered
+    out['fixed_rank_gate_replay']=replay_thresholds(baseline,runs)
     out['B3_A2_rank_diff']=[i for i in c if ids('B3',i,'retrieved_sources')!=ids('A2',i,'retrieved_sources')]
     out['B3_A2_correctness_diff']=[i for i in q if ok('B3',i)!=ok('A2',i)]
     assert len(filtered)==5 and sum(r['before']-r['retained'] for r in filtered)==22
