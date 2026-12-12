@@ -1,0 +1,62 @@
+{
+  "coverage": {
+    "two_of_three": 0.6666666666666666,
+    "empty": 0.0
+  },
+  "synthetic_display_status": {
+    "intact": "answered",
+    "unknown_source": "invalid_citation",
+    "changed_quote": "invalid_citation",
+    "condition_omitted": "answered"
+  },
+  "dev_mean_passage_f1_at_coverage_0.20": {
+    "0.2": 0.3147,
+    "0.3": 0.3147,
+    "0.4": 0.3187,
+    "0.5": 0.3247
+  },
+  "historical_freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "per_ranking_replay": {
+    "answerable": {
+      "questions": 64,
+      "before": 320,
+      "after": 320
+    },
+    "unanswerable": {
+      "questions": 16,
+      "before": 50,
+      "after": 28
+    }
+  },
+  "primary_rates": {
+    "B3": {
+      "unsupported_answer_incidence": [
+        1,
+        80
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ],
+      "false_refusal": [
+        0,
+        64
+      ]
+    },
+    "A2": {
+      "unsupported_answer_incidence": [
+        1,
+        80
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ],
+      "false_refusal": [
+        0,
+        64
+      ]
+    }
+  },
+  "local_regression_cases_passed": 129
+}

@@ -2,6 +2,17 @@
 
 Established: 2026-10-27, Week 8. Evidence is classified by **when the work happened**, what was inspected and what the evidence can support. An artifact reviewed this week does not turn its original development or experiment into this week's work.
 
+## Current submission boundary
+
+On 13 December 2026 the student confirmed that Week 14 had already been submitted. The date here records the confirmation. The actual posting time, receipt and exact Minerva text are unavailable locally. The [Week 14 source](WEEK_14.md) stays unchanged, including its original draft metadata. This confirmation supersedes earlier observations about its pending submission. No other publication or supervisor approval is inferred.
+
+The [Week 15 working draft](WEEK_15.md) distinguishes earlier preparation from 14–20 December. E15 identifies the intended topic. Refer to the observation date before counting any work towards a new journal entry.
+
+| ID | Observation date and source | Scope |
+| --- | --- | --- |
+| E15-04 | 13 December, [synthetic display checks](evidence/week15/README.md) | Two of three distinct query terms matched. Empty coverage was zero. A correct quotation with an omitted condition passed, whereas an altered quotation and an unknown source failed. These are invented examples. |
+| E15-05 | 13 December, [local verification](evidence/week15/checked_2026-12-13.json) | 129 regression tests passed. Cross-checked development scores, the E14-09 passage counts and the original November B3/A2 rates. The same observations are counted once. No new scoring, generation or parameter selection. |
+
 ## Week 8 — planning and review evidence
 
 | ID | Activity / evidence date | Evidence and provenance | Supports / limits | Minerva-ready presentation |
