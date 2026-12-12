@@ -1,0 +1,185 @@
+{
+  "scope": "2026-12-13 supplementary BM25 top-one target clause diagnostic. Separate from the original 400 and the eight metadata requests. No generation or scoring of answers.",
+  "preparation": "Codex assistant visual reading of selected PDF spans. Short excerpts with normalised spacing and punctuation. Source file hashes from the prior cover check. Local texts only.",
+  "design": "8 purposively selected topics, two editions per topic. A, B, E, F changed. Controls C, D, G, H match the requested fact. Not independent questions.",
+  "measures": "First-ranked correct family, year and clause. Separately count correct topic, wrong year and maximum-score ties. Keep the family restriction in both arms.",
+  "sensitivity": "Main index is clause number + selected text. Repeat after prefixing the real identifier including the year. Match ties by the same content-independent SHA256 of topic + year. Reverse record order to check determinism.",
+  "records": [
+    {
+      "id": "A2010",
+      "topic": "A",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "4.2",
+      "prompt": "按TB/T 2073-2010，第4.2条列举了哪些定位零部件？",
+      "span_sha256": "8f50e86db625f95ddf55175129605ce59093ae6a02522012a755336608174a5c"
+    },
+    {
+      "id": "A2020",
+      "topic": "A",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "4.2",
+      "prompt": "按TB/T 2073-2020，第4.2条列举了哪些定位零部件？",
+      "span_sha256": "bb8abe455df9679f1ff72834d98a60ef1990ca7658e20a497c8bf42390a57ae7"
+    },
+    {
+      "id": "B2010",
+      "topic": "B",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 9,
+      "clause": "5.4.12.2",
+      "prompt": "按TB/T 2073-2010，弹簧下锚补偿装置断线制动时，制动距离如何限定？",
+      "span_sha256": "570dc9602ef08cf32bf6436b66b2095e5b97bd76bb4260722ff071fc1db913ff"
+    },
+    {
+      "id": "B2020",
+      "topic": "B",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 10,
+      "clause": "5.3.11.2",
+      "prompt": "按TB/T 2073-2020，弹簧下锚补偿装置断线制动时，制动距离如何限定？",
+      "span_sha256": "301f7b75a42efba806fe4e4e73937b63e2ae21b6140a99db8c2b1b46cdc529aa"
+    },
+    {
+      "id": "C2010",
+      "topic": "C",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.12",
+      "prompt": "按TB/T 2073-2010，载流量的定义是什么？",
+      "span_sha256": "50c217240190b6c736748a61fa4eab67a8880a6280ea00b15f4c3f86e26b8191"
+    },
+    {
+      "id": "C2020",
+      "topic": "C",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.12",
+      "prompt": "按TB/T 2073-2020，载流量的定义是什么？",
+      "span_sha256": "4c3413b454c29f594e18179d8c24083e4867eaa7e6f6018939850f750eebd53d"
+    },
+    {
+      "id": "D2010",
+      "topic": "D",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.13",
+      "prompt": "按TB/T 2073-2010，如何定义螺栓紧固力矩？",
+      "span_sha256": "19db502435619e380651d1099ac81c8264e11328caf6e712fa345adb10c68330"
+    },
+    {
+      "id": "D2020",
+      "topic": "D",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.13",
+      "prompt": "按TB/T 2073-2020，如何定义螺栓紧固力矩？",
+      "span_sha256": "19db502435619e380651d1099ac81c8264e11328caf6e712fa345adb10c68330"
+    },
+    {
+      "id": "E2010",
+      "topic": "E",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 5,
+      "clause": "3.8",
+      "prompt": "按TB/T 2074-2010，术语定义中第3.8条对应哪项试验？",
+      "span_sha256": "31ca1c98986275a241b307e5af4138cb2efe6a24de7404095ba032619a944231"
+    },
+    {
+      "id": "E2020",
+      "topic": "E",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "3.8",
+      "prompt": "按TB/T 2074-2020，术语定义中第3.8条对应哪项试验？",
+      "span_sha256": "ed69f71552b4ac97a3a5e7164c7ccab1660c18010b419d5776a42e6705614661"
+    },
+    {
+      "id": "F2010",
+      "topic": "F",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 12,
+      "clause": "5.12.5",
+      "prompt": "按TB/T 2074-2010，温升试验条文怎样描述环境温度条件？",
+      "span_sha256": "c4b3d31ac413f152233bad3f513dc09015078c6e238eedc91934100917145c93"
+    },
+    {
+      "id": "F2020",
+      "topic": "F",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 16,
+      "clause": "5.16.3",
+      "prompt": "按TB/T 2074-2020，温升试验条文怎样描述环境温度条件？",
+      "span_sha256": "610a8c9f6ad0e89acbbe66dab116962a71aacd32968a9b78875a884a57c4b078"
+    },
+    {
+      "id": "G2010",
+      "topic": "G",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 5,
+      "clause": "3.4",
+      "prompt": "按TB/T 2074-2010，紧固力矩试验使用什么仪器施加力矩？",
+      "span_sha256": "950b8c71a352630a0ccdd63211a8beea2630ea50d7e8aaa127b44f563ccdb703"
+    },
+    {
+      "id": "G2020",
+      "topic": "G",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.4",
+      "prompt": "按TB/T 2074-2020，紧固力矩试验使用什么仪器施加力矩？",
+      "span_sha256": "950b8c71a352630a0ccdd63211a8beea2630ea50d7e8aaa127b44f563ccdb703"
+    },
+    {
+      "id": "H2010",
+      "topic": "H",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 5,
+      "clause": "3.6",
+      "prompt": "按TB/T 2074-2010，振动试验观察哪些现象？",
+      "span_sha256": "281f52ac0573292768c9deac5d5e3ed2aa7f1a6c293efdf9b85344eeefbcbb8e"
+    },
+    {
+      "id": "H2020",
+      "topic": "H",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.6",
+      "prompt": "按TB/T 2074-2020，振动试验观察哪些现象？",
+      "span_sha256": "281f52ac0573292768c9deac5d5e3ed2aa7f1a6c293efdf9b85344eeefbcbb8e"
+    }
+  ]
+}
