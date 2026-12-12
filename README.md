@@ -2,9 +2,11 @@
 
 English title: **A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field**
 
-2026 年 12 月 11 日已准备交大中期答辩材料，并从归档复算了正式实验。利兹 ELEC3801 研究记录显示，2026-11-12 已完成 25 份研究来源建库、100 题两轮助手原文核查、100 槽位开发联调、冻结后的 400 槽位正式实验及全部输出评分。Hybrid 的 Recall@5 为 61/64，完整正确回答为 57/64。核查方法采用本人已授权的 assistant_source_review，方法调整与评价限制随报告记录。本人确认英文 Proposal 于 2026-10-26 完成学生及导师审核签字。
+2026 年 12 月 12 日的[交大中期答辩与项目重构版](outputs/midterm-v2/README.md)为当前入口。包括[正式演示](outputs/midterm-v2/OCS_Midterm_Defense_EN_v2.pptx)、[离线练习室](outputs/midterm-v2/training/中期答辩练习室.html)、[项目通俗讲解](outputs/midterm-v2/training/项目通俗讲解.md)和[中期研究核验](outputs/midterm-v2/research/模型核验与逐题归因.md)。
 
-- [交大中期答辩包](outputs/midterm-defense/README.md)包含原模板英文 PPT、逐页中英文稿、问答演练和中期检查学生稿。补充研究核对了两组真实版本，并在四份额外资料上检验检索。多标准追问已修复，本机 114 项回归测试通过。
+本机[系统](http://127.0.0.1:8501)默认本地检索，启用生成时可选择 DeepSeek V4 Pro 或 Flash。129 项软件测试通过。原 400 次首次观测保留当时的 Flash 设置，混合检索的前五召回为 61/64，完整正确为 57/64。新增的 140 次匹配输入实验只衡量引文重合等指标，独立专家评阅仍待进行。此前的[12 月 11 日版](outputs/midterm-defense/README.md)和利兹结题材料按各自时间保留。
+
+本人确认英文 Proposal 于 2026-10-26 完成学生及导师审核签字。下列资料分别对应各阶段。
 
 - [开题材料入口](开题材料/README.md)：英文学校表格式 Proposal（2026-10-16）、修改报告、Week X 甘特图与实验方案。
 - [交大开题报告](开题材料/交大开题报告/README.md)：按老师意见补充研究论证、三张图示及正文两端对齐，冲突以附件九为准；可编辑Word及9页PDF（2026-11-04）。

@@ -1,0 +1,132 @@
+{
+  "full_regression": {
+    "passed": 129,
+    "seconds": 20.601,
+    "timestamp": "2026-12-12T16:32:25.947773+08:00"
+  },
+  "browser_offline": {
+    "time": "2026-12-12T08:35:04.280Z",
+    "checks": [
+      {
+        "key": "local",
+        "status": "仅检索原文",
+        "flow": "TBT2074-2020　→　BM25 找到 5 段　→　门控保留 5 段　→　未调用问答模型"
+      },
+      {
+        "key": "missing",
+        "status": "未收录指定版本",
+        "flow": "TBT2074-2010　→　未调用问答模型"
+      },
+      {
+        "key": "context",
+        "status": "需要补充上文",
+        "flow": "未指定编号　→　未调用问答模型"
+      },
+      {
+        "key": "comparison",
+        "status": "仅检索原文",
+        "flow": "TBT2073-2020、GBT32578-2016　→　BM25 找到 5 段　→　门控保留 2 段　→　未调用问答模型"
+      },
+      {
+        "key": "choice",
+        "status": "需要补充上文",
+        "flow": "未指定编号　→　未调用问答模型"
+      },
+      {
+        "key": "resume",
+        "status": "依据不足",
+        "flow": "TBT2073-2020　→　BM25 找到 5 段　→　门控保留 0 段　→　未调用问答模型"
+      },
+      {
+        "key": "none",
+        "status": "依据不足",
+        "flow": "未指定编号　→　BM25 找到 0 段　→　门控保留 0 段　→　未调用问答模型"
+      },
+      {
+        "key": "archive003",
+        "ref": "来源 1　TBT2074 2020　·　PDF第6页",
+        "choice": "来源 1　PDF第6页　已引用"
+      },
+      {
+        "key": "archive041",
+        "ref": "来源 1　TBT2074 2020　·　PDF第10页",
+        "choice": "来源 1　PDF第10页　候选段落"
+      }
+    ],
+    "live": false,
+    "counts": [
+      25,
+      3341,
+      3341
+    ],
+    "first_pdf_file_page": 10,
+    "detail": "文件第 10 页　定位词「扭矩测试仪精度」附近",
+    "original_page_opened": true,
+    "focus": "文件第 10 页　定位词「扭矩测试仪精度」附近",
+    "passed": true
+  },
+  "live_calls": 2,
+  "live_tokens": 4029,
+  "live_before_offline_tab": {
+    "time": "2026-12-12T08:30:09.171Z",
+    "checks": [
+      {
+        "key": "local",
+        "status": "仅检索原文",
+        "flow": "TBT2074-2020　→　BM25 找到 5 段　→　门控保留 5 段　→　未调用问答模型"
+      },
+      {
+        "key": "missing",
+        "status": "未收录指定版本",
+        "flow": "TBT2074-2010　→　未调用问答模型"
+      },
+      {
+        "key": "context",
+        "status": "需要补充上文",
+        "flow": "未指定编号　→　未调用问答模型"
+      },
+      {
+        "key": "comparison",
+        "status": "仅检索原文",
+        "flow": "TBT2073-2020、GBT32578-2016　→　BM25 找到 5 段　→　门控保留 2 段　→　未调用问答模型"
+      },
+      {
+        "key": "choice",
+        "status": "需要补充上文",
+        "flow": "未指定编号　→　未调用问答模型"
+      },
+      {
+        "key": "resume",
+        "status": "依据不足",
+        "flow": "TBT2073-2020　→　BM25 找到 5 段　→　门控保留 0 段　→　未调用问答模型"
+      },
+      {
+        "key": "none",
+        "status": "依据不足",
+        "flow": "未指定编号　→　BM25 找到 0 段　→　门控保留 0 段　→　未调用问答模型"
+      },
+      {
+        "key": "accepted",
+        "status": "带引文的回答",
+        "flow": "TBT2074-2020　→　BM25 找到 5 段　→　门控保留 5 段　→　deepseek-v4-pro"
+      },
+      {
+        "key": "held",
+        "status": "量值需核对，已暂缓展示答案",
+        "flow": "TBT2074-2020　→　BM25 找到 5 段　→　门控保留 5 段　→　deepseek-v4-pro"
+      }
+    ],
+    "live": true,
+    "counts": [
+      25,
+      3341,
+      3341
+    ],
+    "first_pdf_file_page": 10,
+    "detail": "文件第 10 页　定位词「紧固力矩」附近",
+    "original_page_opened": true,
+    "passed": true
+  },
+  "revision": "9dcd70e",
+  "notes": "Two extra Pro calls in live UI. Matched experiment separately logged. Final UI fixes checked offline against both recorded examples."
+}

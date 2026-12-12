@@ -1,0 +1,10 @@
+{
+  "full": 16,
+  "backup": 4,
+  "short": 15,
+  "bilingualQA": 24,
+  "externalRequests": 0,
+  "errors": [],
+  "desktopAndMobile": true,
+  "timer": true
+}

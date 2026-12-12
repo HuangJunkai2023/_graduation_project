@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>中期答辩练习室 · 黄俊凯</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d44;background:#f1f5f8;font:16px/1.6 "Microsoft YaHei",Arial,sans-serif}button,select{font:inherit;font-size:15px;cursor:pointer;color:#183852;border:1px solid #c6d4e2;border-radius:7px;background:white;padding:8px 14px}
+button:hover,button.on{color:white;background:#124d91;border-color:#124d91}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #15a1a0}
+header{background:#103962;color:white}header div,main{max-width:1540px;margin:auto;padding:16px clamp(15px,3vw,48px)}header div,.bar,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header div{border-bottom:4px solid #16a69e}header strong{font-size:21px}header small{font-size:15px;color:#c8e6ec}.spacer{flex:1}
+header button{background:transparent;color:#dfeef7;border-color:#6081a0}header button.on{background:#fff;color:#134c91}
+main{padding-top:24px}#desk{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr);gap:22px;margin-top:16px}.sheet{padding:clamp(18px,2vw,33px);background:white;border-radius:10px;box-shadow:0 3px 15px #11324709}
+#slide{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;box-shadow:0 3px 16px #11324713}
+#clock{font:700 26px Consolas,monospace;color:#0b6c69}.late{color:#b74923!important}.bar{margin:8px 0}
+h2{margin:4px 0 12px;font-size:clamp(21px,1.8vw,29px);line-height:1.4}p{margin:0 0 15px;font-size:18px;line-height:1.8}
+small,.soft{color:#516578}.tag{font-weight:bold;color:#07776c;letter-spacing:.04em}.cue{border-left:4px solid #09847f;background:#eaf6f3;padding:10px 14px;color:#135f61;font-size:16px}#pages{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}#pages button{min-width:37px;padding:5px 8px}#script{max-height:71vh;overflow:auto}
+#qa{max-width:980px;margin:auto}#qa .sheet{margin-top:18px}#answers{margin-top:20px;border-top:1px solid #cad8e1;padding-top:20px}#meter{width:100%;height:7px;accent-color:#0c8c82}#backup{margin-top:18px;border-top:1px solid #cddce8;padding-top:12px}#backup button{margin:8px 5px 0 0}.foot{font-size:14px;color:#576b7a;margin:14px 0}
+[hidden]{display:none!important}@media(max-width:900px){#desk{grid-template-columns:1fr}#script{max-height:none}header small{display:none}.spacer{min-width:0}p{font-size:17px}button,select{padding:7px 10px}}
+</style></head><body>
+<header><div><strong>中期答辩练习室</strong><small>黄俊凯　/　接触网标准问答</small><span class="spacer"></span><button id="speak" class="on">逐页排练</button><button id="exam">模拟提问</button></div></header>
+<main><section id="practice"><div class="tools">
+<select id="route" aria-label="汇报路线"><option value="full">正式版 · 8 分钟</option><option value="short">精简版 · 5 分钟</option></select>
+<select id="lang" aria-label="讲稿语言"><option value="zh">中文</option><option value="en">English</option></select>
+<button id="hide">隐藏讲稿</button><span class="spacer"></span><b id="clock">00:00</b><button id="timer" class="on">开始计时</button><button id="reset">重置</button></div>
+<progress id="meter" max="480" value="0"></progress>
+<div id="desk"><div><img alt="当前页预览" id="slide"><div class="bar"><button id="prev">← 上一页</button><b id="position"></b><span class="spacer"></span><button class="on" id="next">下一页 →</button></div>
+<div id="pages"></div><div id="backup"><small>备问页</small>　</div>
+<div class="foot">← → 翻页，空格开始或暂停计时。参考时间含指图停顿。切换路线会重置计时。</div></div>
+<div id="script" class="sheet"><span class="tag" id="tip"></span><h2 id="title"></h2><div id="notes"><p id="text"></p><div class="cue" id="cue"></div></div><p id="recall" hidden>先看图讲出一个结论和一条证据。需要提示时再打开讲稿。</p></div></div></section>
+<section hidden id="qa"><div class="bar"><b class="tag">先开口回答，再展开参考</b><span class="spacer"></span><select id="question" aria-label="选择题号"></select><button id="random">随机抽题</button></div>
+<article class="sheet"><h2 id="qtitle"></h2><div class="bar"><button class="on" id="reveal">看参考回答</button><button id="qnext">下一题 →</button></div>
+<div id="answers" hidden><p id="zanswer"></p><p id="eanswer" class="soft" lang="en"></p><div class="cue" id="follow"></div><details><summary>展开追问参考</summary><p id="followAns"></p></details></div></article></section></main>
+<script>
+const D=/*PAYLOAD*/;
+const by=id=>document.getElementById(id), write=(id,x)=>{by(id).textContent=x};
+let page=1, paused=0, started=null, question=0;
+const plan=()=>D.time[by('lang').value+'_'+by('route').value];
+const stamp=sec=>[Math.floor(sec/60),Math.floor(sec%60)].map(x=>String(x).padStart(2,'0')).join(':');
+const setBtn=(p,zone,txt)=>{const b=document.createElement('button');b.textContent=txt;b.className=p===page?'on':'';b.onclick=()=>{page=p;paint()};by(zone).append(b)};
+function paint(){
+ let row=D.rows[page-1], seq=plan().pages, current=seq.find(r=>r.page===page);
+ by('slide').src=row.img;by('slide').alt='第'+page+'页 '+row.title;
+ write('title',row.title);write('position','第 '+page+' 页');write('tip',current?'参考进度  '+stamp(Math.round(current.start))+' – '+stamp(Math.round(current.end))+'　/　'+stamp(Math.round(plan().seconds)):'备问页　·　按需使用');
+ write('text',row[((by('route').value==='short'&&page<=16)?'short_':'')+by('lang').value]);
+ by('cue').hidden=!row.cue;write('cue',row.cue);by('script').scrollTop=0;
+ by('pages').replaceChildren();seq.forEach(s=>setBtn(s.page,'pages',s.page));by('backup').querySelectorAll('button').forEach(b=>b.remove());
+ [17,18,19,20].forEach((p,i)=>setBtn(p,'backup',p+' '+['目标','参数','漏项','来源'][i]));
+ by('prev').disabled=page===1;by('next').disabled=page===16||page===20;
+}
+function move(direction){let order=[...plan().pages.map(r=>r.page),17,18,19,20];let target=order[order.indexOf(page)+direction];if(!target||page===16&&direction===1)return;page=target;paint()}
+by('next').onclick=()=>move(1);by('prev').onclick=()=>move(-1);
+function tick(){let n=paused+(started===null?0:(performance.now()-started)/1000);write('clock',stamp(n));let cap=by('route').value==='full'?480:300;by('clock').classList.toggle('late',n>cap);by('meter').max=cap;by('meter').value=n}
+function toggle(){if(started!==null){paused+=(performance.now()-started)/1000;started=null}else started=performance.now();write('timer',started!==null?'暂停':'继续计时');tick()}
+by('timer').onclick=toggle;setInterval(tick,250);
+by('reset').onclick=()=>{started=null;paused=0;write('timer','开始计时');tick()};
+by('route').onchange=()=>{by('reset').click();page=1;paint()};by('lang').onchange=paint;
+by('hide').onclick=()=>{by('notes').hidden=!by('notes').hidden;by('recall').hidden=!by('notes').hidden;write('hide',by('notes').hidden?'显示讲稿':'隐藏讲稿')};
+function drawQ(i){question=i;by('question').value=i;by('answers').hidden=true;by('answers').querySelector('details').open=false;write('reveal','看参考回答');['qtitle','zanswer','eanswer','follow','followAns'].forEach((e,j)=>write(e,D.qa[i][j]))}
+D.qa.forEach((_,i)=>by('question').add(new Option('第 '+(i+1)+' 题 / '+D.qa.length,i)));
+by('question').onchange=()=>drawQ(+by('question').value);
+by('qnext').onclick=()=>drawQ((question+1)%D.qa.length);
+by('random').onclick=()=>drawQ((question+1+Math.floor(Math.random()*(D.qa.length-1)))%D.qa.length);
+by('reveal').onclick=()=>{by('answers').hidden=!by('answers').hidden;write('reveal',by('answers').hidden?'看参考回答':'收起回答')};
+function tab(exam){if(exam&&started!==null)toggle();by('practice').hidden=exam;by('qa').hidden=!exam;by('exam').classList.toggle('on',exam);by('speak').classList.toggle('on',!exam)}
+by('exam').onclick=()=>tab(true);by('speak').onclick=()=>tab(false);
+window.addEventListener('keydown',e=>{if(!by('qa').hidden||e.target.tagName==='SELECT')return;
+if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+paint();drawQ(0);
+</script></body></html>

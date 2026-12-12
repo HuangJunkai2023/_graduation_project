@@ -61,3 +61,6 @@ Desktop.ini
 /outputs/closing/viva/validation/readback_files/
 /outputs/closing/video/recording/page@*.webm
 /outputs/closing/video/assets/encoding.log
+
+# Removable-media copy, reproducible via outputs/midterm-v2/source/usb.py
+/outputs/midterm-v2/OCS_Midterm_Defense_Kit.zip
