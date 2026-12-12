@@ -1,0 +1,75 @@
+{
+  "scope": "Paired descriptive analysis. Known questions, reused evidence, no independent test.",
+  "paired_groups": 36,
+  "seed": 3801,
+  "replicates": 2000,
+  "difference_pro_minus_flash_pp": 9.375,
+  "percentile_95_pp": [
+    3.23,
+    16.42
+  ],
+  "discordant": [
+    "test-003",
+    "test-012",
+    "test-015",
+    "test-024",
+    "test-058",
+    "test-059"
+  ],
+  "both_miss": [
+    "test-004",
+    "test-005",
+    "test-008",
+    "test-013",
+    "test-021",
+    "test-041",
+    "test-051",
+    "test-056"
+  ],
+  "posthoc_same_responses_spacing_only": {
+    "changed": [
+      [
+        "test-004",
+        "deepseek-flash",
+        "invalid_quantity",
+        "answered"
+      ],
+      [
+        "test-004",
+        "deepseek-v4-pro",
+        "invalid_quantity",
+        "answered"
+      ],
+      [
+        "test-051",
+        "deepseek-flash",
+        "invalid_quantity",
+        "answered"
+      ],
+      [
+        "test-051",
+        "deepseek-v4-pro",
+        "invalid_quantity",
+        "answered"
+      ],
+      [
+        "test-056",
+        "deepseek-flash",
+        "invalid_quantity",
+        "answered"
+      ],
+      [
+        "test-056",
+        "deepseek-v4-pro",
+        "invalid_quantity",
+        "answered"
+      ]
+    ],
+    "hits": {
+      "deepseek-flash": 52,
+      "deepseek-v4-pro": 58
+    }
+  },
+  "raw_records_verified": 140,
+  "external_calls": 0
+}

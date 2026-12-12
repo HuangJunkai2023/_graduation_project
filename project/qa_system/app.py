@@ -1,130 +1,201 @@
-"""Local Streamlit UI. Session history is never shared through a global cache."""
-from pathlib import Path
-import hashlib
-import json
-import pymupdf
+"""Local OCS reading room. The active turn and the index belong only to this browser session."""
+from dataclasses import replace
+from html import escape
 import streamlit as st
-from ocs_qa.config import Settings, APP_ROOT
+from ocs_qa.config import Settings
 from ocs_qa.store import Store
-from ocs_qa.api import ModelClient, APIError
+from ocs_qa.library_ui import library, session_log
 from ocs_qa.pipeline import Pipeline
+from ocs_qa.reader import preview
+from ocs_qa.replay import load_example, CASES, MODELS
+from ocs_qa.dialogue import scope_labels
 
-st.set_page_config(page_title="接触网规范问答",page_icon="📖",layout="wide")
-st.title("接触网规范问答")
-st.caption("查阅规范原文 · 区分标准版本 · 追溯回答依据")
+st.set_page_config(page_title="接触网标准查阅", page_icon="🚆", layout="wide")
+st.html("""<style>
+[data-testid="stMainBlockContainer"]{max-width:1280px;padding:3.1rem 3.1rem 1.5rem}
+[data-testid="stSidebar"]{background:#f0f5f8;min-width:290px}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:2.5rem}
+.stApp [data-testid="stHeader"]{background:transparent}
+.stApp .stButton button{border-color:#bfcede;border-radius:8px}
+.stApp .stButton button[kind="primary"]{background:#0b526f;color:white}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:6px 0 0}
+.brand{font-size:30px;font-weight:760;color:#12354d;letter-spacing:.02em}
+.eyebrow{color:#087b77;font-weight:750;letter-spacing:.12em;font-size:13px}
+.stats{font-size:15px;color:#3a5768;line-height:1.85}
+.ask{font-size:24px;color:#142f45;font-weight:700;line-height:1.5;margin:0}
+.answer{background:#eaf6f3;border-left:5px solid #08766e;padding:17px 22px;border-radius:0 8px 8px 0}
+.answer.stop{background:#fff4e2;border-color:#b4661d}
+.answer.mute{background:#f0f5fa;border-color:#235986}
+.answer .lbl{font-size:14px;font-weight:700;color:#106059;letter-spacing:.035em}
+.answer.stop .lbl{color:#955315}
+.answer .body{font-size:19px;color:#193448;white-space:pre-wrap;line-height:1.55;margin:5px 0 0}
+.flow{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;color:#38546a;font-size:16px}
+.flow b{color:#11716b}
+.ref{font-size:18px;font-weight:700;color:#234461;line-height:1.5}
+.quote{color:#273f58;background:#f5f8fc;padding:10px 14px;margin-top:9px;line-height:1.6}
+@media(max-width:740px){[data-testid="stMainBlockContainer"]{padding:3.3rem 1rem 1rem}.ask{font-size:19px}.brand{font-size:24px}}
+</style>""")
+
+state = st.session_state
+state.setdefault("history", [])
 try:
-    settings=Settings.load(); store=Store(settings)
-except (ValueError,OSError) as exc:
-    st.error(f"配置或存储初始化失败：{exc}"); st.stop()
-if "history" not in st.session_state: st.session_state.history=[]
+    base = Settings.load()
+except (ValueError, OSError):
+    st.error("本机配置无效，请检查项目的 .env。")
+    st.stop()
 
 with st.sidebar:
-    st.subheader("问答设置")
-    mode_label=st.selectbox("检索方式",["关键词 BM25","向量检索","混合检索"])
-    mode={"关键词 BM25":"bm25","向量检索":"dense","混合检索":"hybrid"}[mode_label]
-    generate=st.toggle("使用 DeepSeek 生成答案",value=False)
-    st.caption("仅检索不调用问答模型；向量检索仍会调用 Embedding 接口。")
-    if generate and not settings.chat_key: st.warning("尚未填写 DEEPSEEK_API_KEY。")
-    if mode!="bm25" and not settings.embedding_model: st.warning("请先配置独立 Embedding 服务并构建向量。")
-    if st.button("清空本次对话"):
-        st.session_state.history=[]; st.rerun()
+    st.html('<div class="eyebrow">OCS   /   REFERENCE LIBRARY</div>')
+    st.subheader("查阅设置")
+    retrieval = st.selectbox("检索方式", ["关键词 BM25", "语义 Dense", "混合 Hybrid"])
+    mode = retrieval.split()[-1].lower()
+    generate = st.toggle("使用 DeepSeek 生成答案", value=False)
+    choices = list(dict.fromkeys(["deepseek-v4-pro", base.chat_model, "deepseek-flash"]))
+    model = st.selectbox("问答模型", choices, disabled=not generate,
+                         help="仅影响本次问答。归档实验使用 deepseek-flash。")
+    if mode == "bm25" and not generate:
+        st.caption("纯本地检索，不发送问题和原文。")
+    if mode != "bm25":
+        st.caption("问题会发送至配置的向量服务。")
+    if generate:
+        st.caption("仅将问题和已获许可的候选片段发送给 DeepSeek。")
     st.divider()
-    st.caption(f"问答模型：{settings.chat_model}")
-    st.caption("仅查询已导入资料。文件名、年份不代表现行有效性。")
+    st.button("清空本次对话", on_click=lambda: state.update(history=[], opened=None), width="stretch")
+    st.caption("用于技术文档学习与查阅。年份只指收录版本。工程应用须另行核实标准效力与适用条件。")
 
-qa, kb, experiments=st.tabs(["规范问答","知识库","实验与导出"])
-
-
-def show_result(result, turn):
-    st.markdown(result["answer"])
-    st.caption(f"状态：{result['status']} · 总耗时 {result['timings']['total_ms']:.0f} ms")
-    for source in result.get("sources",[]):
-        doc=source["document"]
-        title=f"[来源{source['source']}] {doc['name']} · {source['location']}"
-        with st.expander(title):
-            st.text(source["text"])
-            st.caption(f"标准：{doc['standard'] or '未识别'} · 年份：{doc['year'] or '未识别'} · 词面覆盖：{source['lexical_coverage']:.0%}")
-            for claim in result.get("claims",[]):
-                for cite in claim["citations"]:
-                    if cite["source"]==source["source"]: st.info("引用原文："+cite["quote"])
-            if source["page"] and st.button("查看 PDF 原文页",key=f"page_{turn}_{source['id']}"):
-                path=Path(doc["path"])
-                if not path.is_file(): st.warning("原始文件已移动；以上仍为入库时的文本。")
-                elif hashlib.sha256(path.read_bytes()).hexdigest()!=doc["id"]: st.warning("原始文件已改变，请重新入库后查看。")
-                else:
-                    try:
-                        with pymupdf.open(path) as pdf:
-                            page=pdf[source["page"]-1]
-                            pix=page.get_pixmap(matrix=pymupdf.Matrix(1000/page.rect.width,1000/page.rect.width))
-                            st.image(pix.tobytes("png"),caption=source["location"])
-                    except Exception: st.error("该页面无法预览。")
+settings = replace(base, chat_model=model)
+if "engine" not in state or state.engine.settings != settings:
+    state.engine = Pipeline(Store(settings))
+store = state.engine.store
+docs = store.documents()
+chunks, vectors = store.counts()
+st.html(f"""<div class="top"><span class="brand">接触网标准查阅</span>
+<span class="stats">文档 <b>{len(docs)}</b>　 /　 文本块 <b>{chunks:,}</b>　 /　 向量 <b>{vectors:,}</b></span></div>""")
+lookup, playback, collection, log = st.tabs(["标准问答", "离线回放", "资料管理", "会话与导出"])
+LABELS = {
+    "answered": "带引文的回答", "partial": "仅有部分依据", "retrieval_only": "仅检索原文",
+    "clarify_context": "需要补充上文", "clarify_edition": "请确认版本", "missing_edition": "未收录指定版本",
+    "insufficient_evidence": "依据不足", "invalid_quantity": "量值需核对，已暂缓展示答案",
+    "api_error": "服务异常", "invalid_response": "格式异常", "invalid_citation": "引用未通过核对",
+    "cloud_permission_required": "等待资料授权",
+}
+SAMPLES = [
+    ("查试验定义", "依据TB/T 2074-2020，“紧固力矩试验”怎样施力并检查什么？"),
+    ("核对仪器精度", "依据TB/T 2074-2020，请按2020版说明紧固力矩试验所用扭矩测试仪精度要求。"),
+    ("查找指定旧版", "请查 TB/T 2074-2010 的紧固力矩试验要求。"),
+]
 
 
-with qa:
-    st.subheader("向已收录的规范提问")
-    if not store.documents(): st.info("先在“知识库”导入 PDF 或 DOCX。可以不配置 API，先查看关键词检索结果。")
-    st.caption("例如：TB/T 2073-2020 对零部件表面质量有什么要求？")
-    for i,turn in enumerate(st.session_state.history):
-        with st.chat_message("user"): st.write(turn["question"])
-        with st.chat_message("assistant"): show_result(turn,i)
-    question=st.chat_input("输入标准号、年份或具体问题")
+def query_button(label, q, key):
+    st.button(label, key=key, width="stretch",
+              on_click=lambda: state.update(next_question=q))
+
+
+def show_turn(r, turn):
+    status, sources = r["status"], r["sources"]
+    cited = {}
+    for claim in r.get("claims", []):
+        for c in claim["citations"]:
+            cited.setdefault(c["source"], []).append(c["quote"])
+    style = "" if cited else "mute" if status == "retrieval_only" else "stop"
+    st.html(f'<div class="ask">{escape(r["question"])}</div>')
+    scope = "、".join(scope_labels(r.get("resolved_query", ""))) or "未指定编号"
+    flow = [escape(scope)]
+    if "retrieved_sources" in r and status not in {"missing_edition", "clarify_edition"}:
+        flow += [f"{r['mode'].upper()} 找到 {len(r['retrieved_sources'])} 段",
+                 f"门控保留 {len(sources)} 段"]
+    flow.append(escape(r.get("returned_model") or r.get("requested_model") or "未调用问答模型"))
+    st.html('<div class="flow">' + '　→　'.join(flow) + '</div>')
+    st.html(f"""<div class="answer {style}"><div class="lbl">{LABELS.get(status,'查询提示')}</div>
+    <div class="body">{escape(r['answer'])}</div></div>""")
+    for w in r.get("review_warnings", []):
+        st.warning(w)
+    if r.get("clarification_options"):
+        choices = r["clarification_options"]
+        for i, col in enumerate(st.columns(len(choices))):
+            with col:
+                query_button("选择 " + choices[i], choices[i], f"scope_{turn}_{i}")
+    if sources:
+        ordered = sorted(sources, key=lambda s: s["source"] not in cited)
+        picked = ordered[0]
+        if len(sources) > 1:
+            selected = st.selectbox("定位原文", [s["source"] for s in ordered],
+                    format_func=lambda n: f"来源 {n}　{next(s['location'] for s in ordered if s['source']==n)}" +
+                                         ("　已引用" if n in cited else "　候选段落"),
+                    key=f"select_{turn}_{picked['id']}_{bool(cited)}", label_visibility="collapsed")
+            picked = next(s for s in sources if s["source"] == selected)
+        doc = picked["document"]
+        n = picked["source"]
+        quoted = cited.get(n, [])
+        place = f"{doc['standard'] or doc['name']} {doc['year']}　·　{picked['location']}"
+        st.html(f'<div class="ref">来源 {n}　{escape(place)}</div>' +
+                "".join(f'<div class="quote">{escape(q)}</div>' for q in dict.fromkeys(quoted)))
+        if picked["page"]:
+            a, b, tail = st.columns([1.15, 1.15, 2.8])
+            for column, full, name in [(a, False, "放大相关段落"), (b, True, "查看 PDF 原文页")]:
+                column.button(name, key=f"pdf_{turn}_{n}_{full}", width="stretch",
+                              on_click=lambda f=full: state.update(opened=(turn, n, f)))
+            tail.caption("核对量值时，请以原件的符号和上下文为准。")
+            opened = state.get("opened")
+            if opened and opened[:2] == (turn, n):
+                try:
+                    img, anchor = preview(picked, r["resolved_query"], quoted=quoted[0] if quoted else "", full=opened[2])
+                    st.image(img, caption=f"文件第 {picked['page']} 页" + (f"　定位词「{anchor}」附近" if anchor else "　整页"), width="stretch")
+                except (OSError, ValueError, RuntimeError):
+                    st.warning("无法核实原件或文件页，请检查来源是否被移动或修改。")
+        with st.expander("查看入库文本　·　" + picked["location"], expanded=not picked["page"]):
+            st.text(picked["text"])
+            st.caption(doc["name"] + "　·　SHA-256 " + doc["id"][:12] + "…")
+    with st.expander("本轮检索与校验详情"):
+        if r.get("replay"):
+            st.caption("下方仅计归档的模型请求耗时。")
+        st.text(r.get("resolved_query", r["question"]))
+        st.caption(f"状态：{status}　·　用时 {r['timings']['total_ms']/1000:.2f} 秒　·　引用比对不能证明语义正确。")
+        if r.get("retrieved_sources"):
+            retained = {s["id"] for s in sources}
+            st.dataframe([{"位置":s["location"],"编号":s["document"]["standard"], "覆盖率":round(s["lexical_coverage"],3),
+                           "余弦相似度":s["vector_score"], "通过门控":s["id"] in retained}
+                          for s in r["retrieved_sources"]],hide_index=True)
+
+
+with lookup:
+    if not docs:
+        st.info("请先在资料管理中导入 PDF 或 DOCX。")
+    if not state.history:
+        st.html('<div class="eyebrow">从一个问题开始</div><div class="ask">想核对哪一条规定？</div>')
+        st.caption("可给出标准编号、年份和想查的对象，或试试下面的问题。")
+        for i, col in enumerate(st.columns(3)):
+            with col:
+                query_button(SAMPLES[i][0], SAMPLES[i][1], "example_" + str(i))
+    question = st.chat_input("输入标准号、年份和问题，或继续追问")
+    question = state.pop("next_question", None) or question
     if question:
-        with st.spinner("正在查找依据…"):
-            result=Pipeline(store).answer(question,history=st.session_state.history,mode=mode,generate=generate)
-        st.session_state.history.append(result)
+        with st.spinner("正在核对版本、检索原文…"):
+            result = state.engine.answer(question,history=state.history,mode=mode,generate=generate)
+        state.history.append(result)
+        state.opened = None
         st.rerun()
+    if state.history:
+        show_turn(state.history[-1], len(state.history))
+        if len(state.history) > 1:
+            with st.expander("查看此前对话"):
+                for r in reversed(state.history[:-1]):
+                    st.text(r["question"] + "\n" + r["answer"])
+                    st.caption("　·　".join(s["location"] for s in r["sources"]))
+with playback:
+    st.caption("2026 年 12 月 12 日的配对实验回放。使用归档 Hybrid 证据与当时的校验规则，不发起新请求。")
+    left, right = st.columns([1.45, 1])
+    case = left.selectbox("回放题目", list(CASES), format_func=lambda k:f"{k}　{CASES[k]}")
+    replay_model = right.selectbox("回放模型", MODELS)
+    if st.button("读取本机记录", type="primary"):
+        state.replay_selection = (case, replay_model)
+    if state.get("replay_selection") == (case, replay_model):
+        try:
+            show_turn(load_example(case, replay_model), "archive_" + case + replay_model)
+        except (KeyError, OSError, ValueError, StopIteration):
+            st.warning("本机归档不可用或指纹不符，请使用答辩包中的界面实拍。")
+with collection:
+    library(store)
+with log:
+    session_log(state.history)
 
-with kb:
-    docs=store.documents(); records=store.records()
-    c1,c2,c3=st.columns(3)
-    c1.metric("文档",len(docs)); c2.metric("文本片段",len(records))
-    c3.metric("当前模型向量",sum(r["vector_identity"]==settings.embedding_identity for r in records))
-    st.subheader("导入资料")
-    uploaded=st.file_uploader("PDF / DOCX，单文件最大 100 MB",type=["pdf","docx"],accept_multiple_files=True)
-    override=st.text_input("手工标准号（可选，仅对单文件导入生效）",placeholder="TB/T 2073-2020")
-    allow=st.checkbox("所选资料允许向配置的模型服务发送文本",value=False)
-    if st.button("解析并导入",disabled=not uploaded):
-        if override and len(uploaded)!=1: st.error("手工标准号只支持一次导入一个文件。")
-        else:
-            reports=[]
-            with st.spinner("本地解析中…"):
-                for upload in uploaded:
-                    raw=upload.getvalue()
-                    if len(raw)>100*1024*1024:
-                        reports.append({"name":upload.name,"status":"error","message":"文件超过 100 MB"}); continue
-                    path=APP_ROOT/"runtime/uploads"/hashlib.sha256(raw).hexdigest()/Path(upload.name).name
-                    path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(raw)
-                    reports.append(store.ingest(path,display_name=upload.name,allow_cloud=allow,standard_override=override or None))
-            st.session_state.last_import=reports
-            st.rerun()
-    if "last_import" in st.session_state: st.json(st.session_state.last_import,expanded=False)
-    if docs:
-        st.dataframe([{"文件":d["name"],"标准":d["standard"],"年份":d["year"],"允许在线处理":d["allow_cloud"],"稿本标记":d["publication_status"],"解析提示":len(d["warnings"])} for d in docs],hide_index=True)
-        byid={d["id"]:d for d in docs}
-        chosen=st.multiselect("选择需要管理的文档",list(byid),format_func=lambda key:byid[key]["name"])
-        a,b=st.columns(2)
-        if a.button("允许所选文档在线处理",disabled=not chosen):
-            store.set_cloud_permission(chosen,True); st.rerun()
-        if b.button("撤销所选文档在线处理",disabled=not chosen):
-            store.set_cloud_permission(chosen,False); st.rerun()
-        st.caption("只在你有权向模型服务发送这些资料时开启。单纯本地检索不需要开启。")
-        if st.button("补建允许在线处理文档的向量"):
-            try:
-                with st.spinner("调用 Embedding 服务，完成的批次会保存…"):
-                    result=store.embed_pending(ModelClient(settings))
-                st.success(f"新增 {result['embedded']} 个向量；{result['blocked_chunks']} 个片段未获准在线处理。")
-            except APIError as exc: st.error(str(exc))
-        with st.expander("移除知识库文档"):
-            confirm=st.checkbox("确认仅从知识库移除所选文档，原始文件保留")
-            if st.button("移除所选文档",disabled=not chosen or not confirm):
-                for key in chosen: store.remove(key)
-                st.rerun()
-    with st.expander("最近导入记录（含跳过和失败）"): st.json(store.import_reports(),expanded=False)
-
-with experiments:
-    st.subheader("保存问答和检索记录")
-    st.write("批量对比、消融和 gold 证据评测使用命令行 evaluate；运行方式见项目 README。答案正确性及引用语义支撑需人工判分。")
-    data="\n".join(json.dumps(turn,ensure_ascii=False) for turn in st.session_state.history)
-    st.download_button("导出本次会话 JSONL",data,file_name="ocs_session.jsonl",mime="application/jsonl",disabled=not data)
-    if st.session_state.history:
-        st.dataframe([{"问题":t["question"],"状态":t["status"],"检索":t["mode"],**t["timings"]} for t in st.session_state.history],hide_index=True)

@@ -1,0 +1,704 @@
+{
+  "checked_at": "2026-12-12T16:27:51+08:00",
+  "reviewer": "Codex",
+  "method": "assistant_source_review",
+  "external_model_requests": 0,
+  "archive_sha256": "83c1454d97ead05f6e4302be88724b35d1d9f3658a9f9e8c00139a24797c5172",
+  "freeze_sha256": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "exact_summary_match": true,
+  "documents": 25,
+  "chunks": 3341,
+  "vectors": 3341,
+  "primary_slots": 400,
+  "test_evidence_documents": 5,
+  "entire_benchmark_evidence_documents": 6,
+  "run_hashes": {
+    "B1.jsonl": "f418d8a1eebe6a8bcb222f6dcb2272277e2bdb6fe7bd06d5b0c61c902c8a6713",
+    "B2.jsonl": "b481c73408b275a9153df8bb571996f30b7d8830e88a83dcf480c5c3fbeab61c",
+    "B3.jsonl": "9f3b4cbcfbe59492ee64a261cc0f6b716170158d6165cc3afc18dc432aca9a21",
+    "A1.jsonl": "33ebbf571258a08df1ff9dd276b25b19dfadd7626840f9e5b25230b9a3902450",
+    "A2.jsonl": "69730fa4bd432ccd4c487221243820e38964b3711480bc22df36bfbe97e4e99a"
+  },
+  "recovery_receipt_sha256": "0a27ae7981c5e59a0249ee1a7731fb3b04a91c2ad6781f2fc01a958e478cb54d",
+  "gate": {
+    "counts": {
+      "slots": 80,
+      "pre_gate_candidates": 370,
+      "post_gate_candidates": 348,
+      "slots_with_candidates": 74,
+      "slots_removing_candidates": 5,
+      "fully_removed_nonempty_slots": 4,
+      "pre_gate_rankings_equal_across_arms": 78,
+      "displayed_evidence_lists_equal_across_arms": 73,
+      "slots_with_chat_usage_both": 70,
+      "actual_requests_with_equal_evidence": 67
+    },
+    "changed_rows": [
+      {
+        "question_id": "test-006",
+        "pre": [
+          "4124c4c77e8c647b0a15d82425e5eefb",
+          "9be11fa1b23f6e434a7e1b2765fc9713",
+          "0f2db2b279f74ebd9f7435576295b254",
+          "48cc1231ebf2a5c3953b5edc1e5b8fd6",
+          "18f1e99d3f2e912cabc2518e77ceacd7"
+        ],
+        "post": [
+          "4124c4c77e8c647b0a15d82425e5eefb",
+          "9be11fa1b23f6e434a7e1b2765fc9713",
+          "0f2db2b279f74ebd9f7435576295b254",
+          "48cc1231ebf2a5c3953b5edc1e5b8fd6",
+          "18f1e99d3f2e912cabc2518e77ceacd7"
+        ],
+        "a2": [
+          "4124c4c77e8c647b0a15d82425e5eefb",
+          "9be11fa1b23f6e434a7e1b2765fc9713",
+          "0f2db2b279f74ebd9f7435576295b254",
+          "18f1e99d3f2e912cabc2518e77ceacd7",
+          "48cc1231ebf2a5c3953b5edc1e5b8fd6"
+        ]
+      },
+      {
+        "question_id": "test-069",
+        "pre": [
+          "f05f81fac16ba560fa3edda44ebf3214",
+          "72495d434492e042f3d296e531af761d",
+          "003e11e0b8784fedb2d06e8fdfe9dfcf",
+          "9231a70b60280f88da1a47e46d1573b9",
+          "2220b7e84b61e24448ddbd8d93d7f094"
+        ],
+        "post": [
+          "f05f81fac16ba560fa3edda44ebf3214",
+          "72495d434492e042f3d296e531af761d",
+          "003e11e0b8784fedb2d06e8fdfe9dfcf",
+          "9231a70b60280f88da1a47e46d1573b9",
+          "2220b7e84b61e24448ddbd8d93d7f094"
+        ],
+        "a2": [
+          "72495d434492e042f3d296e531af761d",
+          "f05f81fac16ba560fa3edda44ebf3214",
+          "003e11e0b8784fedb2d06e8fdfe9dfcf",
+          "9231a70b60280f88da1a47e46d1573b9",
+          "2220b7e84b61e24448ddbd8d93d7f094"
+        ]
+      },
+      {
+        "question_id": "test-072",
+        "pre": [
+          "f9807ef8c49a84421de36856765f8311",
+          "b7ec33f245ff36e97d98437c4641961f",
+          "43f6ad33dd29bea24f13a9414f65843c",
+          "203f0010ee6ee63c445f65c79a1d179d",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ],
+        "post": [],
+        "a2": [
+          "f9807ef8c49a84421de36856765f8311",
+          "b7ec33f245ff36e97d98437c4641961f",
+          "43f6ad33dd29bea24f13a9414f65843c",
+          "203f0010ee6ee63c445f65c79a1d179d",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ]
+      },
+      {
+        "question_id": "test-073",
+        "pre": [
+          "1e0ae81ef251113ef8b6fe294d6f35d6",
+          "3a53e9d998380abba9dadf1ce9462a00",
+          "38f2bbea0405e28594861c613e884b83",
+          "6de45b0beb534fb823fca0b21ce09f64",
+          "9bbcb286ab1c6af6ef5cf062bb46efcc"
+        ],
+        "post": [],
+        "a2": [
+          "1e0ae81ef251113ef8b6fe294d6f35d6",
+          "3a53e9d998380abba9dadf1ce9462a00",
+          "38f2bbea0405e28594861c613e884b83",
+          "6de45b0beb534fb823fca0b21ce09f64",
+          "9bbcb286ab1c6af6ef5cf062bb46efcc"
+        ]
+      },
+      {
+        "question_id": "test-074",
+        "pre": [
+          "1846e4f2c96eaf9705d8821f046c2b05",
+          "cd86698bcd0ab47f228142719352b47e",
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "5d24436583473bd6d30dde348e359c86",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ],
+        "post": [],
+        "a2": [
+          "1846e4f2c96eaf9705d8821f046c2b05",
+          "cd86698bcd0ab47f228142719352b47e",
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "5d24436583473bd6d30dde348e359c86",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ]
+      },
+      {
+        "question_id": "test-075",
+        "pre": [
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "b7ec33f245ff36e97d98437c4641961f",
+          "3a53e9d998380abba9dadf1ce9462a00",
+          "1e0ae81ef251113ef8b6fe294d6f35d6",
+          "38f2bbea0405e28594861c613e884b83"
+        ],
+        "post": [],
+        "a2": [
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "b7ec33f245ff36e97d98437c4641961f",
+          "3a53e9d998380abba9dadf1ce9462a00",
+          "1e0ae81ef251113ef8b6fe294d6f35d6",
+          "38f2bbea0405e28594861c613e884b83"
+        ]
+      },
+      {
+        "question_id": "test-076",
+        "pre": [
+          "9c518f0983dc48115834d514ce7106b9",
+          "5c6b0bfacafb1acc49597d0b073b8c1e",
+          "01a99e14bde909a79405bbf6065774d5",
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ],
+        "post": [
+          "9c518f0983dc48115834d514ce7106b9",
+          "5c6b0bfacafb1acc49597d0b073b8c1e",
+          "01a99e14bde909a79405bbf6065774d5"
+        ],
+        "a2": [
+          "9c518f0983dc48115834d514ce7106b9",
+          "5c6b0bfacafb1acc49597d0b073b8c1e",
+          "01a99e14bde909a79405bbf6065774d5",
+          "84e7e2b7b4bd3729f1c2c7f178fc7c7d",
+          "3a53e9d998380abba9dadf1ce9462a00"
+        ]
+      }
+    ]
+  },
+  "held_aside_sources": {
+    "metric": "exact predeclared passage located in Top 5",
+    "hits": 9,
+    "n": 12,
+    "rows": [
+      {
+        "id": "M01",
+        "standard": "TBT2809",
+        "gold": "段落114",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "2050c35024a22527020ec1ac280ebb85",
+            "location": "段落114"
+          },
+          {
+            "chunk": "15f062310a1aa7feecfec3a9210f520a",
+            "location": "段落247"
+          },
+          {
+            "chunk": "1cbd1cbb970372b724b9e483086af215",
+            "location": "段落292"
+          },
+          {
+            "chunk": "2ecea228d04205a7c36e3d9b3586337d",
+            "location": "段落153"
+          },
+          {
+            "chunk": "4a421ad2d1c3b5dd9c564105b43e8bd2",
+            "location": "段落188"
+          }
+        ]
+      },
+      {
+        "id": "M02",
+        "standard": "TBT2809",
+        "gold": "段落116",
+        "rank": null,
+        "top5": [
+          {
+            "chunk": "2050c35024a22527020ec1ac280ebb85",
+            "location": "段落114"
+          },
+          {
+            "chunk": "89e677e6526bd85fde510d8de0a67ee1",
+            "location": "段落65"
+          },
+          {
+            "chunk": "1d2cc30f711476d78d784c357d7c1823",
+            "location": "段落104"
+          },
+          {
+            "chunk": "15f062310a1aa7feecfec3a9210f520a",
+            "location": "段落247"
+          },
+          {
+            "chunk": "1cbd1cbb970372b724b9e483086af215",
+            "location": "段落292"
+          }
+        ]
+      },
+      {
+        "id": "M03",
+        "standard": "TBT2809",
+        "gold": "段落126",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "1463590fa65861ffa9ea76841f9c2617",
+            "location": "段落126"
+          },
+          {
+            "chunk": "193204a0ab7429217f9af588fff60636",
+            "location": "段落138"
+          },
+          {
+            "chunk": "d7211d5a1bc5c284d3c211483288193b",
+            "location": "段落134"
+          },
+          {
+            "chunk": "2050c35024a22527020ec1ac280ebb85",
+            "location": "段落114"
+          },
+          {
+            "chunk": "dcafbb85c74ca37e29346997a6181f32",
+            "location": "段落145"
+          }
+        ]
+      },
+      {
+        "id": "M04",
+        "standard": "TBT3329",
+        "gold": "段落129",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "589468b8c9b756e6b7a0912e34d2622e",
+            "location": "段落129"
+          },
+          {
+            "chunk": "47ff05a3bdd584cdd0709327af37fd59",
+            "location": "段落116"
+          },
+          {
+            "chunk": "29cfbac8056d1f1d2ee23879951431c4",
+            "location": "段落351"
+          },
+          {
+            "chunk": "2c1f157fa0eae11888c20068ed233a5b",
+            "location": "段落7"
+          },
+          {
+            "chunk": "46bed73a786aca850f6dd29a16345bdd",
+            "location": "段落57"
+          }
+        ]
+      },
+      {
+        "id": "M05",
+        "standard": "TBT3329",
+        "gold": "段落135",
+        "rank": null,
+        "top5": [
+          {
+            "chunk": "2edf3779acfedf3fe7672fc8758eb8ee",
+            "location": "段落438"
+          },
+          {
+            "chunk": "29cfbac8056d1f1d2ee23879951431c4",
+            "location": "段落351"
+          },
+          {
+            "chunk": "2c1f157fa0eae11888c20068ed233a5b",
+            "location": "段落7"
+          },
+          {
+            "chunk": "46bed73a786aca850f6dd29a16345bdd",
+            "location": "段落57"
+          },
+          {
+            "chunk": "625bd432d2aa1e0d3dc22b0568f23b12",
+            "location": "段落160"
+          }
+        ]
+      },
+      {
+        "id": "M06",
+        "standard": "TBT3329",
+        "gold": "段落141",
+        "rank": 2,
+        "top5": [
+          {
+            "chunk": "c5bc805656ea421633438f11ec6db30c",
+            "location": "段落270"
+          },
+          {
+            "chunk": "40f1f07843600ee8c0606770aec79a34",
+            "location": "段落141"
+          },
+          {
+            "chunk": "306b823e925a111d963c52b5519f126d",
+            "location": "段落140"
+          },
+          {
+            "chunk": "24bb60a52a0f429221415782c453dbb0",
+            "location": "段落274"
+          },
+          {
+            "chunk": "29cfbac8056d1f1d2ee23879951431c4",
+            "location": "段落351"
+          }
+        ]
+      },
+      {
+        "id": "M07",
+        "standard": "TB10421",
+        "gold": "PDF第12页",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "fdb708bc7884921f926d0dece1b5f405",
+            "location": "PDF第12页"
+          },
+          {
+            "chunk": "87883dedb2328f93d28aacbba63f6307",
+            "location": "PDF第11页"
+          },
+          {
+            "chunk": "ed2236aafc727ac36861602bb439ff4d",
+            "location": "PDF第11页"
+          },
+          {
+            "chunk": "021d0cd99ed0bcc8d452f34f856c50ae",
+            "location": "PDF第129页"
+          },
+          {
+            "chunk": "578ee285f785aaed2a6757deebf831f5",
+            "location": "PDF第127页"
+          }
+        ]
+      },
+      {
+        "id": "M08",
+        "standard": "TB10421",
+        "gold": "PDF第15页",
+        "rank": 5,
+        "top5": [
+          {
+            "chunk": "bbd71a91142d08187d264887fa144c35",
+            "location": "PDF第19页"
+          },
+          {
+            "chunk": "800abaa09d49590a47a1c97141c73f6e",
+            "location": "PDF第18页"
+          },
+          {
+            "chunk": "9443bd74f7690c176ead0cf015f53d18",
+            "location": "PDF第14页"
+          },
+          {
+            "chunk": "07f85df670a38697350f7ac72e50545b",
+            "location": "PDF第65页"
+          },
+          {
+            "chunk": "0724889b59ee6b34b69b9149d6ec17a6",
+            "location": "PDF第15页"
+          }
+        ]
+      },
+      {
+        "id": "M09",
+        "standard": "TB10421",
+        "gold": "PDF第18页",
+        "rank": null,
+        "top5": [
+          {
+            "chunk": "6908120bc0e20daa0e6f15df926b8159",
+            "location": "PDF第45页"
+          },
+          {
+            "chunk": "dd9a5b6f6de292abfe1ec106a388f8be",
+            "location": "PDF第85页"
+          },
+          {
+            "chunk": "9dc94372301648d9fe95e7d2f5dcda4c",
+            "location": "PDF第144页"
+          },
+          {
+            "chunk": "64c900bb230f607a08cef34a0c53b0b6",
+            "location": "PDF第53页"
+          },
+          {
+            "chunk": "ae503a2b3de5f92ec410d4468b6624a8",
+            "location": "PDF第102页"
+          }
+        ]
+      },
+      {
+        "id": "M10",
+        "standard": "QCR9658",
+        "gold": "PDF第12页",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "ae59429a4d7afce3426dbd558a72782c",
+            "location": "PDF第12页"
+          },
+          {
+            "chunk": "51901ca24271dc490e90207e6a21980d",
+            "location": "PDF第4页"
+          },
+          {
+            "chunk": "37913664f10dddf123c4de69c1a57c0b",
+            "location": "PDF第6页"
+          },
+          {
+            "chunk": "612960ed641f7e2f28628b3f000b1beb",
+            "location": "PDF第1页"
+          },
+          {
+            "chunk": "402c87143b12a0e6c7d8811f105c5d35",
+            "location": "PDF第2页"
+          }
+        ]
+      },
+      {
+        "id": "M11",
+        "standard": "QCR9658",
+        "gold": "PDF第15页",
+        "rank": 1,
+        "top5": [
+          {
+            "chunk": "0f94e56f06d0b9736ef64d49d36702e6",
+            "location": "PDF第15页"
+          },
+          {
+            "chunk": "406d8854a3e8ae3e930f47d2fabfb5b1",
+            "location": "PDF第16页"
+          },
+          {
+            "chunk": "cafa3ced27d34c65f5cdff345e9e1c1c",
+            "location": "PDF第14页"
+          },
+          {
+            "chunk": "0898ada9530da2b8741278c7c959fe57",
+            "location": "PDF第122页"
+          },
+          {
+            "chunk": "d5f14458ea61fa9612e9f496ce47003c",
+            "location": "PDF第160页"
+          }
+        ]
+      },
+      {
+        "id": "M12",
+        "standard": "QCR9658",
+        "gold": "PDF第18页",
+        "rank": 3,
+        "top5": [
+          {
+            "chunk": "0f94e56f06d0b9736ef64d49d36702e6",
+            "location": "PDF第15页"
+          },
+          {
+            "chunk": "93ec2d36eb78632446160a83defdc5a9",
+            "location": "PDF第13页"
+          },
+          {
+            "chunk": "0a08a727eb6e3027a85f3d6887728619",
+            "location": "PDF第18页"
+          },
+          {
+            "chunk": "3e66c97b0e50bc82e6231b826400afa5",
+            "location": "PDF第25页"
+          },
+          {
+            "chunk": "51901ca24271dc490e90207e6a21980d",
+            "location": "PDF第4页"
+          }
+        ]
+      }
+    ]
+  },
+  "edition_probe": {
+    "index": "Eight source-checked bibliographic cards in four original PDFs; BM25 retrieval only.",
+    "questions": 8,
+    "rows": [
+      {
+        "target": "TBT2073-2010-cover",
+        "query": "TB/T 2073-2010 封面注明代替的上一版标准是哪一版？",
+        "on": {
+          "ids": [
+            "TBT2073-2010-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2073-2020-cover",
+            "TBT2073-2010-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2073-2010-references",
+        "query": "TB/T 2073-2010 规范性引用文件列出的普通螺纹公差标准编号是什么？",
+        "on": {
+          "ids": [
+            "TBT2073-2010-references",
+            "TBT2073-2010-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2073-2010-references",
+            "TBT2073-2020-references",
+            "TBT2073-2020-cover",
+            "TBT2073-2010-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2073-2020-cover",
+        "query": "TB/T 2073-2020 封面注明代替的上一版标准是哪一版？",
+        "on": {
+          "ids": [
+            "TBT2073-2020-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2073-2010-cover",
+            "TBT2073-2020-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2073-2020-references",
+        "query": "TB/T 2073-2020 规范性引用文件列出的普通螺纹公差标准编号是什么？",
+        "on": {
+          "ids": [
+            "TBT2073-2020-references",
+            "TBT2073-2020-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2073-2010-references",
+            "TBT2073-2020-references",
+            "TBT2073-2010-cover",
+            "TBT2073-2020-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2074-2010-cover",
+        "query": "TB/T 2074-2010 封面注明代替的上一版标准是哪一版？",
+        "on": {
+          "ids": [
+            "TBT2074-2010-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2074-2020-cover",
+            "TBT2074-2010-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2074-2010-references",
+        "query": "TB/T 2074-2010 规范性引用文件列出的金属材料拉伸试验标准编号是什么？",
+        "on": {
+          "ids": [
+            "TBT2074-2010-references",
+            "TBT2074-2010-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2074-2020-references",
+            "TBT2074-2010-references",
+            "TBT2074-2020-cover",
+            "TBT2074-2010-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2074-2020-cover",
+        "query": "TB/T 2074-2020 封面注明代替的上一版标准是哪一版？",
+        "on": {
+          "ids": [
+            "TBT2074-2020-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2074-2010-cover",
+            "TBT2074-2020-cover"
+          ],
+          "first_is_target": false,
+          "requested_year_only": false
+        }
+      },
+      {
+        "target": "TBT2074-2020-references",
+        "query": "TB/T 2074-2020 规范性引用文件列出的金属材料拉伸试验标准编号是什么？",
+        "on": {
+          "ids": [
+            "TBT2074-2020-references",
+            "TBT2074-2020-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": true
+        },
+        "off": {
+          "ids": [
+            "TBT2074-2020-references",
+            "TBT2074-2010-references",
+            "TBT2074-2010-cover",
+            "TBT2074-2020-cover"
+          ],
+          "first_is_target": true,
+          "requested_year_only": false
+        }
+      }
+    ],
+    "summary": {
+      "on": {
+        "first_is_target": 8,
+        "requested_year_only": 8
+      },
+      "off": {
+        "first_is_target": 2,
+        "requested_year_only": 0
+      }
+    }
+  }
+}

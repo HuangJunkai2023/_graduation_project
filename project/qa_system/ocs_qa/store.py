@@ -33,6 +33,24 @@ class Store:
     def documents(self):
         with self.connect() as db: return [json.loads(r[0]) for r in db.execute("SELECT payload FROM documents ORDER BY id")]
 
+    def counts(self):
+        # The UI should not decode 3.4 million floats on each widget update.
+        with self.connect() as db:
+            return db.execute("""
+                SELECT COUNT(*), COUNT(v.chunk_id) FROM chunks c LEFT JOIN vectors v
+                ON c.id = v.chunk_id AND v.identity = ?
+            """, (self.settings.embedding_identity,)).fetchone()
+
+    def revision(self):
+        def stamp(path):
+            try:
+                stat = path.stat()
+                return stat.st_mtime_ns, stat.st_size
+            except FileNotFoundError:
+                return None
+        path = self.settings.db_path
+        return (stamp(path), stamp(Path(str(path) + "-wal")))
+
     def records(self):
         with self.connect() as db:
             rows = db.execute("SELECT c.payload,d.payload,v.identity,v.payload FROM chunks c JOIN documents d ON c.document_id=d.id LEFT JOIN vectors v ON c.id=v.chunk_id ORDER BY c.id").fetchall()

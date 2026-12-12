@@ -1,3 +1,4 @@
+from dataclasses import replace
 import argparse
 import json
 from pathlib import Path
@@ -26,12 +27,16 @@ def main():
     evaluate.add_argument("--output",required=True)
     for p in (ask,evaluate):
         p.add_argument("--mode",choices=["bm25","dense","hybrid"],default="bm25")
+        p.add_argument("--model", choices=["deepseek-flash","deepseek-v4-pro"], help="本次生成使用的模型")
         p.add_argument("--generate",action="store_true",help="调用 DeepSeek 生成答案")
         p.add_argument("--no-edition-filter",action="store_true",help="消融：关闭版本约束")
         p.add_argument("--no-evidence-check",action="store_true",help="消融：关闭检索证据门槛")
     args=parser.parse_args()
     try:
-        settings=Settings.load(args.db); store=Store(settings); client=ModelClient(settings)
+        settings=Settings.load(args.db)
+        if getattr(args, "model", None):
+            settings=replace(settings, chat_model=args.model)
+        store=Store(settings); client=ModelClient(settings)
         if args.command=="ingest":
             result=[store.ingest(path,allow_cloud=args.allow_cloud) for path in args.files]
         elif args.command=="status":
@@ -48,7 +53,7 @@ def main():
             result=pipeline.answer(args.question,**options) if args.command=="ask" else run_evaluation(pipeline,args.dataset,args.output,**options)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         if args.command=="ingest": return int(any(r["status"]=="error" for r in result))
-        return int(isinstance(result,dict) and result.get("status") in ("api_error","invalid_response","invalid_citation"))
+        return int(isinstance(result,dict) and result.get("status") in ("api_error","invalid_response","invalid_citation","invalid_quantity"))
     except (ValueError,APIError,OSError) as exc:
         print(json.dumps({"status":"error","message":str(exc)},ensure_ascii=False)); return 1
 

@@ -212,7 +212,7 @@ def run_recovery(freeze_dir, store, primary_dir, budget_path, attempt_id=2, clie
     manifest, questions = verify_freeze(freeze_dir, store)
     identity = canonical_hash(manifest)
     tests = [q for q in questions if q['split'] == 'test']
-    failures = {'api_error', 'invalid_response', 'invalid_citation', 'interrupted_error'}
+    failures = {'api_error', 'invalid_response', 'invalid_citation', 'invalid_quantity', 'interrupted_error'}
     eligible = {}
     primary_dir = Path(primary_dir)
     for label in manifest['configurations']:

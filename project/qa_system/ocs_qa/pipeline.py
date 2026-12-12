@@ -1,10 +1,11 @@
 """Coordinate dialogue, retrieval, gate and generation without sharing user state."""
 import time
-from functools import cached_property
 
 from .api import ModelClient, APIError
 from .dialogue import resolve_query, scope_labels
-from .grounding import SYSTEM, compact, build_prompt, validate_response
+from .documents import STANDARD, standards
+from .grounding import SYSTEM, compact, build_prompt
+from .reader import check_for_display
 from .retrieval import Retriever
 
 MESSAGES = {
@@ -20,9 +21,16 @@ class Pipeline:
         self.store, self.settings = store, store.settings
         self.client = client or ModelClient(self.settings)
 
-    @cached_property
+        self._index = None
+        self._revision = None
+
+    @property
     def retriever(self):
-        return Retriever(self.store, self.client)
+        revision = self.store.revision() if hasattr(self.store, "revision") else None
+        if self._index is None or self._revision != revision:
+            self._index = Retriever(self.store, self.client)
+            self._revision = revision
+        return self._index
 
     def answer(self, question, *, history=None, mode="bm25", generate=False,
                edition_filter=True, evidence_check=True, top_k=None, include_drafts=False):
@@ -60,7 +68,12 @@ class Pipeline:
         if status in ("missing_edition","clarify_edition"):
             available = "、".join(retrieved["available_editions"]) or "无"
             message = f"知识库没有请求的 {retrieved['requested']}，未改用其他版本。已收录年份：{available}。" if status=="missing_edition" else f"{retrieved['requested']} 收录了多个年份（{available}），请指定需要查询的年份。"
-            return finish(status,message,available_editions=retrieved["available_editions"])
+            choices = {}
+            if status == "clarify_edition" and len(standards(query)) == 1:
+                choices = {"clarification_options": [f"{retrieved['requested']}-{y}"
+                           for y in retrieved["available_editions"] if y.isdigit()],
+                           "pending_question": STANDARD.sub("", query).strip()}
+            return finish(status, message, available_editions=retrieved["available_editions"], **choices)
         if status != "retrieved": return finish(status,MESSAGES.get(status,"未找到可用证据。"))
         if evidence_check:
             qualified = [s for s in result["sources"] if s["lexical_coverage"]>=self.settings.min_coverage or (s["vector_score"] is not None and s["vector_score"]>=self.settings.min_cosine)]
@@ -71,7 +84,9 @@ class Pipeline:
             result["sources"]=[{**s,"source":i} for i,s in enumerate(qualified,1)]
         if not generate:
             return finish("retrieval_only","已找到以下原文片段。本次仅检索，未调用大模型生成答案。")
-        if any(not s["document"]["allow_cloud"] for s in result["sources"]):
+        # The mutable permission flag must be read again, even on a warm lexical index.
+        allowed = {d["id"] for d in self.store.documents() if d.get("allow_cloud")}
+        if any(not s["document"]["allow_cloud"] or s["document_id"] not in allowed for s in result["sources"]):
             return finish("cloud_permission_required","所选来源尚未标记允许在线处理。请在知识库中确认这些资料可发送至模型服务，或使用仅检索模式。")
         prompt = build_prompt(question, query, result["sources"])
         result["requested_model"] = self.settings.chat_model
@@ -79,12 +94,10 @@ class Pipeline:
         try:
             data, usage = self.client.chat(SYSTEM, prompt)
         except APIError as exc:
-            return finish("api_error", str(exc), error_code=exc.code)
-        finally:
             timings["generation_ms"] = round((time.perf_counter()-phase)*1000, 2)
-            if "timings" in result:
-                result["timings"]["generation_ms"] = timings["generation_ms"]
+            return finish("api_error", str(exc), error_code=exc.code)
+        timings["generation_ms"] = round((time.perf_counter()-phase)*1000, 2)
         meta = getattr(self.client, "last_request_metadata", None) or {}
         result["returned_model"] = meta.get("returned_model")
         result["usage"] = usage
-        return finish(**validate_response(data, result["sources"]))
+        return finish(**check_for_display(data, result["sources"]))

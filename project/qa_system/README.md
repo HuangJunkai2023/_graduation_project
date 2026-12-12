@@ -1,5 +1,22 @@
 # 接触网规范问答系统
 
+## 2026-12-12 中期版
+
+Windows 双击 `start_windows.cmd`，本机地址为 http://127.0.0.1:8501 。默认仅用 BM25，开启生成后界面预选 DeepSeek V4 Pro，可切换 Flash。向量检索使用本机已配置的 BAAI/bge-m3。CLI 沿用 .env 模型，可加 `--model deepseek-v4-pro`。离线回放取自本机归档的 003、041、069 三道题，切换模型后按“读取本机记录”。记录缺失或指纹异常时停止，不会自动发起请求。
+
+新版将对话范围、检索、引文和量值、原页查看、历史回放分别放在 `dialogue.py`、`retrieval.py`、`grounding.py`、`reader.py`、`replay.py`。问答流程仍由 Pipeline.answer 统一调用。工作台每个会话复用自己的检索索引，每次云端生成前重读权限。会话导出保留短引文，去掉文件路径和候选正文。资料管理会改变当前数据库，演示时请使用问答或回放页。正式实验按归档代码复算。
+
+量值检查能发现部分显式数值、符号、常见单位不一致。它不会推导等效单位、核对前提、识别所有表格，或判断一句话是否回答了正确对象。支持定位 PDF 原件及 Word 段落、表格行。原件的指纹变化会阻止预览。技术资料只用于学习查询。
+
+```powershell
+.\.venv-win\Scripts\python.exe -X utf8 -m pytest -q
+.\.venv-win\Scripts\python.exe -X utf8 -m ocs_qa ask "TB/T 2074-2020 紧固力矩试验所用扭矩测试仪精度要求" --mode bm25
+.\.venv-win\Scripts\python.exe -X utf8 ../../outputs/midterm-v2/source/analyze_replay.py
+```
+
+最后一条命令须有本机受控记录，只复核已保存的配对观测。11 月原实验与 12 月新模型回放分别见[中期研究记录](../../outputs/midterm-v2/README.md)。旧版指令保留在下文，旧版性能结果只对应当时的快照。
+
+
 当前实现采用 **DeepSeek 问答 + 本地知识库**。无需 GPU，不训练大模型。原始教学参考实现保留在 `毕设资料/01_主要代码/`，本目录是独立实现。
 
 ## 先运行

@@ -3,7 +3,7 @@ import re
 from .documents import standards, STANDARD
 
 
-FOLLOW_UP = re.compile(r"它|该标准|该规范|这份|这个|上述|其中|还有|继续|其.{0,6}(要求|规定)|^\s*那|^是否.{0,20}[？?呢]?$")
+FOLLOW_UP = re.compile(r"(?:上面|刚才|前面|前述|上文|之前)(?:的)?(?:这|那|提到的)?(?:一)?(?:个|版|份|条|标准|文件)|它|该标准|该规范|这份|这个|上述|其中|还有|继续|其.{0,6}(要求|规定)|^\s*那|^是否.{0,20}[？?呢]?$")
 PLURAL_SCOPE = re.compile(r"两者|二者|两份(?:标准|规范|文件)|两项标准|两个标准|各自的规定|两版|两个版本")
 CHOICE_ONLY = re.compile(r"\s*(?:我(?:指|说|选|想查|要查)(?:的)?(?:是)?|指的是|请(?:查询|查)|用|选|就|按|是)?\s*[。？！?吧的]*\s*")
 
@@ -52,6 +52,14 @@ def resolve_query(question, history, edition_filter=True):
         selection = pending_selection(question, requested, choices, pending)
         if selection is not None:
             return selection
+    # An edition written separately, e.g. TB/T 9000 的 2010 年版.
+    if requested and edition_filter and len(requested) == 1 and not requested[0][1]:
+        body = STANDARD.sub("", question)
+        years = set(re.findall(r"(?<!\d)((?:19|20)\d{2})\s*年?\s*版", body))
+        if len(years) > 1:
+            return question, "clarify_edition"
+        if years:
+            return f"{requested[0][0]}-{years.pop()} {body}", None
     if requested:
         # A bare contradictory edition must not be silently discarded when an
         # explicit standard identifier already supplies another year.
@@ -61,9 +69,15 @@ def resolve_query(question, history, edition_filter=True):
             if any(year != requested[0][1] for year in bare_editions):
                 return question, 'clarify_edition'
         return question, None
-    year = re.search(r"(?<!\d)((?:19|20)\d{2})\s*年?(?:版)?", question)
+    year = re.search(r"(?<!\d)((?:19|20)\d{2})\s*(?:年版|版|年(?!\d))", question)
+    if not year:
+        year = re.fullmatch(r"\s*((?:19|20)\d{2})[?？。\s]*", question)
     prior = standards(previous)
     if year and prior and len(prior)==1:
+        topic = STANDARD.sub("", previous)
+        topic = re.sub(r"(?<!\d)(?:19|20)\d{2}\s*年?版", "", topic).strip()
+        if re.fullmatch(r"\s*(?:那|换成|改为|请查|看)?\s*(?:19|20)\d{2}(?:年版|版|年)?呢?[?？。\s]*", question):
+            return f"{prior[0][0]}-{year[1]} {topic[-600:]}", None
         return f"{prior[0][0]}-{year[1]} {question}", None
     if PLURAL_SCOPE.search(question) and len(prior) > 1:
         return f"{previous[-600:]}\n追问：{question}", None
