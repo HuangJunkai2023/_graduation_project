@@ -98,10 +98,10 @@
   {
     "page": 13,
     "title": "What did each safeguard change?",
-    "zh": "第二问，六十八个明确版本请求，两组都没有错版。每个系列只收了一版，所以缺少不同版本竞争。另做的八道书目题，过滤让首位命中从两题变成八题，仅验证选书。第三问，门控移除了二十二段，让四个问题提前停止。关掉门控，这四题在生成后也拒答了。两组都在同一道题混用了两个装置的要求，所以未观察到无依据回答减少。",
-    "en": "Both settings had zero wrong editions in sixty eight requests. Each family offered just one year. In a separate check of document identity, filtering raised first place matches from two to eight out of eight. We still need competing clauses. The gate removed twenty two passages. Four questions stopped early, but without the gate all four still ended in refusal. Both settings made the same unsupported claim about a different device. The gate changed the path without improving that outcome.",
-    "short_zh": "版本开关两组都是零错版，但每个系列只收一版。补充的八道书目题，开过滤后首位命中从二题到八题。门控筛掉二十二段，两组却各有一次无支持回答，拒答表现也持平，不能宣称消除了幻觉。这里检验的是找对书目，仍需进一步比较不同版次的条文。",
-    "short_en": "Both settings recorded zero wrong editions, with just one admitted year per family. Filtering helped on a separate eight card exercise. The gate removed twenty two passages. Both settings still produced one unsupported answer and fourteen appropriate refusals out of sixteen. Those cards test version selection. We still need clauses whose technical content changed between editions."
+    "zh": "正式库每个系列只收了一版，两组都没错版。但同一本标准的第三点八条，旧版讲传动效率，新版讲整体吊弦疲劳。我另选八个主题，各问两个年份。即使正文带年号，十六次里仍有三次把另一版排在第一。加年份限制后全部选对。这只测检索。再看门控，四题提前停止，关掉门控后也都拒答。唯一无依据的回答，两组都混淆了装置。",
+    "en": "Both runs recorded zero wrong editions, but the index held one year per family. Clause three point eight changed from transmission efficiency to dropper fatigue. I tested eight topics across two editions separately. Even with years in the text, three searches ranked the wrong year first. Filtering corrected all three. This measures retrieval only. The gate stopped four questions early. Without it, all four still ended in refusal. Both settings confused the same two devices.",
+    "short_zh": "正式库每个系列只有一版，零错版说明不了过滤效果。我另选八个主题，各问两个年份。十六次检索，关闭过滤错选三次，开启后首位全对，只检验条文定位。门控移除了二十二段，两组仍在同一道题出现无支持回答，拒答表现也持平。",
+    "short_en": "Each family had one year in the frozen index. I separately tested eight topics in two editions. The filter corrected three wrong first choices in sixteen searches. This measures retrieval only. The gate removed twenty two passages. Both settings still produced the same unsupported answer and fourteen appropriate refusals out of sixteen."
   },
   {
     "page": 14,
@@ -122,10 +122,10 @@
   {
     "page": 16,
     "title": "What is complete and what still needs checking?",
-    "zh": "举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，优先寻找内容变化的正式版本。到第二十四周，完成报告、演示和分歧记录。",
-    "en": "The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and genuine changes between editions. The report, demo and review record are due in my plan by week twenty four.",
-    "short_zh": "原来提到两份标准后再问“该标准”，程序可能选错。现在先请用户选，再接着查，证据不足就停。下一步用真实变化条款检验版本选择，并请独立评阅人对照原页复核。目前修复了部分小数和单位断开的情况，事后回放仍与原始结果分开保存。",
-    "short_en": "The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing changed clauses across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate."
+    "zh": "举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，并把跨版检索扩展到完整回答。到第二十四周，完成报告、演示和分歧记录。",
+    "en": "The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and testing full answers across editions. The report, demo and review record are due in my plan by week twenty four.",
+    "short_zh": "原来提到两份标准后再问“该标准”，程序可能选错。现在先请用户选，再接着查，证据不足就停。下一步用新旧条文检验完整回答，并请独立评阅人对照原页复核。目前修复了部分小数和单位断开的情况，事后回放仍与原始结果分开保存。",
+    "short_en": "The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing full answers across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate."
   },
   {
     "page": 17,

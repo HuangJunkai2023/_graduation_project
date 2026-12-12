@@ -1,6 +1,6 @@
 # 中期答辩中英文逐页讲稿 · 正式版
 
-任选一种语言。按本机语音和下列指图留白，中文 7:35，英文 7:37。时长来自合成语音排练，个人语速会有差异。
+任选一种语言。按本机语音和下列指图留白，中文 7:37，英文 7:38。时长来自合成语音排练，个人语速会有差异。
 
 打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Full briefing。第 17 页结束主讲，随后按问题打开备份页。
 
@@ -166,21 +166,21 @@ A hit means that a target appeared in the first five passages. On sixty four que
 
 ## 第 13 页　What did each safeguard change?
 
-中文 5:08–5:51　|　English 5:07–5:46
+中文 5:08–5:52　|　English 5:07–5:48
 
-指图动作　两个分母要分别说，指出八张书目卡的局限。 中文留 8 秒，英文留 4 秒。
+指图动作　指向左下角，说明 16 次只评首位条款，再看右侧的门控。 中文留 8 秒，英文留 4 秒。
 
 **中文**
 
-第二问，六十八个明确版本请求，两组都没有错版。每个系列只收了一版，所以缺少不同版本竞争。另做的八道书目题，过滤让首位命中从两题变成八题，仅验证选书。第三问，门控移除了二十二段，让四个问题提前停止。关掉门控，这四题在生成后也拒答了。两组都在同一道题混用了两个装置的要求，所以未观察到无依据回答减少。
+正式库每个系列只收了一版，两组都没错版。但同一本标准的第三点八条，旧版讲传动效率，新版讲整体吊弦疲劳。我另选八个主题，各问两个年份。即使正文带年号，十六次里仍有三次把另一版排在第一。加年份限制后全部选对。这只测检索。再看门控，四题提前停止，关掉门控后也都拒答。唯一无依据的回答，两组都混淆了装置。
 
 **English**
 
-Both settings had zero wrong editions in sixty eight requests. Each family offered just one year. In a separate check of document identity, filtering raised first place matches from two to eight out of eight. We still need competing clauses. The gate removed twenty two passages. Four questions stopped early, but without the gate all four still ended in refusal. Both settings made the same unsupported claim about a different device. The gate changed the path without improving that outcome.
+Both runs recorded zero wrong editions, but the index held one year per family. Clause three point eight changed from transmission efficiency to dropper fatigue. I tested eight topics across two editions separately. Even with years in the text, three searches ranked the wrong year first. Filtering corrected all three. This measures retrieval only. The gate stopped four questions early. Without it, all four still ended in refusal. Both settings confused the same two devices.
 
 ## 第 14 页　Part 4 / What changed at midterm
 
-中文 5:51–5:58　|　English 5:46–5:52
+中文 5:52–5:59　|　English 5:48–5:53
 
 **中文**
 
@@ -192,7 +192,7 @@ What happens if I hold the passages fixed and change only the model that writes 
 
 ## 第 15 页　A paired comparison of two models
 
-中文 5:58–6:43　|　English 5:52–6:48
+中文 5:59–6:44　|　English 5:53–6:49
 
 指图动作　先读深蓝和绿色，再看没命中的灰色。 中文留 4 秒，英文留 1 秒。
 
@@ -206,21 +206,21 @@ The original experiment used Flash. In December I replayed seventy identical inp
 
 ## 第 16 页　What is complete and what still needs checking?
 
-中文 6:43–7:19　|　English 6:48–7:20
+中文 6:44–7:21　|　English 6:49–7:21
 
 指图动作　先指澄清选项，再沿时间顺序讲已完成和待验证的任务。 中文留 5 秒，英文留 2 秒。
 
 **中文**
 
-举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，优先寻找内容变化的正式版本。到第二十四周，完成报告、演示和分歧记录。
+举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，并把跨版检索扩展到完整回答。到第二十四周，完成报告、演示和分歧记录。
 
 **English**
 
-The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and genuine changes between editions. The report, demo and review record are due in my plan by week twenty four.
+The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and testing full answers across editions. The report, demo and review record are due in my plan by week twenty four.
 
 ## 第 17 页　Questions
 
-中文 7:19–7:35　|　English 7:20–7:37
+中文 7:21–7:37　|　English 7:21–7:38
 
 **中文**
 

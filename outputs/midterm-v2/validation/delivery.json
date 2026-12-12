@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T17:04:29+00:00",
+  "checked_at": "2026-12-12T17:57:28+00:00",
   "renderer": "Microsoft PowerPoint for the slide PDF; LibreOffice for Word; PyMuPDF for pixel previews",
   "ppt_master_postflight": "passed",
   "svg_quality": {
@@ -26,8 +26,8 @@
     "theme": 2
   },
   "template_sha256": "fb50cfc8cc55cf23d29070878939b46d24100b4b73d7becc2268ee6347c36865",
-  "pptx_sha256": "fbf7be843bdfd30cde4d0ff8ae4d2b327880797999f47e1102d8bc109e3c83dc",
-  "pdf_sha256": "0321ecfeda74af1ea4cdfbb95754200aaccfecf774403cfaa0c0a1a9ad959aac",
+  "pptx_sha256": "2a3b6b6837012a8355eae04a1e940c45b0ca83994b4d052f0f2ad2eead916e44",
+  "pdf_sha256": "df83b3ce25733052e32f861a292bcf0a19a08058a278157a5e6bbbb80b9562cc",
   "five_minute_pdf_verified": 15,
   "custom_shows": {
     "Full briefing": [
@@ -270,14 +270,39 @@
   "school_and_handout_pages": {
     "4.2023115799_黄俊凯_中期检查表_学生部分.pdf": 1,
     "5.2023115799_黄俊凯_中期检查报告_学生审阅稿.pdf": 3,
-    "中期答辩随身卡.pdf": 2
+    "中期答辩随身卡.pdf": 2,
+    "文献研读与实验答辩手册.pdf": 9,
+    "导师沟通与中期核对单.pdf": 2
   },
   "bilingual_qa_with_followup": 30,
   "timed_routes_seconds": {
-    "en_full": 457.1,
-    "en_short": 283.68,
-    "zh_full": 455.48,
-    "zh_short": 285.41
+    "en_full": 458.42,
+    "en_short": 280.46,
+    "zh_full": 456.76,
+    "zh_short": 284.02
   },
-  "visual_check": "All 22 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records."
+  "bibliography_links_matched_in_handbook": 17,
+  "video_verified": {
+    "seconds": 45.93,
+    "frames": 1378,
+    "sha256": "68962b68134efa0e4f28cb52b3083db4ca33e9323203606db8357b5b7081391d",
+    "bytes": 2154477
+  },
+  "paired_clause_filter": {
+    "off": {
+      "target": 13,
+      "right_topic": 16,
+      "different_year": 3,
+      "tied": 0,
+      "n": 16
+    },
+    "on": {
+      "target": 16,
+      "right_topic": 16,
+      "different_year": 0,
+      "tied": 0,
+      "n": 16
+    }
+  },
+  "visual_check": "All 22 slides, four school pages, two field-card pages, nine reading pages and two meeting pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records."
 }

@@ -165,7 +165,7 @@ def build(ws):
         lo,hi=pair['frozen_ci95_pp']
         label(r,x,612,f"Difference {pair['difference_pp']:+.2f} pp  (95% CI {lo:.2f} to {hi:.2f})",22,GRAY,limit=558)
     add(r)
-    r=body('What did the two safeguards change?','RQ2 and RQ3  /  The eight-card check measures first-ranked bibliographic matches only. The frozen corpus admitted one year per family.')
+    r=body('What did the two safeguards change?','RQ2 and RQ3  /  Separate BM25 check on selected clauses with IDs and years in the text. First-ranked passage only. No generation.')
     rect(r,629,139,2,481,LIGHT)
     for x,q,a,k,t in [(56,'RQ2   /   YEAR CHECK     ·     B3 vs A1','0 / 68','wrong-edition answers in each arm','The frozen families offered no choice between competing editions.'),
                       (677,'RQ3   /   EVIDENCE GATE     ·     B3 vs A2','1 / 80','unsupported answer in each arm','Both settings refused appropriately on 14 of 16 unanswerable questions.')]:
@@ -174,9 +174,10 @@ def build(ws):
         label(r,x,284,k,26,INK,True,limit=533)
         paragraph(r,x,344,t,521,24,GRAY,False,32)
         line(r,x,429,520)
-    section_tag(r,56,479,'SEPARATE EDITION CHECK')
-    label(r,55,539,'2/8 off   →   8/8 on',36,TEAL,True)
-    paragraph(r,57,588,'Two families, two years each. Eight questions about document identity.',515,23,INK,False,30)
+    trial=read(OUT/'research/clause_result.json')['identifier_prefix']['total']
+    section_tag(r,56,479,'SEPARATE CHECK   /   TWO EDITIONS PER FAMILY')
+    label(r,55,539,f"{trial['off']['target']}/16 off   →   {trial['on']['target']}/16 on",36,TEAL,True)
+    paragraph(r,57,588,'Eight topics, each asked for 2010 and 2020. The first passage must match clause and year.',515,23,INK,False,30)
     section_tag(r,677,479,'CANDIDATE PASSAGES')
     label(r,676,539,'370 → 348',36,TEAL,True)
     paragraph(r,677,588,'Four questions stopped before generation. With the gate off, all four still ended in refusal.',500,23,INK,False,30)
@@ -211,7 +212,7 @@ def build(ws):
     line(r,56,444,1160)
     for x,t,b,detail,c in [(55,'W11–16   /   System','25 files indexed',f"{sw['full_regression']['passed']} regression tests passed.",BLUE),
             (444,'W17–20   /   Study','400 first attempts','Frozen and run on 12 Nov. Review 20 selected cases next.',TEAL),
-            (839,'W24   /   Delivery','Report and demo','Seek paired editions and document review decisions.',RUST)]:
+            (839,'W24   /   Delivery','Report and demo','Check full answers across editions and record disputes.',RUST)]:
         section_tag(r,x,486,t,c)
         label(r,x,534,b,26,INK,True,limit=362)
         paragraph(r,x,579,detail,359,23,GRAY,False,28)

@@ -1,6 +1,6 @@
 # 中期答辩中英文逐页讲稿 · 五分钟版
 
-任选一种语言。按本机语音和下列指图留白，中文 4:45，英文 4:44。时长来自合成语音排练，个人语速会有差异。
+任选一种语言。按本机语音和下列指图留白，中文 4:44，英文 4:40。时长来自合成语音排练，个人语速会有差异。
 
 打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Five-minute route。这条路线跳过第 6 页和第 8 页。
 
@@ -138,21 +138,21 @@ Across sixty four answerable questions, keyword search found sixty two targets, 
 
 ## 第 13 页　What did each safeguard change?
 
-中文 2:55–3:27　|　English 2:55–3:27
+中文 2:55–3:26　|　English 2:55–3:24
 
-指图动作　两个分母要分别说，指出八张书目卡的局限。 中文留 6 秒，英文留 4 秒。
+指图动作　指向左下角，说明 16 次只评首位条款，再看右侧的门控。 中文留 6 秒，英文留 4 秒。
 
 **中文**
 
-版本开关两组都是零错版，但每个系列只收一版。补充的八道书目题，开过滤后首位命中从二题到八题。门控筛掉二十二段，两组却各有一次无支持回答，拒答表现也持平，不能宣称消除了幻觉。这里检验的是找对书目，仍需进一步比较不同版次的条文。
+正式库每个系列只有一版，零错版说明不了过滤效果。我另选八个主题，各问两个年份。十六次检索，关闭过滤错选三次，开启后首位全对，只检验条文定位。门控移除了二十二段，两组仍在同一道题出现无支持回答，拒答表现也持平。
 
 **English**
 
-Both settings recorded zero wrong editions, with just one admitted year per family. Filtering helped on a separate eight card exercise. The gate removed twenty two passages. Both settings still produced one unsupported answer and fourteen appropriate refusals out of sixteen. Those cards test version selection. We still need clauses whose technical content changed between editions.
+Each family had one year in the frozen index. I separately tested eight topics in two editions. The filter corrected three wrong first choices in sixteen searches. This measures retrieval only. The gate removed twenty two passages. Both settings still produced the same unsupported answer and fourteen appropriate refusals out of sixteen.
 
 ## 第 14 页　Part 4 / What changed at midterm
 
-中文 3:27–3:31　|　English 3:27–3:30
+中文 3:26–3:30　|　English 3:24–3:28
 
 **中文**
 
@@ -164,7 +164,7 @@ Next I kept the evidence fixed and changed the model.
 
 ## 第 15 页　A paired comparison of two models
 
-中文 3:31–4:07　|　English 3:30–4:09
+中文 3:30–4:06　|　English 3:28–4:06
 
 指图动作　先读深蓝和绿色，再看没命中的灰色。 中文留 5 秒，英文留 3 秒。
 
@@ -178,21 +178,21 @@ I replayed seventy inputs with Flash and Pro. Across sixty four answerable items
 
 ## 第 16 页　What is complete and what still needs checking?
 
-中文 4:07–4:37　|　English 4:09–4:34
+中文 4:06–4:35　|　English 4:06–4:31
 
 指图动作　先指澄清选项，再沿时间顺序讲已完成和待验证的任务。 中文留 4 秒，英文留 2 秒。
 
 **中文**
 
-原来提到两份标准后再问“该标准”，程序可能选错。现在先请用户选，再接着查，证据不足就停。下一步用真实变化条款检验版本选择，并请独立评阅人对照原页复核。目前修复了部分小数和单位断开的情况，事后回放仍与原始结果分开保存。
+原来提到两份标准后再问“该标准”，程序可能选错。现在先请用户选，再接着查，证据不足就停。下一步用新旧条文检验完整回答，并请独立评阅人对照原页复核。目前修复了部分小数和单位断开的情况，事后回放仍与原始结果分开保存。
 
 **English**
 
-The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing changed clauses across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate.
+The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing full answers across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate.
 
 ## 第 17 页　Questions
 
-中文 4:37–4:45　|　English 4:34–4:44
+中文 4:35–4:44　|　English 4:31–4:40
 
 **中文**
 

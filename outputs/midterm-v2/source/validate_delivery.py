@@ -137,7 +137,7 @@ def main():
                 'Does edition filtering reduce answers using a non-requested edition?',
                 'Does an Evidence Gate reduce unsupported answers without excessive refusal?'))
             if i==12:assert all(norm(f'{int(score[g]["recall_at_5"]["numerator"])} / 64') in visible for g in ('B1','B2','B3'))
-            if i==13:assert all(norm(needle) in visible for needle in ('0 / 68','1 / 80','8/8 on','2/8 off','370 → 348'))
+            if i==13:assert all(norm(needle) in visible for needle in ('0 / 68','1 / 80','16/16 on','13/16 off','370 → 348'))
             if i==15:
                 assert all(norm(t) in visible for t in ("50 / 64","56 / 64","1.24 s","2.01 s"))
             if i==16:assert "129" in visible
@@ -148,14 +148,38 @@ def main():
         for original,pg in zip(short_head,mini):
             assert full_doc[original-1].get_pixmap().digest == pg.get_pixmap().digest
     info={}
-    for file in school+[OUT/'training/中期答辩随身卡.pdf']:
+    for file in school+[OUT/'training'/name for name in
+                        ('中期答辩随身卡.pdf','文献研读与实验答辩手册.pdf','导师沟通与中期核对单.pdf')]:
         with pymupdf.open(file) as doc:
-            limit=1 if file.name.startswith('4.') else 3 if file.name.startswith('5.') else 2
+            limit=1 if file.name.startswith('4.') else 3 if file.name.startswith('5.') else 9 if file.name.startswith('文献') else 2
             assert len(doc)==limit
             for pg in doc:
                 lines,collisions=check_page(pg)
                 assert lines>10 and not collisions,(file.name,pg.number,len(collisions))
             info[file.name]=len(doc)
+    citations=(OUT/'research/OCS_References.bib').read_text(encoding='utf8')
+    bibkeys=re.findall(r'^@\w+\{([^,]+),',citations,re.M)
+    assert len(bibkeys)==len(set(bibkeys))==17
+    urls=re.findall(r'^  url = \{(https://[^}]+)\}',citations,re.M)
+    with pymupdf.open(OUT/'training/文献研读与实验答辩手册.pdf') as guide:
+        links={l.get('uri') for page in guide for l in page.get_links()}
+        assert len(set(urls))==17 and not set(urls)-links,set(urls)-links
+        gate=read(OUT/'research/item_checks.json')['fixed_rank_gate_replay']
+        assert gate['arms']['B3']==gate['arms']['A2']
+        for row in gate['arms']['B3'].values():
+            cells=''.join(str(row[k]) for k in ('off','both','coverage_only','cosine_only','neither','on'))
+            assert cells in norm(guide[5].get_text())
+    movie=read(OUT/'validation/demo_video.json')
+    assert movie['frame_size']==[1280,720] and movie['fps']==30
+    assert movie['classroom']['sha256']==digest(OUT/'training/OCS_Demo.mp4')
+    checks=read(OUT/'research/clause_result.json')
+    assert checks['plan_sha256']==sha256((OUT/'research/clause_plan.json').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    for index,correct,tied in [('body_only',8,8),('identifier_prefix',13,0)]:
+        total=checks[index]['total']
+        assert total['off']['n']==total['on']['n']==16
+        assert (total['off']['target'],total['off']['tied'],total['on']['target'])==(correct,tied,16)
+    practice=read(OUT/'validation/practice.json')
+    assert practice['bilingualQA']==30 and not practice['externalRequests'] and not practice['errors']
     # All local Markdown targets in the delivery package must resolve on this computer.
     for m in OUT.rglob('*.md'):
         for link in re.findall(r'\]\(([^)\s]+)\)',m.read_text(encoding='utf8')):
@@ -168,9 +192,11 @@ def main():
            'template_sha256':digest(SOURCE),'pptx_sha256':digest(deck),'pdf_sha256':digest(pdf),
            'five_minute_pdf_verified':len(short_head),'custom_shows':shows,'slides':slides,'school_and_handout_pages':info,'bilingual_qa_with_followup':30,
            'timed_routes_seconds':{k:v['seconds'] for k,v in timing['routes'].items()},
-           'visual_check':'All 22 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records.'}
+           'bibliography_links_matched_in_handbook':len(urls),'video_verified':movie['classroom'],
+           'paired_clause_filter':checks['identifier_prefix']['total'],
+           'visual_check':'All 22 slides, four school pages, two field-card pages, nine reading pages and two meeting pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records.'}
     (OUT/'validation/delivery.json').write_text(json.dumps(facts,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    print('Verified 22 slides, 22 notes, 2 shows, 4 school pages, 2 field-card pages and all local Markdown links.')
+    print('Verified 22 slides with notes, 2 shows, 17 school/handout pages, 17 references, edition comparisons, video and local Markdown links.')
 
 if __name__=='__main__':
     main()

@@ -1,0 +1,20 @@
+{
+  "capture": "Local Streamlit in Chromium. Missing edition lookup and two archived Pro outputs. Silent with burned-in bilingual captions. Last 8.4 seconds of classroom copy use slide 9. Local viewer recording is excluded from the kit.",
+  "frame_size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "local_only": {
+    "seconds": 56.97,
+    "frames": 1709,
+    "sha256": "ba41dcf787bb70a9d4891607009355c1002f5625eea1052dd4e3c242827114d7",
+    "bytes": 2699828
+  },
+  "classroom": {
+    "seconds": 45.93,
+    "frames": 1378,
+    "sha256": "68962b68134efa0e4f28cb52b3083db4ca33e9323203606db8357b5b7081391d",
+    "bytes": 2154477
+  }
+}

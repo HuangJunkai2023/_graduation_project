@@ -64,13 +64,13 @@
 
 ### 07　如何验证标准版本？ / How did you test edition handling?（第 13、19 页）
 
-**答**　先从提问解析系列和年份，返回片段也保留这一身份。正式 68 个明确请求里两组都没有错版，但冻结库每个系列只有一个可用年份。我另核对两个系列的 2010 和 2020 版原页，用八道题专门让两个年份竞争。
+**答**　正式库每系列只有一个年份，开关两组均为零错版。另选 TB/T 2073、2074 的两版条文，八个主题各问两年，带编号和年份时首位命中由 13/16 变为 16/16。这里检验定位，正式问答结果仍是 0/68 对 0/68。
 
-**English**　The question and each passage carry the standard family and year. Both formal arms had zero wrong-year answers in 68 explicit requests. I separately tested two real 2010/2020 pairs so the two years could compete.
+**English**　The main corpus held one edition per family. Both arms produced zero wrong editions. For a separate clause test, I asked about eight topics in two editions each. With identifiers in the text, filtering raised first-place matches from 13 to 16 out of 16. This tested retrieval only.
 
-**追问 / Follow-up**　8/8 对 2/8 的分母是什么？ / What does 8/8 versus 2/8 count?
+**追问 / Follow-up**　过滤后全对会不会是因为题太容易？ / Could the design make this too easy?
 
-八道书目检索题的首位是否为目标卡。每版只有封面和一条引用两张卡，还没有形成旧版完整正文问答评估。 / It counts eight bibliographic retrieval questions with the correct target card ranked first. Each edition supplied two cards. Full-text generation is a different endpoint.
+每年每主题各选一段，过滤会排除另一版。只放正文时，无过滤只中 8/16，八次并列。加入编号与年份后提高到 13/16，没有首位并列。不能把这当作一般场景的准确率。 / There was one target per topic and year. Without a filter, body text alone gave 8/16 with eight ties. Adding identifiers raised that to 13/16 with no top ties. These selected cases cannot establish general accuracy.
 
 ### 08　Evidence Gate 能消除幻觉吗？ / What does the Evidence Gate actually establish?（第 13、19 页）
 
@@ -174,9 +174,9 @@ A1 保留标准系列限制。A2 保留提示词、引用校验和错误处理�
 
 ### 18　中期以后最值得做的一件事？ / What is the most valuable next step?（第 16 页）
 
-**答**　让独立读者拿原页分别评一批成功、失败和拒答。他能指出我在制题或理解条件时可能带入的偏差。随后把两组版本从书目小卡扩展到真实变化的正文条款。
+**答**　让独立读者拿原页分别评一批成功、失败和拒答。他能指出我在制题或理解条件时可能带入的偏差。随后把小规模的条款检索扩展到跨版本完整问答。
 
-**English**　Have an independent reader grade a sample of successful answers, failures and refusals against the original pages. Then extend the two edition pairs from bibliographic facts to changed substantive clauses.
+**English**　Have an independent reader grade a sample of successful answers, failures and refusals against the original pages. Then extend the small clause test to full answers across editions.
 
 **追问 / Follow-up**　你的工作怎样超出搭界面？ / Where is the research beyond the interface?
 
@@ -264,9 +264,9 @@ A1 保留标准系列限制。A2 保留提示词、引用校验和错误处理�
 
 ### 27　门控删掉 22 段，为什么无依据回答没有减少？ / Why did the gate remove 22 passages without reducing unsupported answers?（第 13 页）
 
-**答**　五题丢失候选，四题提前停止。关掉门控，这四题交给模型后仍然拒答。真正答偏的 050 里，两种装置的词很接近，覆盖率和相似度不能区分适用对象。
+**答**　64 道可答题的 320 段全部通过。删掉的 22 段来自五道不可答题，其中四题提前停止，关掉门控后也会拒答。真正答偏的 050，五段都过了余弦门槛。词义接近，装置却可能不一样。
 
-**English**　Five questions lost passages. Four stopped early, but all four were also refused after generation with the gate off. The unsupported answer on item 050 mixed two devices with similar wording.
+**English**　All 320 candidates for answerable questions passed. The 22 removed passages came from five unanswerable questions. Four stopped early and would also have been refused after generation. On item 050, all five passed the cosine threshold even though the answer mixed up two devices.
 
 **追问 / Follow-up**　这样就证明门控节省时间吗？ / Does this establish a latency gain?
 

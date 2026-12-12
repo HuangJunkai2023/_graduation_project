@@ -48,6 +48,20 @@ try {
     }
     Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'render_previews.py'))
     Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'practice.py'))
-    Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'validate_delivery.py'))
+    Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'bibliography.py'))
+    $nodeHome=Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/node'
+    $node=Join-Path $nodeHome 'bin/node.exe'
+    $savedNodePath=$env:NODE_PATH
+    try {
+        if (Test-Path -LiteralPath $node) {
+            $env:NODE_PATH=Join-Path $nodeHome 'node_modules'
+        } else {
+            $node=(Get-Command node -ErrorAction Stop).Source
+        }
+        foreach ($task in 'reading_pack.cjs','practice_test.cjs') {
+            Invoke-Checked $node @((Join-Path $PSScriptRoot $task))
+        }
+    } finally { $env:NODE_PATH=$savedNodePath }
     Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'usb.py'))
+    Invoke-Checked $projectPython @('-X','utf8',(Join-Path $PSScriptRoot 'validate_delivery.py'))
 } finally {Pop-Location}
