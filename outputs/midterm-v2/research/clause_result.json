@@ -1,0 +1,1221 @@
+{
+  "plan_sha256": "4ab033c0a13ca540d43017f4109e25f6bad89cc1c8d6a236e2d26c06b19231f2",
+  "protocol": "Local BM25 top-one exact clause and edition, exploratory selected spans. No generation.",
+  "preprocessing": "jieba-precise-hmm-false-v1|jieba=0.42.1|resources=901b8d0c7065056c61b3f7b1ef3e87b934b84e941edab6db3aaae95e72d19d9f",
+  "retrieval_sha256": "4c02ade1fd2b3768c4dab768b962e96af242da8ad30f275127753bf6c661d3a8",
+  "input_hashes": {
+    "TBT2073-2010": "a82dbcfb72cb273aa4d8c73b34c683e11790ad6473b70a092d00e26d61ff79ed",
+    "TBT2073-2020": "266e6982a8052e275e40904cd2345d8b17b24059f2429f54feaefcd7458a44c7",
+    "TBT2074-2010": "a9713486cdf268a040918b2424f7fdccffe0b42156c2926fad2f27171ea8432d",
+    "TBT2074-2020": "dff8634e3a3bac436997bfffa8cf9a9675ff38594b06d6a264e2825534b94925"
+  },
+  "body_only": {
+    "total": {
+      "off": {
+        "target": 8,
+        "right_topic": 16,
+        "different_year": 8,
+        "tied": 8,
+        "n": 16
+      },
+      "on": {
+        "target": 16,
+        "right_topic": 16,
+        "different_year": 0,
+        "tied": 0,
+        "n": 16
+      }
+    },
+    "changed": {
+      "off": {
+        "target": 4,
+        "right_topic": 8,
+        "different_year": 4,
+        "tied": 0,
+        "n": 8
+      },
+      "on": {
+        "target": 8,
+        "right_topic": 8,
+        "different_year": 0,
+        "tied": 0,
+        "n": 8
+      }
+    },
+    "control": {
+      "off": {
+        "target": 4,
+        "right_topic": 8,
+        "different_year": 4,
+        "tied": 8,
+        "n": 8
+      },
+      "on": {
+        "target": 8,
+        "right_topic": 8,
+        "different_year": 0,
+        "tied": 0,
+        "n": 8
+      }
+    },
+    "rows": [
+      {
+        "question": "A2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "A2020",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "A2010",
+          "C2020"
+        ]
+      },
+      {
+        "question": "A2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "A2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2010"
+        ]
+      },
+      {
+        "question": "A2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "A2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "A2010",
+          "C2020"
+        ]
+      },
+      {
+        "question": "A2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "A2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "C2020"
+        ]
+      },
+      {
+        "question": "B2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "B2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "B2020",
+          "A2020",
+          "D2010",
+          "D2020",
+          "A2010",
+          "C2020",
+          "C2010"
+        ]
+      },
+      {
+        "question": "B2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "B2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "D2010",
+          "A2010",
+          "C2010"
+        ]
+      },
+      {
+        "question": "B2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "B2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "B2020",
+          "A2020",
+          "D2010",
+          "D2020",
+          "A2010",
+          "C2020",
+          "C2010"
+        ]
+      },
+      {
+        "question": "B2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "B2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2020",
+          "A2020",
+          "D2020",
+          "C2020"
+        ]
+      },
+      {
+        "question": "C2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "C2020",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": true,
+        "ranked": [
+          "C2020",
+          "C2010",
+          "D2010",
+          "D2020",
+          "A2020",
+          "A2010"
+        ]
+      },
+      {
+        "question": "C2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "C2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2010",
+          "D2010",
+          "A2010"
+        ]
+      },
+      {
+        "question": "C2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "C2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": true,
+        "ranked": [
+          "C2020",
+          "C2010",
+          "D2010",
+          "D2020",
+          "A2020",
+          "A2010"
+        ]
+      },
+      {
+        "question": "C2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "C2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2020",
+          "D2020",
+          "A2020"
+        ]
+      },
+      {
+        "question": "D2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "D2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": true,
+        "ranked": [
+          "D2010",
+          "D2020"
+        ]
+      },
+      {
+        "question": "D2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "D2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2010"
+        ]
+      },
+      {
+        "question": "D2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "D2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": true,
+        "ranked": [
+          "D2010",
+          "D2020"
+        ]
+      },
+      {
+        "question": "D2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "D2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2020"
+        ]
+      },
+      {
+        "question": "E2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "E2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "E2020",
+          "H2010",
+          "H2020",
+          "G2010",
+          "G2020",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "E2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "E2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "H2010",
+          "G2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "E2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "E2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "E2020",
+          "H2010",
+          "H2020",
+          "G2010",
+          "G2020",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "E2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "E2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2020",
+          "H2020",
+          "G2020",
+          "F2020"
+        ]
+      },
+      {
+        "question": "F2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "F2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2010",
+          "F2020",
+          "H2010",
+          "H2020",
+          "G2010",
+          "G2020",
+          "E2010"
+        ]
+      },
+      {
+        "question": "F2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "F2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2010",
+          "H2010",
+          "G2010",
+          "E2010"
+        ]
+      },
+      {
+        "question": "F2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "F2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "F2010",
+          "F2020",
+          "H2010",
+          "H2020",
+          "G2010",
+          "G2020",
+          "E2010"
+        ]
+      },
+      {
+        "question": "F2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "F2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2020",
+          "H2020",
+          "G2020"
+        ]
+      },
+      {
+        "question": "G2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "G2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": true,
+        "ranked": [
+          "G2010",
+          "G2020",
+          "H2010",
+          "H2020",
+          "E2010",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "G2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "G2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2010",
+          "H2010",
+          "E2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "G2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "G2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": true,
+        "ranked": [
+          "G2010",
+          "G2020",
+          "H2010",
+          "H2020",
+          "E2010",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "G2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "G2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2020",
+          "H2020",
+          "F2020"
+        ]
+      },
+      {
+        "question": "H2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "H2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": true,
+        "ranked": [
+          "H2010",
+          "H2020",
+          "E2010",
+          "G2010",
+          "G2020",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "H2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "H2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2010",
+          "E2010",
+          "G2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "H2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "H2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": true,
+        "ranked": [
+          "H2010",
+          "H2020",
+          "E2010",
+          "G2010",
+          "G2020",
+          "F2020",
+          "F2010"
+        ]
+      },
+      {
+        "question": "H2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "H2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2020",
+          "G2020",
+          "F2020"
+        ]
+      }
+    ]
+  },
+  "identifier_prefix": {
+    "total": {
+      "off": {
+        "target": 13,
+        "right_topic": 16,
+        "different_year": 3,
+        "tied": 0,
+        "n": 16
+      },
+      "on": {
+        "target": 16,
+        "right_topic": 16,
+        "different_year": 0,
+        "tied": 0,
+        "n": 16
+      }
+    },
+    "changed": {
+      "off": {
+        "target": 5,
+        "right_topic": 8,
+        "different_year": 3,
+        "tied": 0,
+        "n": 8
+      },
+      "on": {
+        "target": 8,
+        "right_topic": 8,
+        "different_year": 0,
+        "tied": 0,
+        "n": 8
+      }
+    },
+    "control": {
+      "off": {
+        "target": 8,
+        "right_topic": 8,
+        "different_year": 0,
+        "tied": 0,
+        "n": 8
+      },
+      "on": {
+        "target": 8,
+        "right_topic": 8,
+        "different_year": 0,
+        "tied": 0,
+        "n": 8
+      }
+    },
+    "rows": [
+      {
+        "question": "A2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "A2020",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "A2010",
+          "C2020",
+          "B2010",
+          "D2010",
+          "C2010",
+          "D2020",
+          "B2020"
+        ]
+      },
+      {
+        "question": "A2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "A2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2010",
+          "B2010",
+          "D2010",
+          "C2010"
+        ]
+      },
+      {
+        "question": "A2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "A2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "A2010",
+          "C2020",
+          "D2020",
+          "B2020",
+          "B2010",
+          "D2010",
+          "C2010"
+        ]
+      },
+      {
+        "question": "A2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "A2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "A2020",
+          "C2020",
+          "D2020",
+          "B2020"
+        ]
+      },
+      {
+        "question": "B2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "B2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "B2020",
+          "D2010",
+          "A2020",
+          "A2010",
+          "D2020",
+          "C2010",
+          "C2020"
+        ]
+      },
+      {
+        "question": "B2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "B2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "D2010",
+          "A2010",
+          "C2010"
+        ]
+      },
+      {
+        "question": "B2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "B2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "B2010",
+          "B2020",
+          "A2020",
+          "D2020",
+          "D2010",
+          "C2020",
+          "A2010",
+          "C2010"
+        ]
+      },
+      {
+        "question": "B2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "B2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "B2020",
+          "A2020",
+          "D2020",
+          "C2020"
+        ]
+      },
+      {
+        "question": "C2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "C2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2010",
+          "C2020",
+          "D2010",
+          "A2010",
+          "B2010",
+          "D2020",
+          "A2020",
+          "B2020"
+        ]
+      },
+      {
+        "question": "C2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "C2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2010",
+          "D2010",
+          "A2010",
+          "B2010"
+        ]
+      },
+      {
+        "question": "C2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "C2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2020",
+          "C2010",
+          "D2020",
+          "A2020",
+          "B2020",
+          "D2010",
+          "A2010",
+          "B2010"
+        ]
+      },
+      {
+        "question": "C2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "C2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "C2020",
+          "D2020",
+          "A2020",
+          "B2020"
+        ]
+      },
+      {
+        "question": "D2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "D2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2010",
+          "D2020",
+          "B2010",
+          "C2010",
+          "A2010",
+          "C2020",
+          "B2020",
+          "A2020"
+        ]
+      },
+      {
+        "question": "D2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "D2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2010",
+          "B2010",
+          "C2010",
+          "A2010"
+        ]
+      },
+      {
+        "question": "D2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "D2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2020",
+          "D2010",
+          "C2020",
+          "B2020",
+          "A2020",
+          "B2010",
+          "C2010",
+          "A2010"
+        ]
+      },
+      {
+        "question": "D2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "D2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "D2020",
+          "C2020",
+          "B2020",
+          "A2020"
+        ]
+      },
+      {
+        "question": "E2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "E2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "E2020",
+          "G2010",
+          "F2010",
+          "H2010",
+          "H2020",
+          "G2020",
+          "F2020"
+        ]
+      },
+      {
+        "question": "E2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "E2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "G2010",
+          "F2010",
+          "H2010"
+        ]
+      },
+      {
+        "question": "E2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "E2010",
+        "target": false,
+        "right_topic": true,
+        "different_year": true,
+        "tied": false,
+        "ranked": [
+          "E2010",
+          "E2020",
+          "G2020",
+          "H2020",
+          "F2020",
+          "H2010",
+          "G2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "E2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "E2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "E2020",
+          "G2020",
+          "H2020",
+          "F2020"
+        ]
+      },
+      {
+        "question": "F2010",
+        "type": "changed",
+        "year_filter": false,
+        "first": "F2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2010",
+          "F2020",
+          "G2010",
+          "E2010",
+          "H2010",
+          "G2020",
+          "H2020",
+          "E2020"
+        ]
+      },
+      {
+        "question": "F2010",
+        "type": "changed",
+        "year_filter": true,
+        "first": "F2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2010",
+          "G2010",
+          "E2010",
+          "H2010"
+        ]
+      },
+      {
+        "question": "F2020",
+        "type": "changed",
+        "year_filter": false,
+        "first": "F2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2020",
+          "F2010",
+          "G2020",
+          "H2020",
+          "G2010",
+          "H2010",
+          "E2010",
+          "E2020"
+        ]
+      },
+      {
+        "question": "F2020",
+        "type": "changed",
+        "year_filter": true,
+        "first": "F2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "F2020",
+          "G2020",
+          "H2020",
+          "E2020"
+        ]
+      },
+      {
+        "question": "G2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "G2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2010",
+          "G2020",
+          "E2010",
+          "F2010",
+          "H2010",
+          "H2020",
+          "F2020",
+          "E2020"
+        ]
+      },
+      {
+        "question": "G2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "G2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2010",
+          "E2010",
+          "F2010",
+          "H2010"
+        ]
+      },
+      {
+        "question": "G2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "G2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2020",
+          "G2010",
+          "H2020",
+          "F2020",
+          "E2010",
+          "E2020",
+          "H2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "G2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "G2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "G2020",
+          "H2020",
+          "F2020",
+          "E2020"
+        ]
+      },
+      {
+        "question": "H2010",
+        "type": "control",
+        "year_filter": false,
+        "first": "H2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2010",
+          "H2020",
+          "E2010",
+          "G2010",
+          "F2010",
+          "G2020",
+          "F2020",
+          "E2020"
+        ]
+      },
+      {
+        "question": "H2010",
+        "type": "control",
+        "year_filter": true,
+        "first": "H2010",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2010",
+          "E2010",
+          "G2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "H2020",
+        "type": "control",
+        "year_filter": false,
+        "first": "H2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2020",
+          "H2010",
+          "G2020",
+          "F2020",
+          "E2010",
+          "E2020",
+          "G2010",
+          "F2010"
+        ]
+      },
+      {
+        "question": "H2020",
+        "type": "control",
+        "year_filter": true,
+        "first": "H2020",
+        "target": true,
+        "right_topic": true,
+        "different_year": false,
+        "tied": false,
+        "ranked": [
+          "H2020",
+          "G2020",
+          "F2020",
+          "E2020"
+        ]
+      }
+    ]
+  },
+  "reverse_order_same": true
+}

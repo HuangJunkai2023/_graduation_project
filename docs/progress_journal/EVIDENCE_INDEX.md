@@ -181,3 +181,15 @@ The [shared receipt](evidence/week14/verification.json) records the actual 8 Dec
 | E15-03 | [Frozen November comparison](../../outputs/research/closing-experiment/measured_results.json), reviewed 8 December | B3 and A2 each retained 1/80 unsupported answers, 14/16 justified refusals and 0/64 false refusals. |
 
 The checkpoint used zero external model requests. It verified the existing frozen inputs, primary result files, and the report, Viva and synthetic narration preview against their receipts. New checks appear once by their actual date, with Week 15 citing the relevant preparation. The planned work and earlier journal entries retain their original dates.
+
+## Dated midterm checks, 12–13 December 2026
+
+These are assistant-prepared technical records. They do not establish student hours, independent reviews, supervisor approval or submission. The weekly drafts and the signed plan retain their original dates.
+
+| ID | Source and date | Observation and scope |
+| --- | --- | --- |
+| E14-04 | [Regression and browser checks](../../outputs/midterm-v2/validation/software.json), 12 December | 129 tests passed in the revised system. The browser checks distinguish live retrieval from replay. |
+| E14-05 | [Paired model check](../../outputs/midterm-v2/research/模型核验与逐题归因.md), 12 December | Flash and Pro received the same 70 archived inputs. Displayed citations overlapped the designated location on 50 and 56 of 64 answerable items respectively. This endpoint does not establish answer correctness. |
+| E14-06 | [Reading notes and source scope](../../outputs/midterm-v2/research/相关工作与研究定位.md), 13 December | Six proposal references and eleven additional works mapped to the three research questions. Abstract-only evidence and author manuscripts are identified separately. |
+| E14-07 | [Item checks](../../outputs/midterm-v2/research/item_checks.json) and [review sample](../../outputs/midterm-v2/research/sample_design.json), 13 December | Reconciled 400 first attempts and 296 unique masked assessments. A targeted 20-item review set is available locally. No independent labels are claimed. |
+| E14-08 | [Separate clause check](../../outputs/midterm-v2/research/双版本条款验证.md) and [recorded outputs](../../outputs/midterm-v2/research/clause_result.json), 13 December | Eight pairs of selected clauses from two standard families. With identifiers in the indexed text, top-one clause and edition matches were 13/16 without and 16/16 with a year constraint. No generation or amendment of the November results. |
