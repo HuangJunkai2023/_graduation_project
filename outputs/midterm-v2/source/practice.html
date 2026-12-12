@@ -40,13 +40,13 @@ function paint(){
  let row=D.rows[page-1], seq=plan().pages, current=seq.find(r=>r.page===page);
  by('slide').src=row.img;by('slide').alt='第'+page+'页 '+row.title;
  write('title',row.title);write('position','第 '+page+' 页');write('tip',current?'参考进度  '+stamp(Math.round(current.start))+' – '+stamp(Math.round(current.end))+'　/　'+stamp(Math.round(plan().seconds)):'备问页　·　按需使用');
- write('text',row[((by('route').value==='short'&&page<=16)?'short_':'')+by('lang').value]);
+ write('text',row[((by('route').value==='short'&&page<=17)?'short_':'')+by('lang').value]);
  by('cue').hidden=!row.cue;write('cue',row.cue);by('script').scrollTop=0;
  by('pages').replaceChildren();seq.forEach(s=>setBtn(s.page,'pages',s.page));by('backup').querySelectorAll('button').forEach(b=>b.remove());
- [17,18,19,20].forEach((p,i)=>setBtn(p,'backup',p+' '+['目标','参数','漏项','来源'][i]));
- by('prev').disabled=page===1;by('next').disabled=page===16||page===20;
+ [18,19,20,21,22].forEach((p,i)=>setBtn(p,'backup',p+' '+['目标','参数','漏项','来源','逐题对照'][i]));
+ by('prev').disabled=page===1;by('next').disabled=page===17||page===22;
 }
-function move(direction){let order=[...plan().pages.map(r=>r.page),17,18,19,20];let target=order[order.indexOf(page)+direction];if(!target||page===16&&direction===1)return;page=target;paint()}
+function move(direction){let order=[...plan().pages.map(r=>r.page),18,19,20,21,22];let target=order[order.indexOf(page)+direction];if(!target||page===17&&direction===1)return;page=target;paint()}
 by('next').onclick=()=>move(1);by('prev').onclick=()=>move(-1);
 function tick(){let n=paused+(started===null?0:(performance.now()-started)/1000);write('clock',stamp(n));let cap=by('route').value==='full'?480:300;by('clock').classList.toggle('late',n>cap);by('meter').max=cap;by('meter').value=n}
 function toggle(){if(started!==null){paused+=(performance.now()-started)/1000;started=null}else started=performance.now();write('timer',started!==null?'暂停':'继续计时');tick()}

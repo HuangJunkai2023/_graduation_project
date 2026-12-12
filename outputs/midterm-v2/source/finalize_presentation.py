@@ -26,14 +26,14 @@ def finalize():
     with zipfile.ZipFile(DECK) as src, zipfile.ZipFile(tmp,"w") as dst:
         pres = E.fromstring(src.read("ppt/presentation.xml"))
         ids = [el.get("{"+R+"}id") for el in pres.find("{"+P+"}sldIdLst")]
-        assert len(ids)==len(rows)==20
+        assert len(ids)==len(rows)==22
         show_tag = "{"+P+"}custShowLst"
         previous = pres.find(show_tag)
         if previous is not None:
             pres.remove(previous)
         shows = E.Element(show_tag)
         pres.insert(pres.index(pres.find("{"+P+"}notesSz"))+1,shows)
-        for n,name,numbers in ((0,"Full briefing",range(1,17)),(1,"Five-minute route",[r["page"] for r in rows if r["short_en"]])):
+        for n,name,numbers in ((0,"Full briefing",range(1,18)),(1,"Five-minute route",[r["page"] for r in rows if r["short_en"]])):
             show = E.SubElement(shows,"{"+P+"}custShow",name=name,id=str(n))
             listing = E.SubElement(show,"{"+P+"}sldLst")
             for i in numbers:
@@ -54,8 +54,8 @@ def finalize():
                 while old.getnext() is not None:
                     body.remove(old.getnext())
                 body.remove(old)
-            if row["page"]<=16:
-                optional = [marker, row["short_zh"],row["short_en"]] if row["short_en"] else [marker,"五分钟路线从第 6 页跳到第 8 页。","The short route resumes on slide 8."]
+            if row["page"]<=17:
+                optional = [marker, row["short_zh"],row["short_en"]] if row["short_en"] else [marker,"五分钟路线跳过第 6、8 页。","The short route skips slides 6 and 8."]
                 for content in optional:
                     p=E.SubElement(body,"{"+A+"}p")
                     r=E.SubElement(p,"{"+A+"}r")

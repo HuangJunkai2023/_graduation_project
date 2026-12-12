@@ -9,7 +9,7 @@ foreach($lang in @('en','zh')) {
     $voiceName=if($lang -eq 'en'){'Zira'}else{'Huihui'}
     $voice.Voice=($voice.GetVoices() | Where-Object { $_.GetDescription() -match $voiceName } | Select-Object -First 1)
     $voice.Rate=if($lang -eq 'en'){$EnglishRate}else{$ChineseRate}
-    foreach($row in $rows | Where-Object { $_.page -le 16 }){
+    foreach($row in $rows | Where-Object { $_.page -le 17 }){
         foreach($route in @('full','short')){
             $property=if($route -eq 'full'){$lang}else{'short_'+$lang}
             $body=$row.$property

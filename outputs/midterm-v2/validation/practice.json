@@ -1,8 +1,8 @@
 {
-  "full": 16,
-  "backup": 4,
+  "full": 17,
+  "backup": 5,
   "short": 15,
-  "bilingualQA": 24,
+  "bilingualQA": 30,
   "externalRequests": 0,
   "errors": [],
   "desktopAndMobile": true,

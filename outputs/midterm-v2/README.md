@@ -2,32 +2,33 @@
 
 **A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field**
 西南交通大学－利兹学院　黄俊凯 Junkai Huang　学号 2023115799　指导教师黄德青教授
-材料核对到 2026 年 12 月 12 日。系统面向技术文档学习与查询。铁路认证、工程审批及运营决策不在使用范围内。
+材料核对到 2026 年 12 月 13 日。系统面向技术文档学习与查询。铁路认证、工程审批及运营决策不在使用范围内。
 
 ## 答辩当天
 
 | 使用场景 | 入口 |
 |---|---|
-| 正式放映 | [可编辑英文 PPT](OCS_Midterm_Defense_EN_v2.pptx) · [同版 PDF](OCS_Midterm_Defense_EN_v2.pdf) · [20 页总览](previews/overview.png) |
+| 正式放映 | [可编辑英文 PPT](OCS_Midterm_Defense_EN_v2.pptx) · [同版 PDF](OCS_Midterm_Defense_EN_v2.pdf) · [22 页总览](previews/overview.png) |
 | 先弄懂再练习 | [通俗讲解和闭卷自测](training/项目通俗讲解.md) · [离线练习室](training/中期答辩练习室.html) · [练习室预览](previews/练习室.png) |
-| 主讲 8 分钟 | [正式中英逐字稿](training/OCS_Midterm_CN_EN_Script.md)。第 1–16 页主讲，17–20 页备问。PowerPoint 自定义放映选 Full briefing。 |
-| 主讲 5 分钟 | [精简中英逐字稿](training/OCS_Midterm_5min_CN_EN.md) · [精简路线 PDF](training/OCS_Midterm_5min.pdf)。PowerPoint 选 Five-minute route，保留目录和四张 PART，跳过第 7 页。 |
-| 评委提问 | [24 组双语问答及二次追问](training/OCS_Midterm_QA_CN_EN.md) · [两页随身卡](training/中期答辩随身卡.pdf) |
+| 主讲 8 分钟 | [正式中英逐字稿](training/OCS_Midterm_CN_EN_Script.md)。第 1–17 页主讲，18–22 页备问。PowerPoint 自定义放映选 Full briefing。 |
+| 主讲 5 分钟 | [精简中英逐字稿](training/OCS_Midterm_5min_CN_EN.md) · [精简路线 PDF](training/OCS_Midterm_5min.pdf)。PowerPoint 选 Five-minute route，保留目录和四张 PART，跳过第 6、8 页。 |
+| 评委提问 | [30 组双语问答及二次追问](training/OCS_Midterm_QA_CN_EN.md) · [两页随身卡](training/中期答辩随身卡.pdf) |
 | 现场演示 | [本机系统](http://127.0.0.1:8501) · [启动入口](../../project/qa_system/start_windows.cmd) · [45 秒操作和断网预案](training/现场演示.md) |
 | 院表转填 | [检查表](school/4.2023115799_黄俊凯_中期检查表_学生部分.docx) · [中期检查报告](school/5.2023115799_黄俊凯_中期检查报告_学生审阅稿.docx) · [材料依据与签署说明](school/填报与签署说明.md) |
+| 文献和逐题分析 | [17 篇文献与定位](research/相关工作与研究定位.md) · [原文核查与 20 题抽查方法](research/逐题分析与复核方案.md) |
 | 复查研究和程序 | [模型核验与逐题归因](research/模型核验与逐题归因.md) · [独立源码包](OCS_QA_v2_source.zip) · [软件文档](../../project/qa_system/README.md) |
 
-本机语音合成加指图停顿得到正式版中文 7 分 37 秒、英文 7 分 39 秒，精简版中文 4 分 45 秒、英文 4 分 44 秒。各路线选择一种语言。实讲会随个人语速变化。[计时文件](validation/rehearsal.json)
+本机语音合成加指图停顿得到正式版中文 7 分 35 秒、英文 7 分 37 秒，精简版中文 4 分 45 秒、英文 4 分 44 秒。各路线选择一种语言。实讲会随个人语速变化。[计时文件](validation/rehearsal.json)
 
 [2027 届学院安排](https://leeds.swjtu.edu.cn/info/1034/24454.htm)列出电子专业中期检查在第七学期第 15–18 周。约 8 分钟汇报和 5 分钟提问沿用[上一届电子专业安排](https://leeds.swjtu.edu.cn/info/1034/19564.htm)作为排练假设。未核实本届具体场次和正式空表。两份校方材料是供学生及导师核对、转填的草稿，未代填导师意见、题目性质或签名。
 
 ## 这场汇报的主线
 
-1. **第 4–5 页讲对象。** 同一标准同一页有装配力矩允许偏差和仪器精度两类数值。引文确实存在，仍可能答偏。
-2. **第 7–8 页讲实现。** 从选版本、检索和门控到模型生成与引文核对。真实记录展示了正常回答，也展示了 PDF 的正负号被读作汉字时为何暂停展示。
-3. **第 10–12 页讲证据。** 开题的三项研究问题用同一批问题和五组配置分别检验。保留未获支持的假设。
-4. **第 14–15 页讲改进。** 两种模型吃到完全相同的证据，比较可核对的引文。遇到原实验的错误，再说明交互和代码做了什么修改。第 16 页收束。
-5. **第 17–20 页供追问。** 依次对应开题目标、权重和消融细节、模型漏项、评分及依据。
+1. **第 4–6 页讲问题和研究依据。** 同一标准同一页有装配力矩允许偏差和仪器精度两类数值。引文确实存在，仍可能答偏。
+2. **第 8–9 页讲实现。** 从选版本、检索和门控到模型生成与引文核对。真实记录展示了正常回答，也展示了 PDF 的正负号被读作汉字时为何暂停展示。
+3. **第 11–13 页讲证据。** 开题的三项研究问题用同一批问题和五组配置分别检验。保留未获支持的假设。
+4. **第 15–16 页讲改进。** 两种模型吃到完全相同的证据，比较可核对的引文。遇到原实验的错误，再说明交互和代码做了什么修改。第 17 页收束。
+5. **第 18–22 页供追问。** 依次对应开题目标、权重和消融细节、模型漏项、评分依据和逐题对照。
 
 | 问题 | 11 月原实验的可说结论 | 仍需核验 |
 |---|---|---|
@@ -43,6 +44,8 @@
 Windows 本机使用项目的 .venv-win、原版 PowerPoint、LibreOffice、ppt-master 和系统本地语音。保留原始交大模板与学校身份，写入可编辑文字和图形。原图、程序界面和第 8 页实际符号的局部放大是位图。所有页面都含中英备注。可在仓库根目录运行以下命令。
 
 ```powershell
+# 复核逐题关联，并生成仅限本机使用的原页核查工作台
+.\project\qa_system\.venv-win\Scripts\python.exe -X utf8 outputs/midterm-v2/source/midterm_checks.py --desk
 # 复核受控记录并生成汇总，无外部请求
 .\project\qa_system\.venv-win\Scripts\python.exe -X utf8 outputs/midterm-v2/source/analyze_replay.py
 # 用保存的截图、模板和逐页源文件重建答辩资料

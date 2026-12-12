@@ -19,6 +19,18 @@ PAUSES = {
     ("en","short"): {4:2,5:4,8:4,10:3,11:3,12:4,14:3,15:2},
     ("zh","short"): {4:4,5:6,8:6,10:3,11:4,12:6,14:5,15:4},
 }
+# The related-work slide comes immediately after the opening case.
+CUES = {(n+1 if n>5 else n):cue for n,cue in CUES.items()}
+CUES[6] = "从左向右对应研究依据和要检验的三个问题。"
+CUES[12] = "先看顶端的命中和正确，再指向下面的成对差值。"
+CUES[16] = "先指澄清选项，再沿时间顺序讲已完成和待验证的任务。"
+PAUSES = {k:{(n+1 if n>5 else n):v for n,v in pauses.items()} for k,pauses in PAUSES.items()}
+for language in ("en","zh"):
+    PAUSES[language,"full"][6]=4
+    for n in (8,12,13,16):
+        p=PAUSES[language,"full"]
+        p[n]=p.get(n,0)+2
+
 def stamp(s):
     m, sec = divmod(round(s), 60)
     return f"{m}:{sec:02d}"
@@ -31,7 +43,7 @@ def render_route(rows, lang, route):
     with wave.open(str(out), "wb") as combined:
         for row in rows:
             n = row["page"]
-            if n > 16 or (route == "short" and not row.get("short_"+lang)):
+            if n > 17 or (route == "short" and not row.get("short_"+lang)):
                 continue
             with wave.open(str(AUDIO / f"{lang}-{route}-{n:02}.wav"), "rb") as f:
                 if not parts:
@@ -58,7 +70,7 @@ def write_script(rows, timing, route, path):
     title = "五分钟版" if short else "正式版"
     text = [f"# 中期答辩中英文逐页讲稿 · {title}", "",
             f"任选一种语言。按本机语音和下列指图留白，中文 {stamp(zh['seconds'])}，英文 {stamp(en['seconds'])}。时长来自合成语音排练，个人语速会有差异。", "",
-            "打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 "+("Five-minute route。这个顺序会从第 6 页直接跳到第 8 页。" if short else "Full briefing。第 16 页结束主讲，随后按问题打开备份页。"), "",
+            "打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 "+("Five-minute route。这条路线跳过第 6 页和第 8 页。" if short else "Full briefing。第 17 页结束主讲，随后按问题打开备份页。"), "",
             "时间为从开始算起的累计钟点，页码均对应主文件。", ""]
     ep = {p["page"]:p for p in en["pages"]}
     zp = {p["page"]:p for p in zh["pages"]}

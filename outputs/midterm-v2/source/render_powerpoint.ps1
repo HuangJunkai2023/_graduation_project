@@ -5,7 +5,7 @@ $application=New-Object -ComObject PowerPoint.Application
 $document=$null
 try {
     $document=$application.Presentations.Open($deck,-1,0,0)
-    if ($document.Slides.Count -ne 20 -or $document.SlideShowSettings.NamedSlideShows.Count -ne 2) {
+    if ($document.Slides.Count -ne 22 -or $document.SlideShowSettings.NamedSlideShows.Count -ne 2) {
         throw 'Presentation count or show definitions are incomplete.'
     }
     $document.SaveAs($pdf,32)

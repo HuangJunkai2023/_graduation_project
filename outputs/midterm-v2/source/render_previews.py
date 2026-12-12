@@ -41,7 +41,7 @@ def main():
                 reduced.insert_pdf(original,from_page=number,to_page=number,final=int(number==picks[-1]))
             reduced.set_metadata({"title":"OCS midterm defence | Five-minute route", "author":"Junkai Huang"})
             reduced.save(OUT/"training/OCS_Midterm_5min.pdf",garbage=4,deflate=True)
-    labels=[f"{n:02d}" + ("  /  backup" if n>16 else "") for n in range(1,len(slides)+1)]
+    labels=[f"{n:02d}" + ("  /  backup" if n>17 else "") for n in range(1,len(slides)+1)]
     sheet(slides,PRE/"overview.png",4,400,225,labels)
     for i in range(0,len(slides),4):
         sheet(slides[i:i+4],WORK/f"review-slides-{i+1:02}.png",2,720,405,labels[i:i+4])

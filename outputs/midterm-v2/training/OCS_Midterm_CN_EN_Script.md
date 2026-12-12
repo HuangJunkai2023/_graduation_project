@@ -1,8 +1,8 @@
 # 中期答辩中英文逐页讲稿 · 正式版
 
-任选一种语言。按本机语音和下列指图留白，中文 7:37，英文 7:39。时长来自合成语音排练，个人语速会有差异。
+任选一种语言。按本机语音和下列指图留白，中文 7:35，英文 7:37。时长来自合成语音排练，个人语速会有差异。
 
-打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Full briefing。第 16 页结束主讲，随后按问题打开备份页。
+打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Full briefing。第 17 页结束主讲，随后按问题打开备份页。
 
 时间为从开始算起的累计钟点，页码均对应主文件。
 
@@ -70,9 +70,23 @@ The support structure and wires in this photograph form part of the overhead con
 
 This is test item forty one. The answer on the left gives two values in newton metres. Both appear on the cited page. They describe allowable torque errors during assembly. The question asks about instrument accuracy. On the right, Hybrid located clause five point six point two. The instrument accuracy must be better than plus or minus three percent. Both routes point to file page ten. This mistake is why I measure retrieval, citation support and complete answers separately.
 
-## 第 06 页　Part 2 / Following the evidence
+## 第 06 页　How does this study build on prior work?
 
-中文 1:51–1:57　|　English 1:41–1:47
+中文 1:51–2:15　|　English 1:41–2:06
+
+指图动作　从左向右对应研究依据和要检验的三个问题。 中文留 4 秒，英文留 4 秒。
+
+**中文**
+
+牵引供电领域的综述已经指出版本和追溯问题，铁路工程师也参与过规范问答研究。我把刚才的错例拆成三个可以测的问题。检索能找到对应条款吗？回答用对年份了吗？证据不足时系统会停吗？
+
+**English**
+
+Prior work on traction power highlights changing versions. Railway engineers have also worked on question answering over specifications. I use our example to test three decisions separately. Can we find the right clause, use the requested year, and stop when the evidence is too weak?
+
+## 第 07 页　Part 2 / Following the evidence
+
+中文 2:15–2:21　|　English 2:06–2:12
 
 **中文**
 
@@ -82,23 +96,23 @@ This is test item forty one. The answer on the left gives two values in newton m
 
 With that distinction in mind, let us follow the evidence through the system.
 
-## 第 07 页　Where the system can stop
+## 第 08 页　Where the system can stop
 
-中文 1:57–2:46　|　English 1:47–2:35
+中文 2:21–2:57　|　English 2:12–2:48
 
-指图动作　上排沿实线读证据流，下排看三条出口。 中文留 5 秒，英文留 0 秒。
+指图动作　上排沿实线读证据流，下排看三条出口。 中文留 7 秒，英文留 2 秒。
 
 **中文**
 
-我采用检索增强生成，也就是 RAG。先把许可使用的文件切成短段，每段都带标准编号、年份和原始位置。提问时先限定版本，再让关键词检索找原词，或让向量检索找相近含义，也可以合并两个排名信号。取前五段后，证据门控筛掉线索过弱的段落。只有剩下的获准片段才会交给 DeepSeek 组织答案。程序再逐句核对引文和常见量值，读者仍然可以打开原件。如果文档是 Word，显示段落或表格行，方便读者自己找到原句。
+我采用检索增强生成，也就是 RAG。每段都带标准号、年份和原文位置。先限定版次，再用关键词找原词，用向量找相近含义，混合检索合并两者的分数。门控检查前五段，只把通过筛选且获准使用的段落交给 DeepSeek。程序再核对引文和部分量值，保留原页、段落或表格行。
 
 **English**
 
-I use retrieval augmented generation, or RAG. Each passage carries a standard number, edition and original location. A question first limits the eligible documents. Keyword search matches exact terms. Dense search compares meanings through vectors. Hybrid combines their scores. An evidence gate screens the first five passages. DeepSeek receives the permitted passages that survive. The program checks each quotation and selected quantities. The reader can still inspect the original file. A PDF page stays attached to its passage. For a Word document, the system records a paragraph or a table row instead.
+I use retrieval augmented generation, or RAG. Each passage carries an edition and an original location. After filtering by edition, keyword search matches terms, dense search compares meanings and Hybrid combines their scores. A gate screens the top five passages. DeepSeek receives only permitted passages that pass. The system checks quotations and selected quantities. The reader can open the original page, paragraph or table row.
 
-## 第 08 页　Two decisions in the working system
+## 第 09 页　Two decisions in the working system
 
-中文 2:46–3:25　|　English 2:35–3:13
+中文 2:57–3:37　|　English 2:48–3:26
 
 指图动作　指上方回答，再指下方暂停提示与页码。 中文留 5 秒，英文留 2 秒。
 
@@ -110,9 +124,9 @@ I use retrieval augmented generation, or RAG. Each passage carries a standard nu
 
 These are two recorded interactions with the new model. For the definition above, the reader gets an answer with a quotation. Below, the same instrument question exposes a different problem. The extracted text represents the plus or minus sign as a Chinese character. The proposed answer has the correct sign on visual inspection. The automated check cannot establish that from the extracted text, so it withholds the answer and keeps page ten available. That caution costs us a usable answer.
 
-## 第 09 页　Part 3 / Controlled comparisons
+## 第 10 页　Part 3 / Controlled comparisons
 
-中文 3:25–3:35　|　English 3:13–3:22
+中文 3:37–3:46　|　English 3:26–3:35
 
 **中文**
 
@@ -122,9 +136,9 @@ These are two recorded interactions with the new model. For the definition above
 
 These cases explain the behaviour. To measure the effect of each decision, I compared configurations on the same questions.
 
-## 第 10 页　Three questions and five configurations
+## 第 11 页　Three questions and five configurations
 
-中文 3:35–4:17　|　English 3:22–4:14
+中文 3:46–4:29　|　English 3:35–4:27
 
 指图动作　先说分组，再点明每组的变量。 中文留 3 秒，英文留 0 秒。
 
@@ -136,37 +150,37 @@ These cases explain the behaviour. To measure the effect of each decision, I com
 
 The index holds twenty five documents and three thousand three hundred and forty one passages with vectors. Twenty development questions selected weights and thresholds. Eighty test questions remained, with related facts kept together. I compared three retrieval methods. I then switched off the edition check or the evidence gate, one at a time. Five configurations give four hundred first attempts, including nine citation failures. The same assistant workflow helped prepare and score the questions. Independent expert review is still pending. All five runs used the same generator and prompt. The edition comparison still restricts the standard family. The gate comparison still checks quotations.
 
-## 第 11 页　Hybrid found more evidence than Dense
+## 第 12 页　Hybrid found more evidence than Dense
 
-中文 4:17–5:01　|　English 4:14–5:05
+中文 4:29–5:08　|　English 4:27–5:07
 
-指图动作　先比证据列，再看整题正确列。 中文留 4 秒，英文留 2 秒。
-
-**中文**
-
-先看左列，在六十四道可回答题中，正确依据出现在前五段就算命中。关键词检索命中六十二题，向量检索四十九题，混合检索六十一题。混合比向量多十二题，却比关键词少一题。再看右列，混合组完整答对五十七题。题里常出现标准号和专业原词，可能有利于关键词匹配。换到额外四份资料上检查，关键词检索只命中了十二个指定位置中的九个，所以结论要限定在现有题集。
-
-**English**
-
-On the left, a hit means the required evidence appeared in the first five passages. Out of sixty four answerable items, keyword search found sixty two, Dense found forty nine and Hybrid found sixty one. Hybrid gained twelve over Dense and trailed keyword search by one. The right column counts complete answers. Hybrid produced fifty seven. Many questions contain exact technical terms, which may favour keyword search. On four additional documents it found only nine of twelve specified passages. When I resampled related questions together, the interval for Hybrid against Dense stayed above zero. The interval against keyword search included zero.
-
-## 第 12 页　What did each safeguard change?
-
-中文 5:01–5:48　|　English 5:05–5:46
-
-指图动作　两个分母要分别说，指出八张书目卡的局限。 中文留 6 秒，英文留 2 秒。
+指图动作　先看顶端的命中和正确，再指向下面的成对差值。 中文留 6 秒，英文留 4 秒。
 
 **中文**
 
-第二问是版本。开启和关闭年份检查，六十八道明确指定版次的题都没有错版。可库里每个系列只收了一版，很难让两个年份真正竞争。另用两组新旧版做了八道书目卡检索，开关前后第一名命中从二次变成八次，范围仅限书目定位。第三问是门控。它从三百七十段中筛走二十二段，但开关两组各有一次无支持回答，都是十六道不可答题中合理拒答十四道。因此，我还不能说门控改善了最终回答。
+看左边，指定证据排进前五就算命中。六十四题里，关键词命中六十二题，向量四十九，混合六十一。逐题看，混合比向量多找到十三题，也丢了一题。对关键词，混合只少一道，差值区间包含零。右边看完整回答。混合答对五十七题，其中一题靠另外两页也答对了。这就是为什么命中和正确要分开算。
 
 **English**
 
-For editions, both settings recorded zero wrong editions in sixty eight requests. The frozen collection had only one admitted year per family. A separate eight question exercise put two years in competition. Filtering raised first place matches from two to eight, but these were bibliographic cards. For the gate, twenty two passages were removed. Each setting still produced one unsupported answer and fourteen appropriate refusals out of sixteen. The filtering changed the inputs. We saw no gain on those answer measures.
+A hit means that a target appeared in the first five passages. On sixty four questions, BM25 found sixty two targets, Dense forty nine and Hybrid sixty one. Against Dense, Hybrid gained thirteen and lost one. Against BM25, it lost one and the interval includes zero. The right column counts complete answers. Hybrid answered fifty seven correctly. One used two other pages to answer correctly even though retrieval missed the designated passage.
 
-## 第 13 页　Part 4 / What changed at midterm
+## 第 13 页　What did each safeguard change?
 
-中文 5:48–5:55　|　English 5:46–5:52
+中文 5:08–5:51　|　English 5:07–5:46
+
+指图动作　两个分母要分别说，指出八张书目卡的局限。 中文留 8 秒，英文留 4 秒。
+
+**中文**
+
+第二问，六十八个明确版本请求，两组都没有错版。每个系列只收了一版，所以缺少不同版本竞争。另做的八道书目题，过滤让首位命中从两题变成八题，仅验证选书。第三问，门控移除了二十二段，让四个问题提前停止。关掉门控，这四题在生成后也拒答了。两组都在同一道题混用了两个装置的要求，所以未观察到无依据回答减少。
+
+**English**
+
+Both settings had zero wrong editions in sixty eight requests. Each family offered just one year. In a separate check of document identity, filtering raised first place matches from two to eight out of eight. We still need competing clauses. The gate removed twenty two passages. Four questions stopped early, but without the gate all four still ended in refusal. Both settings made the same unsupported claim about a different device. The gate changed the path without improving that outcome.
+
+## 第 14 页　Part 4 / What changed at midterm
+
+中文 5:51–5:58　|　English 5:46–5:52
 
 **中文**
 
@@ -176,9 +190,9 @@ For editions, both settings recorded zero wrong editions in sixty eight requests
 
 What happens if I hold the passages fixed and change only the model that writes the answer?
 
-## 第 14 页　A paired comparison of two models
+## 第 15 页　A paired comparison of two models
 
-中文 5:55–6:40　|　English 5:52–6:47
+中文 5:58–6:43　|　English 5:52–6:48
 
 指图动作　先读深蓝和绿色，再看没命中的灰色。 中文留 4 秒，英文留 1 秒。
 
@@ -190,23 +204,23 @@ What happens if I hold the passages fixed and change only the model that writes 
 
 The original experiment used Flash. In December I replayed seventy identical inputs with Flash and Pro, making one hundred and forty requests. Ten other questions had stopped before generation. Here the measure is narrower. Does a displayed quotation overlap the target text at the correct location? Of sixty four answerable questions, both models hit fifty. Pro alone hit six. Both missed eight. Median request time rose from about one point two to two seconds. This comparison measures quotation overlap on familiar material. It cannot establish a gain in answer accuracy. Four of the six extra matches arose where the Flash answer failed a quantity check. The other two failed quotation checks.
 
-## 第 15 页　What the errors changed
+## 第 16 页　What is complete and what still needs checking?
 
-中文 6:40–7:21　|　English 6:47–7:22
+中文 6:43–7:19　|　English 6:48–7:20
 
-指图动作　指向澄清按钮和下方待验证项。 中文留 3 秒，英文留 0 秒。
+指图动作　先指澄清选项，再沿时间顺序讲已完成和待验证的任务。 中文留 5 秒，英文留 2 秒。
 
 **中文**
 
-错误还改变了界面。比如前面提到两份标准，再问“该标准的最小长度”，旧系统选了一份就作答。现在先让用户选，保留原问题重新查，依据仍然不足就停。程序还修复了部分小数和单位中多出的空格，修复后的回放单列报告。接下来最重要的两件事，一是用真实新旧版中内容不同的条文检验错版，二是让独立评阅人回看原页和答案，记录分歧，再完成正式报告和演示。
+举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，优先寻找内容变化的正式版本。到第二十四周，完成报告、演示和分歧记录。
 
 **English**
 
-An earlier system picked one of two standards when the reader said that standard. The revised interface asks the reader to choose, resumes the question, and can still withhold an answer. I also corrected spacing in split decimal values and units. I report that replay separately. Next, I need passages that differ across genuine editions and an independent reviewer to check the answers against the original pages. These checks take priority before the final report and demonstration.
+The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and genuine changes between editions. The report, demo and review record are due in my plan by week twenty four.
 
-## 第 16 页　Questions
+## 第 17 页　Questions
 
-中文 7:21–7:37　|　English 7:22–7:39
+中文 7:19–7:35　|　English 7:20–7:37
 
 **中文**
 
@@ -216,7 +230,7 @@ An earlier system picked one of two standards when the reader said that standard
 
 To return to my opening question, the right page is only a starting point. Readers should be able to check the object, the edition and the evidence, and see why an answer was withheld. Thank you. I welcome your questions.
 
-## 第 17 页　Reading the five targets
+## 第 18 页　Reading the five targets
 
 备份页，按评委提问使用。
 
@@ -228,7 +242,7 @@ To return to my opening question, the right page is only a starting point. Reade
 
 These targets predate the run. Hybrid met all five point targets in the archived study. Citation support counts claims, while complete correctness counts questions. The incremental effect of a gate requires a separate comparison.
 
-## 第 18 页　Retrieval and ablation rules
+## 第 19 页　Retrieval and ablation rules
 
 备份页，按评委提问使用。
 
@@ -240,7 +254,7 @@ These targets predate the run. Hybrid met all five point targets in the archived
 
 Development recall selected the weight, then reciprocal rank, then a preference for one half. The edition ablation keeps the family. The gate ablation keeps the prompt, citation checks and error handling. Either threshold can admit a passage.
 
-## 第 19 页　Tracing all fourteen misses
+## 第 20 页　Tracing all fourteen misses
 
 备份页，按评委提问使用。
 
@@ -252,7 +266,7 @@ Development recall selected the weight, then reciprocal rank, then a preference 
 
 Among the six Pro only hits, Flash failed four quantity checks and two quotation checks. Of eight shared misses, three lacked the required passage and five failed quantity checks. Spacing repairs restored three displays per model, but only two additional target overlaps each. That is a post hoc replay.
 
-## 第 20 页　Scoring and sources
+## 第 21 页　Scoring and sources
 
 备份页，按评委提问使用。
 
@@ -263,3 +277,15 @@ Among the six Pro only hits, Flash failed four quantity checks and two quotation
 **English**
 
 Four hundred first attempts map to two hundred and ninety six distinct blinded outputs. Resampling keeps related facts or dialogues together. Hiding configuration labels reduces one source of bias. Independent assessment is still needed.
+
+## 第 22 页　When does a retrieval hit lead to a correct answer?
+
+备份页，按评委提问使用。
+
+**中文**
+
+混合组的六十一道命中和五十七道正确，重合五十六道。五道命中却答错，原因包括遗漏条件、引文校验失败和对象混淆。第八题恰好相反，没找到第六页定义，但第八页交代安装条件，第十四页说明测动态效率，所以整题答对。今后应在评测之前标记多组等价证据。
+
+**English**
+
+Fifty six questions had both a hit and a complete answer. The five unsuccessful hits include incomplete answers, invalid citations and a claim about the wrong device. In case eight, retrieval missed the definition on page six. Pages eight and fourteen together supplied the answer. That exposes a limitation of having one target passage per question.

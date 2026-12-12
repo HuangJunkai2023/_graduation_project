@@ -24,7 +24,7 @@ def main():
         q,cn,en,follow,answer = [s for s in part.strip().splitlines() if s.strip()][:5]
         questions.append([q,cn.split('**')[-1].strip(),en.split('**')[-1].strip(),
                           follow.split('**')[-1].strip(),answer])
-    assert len(questions)==24
+    assert len(questions)==30
     payload=json.dumps({"rows":data,"time":time,"qa":questions},ensure_ascii=False).replace("</","<\\/")
     page=(HERE/'practice.html').read_text(encoding='utf8').replace('/*PAYLOAD*/',payload)
     (TRAIN/'中期答辩练习室.html').write_text(page,encoding="utf8",newline="\n")

@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-12T09:16:56+00:00",
+  "checked_at": "2026-12-12T17:04:29+00:00",
   "renderer": "Microsoft PowerPoint for the slide PDF; LibreOffice for Word; PyMuPDF for pixel previews",
   "ppt_master_postflight": "passed",
   "svg_quality": {
-    "total": 20,
-    "passed": 20,
+    "total": 22,
+    "passed": 22,
     "warnings": 0,
     "errors": 0
   },
@@ -26,8 +26,8 @@
     "theme": 2
   },
   "template_sha256": "fb50cfc8cc55cf23d29070878939b46d24100b4b73d7becc2268ee6347c36865",
-  "pptx_sha256": "8a86251ed046741f4faaf1a29100dd4c6b7e8b50eb0edb7f3fec9474913b817a",
-  "pdf_sha256": "84b25e6d8fedf4c41166db34acfb711841ce9dd80d632f3d680f6ccd36be7093",
+  "pptx_sha256": "fbf7be843bdfd30cde4d0ff8ae4d2b327880797999f47e1102d8bc109e3c83dc",
+  "pdf_sha256": "0321ecfeda74af1ea4cdfbb95754200aaccfecf774403cfaa0c0a1a9ad959aac",
   "five_minute_pdf_verified": 15,
   "custom_shows": {
     "Full briefing": [
@@ -46,7 +46,8 @@
       13,
       14,
       15,
-      16
+      16,
+      17
     ],
     "Five-minute route": [
       1,
@@ -54,8 +55,7 @@
       3,
       4,
       5,
-      6,
-      8,
+      7,
       9,
       10,
       11,
@@ -63,7 +63,8 @@
       13,
       14,
       15,
-      16
+      16,
+      17
     ]
   },
   "slides": [
@@ -114,6 +115,15 @@
     },
     {
       "page": 6,
+      "text_lines_in_pdf": 22,
+      "editable_shapes": 26,
+      "pictures": 0,
+      "two_language_notes": true,
+      "rendered_text_matches_native": true,
+      "text_collisions": 0
+    },
+    {
+      "page": 7,
       "text_lines_in_pdf": 4,
       "editable_shapes": 9,
       "pictures": 1,
@@ -122,7 +132,7 @@
       "text_collisions": 0
     },
     {
-      "page": 7,
+      "page": 8,
       "text_lines_in_pdf": 29,
       "editable_shapes": 40,
       "pictures": 0,
@@ -131,7 +141,7 @@
       "text_collisions": 0
     },
     {
-      "page": 8,
+      "page": 9,
       "text_lines_in_pdf": 12,
       "editable_shapes": 15,
       "pictures": 3,
@@ -140,7 +150,7 @@
       "text_collisions": 0
     },
     {
-      "page": 9,
+      "page": 10,
       "text_lines_in_pdf": 4,
       "editable_shapes": 9,
       "pictures": 1,
@@ -149,7 +159,7 @@
       "text_collisions": 0
     },
     {
-      "page": 10,
+      "page": 11,
       "text_lines_in_pdf": 20,
       "editable_shapes": 23,
       "pictures": 0,
@@ -158,16 +168,16 @@
       "text_collisions": 0
     },
     {
-      "page": 11,
-      "text_lines_in_pdf": 22,
-      "editable_shapes": 30,
+      "page": 12,
+      "text_lines_in_pdf": 21,
+      "editable_shapes": 29,
       "pictures": 0,
       "two_language_notes": true,
       "rendered_text_matches_native": true,
       "text_collisions": 0
     },
     {
-      "page": 12,
+      "page": 13,
       "text_lines_in_pdf": 21,
       "editable_shapes": 25,
       "pictures": 0,
@@ -176,7 +186,7 @@
       "text_collisions": 0
     },
     {
-      "page": 13,
+      "page": 14,
       "text_lines_in_pdf": 5,
       "editable_shapes": 10,
       "pictures": 1,
@@ -185,7 +195,7 @@
       "text_collisions": 0
     },
     {
-      "page": 14,
+      "page": 15,
       "text_lines_in_pdf": 20,
       "editable_shapes": 89,
       "pictures": 0,
@@ -194,16 +204,16 @@
       "text_collisions": 0
     },
     {
-      "page": 15,
-      "text_lines_in_pdf": 17,
-      "editable_shapes": 19,
+      "page": 16,
+      "text_lines_in_pdf": 19,
+      "editable_shapes": 21,
       "pictures": 1,
       "two_language_notes": true,
       "rendered_text_matches_native": true,
       "text_collisions": 0
     },
     {
-      "page": 16,
+      "page": 17,
       "text_lines_in_pdf": 4,
       "editable_shapes": 7,
       "pictures": 3,
@@ -212,7 +222,7 @@
       "text_collisions": 0
     },
     {
-      "page": 17,
+      "page": 18,
       "text_lines_in_pdf": 28,
       "editable_shapes": 34,
       "pictures": 0,
@@ -221,7 +231,7 @@
       "text_collisions": 0
     },
     {
-      "page": 18,
+      "page": 19,
       "text_lines_in_pdf": 15,
       "editable_shapes": 17,
       "pictures": 0,
@@ -230,7 +240,7 @@
       "text_collisions": 0
     },
     {
-      "page": 19,
+      "page": 20,
       "text_lines_in_pdf": 14,
       "editable_shapes": 18,
       "pictures": 0,
@@ -239,9 +249,18 @@
       "text_collisions": 0
     },
     {
-      "page": 20,
+      "page": 21,
       "text_lines_in_pdf": 15,
       "editable_shapes": 19,
+      "pictures": 0,
+      "two_language_notes": true,
+      "rendered_text_matches_native": true,
+      "text_collisions": 0
+    },
+    {
+      "page": 22,
+      "text_lines_in_pdf": 21,
+      "editable_shapes": 27,
       "pictures": 0,
       "two_language_notes": true,
       "rendered_text_matches_native": true,
@@ -253,12 +272,12 @@
     "5.2023115799_黄俊凯_中期检查报告_学生审阅稿.pdf": 3,
     "中期答辩随身卡.pdf": 2
   },
-  "bilingual_qa_with_followup": 24,
+  "bilingual_qa_with_followup": 30,
   "timed_routes_seconds": {
-    "en_full": 459.07,
+    "en_full": 457.1,
     "en_short": 283.68,
-    "zh_full": 456.6,
+    "zh_full": 455.48,
     "zh_short": 285.41
   },
-  "visual_check": "All 20 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records."
+  "visual_check": "All 22 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records."
 }

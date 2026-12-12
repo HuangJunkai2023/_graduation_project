@@ -16,6 +16,7 @@ def build(ws):
     talk=read(HERE/'talk.json')
     obs=read(OUT/'research/observations.json')
     scores=read(ROOT/'outputs/research/closing-experiment/measured_results.json')['configurations']
+    check=read(OUT/'research/item_checks.json')
     paired=read(OUT/'research/paired_result.json')
     audit=read(OUT/'research/replay_audit.json')
     sw=read(OUT/'validation/software.json')
@@ -40,7 +41,7 @@ def build(ws):
         label(r,107,y,f'0{i+1}',32,TEAL,True)
         label(r,188,y,t,35,INK,True,limit=654)
     add(r,3)
-    add(section(ws,4,1,'The wrong quantity','Can the right page still lead to the wrong answer?'),4)
+    add(section(ws,4,1,'The wrong quantity','A real example and three questions from the literature'),4)
 
     r=body('How precise must the instrument be?','Case 041  /  TB/T 2074-2020.   Photograph by AlexHe34, CC BY-SA 3.0. The image illustrates the overhead equipment.')
     image(r,'ocs.jpg',56,109,399,532)
@@ -65,6 +66,24 @@ def build(ws):
         label(r,x+22,389,num,48,c,True,limit=514)
         paragraph(r,x+23,445,desc,520,24,INK,False,31)
     label(r,639,589,'A real quotation can describe the wrong quantity.',34,INK,True,center=True)
+    add(r)
+    r=body('How does this study build on prior work?',
+           'Gao S. et al. [10], journal abstract. Russo et al. [11], arXiv v2. Numbers refer to the accompanying reading guide.')
+    label(r,57,146,'Railway engineers already use retrieval to consult specifications.',31,BLUE,True,limit=1160)
+    label(r,57,191,'A traction power review highlights version checks [10]. A railway study uses UNISIG specifications [11].',24,INK,limit=1162)
+    line(r,57,228,1163)
+    section_tag(r,57,276,'WHAT PREVIOUS WORK EXAMINES')
+    section_tag(r,721,276,'WHAT I TEST ON OCS STANDARDS')
+    for y,topic,cite,code,test in [
+        (333,'Lexical and semantic retrieval','BEIR [7] and score fusion [9]','RQ1','Which method finds the right clause?'),
+        (447,'Conflicting versions of one document','VersionRAG [14]','RQ2','Does the answer use the requested year?'),
+        (561,'Evidence sufficiency and citation quality','Joren et al. [16] and ALCE [17]','RQ3','When should the system stop?')]:
+        label(r,57,y,topic,25,INK,True,limit=528)
+        label(r,57,y+37,cite,22,GRAY)
+        label(r,607,y+12,'→',32,STEEL,True)
+        label(r,720,y,code,24,TEAL,True)
+        label(r,720,y+37,test,24,INK,limit=500)
+        if y<550:line(r,57,y+70,1163)
     add(r)
     add(section(ws,5,2,'Following the evidence','From a document to a checked quotation'),5)
 
@@ -138,11 +157,13 @@ def build(ws):
         label(r,705,y+31,f'{n} / 64',30,col,True)
         label(r,908,y+31,f'{m} / 64',30,INK,True)
     line(r,57,469,1155)
-    label(r,56,527,'+12',44,TEAL,True)
-    paragraph(r,188,512,'Hybrid hits over Dense on the same 64 questions.',363,25,INK,False,33)
-    label(r,627,527,'9 / 12',42,BLUE,True)
-    paragraph(r,788,512,'BM25 hits on four additional documents in a separate check.',399,25,INK,False,33)
-    label(r,57,630,'Exact technical wording may favour keyword search in this collection.',26,GRAY)
+    for x,k,col in [(57,'B2',TEAL),(651,'B1',BLUE)]:
+        pair=check['retrieval_pairs'][k]
+        n=len(pair['hybrid_only']);m=len(pair['other_only'])
+        label(r,x,518,'Hybrid vs '+('Dense' if k=='B2' else 'BM25'),25,col,True)
+        label(r,x,565,f'{n} gains and {m} loss on the same 64 questions',23,INK,limit=558)
+        lo,hi=pair['frozen_ci95_pp']
+        label(r,x,612,f"Difference {pair['difference_pp']:+.2f} pp  (95% CI {lo:.2f} to {hi:.2f})",22,GRAY,limit=558)
     add(r)
     r=body('What did the two safeguards change?','RQ2 and RQ3  /  The eight-card check measures first-ranked bibliographic matches only. The frozen corpus admitted one year per family.')
     rect(r,629,139,2,481,LIGHT)
@@ -158,7 +179,7 @@ def build(ws):
     paragraph(r,57,588,'Two families, two years each. Eight questions about document identity.',515,23,INK,False,30)
     section_tag(r,677,479,'CANDIDATE PASSAGES')
     label(r,676,539,'370 → 348',36,TEAL,True)
-    paragraph(r,677,588,'Five questions lost passages. Four lost every candidate.',500,23,INK,False,30)
+    paragraph(r,677,588,'Four questions stopped before generation. With the gate off, all four still ended in refusal.',500,23,INK,False,30)
     add(r)
     add(section(ws,7,4,'Changes at midterm','What if we give two models exactly the same passages?'),7)
     r=body('Pro matched the target text on six more questions','December replay  /  70 matched inputs per model, including six unanswerable items. Latency is the median generation request time.')
@@ -181,15 +202,19 @@ def build(ws):
     paragraph(r,519,578,'A text match alone cannot establish that the answer is correct.',658,26,GRAY,False,34)
     add(r)
 
-    r=body('A vague follow-up now triggers a question','Archived test-079  /  Revised Streamlit interface, 12 December. Milestones follow the proposal. Independent review is pending.')
+    r=body('What is complete and what still needs checking?','Case 079  /  Week numbers are proposal targets. Formal runs used Flash in November. December checks are separate.')
     section_tag(r,56,142,'AFTER TWO STANDARDS HAVE BEEN MENTIONED')
     label(r,55,202,'“What is the minimum length in that standard?”',36,INK,True,limit=1148)
     image(r,'choice.png',53,222,735,183)
     paragraph(r,826,258,'Ask which standard.',375,29,TEAL,True)
     paragraph(r,826,309,'Resume the question. Stop if the evidence is still weak.',369,24,INK,False,32)
     line(r,56,444,1160)
-    for x,t,b in [(55,'Verified now',f"{sw['full_regression']['passed']} software tests and a working offline replay."),(447,'Before final review','Check changed clauses and seek independent scoring.'),(842,'Week 24 target','Complete the report, demonstration and evidence files.')]:
-        label(r,x,508,t,26,BLUE,True);paragraph(r,x,560,b,353,24,INK,False,31)
+    for x,t,b,detail,c in [(55,'W11–16   /   System','25 files indexed',f"{sw['full_regression']['passed']} regression tests passed.",BLUE),
+            (444,'W17–20   /   Study','400 first attempts','Frozen and run on 12 Nov. Review 20 selected cases next.',TEAL),
+            (839,'W24   /   Delivery','Report and demo','Seek paired editions and document review decisions.',RUST)]:
+        section_tag(r,x,486,t,c)
+        label(r,x,534,b,26,INK,True,limit=362)
+        paragraph(r,x,579,detail,359,23,GRAY,False,28)
     add(r)
     r=native_slide(ws,9)
     label(r,640,197,'Questions',60,WHITE,True,center=True)
@@ -230,10 +255,28 @@ def build(ws):
     r=body('How can the evidence be checked?','Backup  /  Full links, input hashes, analysis code, limitations and original photo licence are listed in the accompanying material.')
     for y,k,t in [(152,'Study record','November 2026. The archived code reproduced the metrics for all 400 first attempts from the stored results and scores. Nine retries were separate.'),
                   (289,'Scoring','296 distinct outputs were graded blind to configuration. Question preparation and grading shared an assistant workflow. Independent review is pending.'),
-                  (427,'Methods','Lewis et al. (2020) on RAG, Robertson and Zaragoza (2009) on BM25, Karpukhin et al. (2020) on dense retrieval.'),
+                  (427,'Methods','RAG [1], BM25 [2], DPR [3] and BGE-M3 [8]. The reading guide connects 17 sources to each experiment and identifies passages inspected.'),
                   (549,'Credits','Original SWJTU template. Photograph by AlexHe34, CC BY-SA 3.0. Interface images from the local system.')]:
         label(r,56,y,k,26,BLUE,True);paragraph(r,306,y,t,884,23,INK,False,31)
         if y<540:line(r,56,y+85,1155)
+    add(r)
+    r=body('When does a retrieval hit lead to a correct answer?',
+           'Backup  /  B3 first attempts. Each target is one annotated passage. File pages 6, 8 and 14 refer to TB/T 2074-2020.')
+    section_tag(r,56,143,'64 ANSWERABLE QUESTIONS')
+    cross=check['B3_hit_then_correct']
+    for x,k in [(337,'Correct'),(504,'Incorrect')]:label(r,x,221,k,23,INK,True,center=True)
+    for y,k,bit in [(246,'Top-five hit','1'),(365,'Miss','0')]:
+        label(r,56,y+72,k,26,BLUE,True)
+        for x,v in [(260,'1'),(427,'0')]:
+            n=len(cross[bit+v]); special=bit!=v
+            rect(r,x,y,155,107,AMBER if special else PALE)
+            label(r,x+77,y+71,str(n),44,RUST if special else BLUE,True,center=True)
+    paragraph(r,56,536,'61 hits and 57 correct answers overlap on 56 questions.',527,28,BLUE,True,36)
+    rect(r,627,141,2,462,LIGHT)
+    for y,title,desc in [(167,'5 hits still fell short','Two incomplete answers, two failed citations and one claim about the wrong device (050).'),
+                        (408,'1 miss was answered correctly','The reference was on page 6. For case 008, pages 8 and 14 together gave the installation condition and the type of efficiency.')]:
+        label(r,682,y,title,28,RUST,True,limit=529)
+        paragraph(r,682,y+55,desc,529,24,INK,False,33)
     add(r)
     emit(ws,draft,talk)
 

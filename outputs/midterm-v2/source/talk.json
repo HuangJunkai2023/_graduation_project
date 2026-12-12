@@ -40,7 +40,15 @@
     "short_en": "Both answers cite page ten. The values in newton metres are real, but they describe assembly tolerances. Clause five point six point two asks for instrument accuracy better than plus or minus three percent. A genuine citation can still answer the wrong question. That is why I measure retrieval and complete answers separately."
   },
   {
-    "page": 6,
+    "title": "How does this study build on prior work?",
+    "zh": "牵引供电领域的综述已经指出版本和追溯问题，铁路工程师也参与过规范问答研究。我把刚才的错例拆成三个可以测的问题。检索能找到对应条款吗？回答用对年份了吗？证据不足时系统会停吗？",
+    "en": "Prior work on traction power highlights changing versions. Railway engineers have also worked on question answering over specifications. I use our example to test three decisions separately. Can we find the right clause, use the requested year, and stop when the evidence is too weak?",
+    "short_zh": "",
+    "short_en": "",
+    "page": 6
+  },
+  {
+    "page": 7,
     "title": "Part 2 / Following the evidence",
     "zh": "带着这道题，看看从提问到翻回原文，中间需要做什么。",
     "en": "With that distinction in mind, let us follow the evidence through the system.",
@@ -48,15 +56,15 @@
     "short_en": "Now let us follow the evidence."
   },
   {
-    "page": 7,
+    "page": 8,
     "title": "Where the system can stop",
-    "zh": "我采用检索增强生成，也就是 RAG。先把许可使用的文件切成短段，每段都带标准编号、年份和原始位置。提问时先限定版本，再让关键词检索找原词，或让向量检索找相近含义，也可以合并两个排名信号。取前五段后，证据门控筛掉线索过弱的段落。只有剩下的获准片段才会交给 DeepSeek 组织答案。程序再逐句核对引文和常见量值，读者仍然可以打开原件。如果文档是 Word，显示段落或表格行，方便读者自己找到原句。",
-    "en": "I use retrieval augmented generation, or RAG. Each passage carries a standard number, edition and original location. A question first limits the eligible documents. Keyword search matches exact terms. Dense search compares meanings through vectors. Hybrid combines their scores. An evidence gate screens the first five passages. DeepSeek receives the permitted passages that survive. The program checks each quotation and selected quantities. The reader can still inspect the original file. A PDF page stays attached to its passage. For a Word document, the system records a paragraph or a table row instead.",
+    "zh": "我采用检索增强生成，也就是 RAG。每段都带标准号、年份和原文位置。先限定版次，再用关键词找原词，用向量找相近含义，混合检索合并两者的分数。门控检查前五段，只把通过筛选且获准使用的段落交给 DeepSeek。程序再核对引文和部分量值，保留原页、段落或表格行。",
+    "en": "I use retrieval augmented generation, or RAG. Each passage carries an edition and an original location. After filtering by edition, keyword search matches terms, dense search compares meanings and Hybrid combines their scores. A gate screens the top five passages. DeepSeek receives only permitted passages that pass. The system checks quotations and selected quantities. The reader can open the original page, paragraph or table row.",
     "short_zh": "",
     "short_en": ""
   },
   {
-    "page": 8,
+    "page": 9,
     "title": "Two decisions in the working system",
     "zh": "这里是新版在本机回放的两条真实记录。上面问试验怎么做，回答可以带着引文展示。下面又回到了仪器精度。原页上的正负号被文本层读成了汉字“士”，模型却写出了正负号。人看原页可以确认它答对了，但程序没有充分依据自己改符号，所以暂停展示，并保留打开第十页的入口。这是一次有代价的保守处理，也解释了为什么还要看原文。",
     "en": "These are two recorded interactions with the new model. For the definition above, the reader gets an answer with a quotation. Below, the same instrument question exposes a different problem. The extracted text represents the plus or minus sign as a Chinese character. The proposed answer has the correct sign on visual inspection. The automated check cannot establish that from the extracted text, so it withholds the answer and keeps page ten available. That caution costs us a usable answer.",
@@ -64,7 +72,7 @@
     "short_en": "The system checks the edition, retrieves passages, screens them, then asks the model to answer. The first example passes. In the second, the extracted text misreads the plus or minus sign. The system holds the answer and lets the reader open page ten. Each passage retains the edition and a page, paragraph or table row, so readers can check the source."
   },
   {
-    "page": 9,
+    "page": 10,
     "title": "Part 3 / Controlled comparisons",
     "zh": "这两条记录能解释系统怎样工作。要判断哪个环节有效，还要让不同方案回答同一批问题。",
     "en": "These cases explain the behaviour. To measure the effect of each decision, I compared configurations on the same questions.",
@@ -72,7 +80,7 @@
     "short_en": "Now let us look at the whole test."
   },
   {
-    "page": 10,
+    "page": 11,
     "title": "Three questions and five configurations",
     "zh": "语料库有二十五份文档、三千三百四十一个文本块和对应向量。一百道题中，二十道开发题用于选权重和门槛，其余八十道用于测试，相关事实和对话放在同一侧。第一问比较关键词、向量和混合检索。后两问以混合组为基准，分别关掉年份检查和证据门控。五组共四百次首次记录，九次引文失败留在原位。制题和评分使用了同一套助手辅助的原文核查流程，独立专家复核仍待完成。",
     "en": "The index holds twenty five documents and three thousand three hundred and forty one passages with vectors. Twenty development questions selected weights and thresholds. Eighty test questions remained, with related facts kept together. I compared three retrieval methods. I then switched off the edition check or the evidence gate, one at a time. Five configurations give four hundred first attempts, including nine citation failures. The same assistant workflow helped prepare and score the questions. Independent expert review is still pending. All five runs used the same generator and prompt. The edition comparison still restricts the standard family. The gate comparison still checks quotations.",
@@ -80,23 +88,23 @@
     "short_en": "I indexed twenty five documents, tuned on twenty questions and tested on eighty. Three retrieval methods and two switches gave four hundred first attempts. Failures stay in the results. Question preparation and scoring shared one assistant workflow. Independent review remains open. The test set contains sixty four answerable items and sixteen requiring refusal or clarification."
   },
   {
-    "page": 11,
+    "page": 12,
     "title": "Hybrid found more evidence than Dense",
-    "zh": "先看左列，在六十四道可回答题中，正确依据出现在前五段就算命中。关键词检索命中六十二题，向量检索四十九题，混合检索六十一题。混合比向量多十二题，却比关键词少一题。再看右列，混合组完整答对五十七题。题里常出现标准号和专业原词，可能有利于关键词匹配。换到额外四份资料上检查，关键词检索只命中了十二个指定位置中的九个，所以结论要限定在现有题集。",
-    "en": "On the left, a hit means the required evidence appeared in the first five passages. Out of sixty four answerable items, keyword search found sixty two, Dense found forty nine and Hybrid found sixty one. Hybrid gained twelve over Dense and trailed keyword search by one. The right column counts complete answers. Hybrid produced fifty seven. Many questions contain exact technical terms, which may favour keyword search. On four additional documents it found only nine of twelve specified passages. When I resampled related questions together, the interval for Hybrid against Dense stayed above zero. The interval against keyword search included zero.",
+    "zh": "看左边，指定证据排进前五就算命中。六十四题里，关键词命中六十二题，向量四十九，混合六十一。逐题看，混合比向量多找到十三题，也丢了一题。对关键词，混合只少一道，差值区间包含零。右边看完整回答。混合答对五十七题，其中一题靠另外两页也答对了。这就是为什么命中和正确要分开算。",
+    "en": "A hit means that a target appeared in the first five passages. On sixty four questions, BM25 found sixty two targets, Dense forty nine and Hybrid sixty one. Against Dense, Hybrid gained thirteen and lost one. Against BM25, it lost one and the interval includes zero. The right column counts complete answers. Hybrid answered fifty seven correctly. One used two other pages to answer correctly even though retrieval missed the designated passage.",
     "short_zh": "六十四道可答题里，关键词命中六十二，向量四十九，混合六十一。混合比向量多十二题，比关键词少一题，完整答对五十七题。这只能说明本题集上的表现。有些问题带原文术语，关键词本来就有优势。换到额外四份资料，十二个目标只找到了九个。",
     "short_en": "Across sixty four answerable questions, keyword search found sixty two targets, Dense forty nine and Hybrid sixty one. Hybrid gained twelve over Dense but trailed keyword search by one. It produced fifty seven fully correct answers on this particular set. Exact terms may help keyword search. On four additional documents it found nine of twelve specified passages."
   },
   {
-    "page": 12,
+    "page": 13,
     "title": "What did each safeguard change?",
-    "zh": "第二问是版本。开启和关闭年份检查，六十八道明确指定版次的题都没有错版。可库里每个系列只收了一版，很难让两个年份真正竞争。另用两组新旧版做了八道书目卡检索，开关前后第一名命中从二次变成八次，范围仅限书目定位。第三问是门控。它从三百七十段中筛走二十二段，但开关两组各有一次无支持回答，都是十六道不可答题中合理拒答十四道。因此，我还不能说门控改善了最终回答。",
-    "en": "For editions, both settings recorded zero wrong editions in sixty eight requests. The frozen collection had only one admitted year per family. A separate eight question exercise put two years in competition. Filtering raised first place matches from two to eight, but these were bibliographic cards. For the gate, twenty two passages were removed. Each setting still produced one unsupported answer and fourteen appropriate refusals out of sixteen. The filtering changed the inputs. We saw no gain on those answer measures.",
+    "zh": "第二问，六十八个明确版本请求，两组都没有错版。每个系列只收了一版，所以缺少不同版本竞争。另做的八道书目题，过滤让首位命中从两题变成八题，仅验证选书。第三问，门控移除了二十二段，让四个问题提前停止。关掉门控，这四题在生成后也拒答了。两组都在同一道题混用了两个装置的要求，所以未观察到无依据回答减少。",
+    "en": "Both settings had zero wrong editions in sixty eight requests. Each family offered just one year. In a separate check of document identity, filtering raised first place matches from two to eight out of eight. We still need competing clauses. The gate removed twenty two passages. Four questions stopped early, but without the gate all four still ended in refusal. Both settings made the same unsupported claim about a different device. The gate changed the path without improving that outcome.",
     "short_zh": "版本开关两组都是零错版，但每个系列只收一版。补充的八道书目题，开过滤后首位命中从二题到八题。门控筛掉二十二段，两组却各有一次无支持回答，拒答表现也持平，不能宣称消除了幻觉。这里检验的是找对书目，仍需进一步比较不同版次的条文。",
     "short_en": "Both settings recorded zero wrong editions, with just one admitted year per family. Filtering helped on a separate eight card exercise. The gate removed twenty two passages. Both settings still produced one unsupported answer and fourteen appropriate refusals out of sixteen. Those cards test version selection. We still need clauses whose technical content changed between editions."
   },
   {
-    "page": 13,
+    "page": 14,
     "title": "Part 4 / What changed at midterm",
     "zh": "如果把检索结果完全固定，只换负责组织文字的模型，又会发生什么？",
     "en": "What happens if I hold the passages fixed and change only the model that writes the answer?",
@@ -104,7 +112,7 @@
     "short_en": "Next I kept the evidence fixed and changed the model."
   },
   {
-    "page": 14,
+    "page": 15,
     "title": "A paired comparison of two models",
     "zh": "原实验用的是 Flash。十二月我固定混合组的七十份生成输入，分别调用 Flash 和 Pro，共一百四十次。另外十题在生成前就停了。这里换一个更窄的指标，只看展示的引文有没有对上目标位置和原句。六十四道可答题里，两个模型共同命中五十道，只有 Pro 命中六道，两个都没命中八道。Pro 的请求中位耗时从约一点二秒增加到两秒。这是同一批已知材料上的引文检查，不能把它说成正确率提升了九个百分点。",
     "en": "The original experiment used Flash. In December I replayed seventy identical inputs with Flash and Pro, making one hundred and forty requests. Ten other questions had stopped before generation. Here the measure is narrower. Does a displayed quotation overlap the target text at the correct location? Of sixty four answerable questions, both models hit fifty. Pro alone hit six. Both missed eight. Median request time rose from about one point two to two seconds. This comparison measures quotation overlap on familiar material. It cannot establish a gain in answer accuracy. Four of the six extra matches arose where the Flash answer failed a quantity check. The other two failed quotation checks.",
@@ -112,15 +120,15 @@
     "short_en": "I replayed seventy inputs with Flash and Pro. Across sixty four answerable items, both matched the target quotation on fifty. Pro alone matched six more. Both missed eight. Pro also took longer. This measures quotation overlap on reused questions. Answer correctness requires separate review. Four extra matches came from quantity check failures on Flash and two from quotation checks. A matched quotation can still omit a condition."
   },
   {
-    "page": 15,
-    "title": "What the errors changed",
-    "zh": "错误还改变了界面。比如前面提到两份标准，再问“该标准的最小长度”，旧系统选了一份就作答。现在先让用户选，保留原问题重新查，依据仍然不足就停。程序还修复了部分小数和单位中多出的空格，修复后的回放单列报告。接下来最重要的两件事，一是用真实新旧版中内容不同的条文检验错版，二是让独立评阅人回看原页和答案，记录分歧，再完成正式报告和演示。",
-    "en": "An earlier system picked one of two standards when the reader said that standard. The revised interface asks the reader to choose, resumes the question, and can still withhold an answer. I also corrected spacing in split decimal values and units. I report that replay separately. Next, I need passages that differ across genuine editions and an independent reviewer to check the answers against the original pages. These checks take priority before the final report and demonstration.",
+    "page": 16,
+    "title": "What is complete and what still needs checking?",
+    "zh": "举个修复的例子。上文提到两份标准，又问该标准，程序现在会请读者先选择。对照开题计划，系统集成已完成，十一月提前完成了冻结和四百次首次实验。十二月的新模型检查单列。下一步请评阅人核对已抽出的二十道题，优先寻找内容变化的正式版本。到第二十四周，完成报告、演示和分歧记录。",
+    "en": "The system now asks which standard the reader means before continuing a vague follow up. The interface is working. The November tests ran ahead of the proposal schedule. I keep the December replay separate. I have prepared twenty cases for a second reader. The next priorities are independent checks and genuine changes between editions. The report, demo and review record are due in my plan by week twenty four.",
     "short_zh": "原来提到两份标准后再问“该标准”，程序可能选错。现在先请用户选，再接着查，证据不足就停。下一步用真实变化条款检验版本选择，并请独立评阅人对照原页复核。目前修复了部分小数和单位断开的情况，事后回放仍与原始结果分开保存。",
     "short_en": "The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing changed clauses across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate."
   },
   {
-    "page": 16,
+    "page": 17,
     "title": "Questions",
     "zh": "回到开头，页码正确只是第一步。这个项目的价值，是让读者看清答案对应的对象、版本和依据，也能看见系统为什么停下来。谢谢各位老师，欢迎提问。",
     "en": "To return to my opening question, the right page is only a starting point. Readers should be able to check the object, the edition and the evidence, and see why an answer was withheld. Thank you. I welcome your questions.",
@@ -128,7 +136,7 @@
     "short_en": "The page is a starting point. The reader must still be able to check the object, edition and evidence. Thank you."
   },
   {
-    "page": 17,
+    "page": 18,
     "title": "Reading the five targets",
     "zh": "这五个目标在开题时就已确定。混合组的五项点估计均达到预设值，但引文支持按陈述计算，完整正确按问题计算。比较门控的效果需要看开关差值。",
     "en": "These targets predate the run. Hybrid met all five point targets in the archived study. Citation support counts claims, while complete correctness counts questions. The incremental effect of a gate requires a separate comparison.",
@@ -136,7 +144,7 @@
     "short_en": ""
   },
   {
-    "page": 18,
+    "page": 19,
     "title": "Retrieval and ablation rules",
     "zh": "权重只用开发题选，先看召回再看倒数排名，仍并列优先零点五。版本消融仍保留标准系列，门控消融仍保留提示词、引用校验和异常处理。门控只需词项覆盖或原始余弦有一个过线。",
     "en": "Development recall selected the weight, then reciprocal rank, then a preference for one half. The edition ablation keeps the family. The gate ablation keeps the prompt, citation checks and error handling. Either threshold can admit a passage.",
@@ -144,7 +152,7 @@
     "short_en": ""
   },
   {
-    "page": 19,
+    "page": 20,
     "title": "Tracing all fourteen misses",
     "zh": "只有 Pro 命中的六道中，Flash 有四次量值检查没过，两次引文检查没过。共同漏掉的八道中，三道在检索阶段就缺少目标段，五道被量值检查拦住。后来修复空格，两边各有三条重新通过展示，但引文重合各只多两题。这是事后分析。",
     "en": "Among the six Pro only hits, Flash failed four quantity checks and two quotation checks. Of eight shared misses, three lacked the required passage and five failed quantity checks. Spacing repairs restored three displays per model, but only two additional target overlaps each. That is a post hoc replay.",
@@ -152,11 +160,19 @@
     "short_en": ""
   },
   {
-    "page": 20,
+    "page": 21,
     "title": "Scoring and sources",
     "zh": "四百个首次槽位对应二百九十六个去重遮蔽输出，评分再映射回所有槽位。抽样时按同一事实或对话组一起抽。遮蔽配置可以减少标签影响，仍然需要独立评分验证。",
     "en": "Four hundred first attempts map to two hundred and ninety six distinct blinded outputs. Resampling keeps related facts or dialogues together. Hiding configuration labels reduces one source of bias. Independent assessment is still needed.",
     "short_zh": "",
     "short_en": ""
+  },
+  {
+    "title": "When does a retrieval hit lead to a correct answer?",
+    "zh": "混合组的六十一道命中和五十七道正确，重合五十六道。五道命中却答错，原因包括遗漏条件、引文校验失败和对象混淆。第八题恰好相反，没找到第六页定义，但第八页交代安装条件，第十四页说明测动态效率，所以整题答对。今后应在评测之前标记多组等价证据。",
+    "en": "Fifty six questions had both a hit and a complete answer. The five unsuccessful hits include incomplete answers, invalid citations and a claim about the wrong device. In case eight, retrieval missed the definition on page six. Pages eight and fourteen together supplied the answer. That exposes a limitation of having one target passage per question.",
+    "short_zh": "",
+    "short_en": "",
+    "page": 22
   }
 ]

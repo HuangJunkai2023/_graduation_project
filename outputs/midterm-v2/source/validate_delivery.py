@@ -19,7 +19,7 @@ OUT=HERE.parent
 ROOT=HERE.parents[2]
 WORK=ROOT/'project/qa_system/runtime/midterm-20261212'
 SOURCE=ROOT/'docs/交大ppt模板-1.pptx'
-BODY=[4,5,7,8,10,11,12,14,15,17,18,19,20]
+BODY=[4,5,6,8,9,11,12,13,15,16,18,19,20,21,22]
 def read(p):
     return json.loads(p.read_text(encoding='utf8'))
 def digest(p):
@@ -63,16 +63,16 @@ def main():
     assert len(school)==2
     raw=read(WORK/'template/validation/OCS_Midterm_Defense_EN_v2.report.json')
     svg=read(WORK/'template/validation/svg_quality_report.json')
-    assert raw['status']=='passed' and svg['summary']=={'total':20,'passed':20,'warnings':0,'errors':0}
+    assert raw['status']=='passed' and svg['summary']=={'total':22,'passed':22,'warnings':0,'errors':0}
     office=native_archive_check(deck)
     assert office['package']['parts']['layouts']==14 and office['package']['parts']['masters']==1
     full=(OUT/'training/OCS_Midterm_CN_EN_Script.md').read_text(encoding='utf8')
     short=(OUT/'training/OCS_Midterm_5min_CN_EN.md').read_text(encoding='utf8')
     quiz=(OUT/'training/OCS_Midterm_QA_CN_EN.md').read_text(encoding='utf8')
-    assert len(re.findall('^### \\d{2}　',quiz,re.M))==quiz.count('**追问 / Follow-up**')==24
+    assert len(re.findall('^### \\d{2}　',quiz,re.M))==quiz.count('**追问 / Follow-up**')==30
     full_head=[int(x) for x in re.findall('^## 第 (\\d+) 页',full,re.M)]
     short_head=[int(x) for x in re.findall('^## 第 (\\d+) 页',short,re.M)]
-    assert full_head==list(range(1,21)) and short_head==[p for p in range(1,17) if p!=7]
+    assert full_head==list(range(1,23)) and short_head==[p for p in range(1,18) if p not in (6,8)]
     for route,lo,hi in [('full',450,470),('short',275,300)]:
         for lang in ('zh','en'):
             assert lo<=timing['routes'][lang+'_'+route]['seconds']<=hi
@@ -87,7 +87,7 @@ def main():
     assert read(OUT/"research/replay_audit.json")["raw_records_verified"]==140
     slides=[]
     with ZipFile(deck) as package, ZipFile(SOURCE) as original,pymupdf.open(pdf) as document:
-        assert len(document)==len(talk)==20
+        assert len(document)==len(talk)==22
         identical={}
         for prefix in ('ppt/slideMasters/slideMaster','ppt/slideLayouts/slideLayout','ppt/theme/theme'):
             names=[n for n in original.namelist() if n.startswith(prefix) and n.endswith('.xml')]
@@ -99,7 +99,7 @@ def main():
         shows={}
         for show in presentation.find('{'+P+'}custShowLst'):
             shows[show.get('name')]=[ids.index(n.get('{'+R+'}id'))+1 for n in show.find('{'+P+'}sldLst')]
-        assert shows=={'Full briefing':list(range(1,17)),'Five-minute route':short_head}
+        assert shows=={'Full briefing':list(range(1,18)),'Five-minute route':short_head}
         for i,(r,row,pg) in enumerate(zip(ids,talk,document),1):
             slide=rels[r][0]
             xml=E.fromstring(package.read(slide))
@@ -111,7 +111,7 @@ def main():
                 assert row[lang] in paragraphs and row[lang] in full,(i,lang)
                 if row['short_'+lang]:
                     assert row['short_'+lang] in paragraphs and row['short_'+lang] in short,(i,lang,'short')
-            assert (paragraphs.count('Five-minute route')==1)==(i<=16)
+            assert (paragraphs.count('Five-minute route')==1)==(i<=17)
             expected=[''.join(el.xpath('.//*[local-name()="t"]/text()')) for el in xml.xpath('//*[local-name()="sp"]//*[local-name()="p"]')]
             visible=norm(pg.get_text())
             assert all(norm(t) in visible for t in expected),i
@@ -128,19 +128,21 @@ def main():
                     # Sample a clear portion of the inherited SWJTU title bar.
                     color=im.getpixel((round(im.width*.805),round(im.height*.035)))[:3]
                     assert max(abs(a-b) for a,b in zip(color,(19,76,145)))<12,(i,color)
-            if i in (3,6,9,13):assert 'part' in visible
+            if i in (3,7,10,14):assert 'part' in visible
             if i==1:assert norm('A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field') in visible
-            if i==10:assert all(norm(q) in visible for q in (
+            if i==6:assert all(x in visible for x in ('versionrag','beir','alce','rq3','unisig'))
+            if i==22:assert all(norm(x) in visible for x in ('56 questions','5 hits','1 miss'))
+            if i==11:assert all(norm(q) in visible for q in (
                 'Does Hybrid retrieval improve evidence recall compared with BM25-only and Dense-only retrieval?',
                 'Does edition filtering reduce answers using a non-requested edition?',
                 'Does an Evidence Gate reduce unsupported answers without excessive refusal?'))
-            if i==11:assert all(norm(f'{int(score[g]["recall_at_5"]["numerator"])} / 64') in visible for g in ('B1','B2','B3'))
-            if i==12:assert all(norm(needle) in visible for needle in ('0 / 68','1 / 80','8/8 on','2/8 off','370 → 348'))
-            if i==14:
+            if i==12:assert all(norm(f'{int(score[g]["recall_at_5"]["numerator"])} / 64') in visible for g in ('B1','B2','B3'))
+            if i==13:assert all(norm(needle) in visible for needle in ('0 / 68','1 / 80','8/8 on','2/8 off','370 → 348'))
+            if i==15:
                 assert all(norm(t) in visible for t in ("50 / 64","56 / 64","1.24 s","2.01 s"))
-            if i==15:assert "129" in visible
+            if i==16:assert "129" in visible
             slides.append({'page':i,'text_lines_in_pdf':count,'editable_shapes':native,'pictures':pic,'two_language_notes':True,'rendered_text_matches_native':True,'text_collisions':0})
-    assert len(list((OUT/'previews').glob('slide-*.png')))==20
+    assert len(list((OUT/'previews').glob('slide-*.png')))==22
     with pymupdf.open(pdf) as full_doc, pymupdf.open(OUT/'training/OCS_Midterm_5min.pdf') as mini:
         assert len(mini)==len(short_head)
         for original,pg in zip(short_head,mini):
@@ -164,11 +166,11 @@ def main():
            'ppt_master_postflight':raw['status'],'svg_quality':svg['summary'],'pptx_zip_check':office['status'],
            'package_errors':office['errors'],'font_advisories':office['advisories'],'template_xml_identical':identical,
            'template_sha256':digest(SOURCE),'pptx_sha256':digest(deck),'pdf_sha256':digest(pdf),
-           'five_minute_pdf_verified':len(short_head),'custom_shows':shows,'slides':slides,'school_and_handout_pages':info,'bilingual_qa_with_followup':24,
+           'five_minute_pdf_verified':len(short_head),'custom_shows':shows,'slides':slides,'school_and_handout_pages':info,'bilingual_qa_with_followup':30,
            'timed_routes_seconds':{k:v['seconds'] for k,v in timing['routes'].items()},
-           'visual_check':'All 20 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records.'}
+           'visual_check':'All 22 slides, four school pages and two handout pages reviewed as images. Source labels, captured examples and question wrapping were checked against their records.'}
     (OUT/'validation/delivery.json').write_text(json.dumps(facts,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    print('Verified 20 slides, 20 notes, 2 shows, 4 school pages, 2 field-card pages and all local Markdown links.')
+    print('Verified 22 slides, 22 notes, 2 shows, 4 school pages, 2 field-card pages and all local Markdown links.')
 
 if __name__=='__main__':
     main()

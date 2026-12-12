@@ -2,7 +2,7 @@
 
 任选一种语言。按本机语音和下列指图留白，中文 4:45，英文 4:44。时长来自合成语音排练，个人语速会有差异。
 
-打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Five-minute route。这个顺序会从第 6 页直接跳到第 8 页。
+打开同一份 PowerPoint，在「幻灯片放映 → 自定义幻灯片放映」选择 Five-minute route。这条路线跳过第 6 页和第 8 页。
 
 时间为从开始算起的累计钟点，页码均对应主文件。
 
@@ -70,7 +70,7 @@ The mast and wires in this photograph form part of the overhead contact system. 
 
 Both answers cite page ten. The values in newton metres are real, but they describe assembly tolerances. Clause five point six point two asks for instrument accuracy better than plus or minus three percent. A genuine citation can still answer the wrong question. That is why I measure retrieval and complete answers separately.
 
-## 第 06 页　Part 2 / Following the evidence
+## 第 07 页　Part 2 / Following the evidence
 
 中文 1:18–1:20　|　English 1:14–1:17
 
@@ -82,7 +82,7 @@ Both answers cite page ten. The values in newton metres are real, but they descr
 
 Now let us follow the evidence.
 
-## 第 08 页　Two decisions in the working system
+## 第 09 页　Two decisions in the working system
 
 中文 1:20–1:53　|　English 1:17–1:49
 
@@ -96,7 +96,7 @@ Now let us follow the evidence.
 
 The system checks the edition, retrieves passages, screens them, then asks the model to answer. The first example passes. In the second, the extracted text misreads the plus or minus sign. The system holds the answer and lets the reader open page ten. Each passage retains the edition and a page, paragraph or table row, so readers can check the source.
 
-## 第 09 页　Part 3 / Controlled comparisons
+## 第 10 页　Part 3 / Controlled comparisons
 
 中文 1:53–1:56　|　English 1:49–1:52
 
@@ -108,7 +108,7 @@ The system checks the edition, retrieves passages, screens them, then asks the m
 
 Now let us look at the whole test.
 
-## 第 10 页　Three questions and five configurations
+## 第 11 页　Three questions and five configurations
 
 中文 1:56–2:25　|　English 1:52–2:24
 
@@ -122,11 +122,11 @@ Now let us look at the whole test.
 
 I indexed twenty five documents, tuned on twenty questions and tested on eighty. Three retrieval methods and two switches gave four hundred first attempts. Failures stay in the results. Question preparation and scoring shared one assistant workflow. Independent review remains open. The test set contains sixty four answerable items and sixteen requiring refusal or clarification.
 
-## 第 11 页　Hybrid found more evidence than Dense
+## 第 12 页　Hybrid found more evidence than Dense
 
 中文 2:25–2:55　|　English 2:24–2:55
 
-指图动作　先比证据列，再看整题正确列。 中文留 4 秒，英文留 3 秒。
+指图动作　先看顶端的命中和正确，再指向下面的成对差值。 中文留 4 秒，英文留 3 秒。
 
 **中文**
 
@@ -136,7 +136,7 @@ I indexed twenty five documents, tuned on twenty questions and tested on eighty.
 
 Across sixty four answerable questions, keyword search found sixty two targets, Dense forty nine and Hybrid sixty one. Hybrid gained twelve over Dense but trailed keyword search by one. It produced fifty seven fully correct answers on this particular set. Exact terms may help keyword search. On four additional documents it found nine of twelve specified passages.
 
-## 第 12 页　What did each safeguard change?
+## 第 13 页　What did each safeguard change?
 
 中文 2:55–3:27　|　English 2:55–3:27
 
@@ -150,7 +150,7 @@ Across sixty four answerable questions, keyword search found sixty two targets, 
 
 Both settings recorded zero wrong editions, with just one admitted year per family. Filtering helped on a separate eight card exercise. The gate removed twenty two passages. Both settings still produced one unsupported answer and fourteen appropriate refusals out of sixteen. Those cards test version selection. We still need clauses whose technical content changed between editions.
 
-## 第 13 页　Part 4 / What changed at midterm
+## 第 14 页　Part 4 / What changed at midterm
 
 中文 3:27–3:31　|　English 3:27–3:30
 
@@ -162,7 +162,7 @@ Both settings recorded zero wrong editions, with just one admitted year per fami
 
 Next I kept the evidence fixed and changed the model.
 
-## 第 14 页　A paired comparison of two models
+## 第 15 页　A paired comparison of two models
 
 中文 3:31–4:07　|　English 3:30–4:09
 
@@ -176,11 +176,11 @@ Next I kept the evidence fixed and changed the model.
 
 I replayed seventy inputs with Flash and Pro. Across sixty four answerable items, both matched the target quotation on fifty. Pro alone matched six more. Both missed eight. Pro also took longer. This measures quotation overlap on reused questions. Answer correctness requires separate review. Four extra matches came from quantity check failures on Flash and two from quotation checks. A matched quotation can still omit a condition.
 
-## 第 15 页　What the errors changed
+## 第 16 页　What is complete and what still needs checking?
 
 中文 4:07–4:37　|　English 4:09–4:34
 
-指图动作　指向澄清按钮和下方待验证项。 中文留 4 秒，英文留 2 秒。
+指图动作　先指澄清选项，再沿时间顺序讲已完成和待验证的任务。 中文留 4 秒，英文留 2 秒。
 
 **中文**
 
@@ -190,7 +190,7 @@ I replayed seventy inputs with Flash and Pro. Across sixty four answerable items
 
 The revised system asks which standard the reader means, then resumes the pending question. It can still stop if evidence is weak. My next priorities are testing changed clauses across editions and arranging independent checks against the original pages. I also repaired spacing in decimals and units and kept that later replay separate.
 
-## 第 16 页　Questions
+## 第 17 页　Questions
 
 中文 4:37–4:45　|　English 4:34–4:44
 

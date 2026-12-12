@@ -100,7 +100,7 @@ def content(ws,title,source,page):
     label(r,91,51,title,34,WHITE,True,limit=933)
     line(r,55,675,1170)
     label(r,57,699,source,15,GRAY,limit=1020)
-    label(r,1170,699,f'{page:02} / 20',15,GRAY)
+    label(r,1170,699,f'{page:02} / 22',15,GRAY)
     return r
 
 
@@ -109,7 +109,7 @@ def section_tag(r,x,y,text,color=TEAL):
 
 
 def emit(ws,draft,talk):
-    assert len(draft)==len(talk)==20
+    assert len(draft)==len(talk)==22
     (ws/'notes').mkdir(exist_ok=True)
     plan=[]; animations={}
     for i,((source,r),s) in enumerate(zip(draft,talk),1):
@@ -125,4 +125,4 @@ def emit(ws,draft,talk):
     existing=json.loads((ws/'animations.json').read_text(encoding='utf8'))
     existing['slides']=animations
     (ws/'animations.json').write_text(json.dumps(existing,indent=2),encoding='utf8')
-    print('Wrote 20 editable pages and their bilingual notes.')
+    print('Wrote 22 editable pages and their bilingual notes.')
