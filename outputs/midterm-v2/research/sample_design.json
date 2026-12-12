@@ -1,0 +1,41 @@
+{
+  "scope": "Targeted first-attempt spot check. Known cases, no population inference.",
+  "seed_for_order_only": 3801,
+  "sample_id": "37bc0a28951fb5cb0ceeb86612d41f48e9004f64795b332dd119b8b2e5e6b54c",
+  "strata": {
+    "term": [
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "clause": [
+      19,
+      21,
+      24,
+      28,
+      35
+    ],
+    "edition": [
+      41,
+      45,
+      50,
+      51
+    ],
+    "follow_up": [
+      53,
+      59,
+      61
+    ],
+    "unanswerable": [
+      65,
+      72,
+      79
+    ]
+  },
+  "unique_pdfs_checked": 4,
+  "original_pages": 18,
+  "answerable": 17,
+  "distinct_groups": 15
+}

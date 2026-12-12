@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none';base-uri 'none';form-action 'none'">
+<title>接触网问答 · 20 题原文复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18334c;background:#eef3f7;font:16px/1.57 "Microsoft YaHei",Arial,sans-serif}
+header{background:#113e70;color:white;padding:15px 3%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:20px;margin-right:auto}button,select,input,textarea{min-width:0;max-width:100%;border:1px solid #b2c5d7;border-radius:5px;color:#13365a;background:white;font:inherit;padding:7px 10px}
+button{cursor:pointer}button:hover,button[aria-current=true]{background:#d1ecfb}button.action{background:#006960;color:white;border-color:#006960}button:disabled{opacity:.5;cursor:default}
+main{max-width:1700px;margin:auto;padding:14px 3%}#list{display:flex;gap:5px;flex-wrap:wrap}#list button{padding:4px 10px}
+.grid{display:grid;grid-template-columns:minmax(320px,45fr) minmax(380px,55fr);gap:16px;margin-top:14px}
+article{background:white;border-radius:8px;padding:18px 22px;min-width:0}h1{font-size:22px;line-height:1.5;margin:7px 0 12px}
+small{font-size:14px;color:#4b647b}p{margin:0 0 12px}#answer{white-space:pre-line;background:#eff5fa;border-left:3px solid #124d91;padding:13px;max-height:30vh;overflow:auto}
+label{display:block;margin-top:10px;font-weight:600}label select,textarea{display:block;width:100%;font-weight:400;margin:5px 0}
+#sheet{overflow:auto;height:69vh;border:1px solid #ccc;background:#f7f9fb;margin-top:9px}img{display:block;width:100%}img.zoom{width:174%}
+.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#ref{flex:1}#message{color:#88501e;font-size:14px}#state{color:#086561;font-weight:600}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#sheet{height:58vh}article{padding:12px}header b{width:100%}body{font-size:15px}}
+</style>
+<header><b>接触网标准问答　/　原文复核</b><input id="name" maxlength="50" placeholder="实际复核人姓名" aria-label="复核人">
+<select id="role" aria-label="复核身份"><option value="">选择身份</option><option value="student">学生自查</option><option value="other">另一位获准评阅人</option></select>
+<button id="save">导出记录</button><button id="load">载入记录</button><input type="file" id="file" accept=".json" hidden></header>
+<main>
+<p><b id="state"></b>　只在本机使用。原评分、配置名及参考答案已隐藏。含许可范围内的标准原页，请勿外传。</p>
+<div id="list"></div><div class="grid">
+<article>
+<small id="prior"></small><h1 id="prompt"></h1>
+<small>当时显示的响应</small><p id="answer"></p>
+<label>一、是否完整回答了问题，或在必要时恰当拒答、澄清？
+<select id="verdict"><option value="">请选择</option><option value="pass">是</option><option value="fail">否，存在遗漏、答偏、错误或不当动作</option><option value="unclear">待讨论</option></select></label>
+<label>二、展示的主张都得到引用条文支持吗？
+<select id="support"><option value="">请选择</option><option value="all">全部支持</option><option value="some">至少一项缺乏支持</option><option value="na">没有可评分的引用主张</option><option value="unclear">待讨论</option></select></label>
+<label>三、写出页码与理由，或说明为什么需要拒答或澄清
+<textarea rows="3" id="note" placeholder="请独立核对对象、关系符号、单位、年份和适用条件。"></textarea></label>
+<div class="tools"><button id="prev">上一题</button><button id="next" class="action">下一题</button><small id="message" role="status"></small></div>
+</article>
+<article><div class="tools"><select aria-label="原文页" id="ref"></select><button id="zoom">放大</button></div>
+<div id="sheet"><img id="page" alt="原始标准页面"><div id="empty" style="padding:22px">本题没有指定证据或展示引文。请结合对话、问句与文档库边界判断应该回答、拒答还是先澄清。语料为静态标准，未包含真实业务记录。库内只有 TB/T 2073 的 2020 版。</div></div>
+<small>定位使用 PDF 文件页序。页脚印刷页码可能不同。引文可以来自多个位置，请逐页核对。标记“可核对位置”的页面不保证是唯一可用证据。</small></article></div>
+<p><small>编辑自动暂存在本浏览器。请在退出或更换复核人之前导出 JSON，续查可重新载入。多人请分别使用不同浏览器配置。记录仅供核对，不自动改写研究结果。</small></p>
+</main>
+<script>
+const data=/*DATA*/, $=x=>document.getElementById(x), S='ocs-check-'+data.key
+let pos=0, entries={}, fields=['verdict','support','note'],current=()=>data.items[pos]
+const done=r=>r&&r.verdict&&r.support&&r.note.trim(), count=()=>data.items.filter(q=>done(entries[q.id])).length
+function status(){
+ $('state').textContent='已评 '+count()+' / 20'
+ $('list').replaceChildren()
+ data.items.forEach((q,i)=>{let b=document.createElement('button');b.textContent=(i+1)+(done(entries[q.id])?' ✓':'');b.setAttribute('aria-current',String(i===pos));b.onclick=()=>show(i);$('list').append(b)})
+}
+function picture(){
+ let p=current().pages[$('ref').value]
+ $('page').style.display=p?'block':'none';$('empty').hidden=Boolean(p)
+ $('zoom').disabled=$('ref').disabled=!p
+ if(p)$('page').src='data:image/jpeg;base64,'+data.pages[p.page];else $('page').removeAttribute('src')
+ $('page').className='';$('zoom').textContent='放大';$('sheet').scrollTo(0,0)
+}
+function show(i){
+ pos=i;const row=current(),entry=entries[row.id]||{}
+ $('prompt').textContent=row.question;$('prior').textContent='第 '+(i+1)+' 题'+(row.history.length?'　上文　'+row.history.join(' / '):'')
+ $('answer').textContent=row.shown;$('answer').scrollTop=0
+ fields.forEach(k=>$(k).value=entry[k]||'')
+ $('ref').replaceChildren()
+ for(let [title,p] of Object.entries(row.pages))$('ref').append(new Option(p.tags.join('、')+'　'+title,title))
+ if(!$('ref').length)$('ref').append(new Option('无指定原页',''))
+ $('next').disabled=i===19;$('prev').disabled=i===0;$('message').textContent=''
+ picture();status()
+}
+function exportData(){return {key:data.key,saved:new Date().toISOString(),reviewer:$('name').value.trim(),role:$('role').value,items:entries}}
+function stash(){try{localStorage.setItem(S,JSON.stringify(exportData()));$('message').textContent='已在本机暂存'}catch{$('message').textContent='请手动导出保存'}}
+function restore(r){
+ if(r.key!==data.key||typeof r.reviewer!=='string'||!r.items||!Object.keys(r.items).every(id=>data.items.some(q=>q.id===id)&&fields.every(k=>typeof r.items[id][k]==='string')))throw Error()
+ entries=r.items;$('name').value=r.reviewer;$('role').value=r.role||'';let i=data.items.findIndex(x=>!done(entries[x.id]));show(Math.max(0,i))
+}
+fields.forEach(k=>$(k).oninput=()=>{entries[current().id]={time:new Date().toISOString(),...Object.fromEntries(fields.map(f=>[f,$(f).value]))};status();stash()})
+$('role').onchange=$('name').oninput=stash
+$('zoom').onclick=()=>{$('zoom').textContent=$('page').classList.toggle('zoom')?'适合宽度':'放大'}
+$('ref').onchange=picture;$('next').onclick=()=>show(pos+1);$('prev').onclick=()=>show(pos-1)
+$('save').onclick=()=>{
+ const r=exportData()
+ if(!r.reviewer||!r.role){$('message').textContent='请填写实际姓名和身份。';$('name').focus();return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}))
+ a.download='ocs-review-'+count()+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ $('message').textContent=count()===20?'已导出全部记录':'已导出草稿'
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async()=>{try{let r=JSON.parse(await $('file').files[0].text());if(!Object.keys(entries).length||confirm('用所选记录替换浏览器暂存？')){restore(r);stash()}}catch{$('message').textContent='文件格式或样本不符'}$('file').value=''}
+try{restore(JSON.parse(localStorage.getItem(S)))}catch{show(0)}
+</script></html>

@@ -1,0 +1,255 @@
+{
+  "type": "Post hoc, primary slots only. The first digit marks a Hybrid hit. No score changes.",
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "slot_count": 400,
+  "grade_hash": "f9b16e8cb71c8f212685e57253ef9dcfa737607f55b63f8dad33d51d48bba6d5",
+  "retrieval_pairs": {
+    "B1": {
+      "both": 61,
+      "hybrid_only": [],
+      "other_only": [
+        "test-008"
+      ],
+      "neither": [
+        "test-005",
+        "test-013"
+      ],
+      "difference_pp": -1.5625,
+      "frozen_ci95_pp": [
+        -4.35,
+        0.0
+      ]
+    },
+    "B2": {
+      "both": 48,
+      "hybrid_only": [
+        "test-006",
+        "test-007",
+        "test-011",
+        "test-014",
+        "test-015",
+        "test-016",
+        "test-017",
+        "test-023",
+        "test-029",
+        "test-037",
+        "test-041",
+        "test-043",
+        "test-058"
+      ],
+      "other_only": [
+        "test-005"
+      ],
+      "neither": [
+        "test-008",
+        "test-013"
+      ],
+      "difference_pp": 18.75,
+      "frozen_ci95_pp": [
+        6.9,
+        32.0
+      ]
+    }
+  },
+  "scope": {
+    "B1": {
+      "unsupported": [],
+      "protocol_failures": [
+        "test-004",
+        "test-059"
+      ]
+    },
+    "B2": {
+      "unsupported": [
+        "test-058",
+        "test-079"
+      ],
+      "protocol_failures": [
+        "test-012",
+        "test-059"
+      ]
+    },
+    "B3": {
+      "unsupported": [
+        "test-050"
+      ],
+      "protocol_failures": [
+        "test-007",
+        "test-059"
+      ]
+    },
+    "A1": {
+      "unsupported": [
+        "test-050"
+      ],
+      "protocol_failures": [
+        "test-059"
+      ]
+    },
+    "A2": {
+      "unsupported": [
+        "test-050"
+      ],
+      "protocol_failures": [
+        "test-012",
+        "test-059"
+      ]
+    }
+  },
+  "available_edition_questions": {
+    "available": 64,
+    "missing": 4,
+    "not_applicable": 8,
+    "ambiguous": 4
+  },
+  "B3_hit_then_correct": {
+    "11": [
+      "test-001",
+      "test-002",
+      "test-003",
+      "test-006",
+      "test-009",
+      "test-010",
+      "test-011",
+      "test-012",
+      "test-014",
+      "test-015",
+      "test-016",
+      "test-017",
+      "test-018",
+      "test-019",
+      "test-020",
+      "test-021",
+      "test-022",
+      "test-023",
+      "test-024",
+      "test-025",
+      "test-026",
+      "test-027",
+      "test-028",
+      "test-029",
+      "test-030",
+      "test-031",
+      "test-032",
+      "test-033",
+      "test-034",
+      "test-035",
+      "test-036",
+      "test-037",
+      "test-038",
+      "test-039",
+      "test-040",
+      "test-041",
+      "test-042",
+      "test-043",
+      "test-044",
+      "test-045",
+      "test-046",
+      "test-047",
+      "test-048",
+      "test-049",
+      "test-052",
+      "test-053",
+      "test-054",
+      "test-055",
+      "test-056",
+      "test-057",
+      "test-058",
+      "test-060",
+      "test-061",
+      "test-062",
+      "test-063",
+      "test-064"
+    ],
+    "10": [
+      "test-004",
+      "test-007",
+      "test-050",
+      "test-051",
+      "test-059"
+    ],
+    "01": [
+      "test-008"
+    ],
+    "00": [
+      "test-005",
+      "test-013"
+    ]
+  },
+  "B3_incorrect": {
+    "test-004": "incomplete_answer",
+    "test-005": "incomplete",
+    "test-007": "invalid_citation",
+    "test-013": "incomplete_answer",
+    "test-050": "unsupported_claim",
+    "test-051": "incomplete",
+    "test-059": "invalid_citation"
+  },
+  "B3_unresolved_actions": [
+    "test-079",
+    "test-080"
+  ],
+  "gate_changes": [
+    {
+      "id": "test-072",
+      "before": 5,
+      "retained": 0,
+      "b3_call": false,
+      "a2_call": true,
+      "b3_status": "insufficient_evidence",
+      "a2_status": "insufficient_evidence"
+    },
+    {
+      "id": "test-073",
+      "before": 5,
+      "retained": 0,
+      "b3_call": false,
+      "a2_call": true,
+      "b3_status": "insufficient_evidence",
+      "a2_status": "insufficient_evidence"
+    },
+    {
+      "id": "test-074",
+      "before": 5,
+      "retained": 0,
+      "b3_call": false,
+      "a2_call": true,
+      "b3_status": "insufficient_evidence",
+      "a2_status": "insufficient_evidence"
+    },
+    {
+      "id": "test-075",
+      "before": 5,
+      "retained": 0,
+      "b3_call": false,
+      "a2_call": true,
+      "b3_status": "insufficient_evidence",
+      "a2_status": "insufficient_evidence"
+    },
+    {
+      "id": "test-076",
+      "before": 5,
+      "retained": 3,
+      "b3_call": true,
+      "a2_call": true,
+      "b3_status": "insufficient_evidence",
+      "a2_status": "insufficient_evidence"
+    }
+  ],
+  "B3_A2_rank_diff": [
+    "test-006",
+    "test-069"
+  ],
+  "B3_A2_correctness_diff": [
+    "test-004",
+    "test-007",
+    "test-012"
+  ],
+  "B3_source_counts": {
+    "dff8634e3a3bac436997bfffa8cf9a9675ff38594b06d6a264e2825534b94925": 18,
+    "5624c7122c9ee07098bae12ad95be538fc1fd8b9618fd59b03dca5b6db5af8a5": 21,
+    "266e6982a8052e275e40904cd2345d8b17b24059f2429f54feaefcd7458a44c7": 7,
+    "a92189f3742e5d6b01f3db01988e047a45173b0b614df804c85a5177045fb46e": 7,
+    "7a64ad779211eaba45e060df48b49204f30921e4716af429ffed7c35c42ebb81": 11
+  }
+}
