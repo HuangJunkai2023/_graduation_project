@@ -6,10 +6,13 @@ Established: 2026-10-27, Week 8. Evidence is classified by **when the work happe
 
 On 13 December 2026 the student confirmed that Week 14 had already been submitted. The date here records the confirmation. The actual posting time, receipt and exact Minerva text are unavailable locally. The [Week 14 source](WEEK_14.md) stays unchanged, including its original draft metadata. This confirmation supersedes earlier observations about its pending submission. No other publication or supervisor approval is inferred.
 
-The [Week 15 working draft](WEEK_15.md) distinguishes earlier preparation from 14–20 December. E15 identifies the intended topic. Refer to the observation date before counting any work towards a new journal entry.
+The [Week 15 draft](WEEK_15.md) now covers the 15 December checks. The student supplied text for Weeks 8–15 on that date. No additional publication dates or meeting approvals were established. E15 identifies the intended topic. Only E15-06 to E15-08 below describe work in the current period.
 
 | ID | Observation date and source | Scope |
 | --- | --- | --- |
+| E15-06 | 15 December, [six controlled claims](evidence/week15/scope_2026-12-15.json) | One fixed quotation. Changing the value or unit triggered a block. Changing the object, condition or strictness passed. The current display checker was called directly. |
+| E15-07 | 15 December, [read-only verification](evidence/week15/check_claim_scope.py) | B3 and A2 development statuses and first test records checked. The observed A2 retained count for unanswerable questions is 50. Only the hypothetical gate replay reduces it to 28. No model calls or rescoring. |
+| E15-08 | 15 December, [source notes](evidence/week15/README.md) | Sections on contextual sufficiency and claim support checked against the two papers. The notes and technical checks were prepared by Codex for student review. |
 | E15-04 | 13 December, [synthetic display checks](evidence/week15/README.md) | Two of three distinct query terms matched. Empty coverage was zero. A correct quotation with an omitted condition passed, whereas an altered quotation and an unknown source failed. These are invented examples. |
 | E15-05 | 13 December, [local verification](evidence/week15/checked_2026-12-13.json) | 129 regression tests passed. Cross-checked development scores, the E14-09 passage counts and the original November B3/A2 rates. The same observations are counted once. No new scoring, generation or parameter selection. |
 

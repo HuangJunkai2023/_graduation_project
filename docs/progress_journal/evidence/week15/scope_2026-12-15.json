@@ -1,0 +1,137 @@
+{
+  "scope": "Synthetic display checks and read-only November diagnostics. No model calls or rescoring.",
+  "implementation": {
+    "reader.py": "df84a6a05f77e0b8e49cd2bbd025b7a31af5245976d1c367c071bdd230ece363",
+    "grounding.py": "a5aaa8a45a45e24bed2e1f848078107fb98e97a81c2532bea92ff2648620f911"
+  },
+  "synthetic": {
+    "quote": "冷藏时，甲盒的标签宽度不得小于12 mm。",
+    "trials": [
+      {
+        "variant": "original",
+        "claim": "冷藏时，甲盒的标签宽度不得小于12 mm。",
+        "status": "answered"
+      },
+      {
+        "variant": "number",
+        "claim": "冷藏时，甲盒的标签宽度不得小于13 mm。",
+        "status": "invalid_quantity"
+      },
+      {
+        "variant": "unit",
+        "claim": "冷藏时，甲盒的标签宽度不得小于12 cm。",
+        "status": "invalid_quantity"
+      },
+      {
+        "variant": "object",
+        "claim": "冷藏时，乙盒的标签宽度不得小于12 mm。",
+        "status": "answered"
+      },
+      {
+        "variant": "condition",
+        "claim": "甲盒的标签宽度不得小于12 mm。",
+        "status": "answered"
+      },
+      {
+        "variant": "boundary",
+        "claim": "冷藏时，甲盒的标签宽度应大于12 mm。",
+        "status": "answered"
+      }
+    ]
+  },
+  "archive": {
+    "frozen_test_identity": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+    "arms": {
+      "B3": {
+        "test_sha256": "9f3b4cbcfbe59492ee64a261cc0f6b716170158d6165cc3afc18dc432aca9a21",
+        "development_sha256": "8d9d321dbcdb91a0a94a5a8500c8a72580ab4fc790601660ed8d8d01faf74082",
+        "development_statuses": {
+          "answerable": {
+            "answered": 16
+          },
+          "unanswerable": {
+            "missing_edition": 1,
+            "insufficient_evidence": 2,
+            "clarify_edition": 1
+          }
+        },
+        "test": {
+          "answerable": {
+            "questions": 64,
+            "candidates": 320,
+            "actually_retained": 320,
+            "qualify_if_filtered": 320
+          },
+          "unanswerable": {
+            "questions": 16,
+            "candidates": 50,
+            "actually_retained": 28,
+            "qualify_if_filtered": 28
+          }
+        },
+        "item_050_min_raw_cosine": 0.60374,
+        "archived_outcomes": {
+          "unsupported_answer_incidence": [
+            1,
+            80
+          ],
+          "refusal_recall": [
+            14,
+            16
+          ],
+          "false_refusal": [
+            0,
+            64
+          ]
+        }
+      },
+      "A2": {
+        "test_sha256": "69730fa4bd432ccd4c487221243820e38964b3711480bc22df36bfbe97e4e99a",
+        "development_sha256": "3ddd2b4752f7e7bab05a40a036185affe6beca48310a48669370dc4bd72a9968",
+        "development_statuses": {
+          "answerable": {
+            "answered": 16
+          },
+          "unanswerable": {
+            "missing_edition": 1,
+            "insufficient_evidence": 2,
+            "clarify_edition": 1
+          }
+        },
+        "test": {
+          "answerable": {
+            "questions": 64,
+            "candidates": 320,
+            "actually_retained": 320,
+            "qualify_if_filtered": 320
+          },
+          "unanswerable": {
+            "questions": 16,
+            "candidates": 50,
+            "actually_retained": 50,
+            "qualify_if_filtered": 28
+          }
+        },
+        "item_050_min_raw_cosine": 0.603485,
+        "archived_outcomes": {
+          "unsupported_answer_incidence": [
+            1,
+            80
+          ],
+          "refusal_recall": [
+            14,
+            16
+          ],
+          "false_refusal": [
+            0,
+            64
+          ]
+        }
+      }
+    },
+    "different_pre_gate_rankings": [
+      "test-006",
+      "test-069"
+    ]
+  }
+}

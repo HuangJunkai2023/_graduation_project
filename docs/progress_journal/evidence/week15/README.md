@@ -1,6 +1,53 @@
-# Evidence checks prepared for Week 15
+# Week 15 evidence — checking the meaning of a numerical claim
 
-**13 December 2026 · prior evidence only.** Codex ran the local checks at revision `8afb3b4` before the planned 14–20 December reporting period. The student confirmed submission of Week 14. Its publication timestamp and posted text have not been checked. The observations below must retain their actual dates. Nothing here records a new Week 15 activity, student hours or independent assessment.
+## 15 December 2026 · current reporting period
+
+Codex carried out the checks below against the project at revision `2bc5b71`. They are technical evidence for the [working entry](../../WEEK_15.md). The student's own interpretation, reading, time and publication have not been verified. The earlier preparation remains dated separately below.
+
+### E15-06. One quotation, six claims
+
+The current reader received the same invented Chinese quotation in all six calls. Each call had one claim, source 1 and a complete quotation. The original reads “冷藏时，甲盒的标签宽度不得小于12 mm。” The only changes were to the claim. The result comes from the display checker, without generating an answer or consulting a railway standard.
+
+| Change | Returned status | What a reader should check |
+| --- | --- | --- |
+| Original | answered | The claim repeats the rule. |
+| 13 instead of 12 | invalid_quantity | The value changed. |
+| cm instead of mm | invalid_quantity | The unit changed. |
+| Box B instead of Box A | answered | The source says nothing about Box B. |
+| Remove the refrigeration condition | answered | The claim extends to unspecified storage conditions. |
+| More than instead of at least | answered | Exactly 12 mm meets the original rule but fails the altered one. |
+
+The [quantity check](../../../../project/qa_system/ocs_qa/grounding.py) extracts explicit number and unit pairs. These six examples demonstrate what the [display check](../../../../project/qa_system/ocs_qa/reader.py) accepted in this fixture. They do not estimate the frequency of failures on real questions.
+
+### E15-07. Check against the earlier study
+
+The [new receipt](scope_2026-12-15.json) records the November file identities, actual retained counts and hypothetical counts if the gate were applied to each list. The [original scores](../../../../outputs/research/closing-experiment/measured_results.json) and questions remain unchanged.
+
+| Archive | Observed on 15 December |
+| --- | --- |
+| 20 development cases per arm | In both B3 and A2, 16 answerable items returned answers. One missing edition, two insufficient-evidence cases and one clarification accounted for the other four. These are statuses, not an accuracy score. |
+| 80 first test attempts per arm | B3 retained 320/320 and 28/50 candidates across the two strata. A2 actually retained 320/320 and 50/50. Applying the B3 rule to A2 offline would yield 320 and 28. |
+| Item 050 | The same five identifiers occurred in the same order. The lowest raw cosine was 0.603740 in B3 and 0.603485 in A2. Both minima exceed 0.50. The archived assessments identify the same unsupported addition in both arms. |
+| Limit of the comparison | The two pre-gate lists differed on items 006 and 069. The display fixture used the current reader. No claim is made that the November model or validator was run again. |
+
+For an authorised check of the original context, compare the objects and inequality wording in TB/T 2180-2018, PDF file page 8, clauses 4.10.5 and 4.10.11.2. The [item analysis](../../../../outputs/midterm-v2/research/逐题分析与复核方案.md) records the prior judgement. This review used the existing assessment, without adding a second independent label.
+
+Run from the repository root with the original controlled research files available. The command prints JSON and leaves the dated receipt unchanged.
+
+```powershell
+& ./project/qa_system/.venv-win/Scripts/python.exe -B -X utf8 docs/progress_journal/evidence/week15/check_claim_scope.py
+```
+
+### E15-08. Two questions to take to the source page
+
+1. Does the context contain enough information to answer? See [Joren et al., Sufficient Context, ICLR 2025, §3.1](https://arxiv.org/pdf/2411.06037v3).
+2. Does the cited material support the specific statement the system made? See [Gao et al., Enabling Large Language Models to Generate Text with Citations, EMNLP 2023, §3.3 and Figure 3](https://aclanthology.org/2023.emnlp-main.398.pdf).
+
+For 050, locating the right requirement still left open the question of whether the second device belonged in the answer. These readings inform the interpretation only. The project did not run either paper's evaluation model. The section checks were made by Codex on 15 December.
+
+## Earlier preparation
+
+**13 December 2026 · prior evidence only.** Codex ran the following local checks at revision `8afb3b4` before the planned 14–20 December reporting period. The student confirmed submission of Week 14. These earlier observations retain their actual dates.
 
 ## E15-04. Where citation checks stop
 
@@ -39,6 +86,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Regression checks failed' }
 & $python -X utf8 docs/progress_journal/evidence/week15/verify_preparation.py $receipt
 ```
 
-## What to record during the actual week
+## Optional student follow-up
 
 Choose an authorised example with an explicit condition. Write down the question, the exact condition, what the interface allowed, and what the source permits the reader to conclude. Record the date, who inspected it and what changed in the interpretation. Use a short paraphrase or a synthetic example in the public entry. Keep restricted pages on the authorised computer.
