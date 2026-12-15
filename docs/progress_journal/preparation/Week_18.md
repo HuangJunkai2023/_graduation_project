@@ -2,7 +2,7 @@
 
 T12, T16 and T18 · Symposium · RQ1–RQ3
 
-Prepared on 13 December 2026. The evidence below predates Week 18. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 18. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Use first attempts for the primary comparison. Link each recovery to its initial
 
 ## Reflection
 
-Which question was hardest to explain to someone unfamiliar with retrieval? Did it reveal a weakness in the comparison, a gap in the explanation or both? Record the specific example before deciding what to revise.
+What did a listener ask, if the event took place? Record one question in your own words and explain whether the evidence answered it. If it has not taken place, describe the specific rehearsal or technical check that actually happened.
+
+Evidence prompt. Keep the response to a Symposium question separate from any advice agreed in a supervision meeting. For the latter, record the action, owner and deadline in a separate meeting summary.
 
 ## Plan for Next Week
 
@@ -45,3 +47,5 @@ Table 1. Archived execution on 12 November 2026. Recovery attempts are additiona
 | Total | 400 | 9 |
 
 [First attempts](../../../outputs/research/closing-experiment/formal_execution.json) · [Recovery](../../../outputs/research/closing-experiment/recovery_execution.json) · [Usage scope](../../../outputs/research/closing-experiment/resource_use.json)
+
+[Meeting and action register](../SUPERVISION_LOG.md)

@@ -2,7 +2,7 @@
 
 Planned break · 8–14 February 2027 · confirm course obligations
 
-Prepared on 13 December 2026. The evidence below predates Week 23. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 23. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -23,6 +23,8 @@ Specify which version will be checked on return only if it has actually been sel
 ## Reflection
 
 Which outstanding item depends on another person, and which can I check myself? What is the earliest sign that the planned submission could be delayed?
+
+If feedback arrived, separate its receipt date from the date when you acted on it. Avoid repeating the preceding week's break entry.
 
 ## Plan for Next Week
 

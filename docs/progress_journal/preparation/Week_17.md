@@ -2,7 +2,7 @@
 
 T11, T16 and T18 · M4 · RQ1–RQ3
 
-Prepared on 13 December 2026. The evidence below predates Week 17. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 17. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Use the original tie preference of 0.50 when explaining the archived choice. Pre
 
 ## Reflection
 
-Which settings could I recover from the manifest alone? Where did I need additional records? How does the actual review method limit what I can claim about the labels?
+Pick two weight settings with the same top result. Which lower-ranked passage changes? Explain why that observation matters for the text that reaches the model, even when the retrieval metrics tie.
+
+Reading prompt. Compare the fusion formula with the project's min–max scaling. Which step would another researcher have to reproduce for the same weight to have the same meaning?
 
 ## Plan for Next Week
 
@@ -42,3 +44,5 @@ Table 1. Original November development results on the 16 answerable items. Score
 | 0.75 | 1.00 | 1.00 |
 
 [Development trials](../../../outputs/research/closing-experiment/selection_evidence.json) · [Freeze manifest](../../../outputs/research/closing-experiment/freeze_manifest.json) · [Review method](../../../outputs/research/PROTOCOL_ADJUSTMENT.md)
+
+[Bruch et al., An Analysis of Fusion Functions for Hybrid Retrieval](https://arxiv.org/pdf/2210.11934v1)

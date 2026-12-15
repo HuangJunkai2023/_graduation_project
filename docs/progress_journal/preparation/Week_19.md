@@ -2,7 +2,7 @@
 
 T12 and T16 · RQ1 and RQ2
 
-Prepared on 13 December 2026. The evidence below predates Week 19. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 19. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Preserve the original reference labels. Keep the small two-edition exercise sepa
 
 ## Reflection
 
-Why might the method with fewer top-five hits still have a slightly higher mean reciprocal rank? Which result would matter more to a reader who usually opens only the first passage?
+BM25 found one more reference passage than Hybrid, yet Hybrid had a slightly higher mean reciprocal rank. Pick a paired ranking that helps explain this. Which ranking would you prefer if you usually opened only the first result?
+
+Reading prompt. Compare the retrieval tasks in BEIR with the five source documents behind the answerable test items. For edition handling, identify one type of version question that a simple year filter cannot answer.
 
 ## Plan for Next Week
 
@@ -44,3 +46,5 @@ Table 1. November primary rankings on 64 answerable questions, before filtering 
 The November comparison recorded 0/68 wrong editions in both arms. In the separate December check with identifiers present, the first passage matched the requested edition and clause on 13/16 searches without the year filter and 16/16 with it.
 
 [Rankings and denominators](../../../outputs/research/closing-experiment/measured_results.json) · [Alternative evidence](../../../outputs/midterm-v2/research/逐题分析与复核方案.md) · [Two-edition study](../../../outputs/midterm-v2/research/双版本条款验证.md)
+
+[Thakur et al., BEIR](https://arxiv.org/pdf/2104.08663v4) · [Stuhlmann et al., VersionRAG](https://arxiv.org/pdf/2510.08109v2)

@@ -2,7 +2,7 @@
 
 T12, T13 and T16 · M5 · RQ1–RQ3
 
-Prepared on 13 December 2026. The evidence below predates Week 20. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 20. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Retain failures in their original denominators. Where a reader disputes a judgem
 
 ## Reflection
 
-Which error would be most costly to a student using this system for revision? Would a clearer quotation, a more precise question or a refusal have helped in that particular case?
+Which example would change your scoring guidance? For 050, ask whether the cited device matches the question. For 051, ask whether a reader could infer every required fact from the wording. Record any disagreement without editing the original scores.
+
+Reading prompt. Compare the unit used to assess supporting evidence in ALCE with the unit used in your report. Explain how an answer could omit a required fact while every claim it does make has a source.
 
 ## Plan for Next Week
 
@@ -44,3 +46,5 @@ Table 1. November Hybrid results. Each row measures a different outcome.
 | False refusal | 0/64 | Answerable questions |
 
 [Results supplement](../../../outputs/closing/Results_Supplement_EN.md) · [Paired analysis](../../../outputs/midterm-v2/research/item_checks.json) · [Review method](../../../outputs/research/PROTOCOL_ADJUSTMENT.md)
+
+[Gao et al., ALCE, §3.3](https://aclanthology.org/2023.emnlp-main.398.pdf) · [Es et al., RAGAs](https://aclanthology.org/2024.eacl-demo.16.pdf)

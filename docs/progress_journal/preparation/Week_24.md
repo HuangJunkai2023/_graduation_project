@@ -2,7 +2,7 @@
 
 T15 and T16 · M7 · O5
 
-Prepared on 13 December 2026. The evidence below predates Week 24. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 24. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -26,7 +26,9 @@ If an output differs from the archived result, identify the first diverging inpu
 
 ## Reflection
 
-Which evidence most changed my view of the system's reliability? What would I change in a future project to make independent verification easier?
+Choose one decision that you can now explain better than at the proposal stage. Which dated entry and which test led to that change? What uncertainty remains after the final checks?
+
+Evidence prompt. Match each claim of approval to the original dated record. Keep a receipt for the actual submission and distinguish it from the date of the local file check.
 
 ## Plan for Next Week
 
@@ -45,3 +47,5 @@ Table 1. Final handover record. Record actual file identities and times only aft
 | Submission | Correct files and institutional receipt | |
 
 [Reproduction guide](../../../outputs/closing/repro/REPRODUCIBILITY_EN.md) · [Portfolio records](../../../outputs/closing/portfolio/Portfolio_Evidence_Status.md) · [Final checklist](../../../outputs/closing/repro/DELIVERY_CHECKLIST_CN.md)
+
+[Meeting evidence and Review Document register](../SUPERVISION_LOG.md)

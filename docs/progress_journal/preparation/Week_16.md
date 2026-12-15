@@ -2,7 +2,7 @@
 
 T07, T10 and T16 · M3 · RQ1–RQ3
 
-Prepared on 13 December 2026. The evidence below predates Week 16. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 16. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Keep the turn that resolves a reference, the selected edition and the final syst
 
 ## Reflection
 
-At what point could I first tell which standard the follow-up referred to? What would a reader have concluded if only the candidate page had been displayed?
+Carry the Week 15 boundary example into the interface. If a result shows the right page but a different device, which part of the display would alert the reader? Compare the page view and exported record for one example.
+
+Reading prompt. In the railway case study, inspect the source information a reader can use. Which detail would have helped identify the wrong device in question 050? Record your answer only after checking the paper.
 
 ## Plan for Next Week
 
@@ -43,3 +45,5 @@ Table 1. Local browser checks from 12 December. The final two rows used archived
 | Item 041 | File page 10, candidate only | |
 
 [Browser checks](../../../outputs/midterm-v2/validation/software.json) · [Local demonstration guide](../../../outputs/midterm-v2/training/现场演示.md) · [Review sample](../../../outputs/midterm-v2/research/sample_design.json)
+
+[Russo et al., railway engineering case study, §§2.4–2.5](https://arxiv.org/pdf/2607.01244v2)

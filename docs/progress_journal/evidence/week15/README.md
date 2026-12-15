@@ -21,6 +21,10 @@ The [quantity check](../../../../project/qa_system/ocs_qa/grounding.py) extracts
 
 ### E15-07. Check against the earlier study
 
+![Of 50 candidates on 16 unanswerable questions, B3 retained 28 and A2 retained all 50.](retained_passages.png)
+
+Figure 1. Actual retained passages in the original Hybrid runs. The [plot script](draw_gate.py) uses the observed counts in the saved receipt. The six questions without candidates still count among the 16.
+
 The [new receipt](scope_2026-12-15.json) records the November file identities, actual retained counts and hypothetical counts if the gate were applied to each list. The [original scores](../../../../outputs/research/closing-experiment/measured_results.json) and questions remain unchanged.
 
 | Archive | Observed on 15 December |

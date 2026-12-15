@@ -2,7 +2,7 @@
 
 T13, T14 and T16 · M6 · O5
 
-Prepared on 13 December 2026. The evidence below predates Week 21. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 21. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -25,7 +25,9 @@ Give the complete-answer denominator beside the citation figure. If space is tig
 
 ## Reflection
 
-Which conclusion might a reader misunderstand if they saw only the chart? What change to the caption or narration would prevent that interpretation?
+Take one chart and read its caption without the surrounding text. Which conclusion could be misunderstood? Keep the old wording and your revised caption as evidence of the decision.
+
+Evidence prompt. Choose one paper that changed a design decision and one that challenged a conclusion. Record the sections actually consulted, then check the scope of each statement in the final report.
 
 ## Plan for Next Week
 
@@ -43,3 +45,5 @@ Table 1. Earlier local checks on 23 November. Verify the actual delivery files a
 | Review Documents | No approvals confirmed in that snapshot | |
 
 [Earlier receipt](../../../outputs/closing/DELIVERY_VALIDATION.json) · [Report source and video](../../../outputs/closing/README.md) · [Supervision log](../SUPERVISION_LOG.md)
+
+[Project reading notes and scope](../../../outputs/midterm-v2/research/相关工作与研究定位.md)

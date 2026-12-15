@@ -23,7 +23,7 @@ evidence_ids: []
 
 ## Technical Progress
 
-[What did I actually do within this entry's recording window? Describe the input/material, method or command, configuration and observed outcome. Use numbers only from retained records. Explain why the outcome matters. If the module already existed, describe its verification or improvement rather than claiming its first implementation.]
+[Use short bullets. For each new activity, give its date, what you did personally, the input, the observed result and why it mattered. Identify work done by a tool or another reviewer. Date any earlier baseline separately. If a paper informed the decision, name the author, year and section and identify what you changed or questioned as a result.]
 
 ## Problems and Approaches
 
@@ -35,7 +35,7 @@ evidence_ids: []
 
 ## Reflection
 
-[What changed in my understanding? Which assumption held or failed? What can and cannot be concluded from the evidence? Identify a specific change to the next investigation.]
+[Choose one result. What did you expect before the check? What happened in a specific case? What assumption changed or survived? Name one thing you would do differently next time and explain why.]
 
 ## Plan for Next Week
 
@@ -59,8 +59,12 @@ evidence_ids: []
 | Decision / next action | [Reason, owner, target week; mark supervisor-agreed only if actually agreed.] |
 | Actual effort | [Only if recorded; otherwise “not recorded”. Planned task budgets are not actual hours.] |
 | Meeting | [Real date, notes and agreed actions; otherwise omit.] |
+| Reading and influence | [Source you actually read, section, one relevant point, decision affected and limitation.] |
+| Follow-through | [What did the last entry promise? Point to the observation that addresses it or carry it forward with a reason.] |
 
 - [ ] The entry covers only the current reporting window, without re-counting earlier achievements.
+- [ ] A comparison identifies the observed result for each arm and labels any simulated alternative separately.
+- [ ] For each supervision meeting that occurred, keep a separate summary, owner, deadline and response in the supervision record.
 - [ ] Every completed-work statement is supported by a dated artifact or explicit student confirmation.
 - [ ] Method, observation, decision, reflection and Gantt-linked next step are present.
 - [ ] Planning targets, synthetic checks, live pilots and formal evaluation results are distinguished.

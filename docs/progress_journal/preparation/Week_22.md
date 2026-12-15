@@ -2,7 +2,7 @@
 
 Planned break · 1–7 February 2027 · confirm course obligations
 
-Prepared on 13 December 2026. The evidence below predates Week 22. Add only work since the previous entry and replace the reflection questions with your own observations.
+First prepared on 13 December and revised on 15 December 2026. The evidence below predates Week 22. Add only work since the previous entry and replace the reflection questions with your own observations.
 
 ## Objectives
 
@@ -23,6 +23,8 @@ Record a change of timing only if one was made. Keep an action you proposed sepa
 ## Reflection
 
 What would be the first thing I would need to know to resume the project without repeating work? Was that information available in the handover?
+
+If nothing happened this week, omit unused fields. Check the actual course notice before recording a break or an examination exemption.
 
 ## Plan for Next Week
 
