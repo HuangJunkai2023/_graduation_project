@@ -121,3 +121,27 @@ def test_session_export_does_not_expose_local_paths_or_passages(tmp_path):
     assert e["sources"] and e["sources"][0]["location"] == "段落1"
     assert "document" not in e["sources"][0] and "text" not in e["sources"][0]
     assert "retrieved_sources" not in e and str(tmp_path) not in str(e)
+
+
+def test_session_export_shortens_long_quotes_without_changing_display(tmp_path):
+    from hashlib import sha256
+    from ocs_qa.library_ui import export_turn
+    source = TEXT + "仅供本机检查。" * 60 + "此处不应导出"
+    turn = ask(example(tmp_path, text=source))
+    exported = export_turn(turn)
+    citation = exported["claims"][0]["citations"][0]
+    assert citation == {"source": 1, "quote": source[:80], "quote_truncated": True,
+                        "quote_length": len(source), "quote_sha256": sha256(source.encode()).hexdigest()}
+    assert "此处不应导出" not in json.dumps(exported, ensure_ascii=False)
+    assert turn["claims"][0]["citations"][0]["quote"] == source
+
+
+def test_session_export_bounds_all_quotes_per_turn_and_keeps_short_citations():
+    from ocs_qa.library_ui import export_turn
+    claims = [{"text":"合成回答", "citations":[{"source":1, "quote":TEXT}]} for _ in range(20)]
+    exported = export_turn({"sources":[], "claims":claims})
+    cites = [claim["citations"][0] for claim in exported["claims"]]
+    assert cites[0]["quote"] == TEXT and not cites[0]["quote_truncated"]
+    assert sum(len(c["quote"]) for c in cites) == 240
+    assert all(c["source"] == 1 and c["quote_sha256"] for c in cites)
+    assert cites[-1]["quote"] == "" and cites[-1]["quote_truncated"]

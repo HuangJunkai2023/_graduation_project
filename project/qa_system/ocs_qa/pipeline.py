@@ -2,7 +2,7 @@
 import time
 
 from .api import ModelClient, APIError
-from .dialogue import resolve_query, scope_labels
+from .dialogue import resolve_query, scope_labels, separate_years
 from .documents import STANDARD, standards
 from .grounding import SYSTEM, compact, build_prompt
 from .reader import check_for_display
@@ -48,12 +48,19 @@ class Pipeline:
         if len(question)>4000: return finish("invalid_question","问题过长，请控制在 4000 个字符以内。")
         query, context_error = resolve_query(question,history,edition_filter=edition_filter)
         result["resolved_query"] = query
+        if context_error == "clarify_edition":
+            choices = scope_labels(query)
+            if len(choices) > 1 and len({family for family, _ in standards(query)}) == 1:
+                return finish(context_error, MESSAGES[context_error], clarification_options=choices,
+                              pending_question=STANDARD.sub("", query).strip())
         if context_error == "clarify_context" and history:
             last = history[-1]
             choices = last.get("clarification_options") or scope_labels(last.get("resolved_query", last.get("question", "")))
             if len(choices) > 1:
                 return finish(context_error, "上文涉及" + "、".join(choices) + "。请指定标准或版本，也可以选择分别查询。",
                               clarification_options=choices, pending_question=query)
+        if context_error == "clarify_context" and separate_years(query):
+            return finish(context_error, "年份无法确定对应的标准，请补充标准编号。", pending_question=query)
         if context_error: return finish(context_error,MESSAGES[context_error])
         phase = time.perf_counter()
         try:

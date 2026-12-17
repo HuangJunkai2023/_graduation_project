@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-17T07:51:46+00:00",
+  "archive_sha256": "c5a722f17099f5c6b9d21df360eea8b4860a539a135871896bdc2e8b7afde58e",
+  "files": 22,
+  "local_links": 16,
+  "chrome_offline": true,
+  "video_seconds": 45.933333,
+  "playback": "reached end at 2x",
+  "practice_opened": true,
+  "mobile_width_checked": 390,
+  "errors": [],
+  "network_requests": []
+}

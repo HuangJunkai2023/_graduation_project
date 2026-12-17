@@ -100,6 +100,70 @@ def test_exact_missing_edition_never_calls_model(store):
     assert r["available_editions"]==["2020"]
 
 
+@pytest.mark.parametrize("label", [
+    "TB/T 2073－2010", "TB／T ２０７３−２０１０", "TB/T 2073 2010", "按2010年TB/T 2073",
+])
+def test_unavailable_year_spelling_stops_before_retrieval_or_generation(store, label):
+    p = Pipeline(store, object())  # No embed/chat methods. Neither may be called.
+    r = p.answer(label + " 表面要求", mode="hybrid", generate=True)
+    assert r["status"] == "missing_edition" and not r["sources"]
+    assert standards(r["resolved_query"]) == [("TBT2073", "2010")]
+
+
+@pytest.mark.parametrize("q", ["请按2010版说明表面要求。", "2010 年版表面缺陷怎么检验？"])
+def test_unbound_year_needs_family_and_survives_a_short_reply(store, q):
+    p = Pipeline(store, object())
+    paused = p.answer(q, mode="hybrid", generate=True)
+    assert paused["status"] == "clarify_context" and not paused["sources"]
+    still_paused = p.answer("它呢？", history=[paused], mode="hybrid", generate=True)
+    assert still_paused["status"] == "clarify_context" and still_paused["pending_question"] == q
+    resumed = p.answer("TB/T 2073", history=[still_paused], mode="hybrid", generate=True)
+    assert resumed["status"] == "missing_edition"
+    assert "表面" in resumed["resolved_query"]
+
+
+@pytest.mark.parametrize("reply", ["那按2020版或2010版呢？", "那按2010或2020版呢？"])
+def test_conflicting_follow_up_years_require_a_choice_in_either_order(store, reply):
+    p = Pipeline(store, object())
+    history = [{"question": "TB/T 2073-2020 表面要求"}]
+    paused = p.answer(reply, history=history, mode="hybrid", generate=True)
+    assert paused["status"] == "clarify_edition" and not paused["sources"]
+    assert set(paused["clarification_options"]) == {"TBT2073-2010", "TBT2073-2020"}
+    assert p.answer("2010版", history=[paused])["status"] == "missing_edition"
+    resumed = p.answer("2020版", history=[paused])
+    assert resumed["status"] == "retrieval_only" and "表面" in resumed["resolved_query"]
+
+
+@pytest.mark.parametrize("q", [
+    "比较TB/T2073-2010与TB/T2073-2020的表面要求。", "比较TB/T2073的2010版和2020版表面要求。",
+])
+def test_deliberate_two_edition_comparison_preserves_both_years(store, tmp_path, q):
+    p = Pipeline(store, FakeClient())
+    assert p.answer(q)["status"] == "missing_edition"
+    store.ingest(document(tmp_path, "TBT2073-2010.docx", TEXT + "历史版本。"))
+    answer = p.answer(q, evidence_check=False)
+    assert {s["document"]["year"] for s in answer["sources"]} == {"2010", "2020"}
+
+
+@pytest.mark.parametrize("q", ["2026年11月现场发现多少裂纹？", "在2026年实际发生了多少故障？"])
+def test_ordinary_dates_do_not_switch_the_previous_edition(q):
+    assert resolve_query(q, [{"question":"TB/T2073-2020 表面要求"}]) == (q, None)
+
+
+def test_multi_year_choice_is_not_silently_treated_as_comparison_or_applied_to_a1():
+    q = "请查TB/T2073-2020或TB/T2073-2010的表面要求。"
+    assert resolve_query(q, [])[1] == "clarify_edition"
+    assert resolve_query(q, [], edition_filter=False) == (q, None)
+
+
+def test_year_alone_cannot_choose_between_unrelated_standards(store):
+    p = Pipeline(store, object())
+    prior = [{"question": "比较TB/T2073-2020与GB/T32578-2016。"}]
+    paused = p.answer("按2010版表面要求呢？", history=prior, generate=True)
+    assert paused["status"] == "clarify_context" and not paused["sources"]
+    assert p.answer("它呢？", history=[paused], generate=True)["status"] == "clarify_context"
+
+
 def test_multiple_editions_request_clarification(store,tmp_path):
     store.ingest(document(tmp_path,"TBT2073-2010.docx",TEXT+"历史版本。"))
     r=Pipeline(store,FakeClient()).answer("TBT2073 表面要求")

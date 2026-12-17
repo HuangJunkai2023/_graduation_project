@@ -54,16 +54,34 @@ def library(store):
                 st.rerun()
     with st.expander("最近导入记录（含跳过和失败）"): st.json(store.import_reports(),expanded=False)
 
+QUOTE_LIMIT = 80
+TURN_QUOTE_LIMIT = 240
+
+
 def export_turn(turn):
-    # Reproducible bibliographic trace without leaking disk paths or whole passages.
-    return {k: v for k, v in turn.items() if k not in {"retrieved_sources", "sources"}} | {
+    """Limit verbatim excerpts across all claims while preserving source and quote fingerprints."""
+    remaining = TURN_QUOTE_LIMIT
+    claims = []
+    for claim in turn.get("claims", []):
+        citations = []
+        for citation in claim["citations"]:
+            quote = citation["quote"]
+            excerpt = quote[:min(remaining, QUOTE_LIMIT)]
+            remaining -= len(excerpt)
+            citations.append({"source": citation["source"], "quote": excerpt,
+                              "quote_truncated": len(excerpt) < len(quote), "quote_length": len(quote),
+                              "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
+        claims.append({"text": claim["text"], "citations": citations})
+    return {k: v for k, v in turn.items() if k not in {"retrieved_sources", "sources", "claims"}} | {
+        "claims": claims,
         "sources": [{k:s[k] for k in ("source","id","document_id","location","score")}
                     for s in turn["sources"]]}
 
 
 def session_log(history):
     st.subheader("本次会话")
-    st.caption("导出包含问题、答案、短引文与来源指纹。不会导出本机路径、模型密钥或整段候选资料。")
+    st.caption(f"导出保留问题、答案和来源指纹。引文每条最多 {QUOTE_LIMIT} 字符，每轮合计最多 "
+               f"{TURN_QUOTE_LIMIT} 字符，附原引文长度、截断标记和 SHA-256。请在分享前检查内容及使用许可。")
     data = "\n".join(json.dumps(export_turn(t), ensure_ascii=False) for t in history)
     st.download_button("导出本次会话 JSONL", data, file_name="ocs_session.jsonl",
                        mime="application/jsonl", disabled=not data)

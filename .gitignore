@@ -64,3 +64,5 @@ Desktop.ini
 
 # Removable-media copy, reproducible via outputs/midterm-v2/source/usb.py
 /outputs/midterm-v2/OCS_Midterm_Defense_Kit.zip
+# 可通过 midterm-ready/source/check_release.py --package 重建的 U 盘副本
+/outputs/midterm-ready/OCS_Midterm_Defense_Kit.zip

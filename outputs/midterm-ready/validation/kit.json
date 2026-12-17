@@ -1,0 +1,28 @@
+{
+  "archive": "OCS_Midterm_Defense_Kit.zip",
+  "archive_sha256": "c5a722f17099f5c6b9d21df360eea8b4860a539a135871896bdc2e8b7afde58e",
+  "items": {
+    "请先打开.html": "ded00aa7b10e769834e453bd60a81ca9b2c0db0eb96dbefcda3688f61f4c9aea",
+    "OCS_Midterm_Defense_EN.pptx": "4668f2d520b42ae19ecbbb0314dc4434b46091a3c2d2433a0dfb0b2cf9ab4d81",
+    "OCS_Midterm_Defense_EN.pdf": "2cf13d9551403e639a119edd394f309f952dec03016ed5e35f994f5a07ebbbd9",
+    "毕设全面体检报告.pdf": "c8380761531de15dc44a5f025bba4451c4328b5fe86acd0e231c68cda2dc83a4",
+    "research/OCS_References.bib": "3805b31554695f7213befd31ec9116478f64431b391246746e6d2a2957875e8f",
+    "training/OCS_Demo.mp4": "68962b68134efa0e4f28cb52b3083db4ca33e9323203606db8357b5b7081391d",
+    "training/OCS_Midterm_5min.pdf": "7443d1f7fcbdeeebfb4aaecce5c6cfca6914a99bb36b7c07770987088cee7c03",
+    "training/中期答辩练习室.html": "7c52fd69056684db1cafeabb41ab30aa04b6be189696a62a0e594e92a1354084",
+    "training/中文主讲图解.pdf": "95395d075d097e83804a445707a3b4ac320686f88e6c03db2f45100fa7e57550",
+    "training/五分钟中文讲稿.pdf": "0b8e61d19fa87b7de97c58f439c610c1801ab3fef951f1fe969c6bd4688f8592",
+    "training/十五道必会题与三轮模拟.pdf": "a702d131b3c729c0a7c845c2e6ec8713b202e1cf53a856f865c4a03579e9c7e1",
+    "training/中期答辩随身卡.pdf": "c4c72916a77e5705b0f05577bbbe7c2bb063db37b8d3d242eaa1c919fac3ce6d",
+    "training/文献研读与实验答辩手册.pdf": "21b7eb7e4d1a03200c614f3e621e91e2cacdf89b5f5d14e2dc0f05f6af56ddfe",
+    "training/项目原理与代码学习手册.pdf": "b10bbdd9b1aed6d6f14497fd98b50c0f1bf7460b582e49aed4ca36362b7b2e80",
+    "training/现场演示.md": "05b6e789accf393ac22d294a5581fe52ea3eaba9fdad7b7bd578801c658927ed",
+    "training/OCS_Midterm_QA_CN_EN.md": "ca489c1088e0b25f8c1312e4dd4ed82ab28ceb020496197d61aa181301eb44ef",
+    "training/OCS_Midterm_CN_EN_Script.md": "39debc227f9752d10aa28fd8080c91f59e1f98c633a54729fbda596f3a1d2dba",
+    "training/OCS_Midterm_5min_CN_EN.md": "9c2786897b50e8226bb80cc4700b1541ce9a1d764269f20276476ef3259542e5",
+    "school/4.2023115799_黄俊凯_中期检查表_学生部分.docx": "ed95c323a313f7635a61fba0f2aaafe505209d90419c0a03c2a6824940d5032f",
+    "school/5.2023115799_黄俊凯_中期检查报告_学生审阅稿.docx": "831f08348ac394d8d0c813b4c6ce5202ba47405ed501c5db83423d368089a0e3",
+    "school/4.2023115799_黄俊凯_中期检查表_学生部分.pdf": "d16d232cc98843909c10e2fbd79fce3950564a5cb8492aa6d44f3cd78d1078ff",
+    "school/5.2023115799_黄俊凯_中期检查报告_学生审阅稿.pdf": "abf69ec633fee54afd24d7764dcb867c12fb522d172ff523740841027c961d7c"
+  }
+}

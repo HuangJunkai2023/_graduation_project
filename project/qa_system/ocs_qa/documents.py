@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import re
+import unicodedata
 import zipfile
 import pymupdf
 from docx import Document
@@ -9,12 +10,20 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 STANDARD = re.compile(
-    r"(?<![A-Z0-9])(?P<prefix>Q[\s/∕]*CR|CJJ(?:[\s/∕-]*T)?|TB(?:[\s/∕-]*T)?|GB(?:[\s/∕-]*T)?)"
-    r"\s*(?P<number>\d+(?:\.\d+)*)(?:\s*[-—–]\s*(?P<year>\d{4})(?!\d))?", re.I)
+    r"(?<![A-Z0-9])(?P<prefix>Q[\s/∕／]*CR|(?:CJJ|TB|GB)(?:[\s/∕／－-]*T)?)"
+    r"\s*(?P<number>\d+(?:\.\d+)*)(?:\s*[-—–－−‐‑]\s*(?P<year>\d{4})(?!\d))?", re.I)
 
 
 def standards(text):
-    return list(dict.fromkeys((re.sub(r"[\s/∕-]", "", m["prefix"]).upper() + m["number"], m["year"] or "") for m in STANDARD.finditer(text)))
+    # Canonicalise identifiers only. A minus sign or full-width symbol in a quoted
+    # engineering value must remain exactly as it appeared in the source.
+    pairs = []
+    for match in STANDARD.finditer(text):
+        prefix = re.sub(r"[^A-Za-z]", "", match["prefix"]).upper()
+        family = prefix + unicodedata.normalize("NFKC", match["number"])
+        year = unicodedata.normalize("NFKC", match["year"] or "")
+        pairs.append((family, year))
+    return list(dict.fromkeys(pairs))
 
 
 def clean(text):

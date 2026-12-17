@@ -1,0 +1,14 @@
+{
+  "full": 17,
+  "short": 15,
+  "backup": 5,
+  "question_count": 36,
+  "rounds": 3,
+  "key_questions": 15,
+  "retry": true,
+  "download": true,
+  "timer": true,
+  "desktop_mobile": true,
+  "errors": [],
+  "requests": []
+}
