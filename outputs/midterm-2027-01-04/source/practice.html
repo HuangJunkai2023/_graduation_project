@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄俊凯 · 中期答辩排练</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;font:16px/1.65 "Microsoft YaHei",Arial;color:#193248;background:#f2f5f9}header{background:#104883;color:white;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header strong{font-size:20px}main{width:94%;max-width:1480px;margin:auto}nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0}nav a{color:#154e89;font-size:14px;text-decoration:none;padding-right:10px}
+button,select{font:inherit;border-radius:6px;cursor:pointer;background:white;color:#144d85;border:1px solid #c7d4e1;padding:6px 15px}button:disabled{opacity:.4;cursor:auto}button:hover,button.on{background:#0a746f;color:white}
+#timer{font:700 28px Arial;font-variant-numeric:tabular-nums}#timer.warn{color:#fcde86}#timer.late{color:#ffb396}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(325px,1fr);gap:24px}img,article{background:white;box-shadow:0 2px 10px #123d6412;width:100%;display:block}article{padding:18px 24px;border-top:4px solid #0a8279}h2{margin:3px 0 8px;font-size:23px;color:#114d89;line-height:1.38}
+p{margin:8px 0}#en{font:20px/1.5 Arial}small,b{color:#08736f}summary{cursor:pointer;color:#0d5489}details{margin:12px 0 0}
+[hidden]{display:none!important}#test{max-width:880px;margin:3vh auto}#test article{min-height:320px;padding:28px}#test p{font-size:18px}#counter{margin-left:auto}progress{width:100%;height:8px;accent-color:#08736f}#cue{color:#765127}
+@media(max-width:860px){.grid{display:block}header strong{font-size:17px}#en{font-size:17px}button,select{padding:5px 10px;font-size:14px}nav{gap:6px}.line{padding:9px 0}article{padding:14px}}
+</style>
+<header><strong>黄俊凯　/　交大中期答辩排练</strong><span id="goal">英文汇报　目标 4:35</span><span id="timer">0:00</span><div><button id="play">开始计时</button> <button id="reset">归零</button></div></header>
+<main><nav><button class="on" id="modeTalk">逐页练习</button><button id="modeQuiz">中文模拟问答</button>
+<a href="show/OCS_Midterm_5min_EN.pptx">放映 PPT</a><a href="show/OCS_Midterm_5min_EN.pdf">备用 PDF</a><a href="training/English.pdf">英文稿</a><a href="training/逐页双语讲稿.pdf">双语稿</a><a href="training/大白话项目手册.pdf">项目手册</a><a href="training/中文问答30题.pdf">30 题</a><a href="training/考前一页卡.pdf">随身卡</a><a href="show/OCS_Demo.mp4">演示</a><a href="school/5.2023115799_黄俊凯_中期检查报告.pdf">中期报告</a></nav>
+<div id="talk"><div class="grid"><div><img id="slide" alt="当前投影片"><div class="line"><button id="back">上一页</button><button id="next" class="on">下一页</button><select id="goto" aria-label="跳页"></select><button id="hide">隐藏讲稿</button><small id="counter"></small></div>
+<progress id="bar" max="300" value="0"></progress><p>方向键切页，空格开始或暂停。第 14 页结束，备份页可从下拉菜单选择。</p></div>
+<article><b id="time"></b><h2 id="heading"></h2><div id="body"><p id="en" lang="en"></p><details id="cn"><summary>中文对照与指图提示</summary><p id="zh"></p><p id="cue"></p></details></div></article></div></div>
+<div id="test" hidden><div class="line"><select id="group" aria-label="选择题组"><option>第一轮 · 系统与方法</option><option>第二轮 · 实验与结论</option><option>第三轮 · 局限与后续</option><option>全部 30 题随机抽 5 题</option></select><button id="again">重新出题</button></div>
+<article><b id="index"></b><h2 id="question"></h2><p>先口答，再展开对照。每题约 40 秒，追问可再用 15 秒。</p><details id="answer"><summary>查看简答与展开</summary><p id="brief"></p><p id="long"></p></details><details id="more"><summary>评委追问</summary><p id="follow"></p><details id="reply"><summary>参考回答</summary><p id="resp"></p></details></details></article>
+<div class="line"><button id="retry">标记再练</button><button class="on" id="pass">已掌握</button><button id="revise" disabled>重练标记题</button></div><p id="weak"></p></div>
+</main>
+<script>
+const slides=__SLIDES__,bank=__BANK__,times=__TIMES__,g=id=>document.getElementById(id),txt=(id,s)=>g(id).textContent=s,format=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+let n=0,start=null,elapsed=0,quiz=false,order=[],k=0,weak=new Set();
+function tick(){let t=Math.floor((elapsed+(start===null?0:performance.now()-start))/1000);txt('timer',format(t));g('timer').className=t>=300?'late':t>=(quiz?180:275)?'warn':'';g('bar').value=t}
+function pause(){if(start!==null)elapsed+=performance.now()-start;start=null;txt('play',elapsed?'继续':'开始计时');tick()}
+function reset(){elapsed=0;start=null;pause()}
+g('play').onclick=()=>{if(start!==null)return pause();start=performance.now();txt('play','暂停')};g('reset').onclick=reset;setInterval(tick,200)
+slides.forEach((s,i)=>g('goto').add(new Option((i<14?'主讲 ':'备份 ')+(i+1),String(i))))
+function show(i){n=i;let s=slides[n];g('goto').value=n;txt('heading',s[0]);txt('en',s[2]);txt('zh',s[3]);txt('cue',s[4]);txt('time',times[n]||'备份页 · 仅提问时使用');g('slide').src='previews/'+String(n+1).padStart(2,'0')+'.png';g('back').disabled=n===0;g('next').disabled=n===18;txt('next',n===13?'结束计时':'下一页');txt('counter',n<14?(n+1)+' / 14':'备份 '+(n-13)+' / 5')}
+g('goto').onchange=()=>show(+g('goto').value);g('back').onclick=()=>show(n-1);g('next').onclick=()=>n===13?pause():show(n+1);g('hide').onclick=()=>{g('body').hidden=!g('body').hidden;txt('hide',g('body').hidden?'显示讲稿':'隐藏讲稿')}
+function mode(q){quiz=q;reset();g('test').hidden=!q;g('talk').hidden=q;g('modeTalk').classList.toggle('on',!q);g('modeQuiz').classList.toggle('on',q);txt('goal',q?'中文问答　3–5 分钟':'英文汇报　目标 4:35');if(q)round()}
+g('modeTalk').onclick=()=>mode(false);g('modeQuiz').onclick=()=>mode(true)
+function round(items){reset();k=0;let j=g('group').selectedIndex;order=items||Array.from({length:5},(_,i)=>j*5+i);if(!items&&j===3){let ids=bank.map((_,i)=>i);order=order.map(()=>ids.splice(Math.floor(Math.random()*ids.length),1)[0])}question()}
+function question(){for(let id of ['answer','more','reply'])g(id).open=false;let a=bank[order[k]];txt('index',(k+1)+' / '+order.length+'　题 '+(order[k]+1)+'　PPT '+a[0]);['question','brief','long','follow','resp'].forEach((id,i)=>txt(id,a[i+1]));g('pass').disabled=g('retry').disabled=false}
+function grade(ok){let id=order[k];if(ok)weak.delete(id);else weak.add(id);g('revise').disabled=!weak.size;txt('weak','本次标记题　'+([...weak].map(x=>x+1).join('、')||'无')+'　（关闭页面后清空）');if(++k<order.length)question();else{pause();txt('index','本轮完成　用时 '+g('timer').textContent);g('pass').disabled=g('retry').disabled=true}}
+g('retry').onclick=()=>grade(false);g('pass').onclick=()=>grade(true);g('again').onclick=g('group').onchange=()=>round();g('revise').onclick=()=>round([...weak]);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='SUMMARY')return;if(e.code==='Space'){e.preventDefault();g('play').click()}else if(!quiz&&e.key==='ArrowRight')g('next').click();else if(!quiz&&e.key==='ArrowLeft')g('back').click()});show(0)
+</script></html>
