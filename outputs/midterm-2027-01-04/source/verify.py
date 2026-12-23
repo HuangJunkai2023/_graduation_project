@@ -32,13 +32,34 @@ with zipfile.ZipFile(ppt) as z:
         receipt[i]=dict(editable_runs=len(list(sp.iter(A+'t'))),notes_ok=True)
 thumb.save(O/'previews/overview.png')
 print('Slides OK')
-form=fitz.open(path.with_suffix('.pdf'));assert len(form)==4
+form=fitz.open(path.with_suffix('.pdf'));assert len(form)==7
 for i,p in enumerate(form,1):
     image(p,1000).save(O/f'previews/report-{i}.png')
-for index,(page,sect) in enumerate(zip([1,2,2,3,3],sections)):
-    assert norm(sect) in norm(form[page].get_text()),index
+sheet=Image.new('RGB',(4*413,2*585),'#c9d4dd')
+for j,p in enumerate(form):
+    sheet.paste(image(p,408),((j%4)*413,(j//4)*585))
+    assert len(p.get_images())==[1,3,2,2,3,4,2][j]
+    for b in p.get_text('blocks'):
+        assert 0<=b[0]<b[2]<=p.rect.width and 0<=b[1]<b[3]<=p.rect.height
+sheet.save(O/'previews/report-overview.png')
+words=0
+for j,(page,sect) in enumerate(zip([1,2,3,4,5,6,6],sections)):
+    printed=norm(form[page].get_text())
+    for item in sect:
+        if isinstance(item,str):
+            words+=len(item.split())
+            assert norm(item) in printed,(j,item)
+        elif item[0]=='table':
+            for row in item[2]:assert norm(''.join(row)) in printed,(j,row)
+        else:assert norm(item[-1]) in printed,(j,item)
+with zipfile.ZipFile(path) as package:
+    body=E.fromstring(package.read('word/document.xml'))
+    assert len(body.findall('.//{*}tbl'))==3
+    assert len(body.findall('.//{*}drawing'))==10
+    assert '请用英文填写' not in ''.join(body.itertext())
+print(words,'English prose words')
 for page in [0,1]:assert norm(title) in norm(form[page].get_text())
-assert '指导教师（签字）' in norm(form[3].get_text())
+assert '指导教师（签字）' in norm(form[-1].get_text())
 print('Form OK')
 video=cv2.VideoCapture(str(O/'show/OCS_Demo.mp4'));count=0
 expect=int(video.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -51,4 +72,4 @@ video.release()
 assert count==expect and secs>40
 voice=json.loads((v/'voice.json').read_text(encoding='utf-8-sig'))
 print('video',count,secs,'timing',sum(plan),sum(voice['seconds']))
-(v/'delivery.json').write_text(json.dumps(dict(renderer='Windows Word and PowerPoint',slides=receipt,report_pages=len(form),video_frames=count,seconds=secs,voice_seconds=sum(voice['seconds']),slots=plan,words=sum(len(row[2].split()) for row in rows[:14])),indent=2)+'\n',encoding='utf8')
+(v/'delivery.json').write_text(json.dumps(dict(renderer='Windows Word and PowerPoint',slides=receipt,report_pages=len(form),report_figures=9,report_tables=2,report_body_words=words,video_frames=count,seconds=secs,voice_seconds=sum(voice['seconds']),slots=plan,words=sum(len(row[2].split()) for row in rows[:14])),indent=2)+'\n',encoding='utf8')

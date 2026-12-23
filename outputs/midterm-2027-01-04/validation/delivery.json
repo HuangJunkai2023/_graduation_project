@@ -78,7 +78,10 @@
       "notes_ok": true
     }
   },
-  "report_pages": 4,
+  "report_pages": 7,
+  "report_figures": 9,
+  "report_tables": 2,
+  "report_body_words": 1267,
   "video_frames": 1378,
   "seconds": 45.93333333333333,
   "voice_seconds": 241.61,

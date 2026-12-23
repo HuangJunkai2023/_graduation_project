@@ -134,7 +134,7 @@ def replay():
     return output()
 def figures():
     verify()
-    return {'flow':flow(),'schedule':timeline(),'results':retrieval(),'editions':editions(),'gate':gate(),'replay':replay(),
+    return {'symbol':(O.parent/'midterm-v2/source/assets/symbol.png').read_bytes(),'flow':flow(),'schedule':timeline(),'results':retrieval(),'editions':editions(),'gate':gate(),'replay':replay(),
             **{n:(O/'show'/(n+'.png')).read_bytes() for n in ['003','041','079']}}
 if __name__=='__main__':
     d=aggregate()
