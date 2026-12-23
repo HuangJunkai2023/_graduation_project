@@ -1,0 +1,76 @@
+{
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "order": [
+    "answerable",
+    "top_five_hit",
+    "fully_correct"
+  ],
+  "category_counts": {
+    "B1": {
+      "term": [
+        12,
+        11,
+        10
+      ],
+      "clause": [
+        24,
+        23,
+        23
+      ],
+      "edition": [
+        16,
+        16,
+        15
+      ],
+      "follow_up": [
+        12,
+        12,
+        11
+      ]
+    },
+    "B2": {
+      "term": [
+        12,
+        8,
+        7
+      ],
+      "clause": [
+        24,
+        17,
+        17
+      ],
+      "edition": [
+        16,
+        13,
+        11
+      ],
+      "follow_up": [
+        12,
+        11,
+        10
+      ]
+    },
+    "B3": {
+      "term": [
+        12,
+        10,
+        9
+      ],
+      "clause": [
+        24,
+        23,
+        23
+      ],
+      "edition": [
+        16,
+        16,
+        14
+      ],
+      "follow_up": [
+        12,
+        12,
+        11
+      ]
+    }
+  }
+}
