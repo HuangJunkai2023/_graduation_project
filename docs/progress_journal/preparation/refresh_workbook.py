@@ -12,7 +12,7 @@ data, consumed = json.JSONDecoder().raw_decode(source[start:])
 titles = re.findall(r"^## (.+)$", (JOURNAL/"WEEK_15.md").read_text(encoding="utf8"), re.M)
 assert len(titles) == 7 and set(data) == set(map(str, range(15, 25)))
 for week, info in data.items():
-    path = JOURNAL/"WEEK_15.md" if week == "15" else BASE/f"Week_{week}.md"
+    path = JOURNAL/f"WEEK_{week}.md" if week in ("15", "16") else BASE/f"Week_{week}.md"
     sections = re.split(r"^## ", path.read_text(encoding="utf8"), flags=re.M)[1:]
     blocks = [part.strip().split("\n", 1) for part in sections]
     assert [block[0] for block in blocks] == titles and all(block[1].strip() for block in blocks)

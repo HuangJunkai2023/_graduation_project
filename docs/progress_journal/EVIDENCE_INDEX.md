@@ -2,7 +2,11 @@
 
 Established: 2026-10-27, Week 8. Evidence is classified by **when the work happened**, what was inspected and what the evidence can support. An artifact reviewed this week does not turn its original development or experiment into this week's work.
 
-## Current submission boundary
+## Week 16 — 23 December 2026
+
+**E16-01.** Codex called run() in the [existing browser check](../../outputs/midterm-ready/source/demo_check.py) at revision 60197b3 in a temporary directory. The [14-step receipt](evidence/week16/browser_2026-12-23.json) covers clarification, reset, edition selection, local retrieval and two archived answers. The source database hash remained unchanged. No new generation, export check, independent benchmark assessment or complete M3 sign-off is claimed. The [draft](WEEK_16.md) awaits student review.
+
+## Week 15 submission boundary
 
 On 13 December 2026 the student confirmed that Week 14 had already been submitted. The date here records the confirmation. The actual posting time, receipt and exact Minerva text are unavailable locally. The [Week 14 source](WEEK_14.md) stays unchanged, including its original draft metadata. This confirmation supersedes earlier observations about its pending submission. No other publication or supervisor approval is inferred.
 
