@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-23T09:03:26+00:00",
+  "passed": 145,
+  "previous": 129,
+  "added": 16,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "seconds": 18.94,
+  "mode": "offline, isolated source ZIP, installed Windows dependencies",
+  "source_sha256": "f910722a6a2ebd8c6e68326400929295e3a66feb47060c9c620921d1111a77cc"
+}

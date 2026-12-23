@@ -1,0 +1,185 @@
+{
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "verified_slots": 400,
+  "dev_groups": 6,
+  "test_groups": 50,
+  "independent_review_complete": false,
+  "arms": {
+    "B1": {
+      "recall_at_5": [
+        62,
+        64
+      ],
+      "answer_correctness": [
+        59,
+        64
+      ],
+      "false_refusal": [
+        0,
+        64
+      ],
+      "citation_support": [
+        135,
+        135
+      ],
+      "unsupported_answer_incidence": [
+        0,
+        80
+      ],
+      "wrong_edition_rate": [
+        0,
+        68
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ]
+    },
+    "B2": {
+      "recall_at_5": [
+        49,
+        64
+      ],
+      "answer_correctness": [
+        45,
+        64
+      ],
+      "false_refusal": [
+        8,
+        64
+      ],
+      "citation_support": [
+        105,
+        107
+      ],
+      "unsupported_answer_incidence": [
+        2,
+        80
+      ],
+      "wrong_edition_rate": [
+        0,
+        68
+      ],
+      "refusal_recall": [
+        15,
+        16
+      ]
+    },
+    "B3": {
+      "recall_at_5": [
+        61,
+        64
+      ],
+      "answer_correctness": [
+        57,
+        64
+      ],
+      "false_refusal": [
+        0,
+        64
+      ],
+      "citation_support": [
+        140,
+        141
+      ],
+      "unsupported_answer_incidence": [
+        1,
+        80
+      ],
+      "wrong_edition_rate": [
+        0,
+        68
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ]
+    },
+    "A1": {
+      "recall_at_5": [
+        61,
+        64
+      ],
+      "answer_correctness": [
+        58,
+        64
+      ],
+      "false_refusal": [
+        0,
+        64
+      ],
+      "citation_support": [
+        138,
+        139
+      ],
+      "unsupported_answer_incidence": [
+        1,
+        80
+      ],
+      "wrong_edition_rate": [
+        0,
+        68
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ]
+    },
+    "A2": {
+      "recall_at_5": [
+        61,
+        64
+      ],
+      "answer_correctness": [
+        58,
+        64
+      ],
+      "false_refusal": [
+        0,
+        64
+      ],
+      "citation_support": [
+        136,
+        137
+      ],
+      "unsupported_answer_incidence": [
+        1,
+        80
+      ],
+      "wrong_edition_rate": [
+        0,
+        68
+      ],
+      "refusal_recall": [
+        14,
+        16
+      ]
+    }
+  },
+  "invalid_citations": 9,
+  "separate_retries": 9,
+  "deepseek-flash": {
+    "quote_hits": 50,
+    "median_ms": 1238.125
+  },
+  "deepseek-v4-pro": {
+    "quote_hits": 56,
+    "median_ms": 2014.75
+  },
+  "diagnostic_top1": {
+    "off": {
+      "target": 13,
+      "right_topic": 16,
+      "different_year": 3,
+      "tied": 0,
+      "n": 16
+    },
+    "on": {
+      "target": 16,
+      "right_topic": 16,
+      "different_year": 0,
+      "tied": 0,
+      "n": 16
+    }
+  }
+}

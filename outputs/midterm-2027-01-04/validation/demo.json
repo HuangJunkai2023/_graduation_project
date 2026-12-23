@@ -1,0 +1,75 @@
+{
+  "counts": [
+    25,
+    3341,
+    3341
+  ],
+  "checks": [
+    {
+      "key": "079_context",
+      "status": "仅检索原文"
+    },
+    {
+      "key": "079_follow_up",
+      "status": "需要补充上文"
+    },
+    {
+      "key": "079_selected",
+      "status": "依据不足"
+    },
+    {
+      "key": "after_reset",
+      "status": "需要补充上文"
+    },
+    {
+      "key": "fullwidth_dash",
+      "status": "未收录指定版本"
+    },
+    {
+      "key": "unbound_year",
+      "status": "需要补充上文"
+    },
+    {
+      "key": "bind_family",
+      "status": "未收录指定版本"
+    },
+    {
+      "key": "local_bm25",
+      "status": "仅检索原文",
+      "pdf_file_page": 10
+    },
+    {
+      "key": "ambiguous_1",
+      "status": "请确认版本"
+    },
+    {
+      "key": "select_1",
+      "status": "仅检索原文"
+    },
+    {
+      "key": "ambiguous_2",
+      "status": "请确认版本"
+    },
+    {
+      "key": "select_2",
+      "status": "仅检索原文"
+    },
+    {
+      "key": "replay_003",
+      "status": "带引文的回答",
+      "pdf_file_page": 6
+    },
+    {
+      "key": "replay_041",
+      "status": "量值需核对，已暂缓展示答案",
+      "pdf_file_page": 10
+    }
+  ],
+  "time": "2026-12-23T17:04:11+08:00",
+  "passed": true,
+  "browser": "Chrome",
+  "local_only": true,
+  "live_calls": 0,
+  "database_unchanged": true,
+  "server_stopped": true
+}
