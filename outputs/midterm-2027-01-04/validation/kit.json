@@ -1,6 +1,6 @@
 {
-  "files": 44,
-  "sha256": "5edb4d7ba93ec5abffab80ccb7668f59bc9efaf6e2f38b08d9d81ae8207f688d",
+  "files": 48,
+  "sha256": "416e67a59ee4aad93726ddde37324241a0f628ae713853301f95ae8cdb57aaf2",
   "slides": 19,
   "questions": 30,
   "tested": "Offline unpack, links, image loads, script alignment, timer, keyboard, 3 rounds, random round, retry, mobile width."
