@@ -1,0 +1,102 @@
+{
+  "renderer": "Windows Word and PowerPoint",
+  "slides": {
+    "1": {
+      "editable_runs": 5,
+      "notes_ok": true
+    },
+    "2": {
+      "editable_runs": 9,
+      "notes_ok": true
+    },
+    "3": {
+      "editable_runs": 4,
+      "notes_ok": true
+    },
+    "4": {
+      "editable_runs": 13,
+      "notes_ok": true
+    },
+    "5": {
+      "editable_runs": 31,
+      "notes_ok": true
+    },
+    "6": {
+      "editable_runs": 4,
+      "notes_ok": true
+    },
+    "7": {
+      "editable_runs": 14,
+      "notes_ok": true
+    },
+    "8": {
+      "editable_runs": 4,
+      "notes_ok": true
+    },
+    "9": {
+      "editable_runs": 20,
+      "notes_ok": true
+    },
+    "10": {
+      "editable_runs": 21,
+      "notes_ok": true
+    },
+    "11": {
+      "editable_runs": 21,
+      "notes_ok": true
+    },
+    "12": {
+      "editable_runs": 4,
+      "notes_ok": true
+    },
+    "13": {
+      "editable_runs": 19,
+      "notes_ok": true
+    },
+    "14": {
+      "editable_runs": 4,
+      "notes_ok": true
+    },
+    "15": {
+      "editable_runs": 15,
+      "notes_ok": true
+    },
+    "16": {
+      "editable_runs": 14,
+      "notes_ok": true
+    },
+    "17": {
+      "editable_runs": 14,
+      "notes_ok": true
+    },
+    "18": {
+      "editable_runs": 20,
+      "notes_ok": true
+    },
+    "19": {
+      "editable_runs": 21,
+      "notes_ok": true
+    }
+  },
+  "report_pages": 4,
+  "video_frames": 1378,
+  "seconds": 45.93333333333333,
+  "voice_seconds": 241.61,
+  "slots": [
+    13,
+    6,
+    3,
+    26,
+    31,
+    4,
+    38,
+    4,
+    35,
+    37,
+    33,
+    4,
+    34,
+    7
+  ],
+  "words": 451
+}
