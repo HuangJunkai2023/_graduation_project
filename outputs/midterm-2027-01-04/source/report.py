@@ -33,8 +33,13 @@ def build():
         for i,(label,value) in enumerate(zip(['题    目','专    业','学    号','姓    名','指导教师','填表日期'],[title,'Electronic and Electrical Engineering','2023115799','黄俊凯','黄德青','']),8):
             p=ps[i];p.clear();pr=style(p,430 if i==8 else 590,70,'left')
             add(pr,'ind',left=2540,hanging=1340);tabs=add(pr,'tabs');add(tabs,'tab',val='left',pos=2540);add(tabs,'tab',val='left',pos=8080)
-            run(p,label+'：',24,True);add(add(p,'r'),'tab');run(p,value,23 if i<10 else 25,False,True)
-            r=add(p,'r');add(add(r,'rPr'),'u',val='single');add(r,'tab')
+            run(p,label+'：',24,True);add(add(p,'r'),'tab')
+            lines=['A Study on a Large-Model-Based','Intelligent Question-Answering System','for the Overhead Contact System Field'] if i==8 else [value]
+            assert ' '.join(lines)==value
+            for j,segment in enumerate(lines):
+                if j:add(add(p,'r'),'br')
+                run(p,segment,24 if i==8 else (23 if i==9 else 25),False,True)
+                r=add(p,'r');add(add(r,'rPr'),'u',val='single');add(r,'tab')
         rows=root.findall('.//'+w+'tr')
         cell=rows[0].findall(w+'tc')[1];p=cell.find(w+'p');p.clear();style(p,295,40,'center');run(p,title,22,True)
         fill(z,dest,root,rows)
