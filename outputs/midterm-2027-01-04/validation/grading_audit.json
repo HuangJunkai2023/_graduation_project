@@ -1,0 +1,21 @@
+{
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "grade_hash": "f9b16e8cb71c8f212685e57253ef9dcfa737607f55b63f8dad33d51d48bba6d5",
+  "basis": "First attempts only. Same question ID, frozen question snapshot, answer, claims, ordered source IDs/locations/text and status.",
+  "reviewer": "Codex",
+  "method": "assistant_source_review",
+  "source_questions": 100,
+  "first_attempts": 400,
+  "verified_masked_tasks": 296,
+  "groups_by_number_of_attempts": {
+    "1": 240,
+    "2": 16,
+    "3": 34,
+    "4": 4,
+    "5": 2
+  },
+  "shared_groups": 56,
+  "extra_mappings": 104,
+  "question_and_answer_only": 229,
+  "interpretation": "Traceability check only. No independent human validation or rescoring."
+}
