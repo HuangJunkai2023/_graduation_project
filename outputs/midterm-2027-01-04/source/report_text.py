@@ -23,7 +23,7 @@ sub('Research questions'),
 ],
 [
 sub('Implementation and schedule'),
-'The proposal scheduled indexing for Week 11, integration for Week 16, the experimental freeze for Week 17 and evaluation for Week 20. The first complete run took place ahead of schedule. The remaining work centres on independent verification of the scores and the scope of the conclusions.',
+'The proposal scheduled indexing for Week 11, integration for Week 16, the experimental freeze for Week 17 and evaluation for Week 20. The first run finished early. Manual scoring and independent checks remain outstanding.',
 'The index covers 25 separately numbered documents from 15 files. One collection contributes 11 parts. SQLite stores 3,341 passages with their standard number, edition and source location. Each passage has a 1,024-dimensional BGE-M3 vector. The reader can follow a citation from the Streamlit interface back to the source.',
 'The system resolves the standard and year before ranking passages. If the conversation mentions two standards and the reader asks about “that standard”, the revised interface asks which one they mean. The Evidence Gate then screens the top five passages. If none pass, the system declines to answer. Otherwise, DeepSeek drafts an answer and the application checks its citations and quantities.',
 sub('Benchmark and experimental controls'),
@@ -31,7 +31,7 @@ sub('Benchmark and experimental controls'),
 'On 12 November 2026, I froze the corpus, questions, prompts and model settings for the DeepSeek Flash evaluation. Each of the five configurations ran on the same 80 test questions. BM25, Dense and Hybrid shared both checks. Two further Hybrid runs disabled either the edition check or the Evidence Gate. All 400 first attempts entered the analysis, including nine citation failures. The archive keeps the nine retries separate.',
 sub('Verification status'),
 'On 23 December, 145 software tests passed in an isolated copy. A further 14 browser checks covered search, follow-up questions, source navigation and stored responses without new model calls.',
-'The same software assistant prepared the questions and graded the outputs with configuration labels hidden. The 296 distinct grading records map to the 400 first attempts. This differs from the proposed manual review procedure. Answer scores remain provisional pending independent review.'
+'The same AI assistant drafted the questions and assigned preliminary grades with configuration labels hidden. Attempts shared a grade only when the frozen question, answer, claims, ordered source passages and response status matched exactly. This yielded 296 grading records for all 400 first attempts. Masking cannot remove bias shared by the question writer and grader. Scores remain provisional until manual review under the proposed rubric.'
 ],
 [
 sub('RQ1. Retrieval and answer quality'),
@@ -49,7 +49,7 @@ sub('RQ3. Evidence screening'),
 ],
 [
 sub('Independent review and error analysis'),
-'I will seek an authorised reader to review 20 selected cases. For each question, the reader will identify the required facts, units and conditions on the original page before seeing the anonymised answer. I will preserve both judgements and document the reason for each disagreement.',
+'I plan to check all 100 reference decisions against the source material and manually score all 296 records using the same rubric, with configuration labels and prior grades hidden. I will ask a second authorised reader to assess 20 selected cases independently. I will retain disagreements and report how revised judgements affect the results.',
 'Two cases will guide the next checks. For question 041, I will test whether the system flags a corrupted sign while accepting the correctly transcribed value. For question 050, I will hold the quotation fixed and vary the device or condition one at a time. I will record both unsupported claims that pass the check and valid answers that it blocks.',
 'Before completing the project in Week 24, I will document permissions and transcription quality for the older editions. If these remain inadequate for answer generation, I will limit the edition comparison to clause retrieval. The final report will distinguish the November experiment from later software changes.'
 ],

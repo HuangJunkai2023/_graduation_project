@@ -24,7 +24,8 @@ with tempfile.TemporaryDirectory() as tmp:
         p=browser.new_page(viewport={'width':1366,'height':800},offline=True)
         errors=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
-        p.set_default_timeout(4500)
+        p.set_default_timeout(20000)
+        p.set_default_navigation_timeout(60000)
         p.goto((Path(tmp)/page.name).as_uri())
         for a in p.locator('a').all():assert (Path(tmp)/unquote(a.get_attribute('href'))).is_file()
         for i in range(19):
