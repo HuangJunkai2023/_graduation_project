@@ -1,0 +1,36 @@
+{
+  "renderer": "Microsoft Word",
+  "paper": {
+    "pages": 6,
+    "outside_or_bad": [],
+    "words": 4652,
+    "pdf_sha256": "51e63b50bd6135fbb53cde26dc9b84f94cdf34634bf2f4ecef3892d8eae38c81",
+    "docx_sha256": "c07fe12144caa7d07fcc075e35c0db6c394d6cf4f45ee5b562570c1e7c3a523f"
+  },
+  "assembly": {
+    "pages": 9,
+    "outside_or_bad": [],
+    "words": 5113,
+    "pdf_sha256": "ffb064a5de93b29aace4dddb451285132d934283f9f2562d839437c11d932217",
+    "docx_sha256": "00f833fd5947960cdd79eeaa554da05bc67f650bc485ed9d792d1c8449dfef80"
+  },
+  "conclusion_pages": [
+    5,
+    6
+  ],
+  "full_paper_text_identical": true,
+  "full_paper_pixels_identical_72dpi": true,
+  "administrative_pages_identical_72dpi": true,
+  "template_sha256": "5bf90d04ec795552b0855c6ed43a12395de5e2deacfebb56cb77c103af210a45",
+  "source_sha256": [
+    "52d7c3cf72e0233a656d147f145ec393daf80a89042342e6b0d8c65f30f73ab8",
+    "c4df5a8e3bdcd839475447ee396b9583c1bf5653a03ed14f7a9a9e40c136f0c7"
+  ],
+  "only_edited_part": "word/document.xml",
+  "editable_tables": 4,
+  "outcome_rows": 16,
+  "index_terms": true,
+  "keyed_citations": 13,
+  "grading": "assistant provisional",
+  "submit_ready": false
+}
