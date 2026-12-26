@@ -1,11 +1,11 @@
 {
   "逐页双语讲稿": {
     "pages": 4,
-    "min_footer_gap_px": 83
+    "min_footer_gap_px": 157
   },
   "English": {
     "pages": 2,
-    "min_footer_gap_px": 114
+    "min_footer_gap_px": 263
   },
   "中文问答30题": {
     "pages": 10,
@@ -17,6 +17,6 @@
   },
   "考前一页卡": {
     "pages": 1,
-    "min_footer_gap_px": 198
+    "min_footer_gap_px": 251
   }
 }

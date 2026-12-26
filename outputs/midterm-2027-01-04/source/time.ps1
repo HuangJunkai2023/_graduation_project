@@ -5,7 +5,7 @@ $rows=Get-Content -Encoding UTF8 -LiteralPath "$PSScriptRoot/talk.txt"
 $voice=New-Object -ComObject SAPI.SpVoice
 $voice.Voice=($voice.GetVoices() | Where-Object { $_.GetDescription() -match 'Zira' } | Select-Object -First 1)
 $voice.Rate=$Rate
-$data=for($i=0;$i -lt 14;$i++) {
+$data=for($i=0;$i -lt 8;$i++) {
     $text=$rows[$i].Split('|')[2]
     $wav=Join-Path $folder 'midterm_en.wav'
     $stream=New-Object -ComObject SAPI.SpFileStream

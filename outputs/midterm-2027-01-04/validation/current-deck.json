@@ -1,0 +1,12 @@
+{
+  "main": 8,
+  "hidden": 5,
+  "charts": 4,
+  "seconds": 275,
+  "english_words": 445,
+  "files": {
+    ".md": "134e11e495df71cde265a3adba03e3bbc02d1f5058ff6d84b2d9eb8b6ded2f44",
+    ".pdf": "fc740b7a5332b74a7d1383718d242951d60f39f6b5a52dbd70445d4431086b95",
+    ".pptx": "7c3dd7c5a6e530a9e84b81b2cf71ccf2c41c23f7bc2fce7a049f468ad1a285bd"
+  }
+}

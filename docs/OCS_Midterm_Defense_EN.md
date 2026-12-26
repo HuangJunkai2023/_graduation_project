@@ -12,9 +12,9 @@ Good morning. I’m Junkai Huang. I’ll show how my system answers questions ab
 
 ## Slide 2 — Project Progress（33 秒）
 
-I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. The software also passed 145 tests and fourteen browser checks. Manual verification is the next step.
+I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 145 software tests and fourteen browser checks. Manual verification is the next step.
 
-我从十五个文件中整理出二十五份标准，为三千三百四十一段文本分别建立了向量。基准共一百道题，已完成五种配置下的四百次测试，软件还通过了 145 项测试和 14 项浏览器检查。下一步是人工核验。
+我从十五个文件中整理出二十五份标准，为三千三百四十一段文本分别建立了向量。基准共一百道题，已完成五种配置下的四百次测试，12 月的验收记录显示，软件通过了 145 项测试和 14 项浏览器检查。下一步是人工核验。
 
 **讲述提示**　先指 25 和 3,341，再指 400。软件测试和浏览器检查验证功能，不能当作准确率。
 
@@ -52,19 +52,19 @@ Clause three point eight describes transmission efficiency in one edition and dr
 
 ## Slide 7 — Evidence Verification and Error Analysis（40 秒）
 
-The gate removed twenty-two of fifty candidate passages and saved four model calls. Each setting still produced one unsupported answer. In question fifty, all five passages passed, but the answer applied a requirement to the wrong device. A separate check caught another problem. Text extraction changed a plus-or-minus sign into a Chinese character. The system withheld the answer and directed the reader to the original page.
+For unanswerable questions, the gate removed twenty-two of fifty passages and saved four model calls. Each setting still produced one unsupported answer. In question fifty, all five passages passed, but the answer applied a requirement to the wrong device. A separate check caught another problem. Text extraction changed a plus-or-minus sign into a Chinese character. The system withheld the answer and directed the reader to the original page.
 
-门控剔除了五十个候选段次中的二十二个，少调用模型四次。两组仍各有一次无依据回答。第 050 题的五段证据都通过门控，回答却把要求用在错误的设备上。另一项独立检查发现，文本提取把正负号变成了汉字“士”。系统暂缓展示回答，提示读者核对原页。
+在不可回答题中，门控剔除了五十个候选段次中的二十二个，少调用模型四次。两组仍各有一次无依据回答。第 050 题的五段证据都通过门控，回答却把要求用在错误的设备上。另一项独立检查发现，文本提取把正负号变成了汉字“士”。系统暂缓展示回答，提示读者核对原页。
 
 **讲述提示**　左侧讲 050 的语义错误，右侧回到 041 的符号问题。量值核验是后续改进，不能计作门控成效。
 
 ## Slide 8 — Conclusions and Next Steps（32 秒）
 
-BM25 had the highest recall here. Filtering helped locate clauses, and the gate saved calls. I plan to verify all hundred questions against the sources and manually rescore 296 distinct records. I’ll also ask a second reader to check twenty cases independently. Thank you. I welcome your questions.
+BM25 had the highest recall here. Filtering helped locate clauses, and the gate saved calls. I plan to verify all hundred questions against the sources and manually rescore 296 distinct records. I’ll report where my judgements differ from the initial grades. Thank you. I welcome your questions.
 
-本次 BM25 召回率最高，版本过滤有助于定位条款，门控减少了调用。下一步我计划逐题核对一百道题的原文依据，人工重评二百九十六条不同的记录，并请第二位读者独立核查二十个案例。谢谢各位老师，欢迎提问。
+本次 BM25 召回率最高，版本过滤有助于定位条款，门控减少了调用。下一步我计划逐题核对一百道题的原文依据，人工重评二百九十六条不同的记录，并报告与初评分歧对结论的影响。谢谢各位老师，欢迎提问。
 
-**讲述提示**　在此停留。若问评分，跳到第 12 页。二十例为预选的 B3 风险案例，不能估计总体一致率。
+**讲述提示**　在此停留。若问评分，跳到第 12 页。本人看过原结果，事后复核仍有偏差，不能称为独立评阅。
 
 ## 备用第 9 页　System Architecture
 
@@ -80,7 +80,7 @@ BM25 had the highest recall here. Filtering helped locate clauses, and the gate 
 
 ## 备用第 12 页　Detailed Experimental Results
 
-五组各 80 条首次记录，全部保留。只有题号、题目快照、回答、主张、证据内容和顺序、返回状态相同才共享评分。240 条各对应一次，56 条对应 160 次，共 296 条。配置名已隐藏，同一 AI 制题和初评的偏差仍在。本人计划逐题核对 100 题并人工重评 296 条，另请第二位读者独立核查 20 个重点案例。配对分组 bootstrap 使用 50 个测试组、2,000 次重采样，随机种子 3801。Hybrid 对 Dense 的 Recall@5 差值为 +18.75 个百分点，95% 区间 [+6.90, +32.00]。对 BM25 为 −1.56 个百分点，95% 区间 [−4.35, 0.00]。引用支持与回答正确性是不同指标。
+五组各 80 条首次记录，全部保留。只有题号、题目快照、回答、主张、证据内容和顺序、返回状态相同才共享评分。240 条各对应一次，56 条对应 160 次，共 296 条。配置名已隐藏，同一 AI 制题和初评的偏差仍在。本人计划逐题核对 100 题并人工重评 296 条。本人已看过原结果，将按单人事后复核报告分歧和影响，暂无独立评分人。配对分组 bootstrap 使用 50 个测试组、2,000 次重采样，随机种子 3801。Hybrid 对 Dense 的 Recall@5 差值为 +18.75 个百分点，95% 区间 [+6.90, +32.00]。对 BM25 为 −1.56 个百分点，95% 区间 [−4.35, 0.00]。引用支持与回答正确性是不同指标。
 
 ## 备用第 13 页　Additional Model Comparison
 

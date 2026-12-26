@@ -2,9 +2,11 @@
 
 English title: **A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field**
 
-**2026 年 12 月 17 日 · [交大中期答辩与全面体检](outputs/midterm-ready/README.md)**
+**2026 年 12 月 26 日 · [交大中期答辩](outputs/midterm-2027-01-04/README.md)**
 
-先读[项目原理与代码学习手册](outputs/midterm-ready/training/项目原理与代码学习手册.pdf)，再用[离线练习室](outputs/midterm-ready/training/中期答辩练习室.html)计时和模拟问答。正式汇报用[英文 PPT](outputs/midterm-ready/OCS_Midterm_Defense_EN.pptx)和[中文主讲图解](outputs/midterm-ready/training/中文主讲图解.pdf)。演示版补充了版次识别、追问澄清和限长导出，[145 项离线测试](outputs/midterm-ready/validation/regression.json)与[14 项浏览器场景](outputs/midterm-ready/validation/demo.json)均通过。冻结研究结果保留原记录。
+使用[主讲 8 页的英文 PPT](docs/OCS_Midterm_Defense_EN.pptx)、[配套 PDF](docs/OCS_Midterm_Defense_EN.pdf)及[双语稿](docs/OCS_Midterm_Defense_EN.md)。[离线练习室](outputs/midterm-2027-01-04/打开练习室.html)第 8 页结束，备用页 9–13 可跳转。现场携带[交大报告](outputs/midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf)两份。旧版入口仅供历史复查。
+
+[查阅系统](project/qa_system/README.md)使用独立演示库。[本人复核](project/qa_system/start_review.cmd)单独保存原文判断及评分。原实验的 400 条首次记录、296 条初评和 9 次恢复记录分开保留。初评尚待本人核对。
 
 12 月 13 日的[中期第二版](outputs/midterm-v2/README.md)保留[17 篇文献与研究定位](outputs/midterm-v2/research/相关工作与研究定位.md)和[模型核验与逐题归因](outputs/midterm-v2/research/模型核验与逐题归因.md)。
 

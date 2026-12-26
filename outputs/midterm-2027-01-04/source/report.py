@@ -58,3 +58,5 @@ if __name__=='__main__':
             d.ExportAsFixedFormat(str(path.with_suffix('.pdf')),17)
         finally:d.Close(0)
     finally:app.Quit(0)
+    from current_deck import previews
+    previews(path.with_suffix('.pdf'),O/'previews','report-')

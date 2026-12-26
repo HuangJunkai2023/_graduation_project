@@ -23,7 +23,7 @@ sub('Research questions'),
 ],
 [
 sub('Implementation and schedule'),
-'The proposal scheduled indexing for Week 11, integration for Week 16, the experimental freeze for Week 17 and evaluation for Week 20. The first run finished early. Manual scoring and independent checks remain outstanding.',
+'The proposal scheduled indexing for Week 11, integration for Week 16, the experimental freeze for Week 17 and evaluation for Week 20. The first run finished early. I have yet to check the provisional scores against the source pages.',
 'The index covers 25 separately numbered documents from 15 files. One collection contributes 11 parts. SQLite stores 3,341 passages with their standard number, edition and source location. Each passage has a 1,024-dimensional BGE-M3 vector. The reader can follow a citation from the Streamlit interface back to the source.',
 'The system resolves the standard and year before ranking passages. If the conversation mentions two standards and the reader asks about “that standard”, the revised interface asks which one they mean. The Evidence Gate then screens the top five passages. If none pass, the system declines to answer. Otherwise, DeepSeek drafts an answer and the application checks its citations and quantities.',
 sub('Benchmark and experimental controls'),
@@ -48,8 +48,8 @@ sub('RQ3. Evidence screening'),
 'Both settings handled 14/16 unanswerable questions appropriately, falsely refused 0/64 and produced one unsupported answer in 80 attempts. In question 050 all five passages passed, yet the answer applied a requirement to the wrong device. The gate reduced calls without reducing the observed error count.'
 ],
 [
-sub('Independent review and error analysis'),
-'I plan to check all 100 reference decisions against the source material and manually score all 296 records using the same rubric, with configuration labels and prior grades hidden. I will ask a second authorised reader to assess 20 selected cases independently. I will retain disagreements and report how revised judgements affect the results.',
+sub('Source verification and error analysis'),
+'I plan to check all 100 reference decisions against the source material and manually score all 296 records using the same rubric, with configuration labels and prior grades hidden. I will document differences from the initial grades and their effect on the findings. I have seen the results, so this is a retrospective review by one reader.',
 'Two cases will guide the next checks. For question 041, I will test whether the system flags a corrupted sign while accepting the correctly transcribed value. For question 050, I will hold the quotation fixed and vary the device or condition one at a time. I will record both unsupported claims that pass the check and valid answers that it blocks.',
 'Before completing the project in Week 24, I will document permissions and transcription quality for the older editions. If these remain inadequate for answer generation, I will limit the edition comparison to clause retrieval. The final report will distinguish the November experiment from later software changes.'
 ],
@@ -57,5 +57,5 @@ sub('Independent review and error analysis'),
 sub('Coverage and interpretation'),
 'The 64 answerable questions draw on five PDFs. Of these questions, 52 specify the standard and year directly and 12 inherit them from earlier turns. This concentration may favour precise keyword matches. The current results do not establish how well the methods handle unrestricted searches across all 25 documents.',
 'The cited passages supported 140 of the 141 claims in Hybrid answers. That measure overlooks missing facts. An answer can quote a correct passage and still omit the condition that determines when it applies. Whole-answer scoring therefore remains essential.',
-'Questions 006 and 069 had different initial rankings in the runs with and without the gate. A separate replay on fixed lists isolated the screening step. It retained all 320 candidate passages for answerable questions and 28 of 50 for unanswerable questions. These counts describe passage selection alone. The planned review of selected cases can reveal grading problems, but cannot estimate their frequency across the full collection.'
+'Questions 006 and 069 had different initial rankings in the runs with and without the gate. A separate replay on fixed lists isolated the screening step. It retained all 320 candidate passages for answerable questions and 28 of 50 for unanswerable questions. These counts show where screening stopped generation. They cannot establish whether the remaining text supports each claim.'
 ]]
