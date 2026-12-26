@@ -1,0 +1,44 @@
+{
+  "Flash_Supplement_EN": {
+    "pages": 4,
+    "rendered": "PyMuPDF",
+    "clearance": [
+      {
+        "tail": 38,
+        "gap": 112,
+        "excess": 0
+      },
+      {
+        "tail": 38,
+        "gap": 48,
+        "excess": 0
+      },
+      {
+        "tail": 38,
+        "gap": 103,
+        "excess": 0
+      },
+      {
+        "tail": 38,
+        "gap": 133,
+        "excess": 0
+      }
+    ]
+  },
+  "Flash_Defense_CN": {
+    "pages": 2,
+    "rendered": "PyMuPDF",
+    "clearance": [
+      {
+        "tail": 38,
+        "gap": 139,
+        "excess": 0
+      },
+      {
+        "tail": 38,
+        "gap": 137,
+        "excess": 0
+      }
+    ]
+  }
+}

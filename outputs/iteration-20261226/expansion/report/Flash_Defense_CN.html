@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Flash 补充实验答辩备答</title>
+    <style>@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--dark:#0a3458;--accent:#007368;--ink:#1b3041;--muted:#4c6274}
+html{font:14.4px/1.41 Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:#e3e8ed;font-variant-numeric:tabular-nums}
+body{margin:0}
+article{margin:12px auto;width:210mm;height:297mm;padding:12mm 15mm 10mm;background:white;display:flex;flex-direction:column;break-after:page;position:relative}
+article:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);flex-shrink:0}
+header{border-top:4px solid var(--dark);font-size:12px;letter-spacing:1.05px;padding:8px 0 0;text-transform:uppercase}
+header b{color:var(--accent)}
+footer{font-size:11px;margin-top:auto;padding-top:7px;border-top:1px solid #b6c6d3}
+footer b{color:var(--dark)}
+h1,h2{color:var(--dark);line-height:1.15;text-wrap:balance}
+h1{font-size:29px;letter-spacing:-.85px;margin:20px 0 10px}
+h2{font-size:17px;margin:17px 0 7px}
+p{margin:6px 0}
+.lead{font-size:17.2px;line-height:1.34;margin:8px 0 13px;color:#214966}
+.note{font-size:12.5px;color:var(--muted);line-height:1.4}
+a{color:#005e65;text-decoration:underline}
+aside{border-left:3px solid var(--accent);padding:9px 13px 10px;margin-top:15px;background:#f0f6f6;font-size:14px}
+aside b,strong{color:#035d57}
+svg{width:100%;display:block;margin-top:7px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:right;padding:5px 7px;border-bottom:1px solid #d1dce1}
+th{font-size:12.5px;color:var(--dark);font-weight:700;background:#e8eff3}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+article:nth-of-type(2) tr:nth-of-type(4) td{color:#005f56;font-weight:bold;background:#edf7f6}
+:lang(zh-CN) body{font:15px/1.67 "Microsoft YaHei","DengXian",sans-serif}
+:lang(zh-CN) h1{font-size:28px;letter-spacing:0}
+:lang(zh-CN) h2{margin:20px 0 6px;font-size:17.3px;line-height:1.38}
+:lang(zh-CN) .lead{font-size:16px;line-height:1.6}
+:lang(zh-CN) aside{font-family:Arial,"Microsoft YaHei";font-size:15px;line-height:1.48}
+@media print{html{background:white}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}article{margin:0}}
+
+strong{white-space:nowrap}
+</style><body><article><header><b>OCS &nbsp; / &nbsp; 中期答辩备答</b><span>26 DEC 2026</span></header>
+    <main><h1>直接问 Flash 和查完原文再回答，差多少？</h1><p class="lead">每道题都用同一个 Flash 回答两次。一次只给问题，一次让系统先查标准，再核对回答。</p><aside><b>英文备答 · 约 25 秒</b><br>On the same 64 answerable questions, Flash alone gave six complete
+        answers. With access to the standards and our checks, it gave 52. The labels are provisional. With BM25 retrieval and the same checks, Flash gave 53. That leaves the benefit of hybrid retrieval open.</aside><h2>为什么用了不到一元，也能跑这么多实验？</h2><p>裸答只传问题和上文，检索组最多再传五个片段。744 个位置中有 52 个在本地结束，692 次真正调用 Flash。共约 110 万个 token，其中约 52.6 万个输入 token 命中缓存。按周末价估算 0.866 元，另外有 120 次向量请求。</p><h2>6/64 会不会对裸答太苛刻？</h2><p>两边都按冻结要点判完整，裸答不要求引用。简答有时会漏掉参考答案列出的附带条件。即使只给裸答放宽，把缺项、部分作答和多写了无依据内容的也算对，它是 27/64，完整系统仍为 52/64。这个敏感性分析不能代替人工评分。</p><h2>能不能举个一听就懂的例子？</h2><p>第 26 题问一个线夹系数何时取 1。裸答说正常安装即可，否则应大于 1。原件的判断条件其实是两种抗拉强度的比例。系统找到了 GB/T 32578-2016 第 5.3.6 条，保留了 95% 的边界和未达标时的比值规则。这只是查阅示例。</p><h2>答对 52 题是否意味着 52 题都有完整引文？</h2><p>不是。64 题里 55 题展示了内容，52 题符合完整答案标准，其中 48 题的所有主张也都获得了引文支持。第 20 题的监测参数答对了，但引用截在半句话，少了次数。能找到原文和引文能证明整句话，是两道不同的检查。</p><h2>如果评委质疑出题和评分的客观性呢？</h2><p>同一软件助手参与了出题和初评。隐藏配置能减少看到组名后的偏好，但措辞仍可能泄露来源，也不能消除同源偏差。我还需要逐条对照原件核查，并留下自己的判断记录。当前只能说初评，不能说已经独立验证。</p></main>
+    <footer><span>黄俊凯　/　西南交通大学利兹学院</span><span>补充实验　/　软件辅助初评，待本人核对</span><b>1 / 2</b></footer></article><article><header><b>OCS &nbsp; / &nbsp; 中期答辩备答</b><span>26 DEC 2026</span></header>
+    <main><h1>三项研究问题分别能说到哪一步？</h1><p class="lead">把“进入提示词”“模型写出草稿”和“最终显示给用户”分开。它们发生在不同环节，不能互相替代。</p><h2>RQ1　混合检索是不是最好？</h2><p>原题中，前五段找到参考证据的题数是 BM25 62、Dense 49、Hybrid 61，分母都是 64。混合比 Dense 多找到 12 题，却比 BM25 少一题。这里的技术查询和标准号给了关键词方法很强的线索。不能把完整系统与裸答的差距归给混合检索。</p><h2>RQ2　两个版本凑不齐，如何证明版本检查有用？</h2><p>我只检验了本地没有请求年份时的行为。四题中，关闭检查后其他年份材料四次进入提示词，开启时是零次。最后关闭组也全部拒答，因此无法证明最终错版回答率下降，更不能推到两个版本同时可用的情况。</p><h2>RQ3　Evidence Gate 到底拦住了什么？</h2><p>与关闭门控相比，完整系统省了四次生成。64 道可答题的两组输入完全一样，正确题数相差一题不能归因给门控。另做八组固定片段，只有干扰材料时，七组仍会通过门槛，但模型八组都拒答了。相关性分数不能证明证据足够。</p><h2>有正确答案却被拦下的例子吗？</h2><p>有。导线拨线装置和抬拨线装置的条款都出现 600 mm，但等号是否包含不同。d01 的草稿保留了“不应小于”，又用“下限为”复述，被量值规则判为不一致。正确做法是记为暂缓展示，检查规则的代价，不能把它计作正确拒答。</p><h2>五轮重复和 40 道新题说明什么？</h2><p>20 道原题重复五轮，完整系统始终答对同样的 18 题，另两题始终被挡住。32 道可答新题中完整系统答对 28，裸答答对 3。完整系统在八道口语改写题里只答对五题，这提示检索对措辞仍敏感。新题沿用同一批文档，外部泛化仍待检验。</p><h2>结论应如何收住？</h2><p>拿到正确版本的原文，回答更有依据，也更方便复核。今天能展示的是系统在这批题上的收益、失败和适用范围。系统用于文档学习和查询，工程决策要由有资质的人按正式文件核定。</p></main>
+    <footer><span>黄俊凯　/　西南交通大学利兹学院</span><span>补充实验　/　软件辅助初评，待本人核对</span><b>2 / 2</b></footer></article></body></html>
