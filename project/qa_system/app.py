@@ -11,6 +11,7 @@ from ocs_qa.pipeline import Pipeline
 from ocs_qa.reader import preview
 from ocs_qa.replay import load_example, CASES, MODELS
 from ocs_qa.contrast import render_pair
+from ocs_qa.flash_archive import render_comparison
 from ocs_qa.dialogue import scope_labels
 
 st.set_page_config(page_title="接触网标准查阅", page_icon="🚆", layout="wide")
@@ -56,9 +57,9 @@ with st.sidebar:
     retrieval = st.selectbox("检索方式", ["关键词 BM25", "语义 Dense", "混合 Hybrid"])
     mode = retrieval.split()[-1].lower()
     generate = st.toggle("使用 DeepSeek 生成答案", value=False)
-    choices = list(dict.fromkeys(["deepseek-v4-pro", base.chat_model, "deepseek-flash"]))
+    choices = list(dict.fromkeys(["deepseek-flash", base.chat_model, "deepseek-v4-pro"]))
     model = st.selectbox("问答模型", choices, disabled=not generate,
-                         help="仅影响本次问答。归档实验使用 deepseek-flash。")
+                         help="当前会话默认使用 deepseek-flash。历史回放采用各自的归档模型。")
     if mode == "bm25" and not generate:
         st.caption("纯本地检索，不发送问题和原文。")
     if mode != "bm25":
@@ -77,7 +78,8 @@ docs = store.documents()
 chunks, vectors = store.counts()
 st.html(f"""<div class="top"><span class="brand">接触网标准查阅</span>
 <span class="stats">文档 <b>{len(docs)}</b>　 /　 文本块 <b>{chunks:,}</b>　 /　 向量 <b>{vectors:,}</b></span></div>""")
-lookup, playback, contrast, collection, log = st.tabs(["标准问答", "离线回放", "对照案例", "资料管理", "会话与导出"])
+lookup, flash, playback, contrast, collection, log = st.tabs(
+    ["标准问答", "Flash 同题对照", "离线回放", "对照案例", "资料管理", "会话与导出"])
 LABELS = {
     "answered": "带引文的回答", "partial": "仅有部分依据", "retrieval_only": "仅检索原文",
     "clarify_context": "需要补充上文", "clarify_edition": "请确认版本", "missing_edition": "未收录指定版本",
@@ -159,6 +161,8 @@ def show_turn(r, turn):
             st.text(picked["text"])
             st.caption(doc["name"] + "　·　SHA-256 " + doc["id"][:12] + "…")
     with st.expander("本轮检索与校验详情"):
+        if r.get("flash_archive"):
+            st.caption("归档首次执行的总耗时，含本地检查。左侧当前设置不改变回放。")
         if r.get("replay"):
             st.caption("下方仅计归档的模型请求耗时。")
         st.text(r.get("resolved_query", r["question"]))
@@ -194,6 +198,8 @@ with lookup:
                 for r in reversed(state.history[:-1]):
                     st.text(r["question"] + "\n" + r["answer"])
                     st.caption("　·　".join(s["location"] for s in r["sources"]))
+with flash:
+    render_comparison(st, show_turn, LABELS)
 with playback:
     st.caption("2026 年 12 月 12 日的配对实验回放。使用归档 Hybrid 证据与当时的校验规则，不发起新请求。")
     left, right = st.columns([1.45, 1])
