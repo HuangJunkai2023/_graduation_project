@@ -22,7 +22,7 @@ for folder in ('ocs_qa','tests','tools'):
 WORK.mkdir(parents=True,exist_ok=True)
 with ZipFile(ZIP,'w') as archive:
     def write(name,raw):
-        info=ZipInfo(name,(2026,12,17,0,0,0))
+        info=ZipInfo(name,(2026,12,26,0,0,0))
         archive.writestr(info,raw,compress_type=ZIP_DEFLATED)
     for name in sorted(selected):
         assert "runtime/" not in name and Path(name).name != ".env" and not name.startswith("/")
@@ -34,11 +34,13 @@ Python 3.12 on Windows. Use PowerShell from this folder.
     Set-Location project/qa_system
     py -3.12 -m venv .venv-win
     .\\.venv-win\\Scripts\\python.exe -m pip install -r requirements-lock-windows.txt
-    .\\.venv-win\\Scripts\\python.exe -m pip install --no-deps -e .
     .\\.venv-win\\Scripts\\python.exe -X utf8 -m pytest -q
+    .\\.venv-win\\Scripts\\python.exe -I -X utf8 tools/offline_example.py
     .\\start_windows.cmd
 
-Import a permitted PDF or DOCX. BM25 works without any account. Copy .env.example to .env
+The example builds two fictional school booklet editions and exercises a missing year
+and a prohibited-action reversal. It works without railway documents or a cloud account.
+Import a permitted PDF or DOCX for your own local BM25 tests. Copy .env.example to .env
 for optional online generation or embeddings. The archive omits local records, source standards,
 credentials and other repository materials. Source-review and playback features require their
 own controlled data and cannot regenerate the research from this source archive alone.
@@ -48,6 +50,13 @@ env={k:v for k,v in os.environ.items() if not k.startswith(("OCS_","DEEPSEEK_","
 with tempfile.TemporaryDirectory(dir=WORK) as tmp:
     with ZipFile(ZIP) as archive:
         assert not archive.testzip()
+        import dotenv
+        keys=[v.encode("utf-8") for k,v in dotenv.dotenv_values(QA/'.env').items()
+              if k.endswith('_API_KEY') and v and len(v)>7]
+        for info in archive.infolist():
+            blob=archive.read(info.filename)
+            assert all(key not in blob for key in keys)
+            assert not any(token in info.filename for token in ("runtime/", "kb.sqlite", ".env/", ".."))
         archive.extractall(tmp)
     cwd=Path(tmp)/'project/qa_system'
     # The installed environment supplies third-party dependencies. Force import of the extracted application.
@@ -55,6 +64,9 @@ with tempfile.TemporaryDirectory(dir=WORK) as tmp:
     subprocess.run([sys.executable,"-X","utf8","-c",check],cwd=cwd,env=env,check=True)
     status=subprocess.check_output([sys.executable,"-X","utf8","-m","ocs_qa","status"],cwd=cwd,env=env)
     assert json.loads(status)["documents"]==0
+    example=json.loads(subprocess.check_output([sys.executable,"-I","-B","-X","utf8","tools/offline_example.py"],
+                                               cwd=cwd,env=env))
+    assert example["synthetic"] and example["provider_calls"]==0
     report=WORK/"portable.xml"
     subprocess.run([sys.executable,"-X","utf8","-m","pytest","-q","--tb=short","--junitxml",str(report)],
                    cwd=cwd,env=env,check=True)
@@ -64,6 +76,7 @@ with tempfile.TemporaryDirectory(dir=WORK) as tmp:
     assert count>=baseline and not any(int(suite.get(k)) for k in ('failures','errors','skipped'))
     receipt=dict(file=ZIP.name,sha256=sha256(ZIP.read_bytes()).hexdigest(),
                  environment="Extracted application with existing Windows Python dependencies. Empty local DB. No private .env.",
-                 tests=count,seconds=float(suite.get("time")),files=sorted(selected))
+                 tests=count,seconds=float(suite.get("time")),files=sorted(selected),
+                 offline_example=example,configured_key_check="passed" if keys else "no configured keys")
     (OUT/"validation/regression.json").write_text(json.dumps(dict(checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),passed=count,previous=baseline,added=count-baseline,failed=0,skipped=0,errors=0,seconds=receipt["seconds"],mode="offline, isolated source ZIP, installed Windows dependencies",source_sha256=receipt["sha256"]),indent=2)+"\n",encoding="utf-8")
     (OUT/"validation/portable.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")

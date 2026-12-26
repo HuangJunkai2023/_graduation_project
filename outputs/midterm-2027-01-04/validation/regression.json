@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-23T09:03:26+00:00",
-  "passed": 145,
+  "checked_at": "2026-12-26T06:29:13+00:00",
+  "passed": 249,
   "previous": 129,
-  "added": 16,
+  "added": 120,
   "failed": 0,
   "skipped": 0,
   "errors": 0,
-  "seconds": 18.94,
+  "seconds": 93.43,
   "mode": "offline, isolated source ZIP, installed Windows dependencies",
-  "source_sha256": "f910722a6a2ebd8c6e68326400929295e3a66feb47060c9c620921d1111a77cc"
+  "source_sha256": "09f193e812bc173ff70dc6a454c313437b4ab1d50325c90d55d83a7e6c4e8f41"
 }

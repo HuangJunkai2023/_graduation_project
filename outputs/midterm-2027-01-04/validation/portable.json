@@ -1,9 +1,9 @@
 {
   "file": "OCS_QA_source.zip",
-  "sha256": "f910722a6a2ebd8c6e68326400929295e3a66feb47060c9c620921d1111a77cc",
+  "sha256": "09f193e812bc173ff70dc6a454c313437b4ab1d50325c90d55d83a7e6c4e8f41",
   "environment": "Extracted application with existing Windows Python dependencies. Empty local DB. No private .env.",
-  "tests": 145,
-  "seconds": 18.94,
+  "tests": 249,
+  "seconds": 93.43,
   "files": [
     ".env.example",
     ".streamlit/config.toml",
@@ -16,6 +16,7 @@
     "ocs_qa/calibration.py",
     "ocs_qa/cli.py",
     "ocs_qa/config.py",
+    "ocs_qa/contrast.py",
     "ocs_qa/corpus.py",
     "ocs_qa/dialogue.py",
     "ocs_qa/documents.py",
@@ -24,6 +25,9 @@
     "ocs_qa/library_ui.py",
     "ocs_qa/pipeline.py",
     "ocs_qa/preprocessing.py",
+    "ocs_qa/primary.py",
+    "ocs_qa/protection.py",
+    "ocs_qa/quantities.py",
     "ocs_qa/reader.py",
     "ocs_qa/replay.py",
     "ocs_qa/reporting.py",
@@ -31,7 +35,9 @@
     "ocs_qa/resources/domain_words.txt",
     "ocs_qa/resources/stopwords.txt",
     "ocs_qa/retrieval.py",
+    "ocs_qa/review_extra.py",
     "ocs_qa/store.py",
+    "ocs_qa/student.py",
     "ocs_qa/study.py",
     "ocs_qa/study_run.py",
     "pyproject.toml",
@@ -44,17 +50,48 @@
     "tests/test_calibration.py",
     "tests/test_closing_workflow.py",
     "tests/test_corpus.py",
+    "tests/test_display_evidence.py",
     "tests/test_grounding.py",
+    "tests/test_protection.py",
     "tests/test_research_contracts.py",
+    "tests/test_review_extra.py",
+    "tests/test_student.py",
     "tests/test_study.py",
     "tests/test_study_run.py",
     "tests/test_system.py",
+    "tests/test_telemetry.py",
     "tools/activate_research_database.py",
     "tools/build_benchmark.py",
     "tools/build_research_vectors.py",
     "tools/check_accounts.py",
     "tools/export_blind_review.py",
+    "tools/offline_example.py",
     "tools/paired_generation.py",
     "tools/smoke_research_system.py"
-  ]
+  ],
+  "offline_example": {
+    "synthetic": true,
+    "provider_calls": 0,
+    "results": [
+      {
+        "year": 2020,
+        "status": "retrieval_only",
+        "location": "\u6bb5\u843d2",
+        "colour": "\u84dd\u8272",
+        "deliberate_reversal": "requirement_reversal"
+      },
+      {
+        "year": 2021,
+        "status": "retrieval_only",
+        "location": "\u6bb5\u843d2",
+        "colour": "\u7eff\u8272",
+        "deliberate_reversal": "requirement_reversal"
+      },
+      {
+        "year": 2019,
+        "status": "missing_edition"
+      }
+    ]
+  },
+  "configured_key_check": "passed"
 }
