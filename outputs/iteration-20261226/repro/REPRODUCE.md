@@ -4,11 +4,15 @@ Use the **source-only distribution** to test the program. Use the **controlled a
 
 ## 1. Run the source-only example
 
-[OCS_QA_source.zip](../../midterm-2027-01-04/OCS_QA_source.zip) contains an explicit allowlist of application code, dictionaries, tests, dependencies, tools and an empty-key configuration example. Extract into a fresh directory on Windows. Use Python 3.12 and run PowerShell there.
+[OCS_QA_source.zip](../../midterm-2027-01-04/OCS_QA_source.zip) contains an explicit allowlist of application code, dictionaries, tests, dependencies, tools and an empty-key configuration example. Extract into a fresh directory on Windows. Use Python 3.12 and run PowerShell there. The fallback below uses the author's Anaconda installation. If the launcher is missing, substitute the actual path to your own Python 3.12 interpreter.
 
 ```powershell
 Set-Location project/qa_system
-py -3.12 -m venv .venv-win
+if (Get-Command py -ErrorAction SilentlyContinue) {
+    py -3.12 -m venv .venv-win
+} else {
+    & "$HOME\anaconda3\python.exe" -m venv .venv-win
+}
 $py = '.\.venv-win\Scripts\python.exe'
 & $py -m pip install -r requirements-lock-windows.txt
 & $py -m pip check
@@ -19,7 +23,7 @@ $py = '.\.venv-win\Scripts\python.exe'
 
 The example creates two fictional booklet files and a temporary database. A retrieval request returns the blue edition and a second request returns the green one. A missing year stops. An intentionally reversed permission fails validation. Both file texts and identifiers are fictional. The example runs offline. The web app starts empty, so use the collection tab to import a permitted PDF or DOCX. BM25 is local. The archival playback and dedicated student workspace require private files that are deliberately absent. No credentials are needed for this walkthrough.
 
-The [verification record](../checks/software.json) covers 249 tests on the project and a second run on a new extraction with the installed Windows dependencies, plus a clean pip dependency check. The tests used the same computer. They provide no evidence of installation on a different machine.
+The [verification record](../checks/software.json) covers 249 tests on the project and a second run on a new extraction with the installed Windows dependencies, plus a clean pip dependency check. A [third run](../checks/clean-install.json) used a new virtual environment with system packages disabled. It checked the exact installed versions, a blank database, the command-line example and three tabs in Chrome before running the suite. All three runs used the same computer. Independent installation on another machine remains untested.
 
 ## 2. Restore the recorded experiments
 
@@ -31,11 +35,21 @@ $docs = "$HOME\anaconda3\python.exe"
 $dir = '.\outputs\iteration-20261226'
 & $py -I -B -X utf8 "$dir\repro\verify_snapshots.py" all
 & $py -I -B -X utf8 -m ocs_qa.student status
+& $py -I -B -X utf8 "$dir\repro\verify_comparisons.py"
+```
+
+The [comparison check](../checks/comparison.json) tests two encodings of the same provisional data, including changes to synthetic copies in memory. It compares six pairs of numerators and denominators for each configuration. It neither assigns a student score nor estimates agreement.
+
+To repeat the new-environment installation from the full repository, use the document interpreter with Playwright and an installed Chrome browser. The first line below downloads pinned wheels and prepares the jieba wheel locally. Skip that line when the verified cache is already present. On this machine the second line verified all 55 cached wheels, including the build dependency, before a local installation with the pip index disabled. The cache and the private runtime are excluded from the review package. The check verifies consistency with the local wheel manifest. It does not authenticate the initial download independently.
+
+```powershell
+& $docs -B -X utf8 "$dir\repro\wheel_cache.py"
+& $docs -B -X utf8 "$dir\repro\clean_install.py" --wheels ".\project\qa_system\runtime\iteration-20261226\wheels"
 ```
 
 The [restoration receipt](../checks/restoration.json) records both checksums and the zero-call policy. Each restoration runs the extracted program in a fresh temporary directory with a socket restriction and no provider credentials. The wrapper checks the path of the imported package.
 
-- For November, [the original Windows archive](../../closing/repro/OCS_Public_Code_submission-v2.zip) and `project/qa_system/runtime/closing_delivery/closing-v1/OCS_Controlled_Research.zip` provide matching code and private data. The original restore routine relocates the database and checks the 25 source files, settings, software, vectors and frozen inputs. It recomputes the first-attempt summary, compares every field to the archived, local and repository copies and deletes the temporary extraction.
+- For November, [the original Windows archive](../../closing/repro/OCS_Public_Code_submission-v2.zip) and `project/qa_system/runtime/closing_delivery/closing-v1/OCS_Controlled_Research.zip` provide matching code and private data. The original restore routine relocates the database and checks the 25 indexed standard files, settings, software, vectors and frozen inputs. There were 15 original files. One compilation contained 11 separately numbered standards, exported with recorded offsets to the original pages. It recomputes the first-attempt summary, compares every field to the archived, local and repository copies and deletes the temporary extraction.
 - For December, [the supplemental archive](OCS_Supplement_Code_6406929.zip) contains the code committed before the diagnostic and the locked design. The runner checks the database, actual local sources, reserved clause plan, 64 request receipts, vectors, 144 rankings, eight fixed-passage drafts and 16 paired decisions. It refuses a mismatch. The main application subsequently received improved gram and text checks, so the live source is expected to fail the original code-identity test. Use the archived revision. The script's package mode verifies the archive against local Git revision 6406929 without replacing it.
 - The 400 November attempts include nine citation failures. Nine recovery attempts remain separate. The December paired-model replay, clause diagnostic and 26 December diagnostics have separate populations. Rerunning generation with today's endpoint would constitute another experiment.
 

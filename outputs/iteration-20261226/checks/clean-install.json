@@ -1,0 +1,23 @@
+{
+  "archive": "e211031c4016e00e61d4b4bbea909a56eed27603d814207587e8203dafe52909",
+  "python": "3.12.7",
+  "fresh_venv": true,
+  "same_computer": true,
+  "dependencies": "local wheels",
+  "provider_calls": 0,
+  "verified_wheels": 55,
+  "pip_no_index": true,
+  "pip_check": true,
+  "pins": 54,
+  "installed_pins_verified": true,
+  "application_version": "0.2.0",
+  "empty_store": true,
+  "synthetic_example": true,
+  "chrome_empty_application": true,
+  "tests": 249,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "source_hash_verified": true,
+  "model_credentials_supplied": false
+}
