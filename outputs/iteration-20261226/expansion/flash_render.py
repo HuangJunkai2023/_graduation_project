@@ -14,7 +14,7 @@ import pymupdf as fitz
 from PIL import Image
 from win32com.client import Dispatch
 from flash_decks import (fit_s8,ROOT,MID,VIVA,PAGES,DIGESTS,NAMES,EXTRA,TEMP,OUT,script,partnames,
-                           blob,digest,NS,E,openpyxl)
+                           blob,digest,NS,E,openpyxl,SCREEN,refresh,latest_captures)
 
 
 def verify(path,folder,viva):
@@ -27,7 +27,15 @@ def verify(path,folder,viva):
         assert z.testzip() is None
         parts={k:z.read(k) for k in z.namelist()}
         assert len(parts)==len(z.namelist())
+    approved={**old}
+    if not viva:
+        refresh(approved,False)
+    screenfiles={"ppt/media/"+info[0]:info[1] for info in SCREEN[viva].values()}
     for k,v in old.items():
+        if k in screenfiles:
+            import hashlib
+            assert hashlib.sha256(parts[k]).hexdigest()==latest_captures()["screen"][screenfiles[k]]["sha256"]
+            continue
         if k.startswith(("ppt/slideLayouts/","ppt/slideMasters/","ppt/media/","ppt/notesMasters/","ppt/theme/")):
             assert parts[k]==v,k
     for n in parts:
@@ -46,7 +54,7 @@ def verify(path,folder,viva):
         assert f"/notesSlide{i}.xml".encode() in parts[link]
         assert f"/slide{i}.xml".encode() in parts[nr]
         if not viva and i<=13:
-            assert all(parts[x]==(fit_s8(old[x]) if i==8 and x==page else old[x]) for x in partnames(i))
+            assert all(parts[x]==(fit_s8(old[x]) if i==8 and x==page else approved[x]) for x in partnames(i))
         ids=[f.get("id") for f in slide.findall('.//{*}cNvPr')]
         assert len(ids)==len(set(ids)),(path.name,i)
         nroot=E.fromstring(parts[n])
@@ -70,8 +78,9 @@ def verify(path,folder,viva):
     assert [(ws.cell(i,1).value,ws.cell(i,2).value) for i in [2,3]]==[("Flash alone",6),("Full system",52)]
     assert str(ws.cell(5,1).value).startswith("Source:")
     return dict(reference=DIGESTS[VIVA if viva else MID],slides=count,live=live,hidden=count-live,
-                bilingual_notes=len(scriptrows),added_slides=PAGES[label],source_parts_preserved=True,
-                midterm_projection_check="pixel comparison" if not viva else "not applicable",seconds=sum(r["seconds"] for r in scriptrows),
+                bilingual_notes=len(scriptrows),added_slides=PAGES[label],master_and_template_preserved=True,
+                updated_capture_pages=list(SCREEN[viva]),capture_checks=latest_captures(),
+                midterm_projection_check="pixel comparison outside the two updated demo pages" if not viva else "not applicable",seconds=sum(r["seconds"] for r in scriptrows),
                 words=sum(len(r["en"].split()) for r in scriptrows if r["seconds"]))
 
 
@@ -119,8 +128,12 @@ def inspect(ppt,stats,viva,preview):
             png.save(preview/(ppt.stem+f"-{i:02d}.png"))
             if not viva and i<=13:
                 old=original[i-1]
-                assert " ".join(old.get_text().split())==" ".join(p.get_text().split()),i
-                assert old.get_pixmap(matrix=fitz.Matrix(4/3,4/3),alpha=False).digest==png.digest,(i,"Pixel change")
+                previous=" ".join(old.get_text().split())
+                assert previous.replace("December V4 Pro replay","26 Dec Flash replay")==" ".join(p.get_text().split()),i
+                if i not in SCREEN[viva]:
+                    assert old.get_pixmap(matrix=fitz.Matrix(4/3,4/3),alpha=False).digest==png.digest,(i,"Pixel change")
+            if i in SCREEN[viva]:
+                assert "Flash replay" in p.get_text() and not "Pro replay" in p.get_text()
             for x0,y0,x1,y1,s,*_ in p.get_text("words"):
                 if min(x0,y0)<-0.1 or x1>p.rect.width+.1 or y1>p.rect.height+.1 or "�" in s:
                     clipped.append([i,s])

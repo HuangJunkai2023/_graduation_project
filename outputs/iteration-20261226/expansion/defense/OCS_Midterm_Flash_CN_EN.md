@@ -22,9 +22,9 @@ I indexed twenty-five standards. How should I tighten a bolt during a torque tes
 
 我把二十五份标准建成了索引。这里，读者想知道做紧固力矩试验时，螺栓该怎么拧。系统先找到指定版本，再把相关段落交给 DeepSeek。绿色回答里说，要缓慢施加力矩，还要检查有没有破损。点开引用，翻到 PDF 第六页，这两点在原文里都能找到。
 
-提示　先指左上绿色回答，再指下面第 3.4 条中的“缓慢施加”和“破损”。右边是英文节译。截图来自 12 月 Pro 回放。
+提示　先指左上绿色回答，再指下面第 3.4 条中的“缓慢施加”和“破损”。右边是英文节译。截图来自 12 月 26 日 Flash 回放。
 
-依据　TB/T 2074-2020, clause 3.4, PDF p. 6 (printed p. 2). December V4 Pro replay, test-003. Corpus manifest and closing-v1 index. English wording summarises the Chinese text.
+依据　TB/T 2074-2020, clause 3.4, PDF p. 6 (printed p. 2). 26 Dec Flash replay, test-003. Corpus manifest and closing-v1 index. English wording summarises the Chinese text.
 
 ## 03　When a symbol needs a second look　0:44–1:31
 
@@ -32,9 +32,9 @@ How accurate must the tester be? The PDF says “better than plus or minus three
 
 同一个试验，再问扭矩测试仪要多准。原文要求“精度优于正负百分之三”。十一月，Flash 答对了。可大家看这个正负号，程序提取文字时，把它读成了汉字“士”。后来我加了一道检查，拿保存的答案和提取出的文字核对。偏偏这份文字已经读错了。符号对不上，正确答案也被拦住了。右边是十二月另一次回放，提示读者去核对原件。整套检查一共暂缓了十二条回复，其中九条原本初评正确。
 
-提示　指上方原文、左侧两个符号、右侧提示，最后看底栏。复检直接用 11 月的 Flash 存档，右图是 12 月单独的 Pro 回放。64 份曾展示的回复含 62 份可答题回复和 2 份不可答题的部分回复。
+提示　指上方原文、左侧两个符号、右侧提示，最后看底栏。复检直接用 11 月的 Flash 存档，右图是 12 月 26 日独立运行的 Flash 回放。64 份曾展示的回复含 62 份可答题回复和 2 份不可答题的部分回复。
 
-依据　TB/T 2074-2020, clause 5.6.2, PDF p. 10. Archived B3 test-041 and display-population.csv. Later checks on 64 displayed replies flagged 7 symbol, 3 quantity, 1 range and 1 device issue. The V4 Pro screenshot is from a separate December replay (paired_result.json).
+依据　TB/T 2074-2020, clause 5.6.2, PDF p. 10. Archived B3 test-041 and display-population.csv. Later checks on 64 displayed replies flagged 7 symbol, 3 quantity, 1 range and 1 device issue. The Flash screenshot is from the separate 26 December E1 run, test-041.B3.1.
 
 ## 04　How I tested five configurations　1:31–2:09
 
@@ -88,13 +88,13 @@ So the right page alone isn’t enough. We still need to check each symbol and a
 
 ## 09　How the current system works　备答
 
-Take the bolt question. Before anyone asks it, I’ve already split the standards into passages and saved the edition and page for each one. When the question comes in, my system checks the edition, ranks the passages and screens the top five. DeepSeek writes from the passages that pass. My program then checks the citations. The newer version also checks quantities. The reader can open the page and verify the wording. The system passed 249 automated tests and 21 browser checks.
+Take the bolt question. Before anyone asks it, I’ve already split the standards into passages and saved the edition and page for each one. When the question comes in, my system checks the edition, ranks the passages and screens the top five. DeepSeek writes from the passages that pass. My program then checks the citations. The newer version also checks quantities. The reader can open the page and verify the wording. The Flash build passed 252 tests in a clean environment.
 
-还用拧螺栓这道题举例。在读者提问之前，我已经把标准拆成一段段文字，给每段记下版本和原页。提问时，系统先核对版本，再给段落排序，筛选前五段。DeepSeek 根据通过筛选的段落写答案。系统随后检查引用，新版还会核对量值。读者能点开原页逐字确认。程序通过了 249 项自动化测试和 21 项浏览器检查。
+还用拧螺栓这道题举例。在读者提问之前，我已经把标准拆成一段段文字，给每段记下版本和原页。提问时，系统先核对版本，再给段落排序，筛选前五段。DeepSeek 根据通过筛选的段落写答案。系统随后检查引用，新版还会核对量值。读者能点开原页逐字确认。Flash 版在全新环境中通过了 252 项测试。
 
 提示　被问到系统怎么跑时，按左、中、右三列讲。问到追问时补充，若上文有两本标准，“该标准”指向不清，系统会先请读者选一本。程序测试通过和整题答对要分开说。
 
-依据　OCS QA 0.2.0, documents.py, dialogue.py, retrieval.py, grounding.py and quantities.py. December interface. Proposal O1–O2. Local checks in software.json and browser.json.
+依据　OCS QA 0.2.0, documents.py, dialogue.py, retrieval.py, grounding.py and quantities.py. December interface. Proposal O1–O2. Flash build recorded in reproduce/clean-install.json.
 
 ## 10　Hybrid weights and the 48 extra queries　备答
 
@@ -132,7 +132,7 @@ The main experiment used Flash. To see what changed with a different model, I la
 
 主实验用的是 Flash。后来为了单看换模型会怎样，我把同样的七十份输入分别交给 Flash 和 Pro。在六十四道可答题里，Pro 多命中了六次目标引文。Flash 生成耗时的中位数是 1.24 秒，Pro 是 2.01 秒。前面两台装置的例子已经说明，引用的页码对了，规则照样可能用错。所以我还不能说 Pro 答得更准。
 
-提示　问为什么界面显示 Pro 时用这页。左图分母是 64 道可答题，右图是每个模型各 70 次的耗时中位数。12 月的 140 次回放单列，未替换 11 月主实验。
+提示　老师问换用另一个模型会怎样时再翻这页。左图分母是 64 道可答题，右图是每个模型各 70 次的耗时中位数。12 月的 140 次回放单列，未替换 11 月主实验。
 
 依据　December paired_result.json, Flash and V4 Pro. Quotation match denominator 64. Generation latency in seconds. Separate from the November experiment.
 

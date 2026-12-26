@@ -1,7 +1,7 @@
 """Extend the current SWJTU midterm and viva packages without touching either source.
 
 Uses the project's native editable XML writer. Each new page inherits an existing
-body layout. Preserve midterm notes and the original projected image of each slide.
+body layout. Refresh only registered demo captures, labels and related speaker notes.
 """
 from copy import deepcopy
 from hashlib import sha256
@@ -289,6 +289,81 @@ def fit_s8(raw):
     return xml(x)
 
 
+# Audited live UI captures. Only three screenshots are replaced. The historical
+# model comparison in backup slide 13 keeps both model names and original data.
+SCREEN = {
+    False: {2:("003.png","case-003","Source 1103"),3:("041.png","notice-041","Source 1115")},
+    True: {18:("0c524f0e5cf84bad.png","case-041","Figure 19")}
+}
+CHANGES = {
+    False: {
+       2: [("December V4 Pro replay","26 Dec Flash replay"),("12 月 Pro 回放","12 月 26 日 Flash 回放")],
+       3: [("December V4 Pro replay","26 Dec Flash replay"),
+           ("右图是 12 月单独的 Pro 回放","右图是 12 月 26 日独立运行的 Flash 回放"),
+           ("The V4 Pro screenshot is from a separate December replay (paired_result.json).",
+            "The Flash screenshot is from the separate 26 December E1 run, test-041.B3.1.")],
+       9: [("The system passed 249 automated tests and 21 browser checks.",
+            "The Flash build passed 252 tests in a clean environment."),
+           ("程序通过了 249 项自动化测试和 21 项浏览器检查。","Flash 版在全新环境中通过了 252 项测试。"),
+           ("Local checks in software.json and browser.json.","Flash build recorded in reproduce/clean-install.json.")],
+       13:[("问为什么界面显示 Pro 时用这页。","老师问换用另一个模型会怎样时再翻这页。")],
+    },
+    True:{
+       18:[("Separate Pro replay of 041   An uncertain sign sends the reader to file page 10 to check the instrument precision.",
+            "Flash replay of 041 on 26 December. The reader can check the uncertain sign on file page 10."),
+           ("a separate Pro replay","a separate Flash replay"),("右侧另用 Pro 的回放","右侧另用十二月 Flash 的回放"),
+           ("64 archived B3 answers.","64 archived B3 replies."),
+           ("See tables/display-population.csv","See tables/display-population.csv and E1 test-041.B3.1")]
+    }
+}
+
+
+def latest_captures():
+    saved=TEMP/"actual"
+    proof=json.loads((saved/"source.json").read_text(encoding="utf8"))
+    assert proof["database_unchanged"] and proof["external_calls"]==0
+    assert proof["source"]==digest(ROOT/"project/qa_system/app.py")
+    assert proof["flash"]==digest(ROOT/"project/qa_system/ocs_qa/flash_archive.py")
+    assert read("reproduce/clean-install.json")["tests"]==252
+    for name,s in proof["screen"].items():
+        assert digest(saved/s["file"])==s["sha256"]
+    return proof
+
+
+def refresh(parts,viva):
+    proof=latest_captures()
+    for i,pairs in CHANGES[viva].items():
+        page,_,notes,_=partnames(i)
+        for before,after in pairs:
+            assert before.encode() in parts[page]+parts[notes],(i,before)
+            for f in (page,notes):
+                parts[f]=parts[f].replace(before.encode(),after.encode())
+        if i not in SCREEN[viva]:
+            continue
+        file,key,tag=SCREEN[viva][i]
+        shot=proof["screen"][key]
+        frame=shot["css_box"]
+        raw=(TEMP/"actual"/shot["file"]).read_bytes()
+        media="ppt/media/"+file
+        assert media in parts
+        parts[media]=raw
+        root=E.fromstring(parts[page])
+        pic=root.xpath('//p:pic[.//p:cNvPr[@name="'+tag+'"]]',namespaces=NS)[0]
+        crop=pic.find('.//{*}srcRect')
+        if crop is not None:
+            crop.getparent().remove(crop)
+        pos=pic.find('.//{*}xfrm/{*}off')
+        ext=pic.find('.//{*}xfrm/{*}ext')
+        w,h=int(ext.get("cx")),int(ext.get("cy"))
+        scale=min(w/frame["width"],h/frame["height"])
+        nw,nh=round(frame["width"]*scale), round(frame["height"]*scale)
+        pos.set("y",str(int(pos.get("y"))+(h-nh)//2))
+        pos.set("x",str(int(pos.get("x"))+(w-nw)//2))
+        ext.set("cx",str(nw))
+        ext.set("cy",str(nh))
+        parts[page]=xml(root)
+
+
 def build(viva,folder):
     r=facts()
     where="viva" if viva else "midterm"
@@ -297,6 +372,7 @@ def build(viva,folder):
         move_viva(parts)
     else:
         parts["ppt/slides/slide8.xml"]=fit_s8(parts["ppt/slides/slide8.xml"])
+    refresh(parts,viva)
     template=21 if viva else 10
     update_deck_info(parts,30 if viva else 17,20 if viva else 8)
     for k,i in enumerate(PAGES[where]):
@@ -353,6 +429,12 @@ def script(viva,folder):
     else:
         rows=[dict(title=p[0],seconds=p[1],en=p[2],cn=p[3],cue=p[4],source=p[5]) for p in MID_NOTES]
         rows.extend([{**card,"seconds":0} for card in EXTRA])
+    for i,pairs in CHANGES[viva].items():
+        row=rows[i-1]
+        for field in ("title","cn","en","cue","source"):
+            if field in row:
+                for old,new in pairs:
+                    row[field]=row[field].replace(old,new)
     total=sum(t["seconds"] for t in rows)
     words=sum(len(t["en"].split()) for t in rows if t["seconds"])
     clock=lambda s:f"{s//60}:{s%60:02d}"

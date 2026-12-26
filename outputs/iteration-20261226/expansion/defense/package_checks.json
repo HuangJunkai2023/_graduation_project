@@ -1,0 +1,144 @@
+{
+  "Midterm": {
+    "layout": {
+      "finding_count": 0,
+      "findings": [],
+      "slide_count": 17,
+      "slide_size_in": [
+        13.3333,
+        7.5
+      ],
+      "speaker_notes_slides_checked": 17,
+      "warning_count": 4,
+      "warnings": [
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "156",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "167",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "168",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "4",
+          "object_kind": "pic",
+          "slide": 1
+        }
+      ]
+    },
+    "integrity": {
+      "chart_count": 6,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 17,
+      "relationship_part_count": 58,
+      "slide_count": 17,
+      "status": "pass"
+    },
+    "pptx_sha256": "84f0bb18e0f78a5aba64ca6ea8a612619998004c5cb0ebb5f41a218061d58be3"
+  },
+  "Viva": {
+    "layout": {
+      "finding_count": 0,
+      "findings": [],
+      "slide_count": 30,
+      "slide_size_in": [
+        13.3333,
+        7.5
+      ],
+      "speaker_notes_slides_checked": 30,
+      "warning_count": 11,
+      "warnings": [
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "156",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "167",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "168",
+          "object_kind": "sp",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "4",
+          "object_kind": "pic",
+          "slide": 1
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "3",
+          "object_kind": "pic",
+          "slide": 3
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "5",
+          "object_kind": "sp",
+          "slide": 6
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "3",
+          "object_kind": "pic",
+          "slide": 17
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "156",
+          "object_kind": "sp",
+          "slide": 20
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "167",
+          "object_kind": "sp",
+          "slide": 20
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "168",
+          "object_kind": "sp",
+          "slide": 20
+        },
+        {
+          "kind": "object_outside_slide_boundary",
+          "object_id": "4",
+          "object_kind": "pic",
+          "slide": 20
+        }
+      ]
+    },
+    "integrity": {
+      "chart_count": 1,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 30,
+      "relationship_part_count": 79,
+      "slide_count": 30,
+      "status": "pass"
+    },
+    "pptx_sha256": "a23681db573fc674b0085023e9e7f2a7851dd7840933ea992bcd23c09735c55d"
+  }
+}

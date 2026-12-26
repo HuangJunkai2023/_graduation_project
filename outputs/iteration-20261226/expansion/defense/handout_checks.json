@@ -1,0 +1,32 @@
+{
+  "OCS_Viva_Flash_QA_CN_EN": {
+    "pages": 12,
+    "items": 36,
+    "min_gap_px": 146,
+    "max_overflow_px": 0,
+    "bottom_margin_px": 41,
+    "source": "e3b54368406a30c43084c2ac645fbfc51475a51f339ea6120bade17801882f6b",
+    "output": "d076fdabe9750079068720439ad01c2e7ffc3e3cc2cd74c4fad54e924bef26f9",
+    "all_bilingual_text_checked": true
+  },
+  "OCS_Midterm_Flash_CN_EN": {
+    "pages": 9,
+    "items": 17,
+    "min_gap_px": 86,
+    "max_overflow_px": 0,
+    "bottom_margin_px": 41,
+    "source": "f1482a85a9b36807467a6830577a104d52e300d876b6742421f6b524d784642e",
+    "output": "796ceccc6fa0847f92f706040f6334aed9222ea8156b6adbbb507f2dcf52a427",
+    "all_bilingual_text_checked": true
+  },
+  "OCS_Viva_Flash_CN_EN": {
+    "pages": 15,
+    "items": 30,
+    "min_gap_px": 143,
+    "max_overflow_px": 0,
+    "bottom_margin_px": 41,
+    "source": "beb0aea54c5ce38034843ec59707dc57d3b038ad53bd157129f155b0aad9f9cc",
+    "output": "02a94f05f4e745d60bc3aab619e256d19e61fae8d23c1e7aa292615163ca546f",
+    "all_bilingual_text_checked": true
+  }
+}

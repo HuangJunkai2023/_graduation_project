@@ -146,11 +146,11 @@ What should a reader take away from these findings?
 
 ## 18　Stricter checks can also hide useful answers　6:50–7:22
 
-The archived Hybrid outputs include sixty-two answers to answerable questions and two partial responses to ambiguous questions. The new screen would hold twelve outputs, nine previously graded correct. On the right, a separate Pro replay shows why an uncertain sign sends the reader back to the page. Counting holds alone cannot tell us how often they help.
+The archived Hybrid outputs include sixty-two answers to answerable questions and two partial responses to ambiguous questions. The new screen would hold twelve outputs, nine previously graded correct. On the right, a separate Flash replay shows why an uncertain sign sends the reader back to the page. Counting holds alone cannot tell us how often they help.
 
-64 条 Hybrid 存档输出里，62 条来自可答题，2 条是歧义题的部分回答。新版检查会拦下 12 条，其中 9 条原先初评正确。右侧另用 Pro 的回放解释符号不清时为何需要看原页。还要检查有多少有用答案也被挡住了。
+64 条 Hybrid 存档输出里，62 条来自可答题，2 条是歧义题的部分回答。新版检查会拦下 12 条，其中 9 条原先初评正确。右侧另用十二月 Flash 的回放解释符号不清时为何需要看原页。还要检查有多少有用答案也被挡住了。
 
-依据　Display replay · 62 answerable + 2 ambiguous · 11 + 1 holds · See tables/display-population.csv
+依据　Display replay · 62 answerable + 2 ambiguous · 11 + 1 holds · See tables/display-population.csv and E1 test-041.B3.1
 
 ## 19　What the current evidence supports　7:22–7:52
 

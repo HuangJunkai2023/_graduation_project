@@ -11,14 +11,62 @@
       16,
       17
     ],
-    "source_parts_preserved": true,
-    "midterm_projection_check": "pixel comparison",
+    "master_and_template_preserved": true,
+    "updated_capture_pages": [
+      2,
+      3
+    ],
+    "capture_checks": {
+      "screen": {
+        "case-003": {
+          "file": "case-003.png",
+          "sha256": "7584a9150889aaa30d8356b42fd5dc5ed47f03070db1a64dbe9d6b5a77fc97eb",
+          "css_box": {
+            "x": 366,
+            "y": 904,
+            "width": 841,
+            "height": 372
+          }
+        },
+        "case-041": {
+          "file": "case-041.png",
+          "sha256": "9e75edd97053056d955b0503931d64d56183ef27c63ff25266843b64bcd7169a",
+          "css_box": {
+            "x": 366,
+            "y": 668,
+            "width": 841,
+            "height": 185
+          }
+        },
+        "notice-041": {
+          "file": "notice-041.png",
+          "sha256": "e3523c62b3152f2021be65e352defe2da5c4355fd03ea9b6df7066f15ed046a0",
+          "css_box": {
+            "x": 366,
+            "y": 762,
+            "width": 600,
+            "height": 91
+          }
+        }
+      },
+      "database_unchanged": true,
+      "external_calls": 0,
+      "source": "cf87229f3f4fdde152946dcd52e82ce938bd30f3c64341dbd1b3ec21a1a45396",
+      "flash": "f387c8117bcc29fad3dbe0595a889581f029c8e735a1b4e6048fe4766f59669e",
+      "checked": [
+        "003",
+        "041",
+        "065",
+        "079"
+      ]
+    },
+    "midterm_projection_check": "pixel comparison outside the two updated demo pages",
     "seconds": 275,
     "words": 469,
     "overflow": [],
     "clipped": [],
-    "sha256": "60f0619a58805e9145a09646a504b0cb80a54ab12e76a2a77d0763a5ab100f12",
-    "pdf_sha256": "e5b5e48097c2e153a8ba02e4b6a13e2ab0bf0970a259a57bda6d097a7abb4c2c"
+    "sha256": "84f0bb18e0f78a5aba64ca6ea8a612619998004c5cb0ebb5f41a218061d58be3",
+    "pdf_sha256": "0d4b476bb02844e7162c23764491f078b078304f1ccb4bcb38efec4cb39daadf"
   },
   "OCS_Viva_Flash_EN": {
     "reference": "3d00bffc86713ce789fbae531086e41f8d79bc4a2f8384a76d8e2dcc53859fd8",
@@ -32,13 +80,60 @@
       29,
       30
     ],
-    "source_parts_preserved": true,
+    "master_and_template_preserved": true,
+    "updated_capture_pages": [
+      18
+    ],
+    "capture_checks": {
+      "screen": {
+        "case-003": {
+          "file": "case-003.png",
+          "sha256": "7584a9150889aaa30d8356b42fd5dc5ed47f03070db1a64dbe9d6b5a77fc97eb",
+          "css_box": {
+            "x": 366,
+            "y": 904,
+            "width": 841,
+            "height": 372
+          }
+        },
+        "case-041": {
+          "file": "case-041.png",
+          "sha256": "9e75edd97053056d955b0503931d64d56183ef27c63ff25266843b64bcd7169a",
+          "css_box": {
+            "x": 366,
+            "y": 668,
+            "width": 841,
+            "height": 185
+          }
+        },
+        "notice-041": {
+          "file": "notice-041.png",
+          "sha256": "e3523c62b3152f2021be65e352defe2da5c4355fd03ea9b6df7066f15ed046a0",
+          "css_box": {
+            "x": 366,
+            "y": 762,
+            "width": 600,
+            "height": 91
+          }
+        }
+      },
+      "database_unchanged": true,
+      "external_calls": 0,
+      "source": "cf87229f3f4fdde152946dcd52e82ce938bd30f3c64341dbd1b3ec21a1a45396",
+      "flash": "f387c8117bcc29fad3dbe0595a889581f029c8e735a1b4e6048fe4766f59669e",
+      "checked": [
+        "003",
+        "041",
+        "065",
+        "079"
+      ]
+    },
     "midterm_projection_check": "not applicable",
     "seconds": 480,
     "words": 883,
     "overflow": [],
     "clipped": [],
-    "sha256": "d1af728923a80cc5bdf226e91f7f07627d738316a4944d8dcd25770705abf361",
-    "pdf_sha256": "ce1eb16bdc436091506434d4d93bf87815f5a4bd5c3969b7fb0c81b186e8e244"
+    "sha256": "a23681db573fc674b0085023e9e7f2a7851dd7840933ea992bcd23c09735c55d",
+    "pdf_sha256": "4a9a5298527725781b9568d0ae5a5056effc0d233ebf6f4aaac34f78d4aa120d"
   }
 }
