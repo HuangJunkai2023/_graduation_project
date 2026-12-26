@@ -27,10 +27,40 @@ _ASKED = {
 }
 
 
+_PROHIBITION = r"不允许|不准|禁止|严禁|不得|不应|不可"
+_RULE = re.compile(rf"(?P<negative>{_PROHIBITION}|(?P<positive>允许|可以|可|应当|必须|应))"
+                   r"(?P<phrase>(?:出现|存在|产生|发生|安装|使用|采用|设置|连接|有)[\u4e00-\u9fff]{2,20})")
+
+
+def _direct_reversal(claim, context):
+    """Catch explicit opposite instructions about the same verb and object only."""
+    statement="".join(claim.split())
+    raw="".join(context["quote"].split())
+    previous="".join(context["before"].split())
+    if previous.endswith("不") and re.match(r"允许|应|可|得|准",raw):
+        raw="不"+raw
+    for said in _RULE.finditer(statement):
+        for cited in _RULE.finditer(raw):
+            first,second=said["phrase"],cited["phrase"]
+            if (first.startswith(second) or second.startswith(first)) and bool(said["positive"]) != bool(cited["positive"]):
+                return True
+    return False
+
+
 def check_for_display(data, sources, question=""):
     """Post-study guard for a complete answer that addresses a different quantity."""
     checked = validate_response(data, sources, question)
-    if checked["status"] != "answered":
+    if checked["status"] not in ("answered","partial"):
+        return checked
+    by_number={s["source"]:s for s in sources}
+    for claim in checked["claims"]:
+        for cite in claim["citations"]:
+            context=_span(by_number[cite["source"]],cite["quote"])
+            if _direct_reversal(claim["text"],context):
+                return {"status":"invalid_citation","error_code":"requirement_reversal",
+                        "answer":"引文与回答对同一事项的允许或禁止要求可能相反，请核对原文和条件。",
+                        "claims":[],"review_context":[context]}
+    if checked["status"] == "partial":
         return checked
     missing = data.get("missing", "").strip(" 。，.\n\t")
     requested = [(name, units) for name, (pat, units) in _ASKED.items() if re.search(pat, question)]

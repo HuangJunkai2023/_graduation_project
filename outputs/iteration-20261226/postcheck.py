@@ -81,7 +81,13 @@ def main():
     else:
         # Preserve the initial mass safeguard trial and record this broader check separately.
         record["previous_check_sha256"]=hashed(original)
-        once(HERE/"checks/display-extended.json", record)
+        later=HERE/"checks/display-extended.json"
+        if read(later)["reader_sha256"] == record["reader_sha256"]:
+            require(read(later)==record,"Extended check mismatch")
+        else:
+            record["previous_check_sha256"]=hashed(later)
+            record["quantities_sha256"]=hashed(APP/"ocs_qa/quantities.py")
+            once(HERE/"checks/display-final.json", record)
     print(population, deltas[:12])
 
 

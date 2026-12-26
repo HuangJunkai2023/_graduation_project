@@ -76,7 +76,10 @@ def compare():
 
 if __name__ == '__main__':
     report = compare()
+    from supplement import once
     path = HERE / 'checks/display.json'
-    path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    first=read(path)
+    report["previous_check_sha256"]=digest(path)
+    report["counts_identical"]=all(first[k]==report[k] for k in ("november","b3_reasons","december"))
+    once(HERE/"checks/display-core-v2.json",report)
     print(report['november']['B3'], report['december'], report['b3_reasons'])

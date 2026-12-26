@@ -48,16 +48,21 @@ def main():
 
     for item in pairs+intent:
         assert (item["now"]=="answered")==item["expected_show"],item
-    # Retain a deliberately unhandled qualitative reversal and unparsed unit as limitations.
+    # Two known errors in d998ef0 and one remaining counterexample with a different predicate.
     limits=[
         probe("qualitative_change","是否允许出现裂纹？","允许出现裂纹。","试件表面不得出现裂纹。",False),
-        probe("unparsed_grams","试件多重？","试件的质量为40 g。","试件的质量为40 g。",True)]
+        probe("unparsed_grams","试件多重？","试件的质量为40 g。","试件的质量为40 g。",True),
+        probe("paraphrased_rule","是否允许出现裂纹？","裂纹是可以接受的。","试件表面不得出现裂纹。",False)]
+    assert limits[0]["reason"]=="requirement_reversal" and limits[1]["now"]=="answered"
     report=dict(purpose="Synthetic regression fixtures designed during implementation. Not held out. Neither totals nor rates are estimates for railway practice.",
                 tests=digest(TESTS),reader=digest(APP/"ocs_qa/reader.py"),
                 earlier="validate_archive_response from the December replay",now="check_for_display",
                 quantity=count(pairs),intent=count(intent),limits=limits,examples=pairs+intent)
     print(report["quantity"],report["intent"],limits)
-    (HERE/"checks/display-fixtures.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf8",newline="\n")
+    from supplement import once
+    report["baseline"]=digest(HERE/"checks/display-fixtures.json")
+    report["quantities"]=digest(APP/"ocs_qa/quantities.py")
+    once(HERE/"checks/display-fixtures-v2.json",report)
 
 
 if __name__=="__main__":

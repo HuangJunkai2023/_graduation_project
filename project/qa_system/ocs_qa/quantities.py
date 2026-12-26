@@ -6,7 +6,7 @@ import unicodedata
 
 # Units are case sensitive. No inferred conversions, OCR repair or table-header propagation.
 _UNIT = (r"(?:N[·⋅.]?m|kN|MPa|kPa|Pa|W/m2|kW|W|mm/min|mm/s|mm[23]|cm[23]|m[23]|mm|cm|"
-         r"km/h|m/s2|m/s|km|kg|kV|mV|kA|mA|μA|kHz|Hz|min|ms|°C|%|‰|°|N|V|A|m|s|h)"
+         r"km/h|m/s2|m/s|km|kg|g|kV|mV|kA|mA|μA|kHz|Hz|min|ms|°C|%|‰|°|N|V|A|m|s|h)"
          r"(?![a-zA-Z0-9/])")
 _NUM = r"[±+\-]?\s*(?:\d{1,3}(?: \d{3})+(?!\d)|\d+)(?:\.\d+)?"
 _PATTERN = re.compile(

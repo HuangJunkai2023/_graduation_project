@@ -132,3 +132,23 @@ def test_dimension_intent_is_distinct_from_a_device_or_accuracy(q, text, visible
     assert (result["status"]=="answered") is visible, result
     if not visible:
         assert result["error_code"]=="requested_dimension"
+
+
+@pytest.mark.parametrize("claim,quote,before,expected", [
+    ("允许出现裂纹。","试件表面不得出现裂纹。","","requirement_reversal"),
+    ("不应出现裂纹。","试件表面可出现裂纹。","","requirement_reversal"),
+    ("允许使用润滑剂。","允许使用润滑剂。","试验时不","requirement_reversal"),
+    ("不得出现剥落。","试件不得出现剥落。","","answered"),
+    ("允许出现磨损。","试件不得出现裂纹，允许出现磨损。","","answered"),
+    ("试样的质量为40 g。","试样的质量为40 g。","","answered"),
+    ("试样的质量为40 kg。","试样的质量为40 g。","","measure_mismatch"),
+    ("试样的质量为40 g。","试样的质量为40 kg。","","measure_mismatch"),
+    ("质量为41 g。","试样的质量为40 g。","","measure_mismatch"),
+    ("试样的长度为40 mm。","试样的长度为40 mm。","","answered"),
+])
+def test_explicit_reversal_and_grams(claim,quote,before,expected):
+    from ocs_qa.reader import check_for_display
+    result=check_for_display(response(claim,quote),[dict(source=1,text=before+quote)])
+    assert result.get("error_code",result["status"])==expected, result
+    if expected!="answered":
+        assert result["claims"]==[] and result.get("review_context")

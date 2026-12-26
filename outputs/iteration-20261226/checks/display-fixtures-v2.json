@@ -1,0 +1,364 @@
+{
+  "purpose": "Synthetic regression fixtures designed during implementation. Not held out. Neither totals nor rates are estimates for railway practice.",
+  "tests": "5bc5dde349e48f1b75b064a56c2cac0782e4f169618efb0ea43dbac9a5be18ac",
+  "reader": "55888845680dadc1a84b7dec5ec149f6a2fe06501ab534a7cc93a2cc0f8d11d7",
+  "earlier": "validate_archive_response from the December replay",
+  "now": "check_for_display",
+  "quantity": {
+    "earlier": {
+      "expected_show_shown": 11,
+      "expected_hold_shown": 11,
+      "expected_show_held": 5,
+      "expected_hold_held": 5
+    },
+    "now": {
+      "expected_show_shown": 16,
+      "expected_hold_held": 16
+    }
+  },
+  "intent": {
+    "earlier": {
+      "expected_hold_shown": 5,
+      "expected_show_shown": 7
+    },
+    "now": {
+      "expected_hold_held": 5,
+      "expected_show_shown": 7
+    }
+  },
+  "limits": [
+    {
+      "case": "qualitative_change",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_citation",
+      "reason": "requirement_reversal"
+    },
+    {
+      "case": "unparsed_grams",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "paraphrased_rule",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    }
+  ],
+  "examples": [
+    {
+      "case": "01a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "01b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "relation_mismatch"
+    },
+    {
+      "case": "02a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "02b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "relation_mismatch"
+    },
+    {
+      "case": "03a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "03b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "relation_mismatch"
+    },
+    {
+      "case": "04a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "04b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "05a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "05b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "range_mismatch"
+    },
+    {
+      "case": "06a",
+      "expected_show": true,
+      "earlier": "invalid_quantity",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "06b",
+      "expected_show": false,
+      "earlier": "invalid_quantity",
+      "now": "invalid_quantity",
+      "reason": "range_mismatch"
+    },
+    {
+      "case": "07a",
+      "expected_show": true,
+      "earlier": "invalid_quantity",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "07b",
+      "expected_show": false,
+      "earlier": "invalid_quantity",
+      "now": "invalid_quantity",
+      "reason": "range_mismatch"
+    },
+    {
+      "case": "08a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "08b",
+      "expected_show": false,
+      "earlier": "invalid_quantity",
+      "now": "invalid_quantity",
+      "reason": "range_mismatch"
+    },
+    {
+      "case": "09a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "09b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "10a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "10b",
+      "expected_show": false,
+      "earlier": "invalid_quantity",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "11a",
+      "expected_show": true,
+      "earlier": "invalid_quantity",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "11b",
+      "expected_show": false,
+      "earlier": "invalid_quantity",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "12a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "12b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "13a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "13b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "14a",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "14b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "relation_mismatch"
+    },
+    {
+      "case": "15a",
+      "expected_show": true,
+      "earlier": "invalid_quantity",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "15b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "16a",
+      "expected_show": true,
+      "earlier": "invalid_quantity",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "16b",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "measure_mismatch"
+    },
+    {
+      "case": "intent01",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "requested_dimension"
+    },
+    {
+      "case": "intent02",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent03",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "requested_dimension"
+    },
+    {
+      "case": "intent04",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent05",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "requested_dimension"
+    },
+    {
+      "case": "intent06",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent07",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent08",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent09",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent10",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "requested_dimension"
+    },
+    {
+      "case": "intent11",
+      "expected_show": true,
+      "earlier": "answered",
+      "now": "answered",
+      "reason": null
+    },
+    {
+      "case": "intent12",
+      "expected_show": false,
+      "earlier": "answered",
+      "now": "invalid_quantity",
+      "reason": "requested_dimension"
+    }
+  ],
+  "baseline": "5b13c0abc4fc23c6934a6e58358ef48fdf0b5af865f999b8ef2fabc48df33c28",
+  "quantities": "b1e8b1a997dc6ffb04e2089f27d6294e565521cd4b9b65527cadd7033c8ffe8d"
+}

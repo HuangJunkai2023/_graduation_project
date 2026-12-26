@@ -1,0 +1,22 @@
+{
+  "primary": {
+    "code": "83c1454d97ead05f6e4302be88724b35d1d9f3658a9f9e8c00139a24797c5172",
+    "archive": "bc24019885f6f60fb4967a828806e504a7199ebba7d414b8685d0f4aea1df13a",
+    "verified_sources": 25,
+    "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+    "exact_summary_match": true,
+    "attempts": 400,
+    "grades": 296,
+    "api_calls": 0
+  },
+  "supplement": {
+    "code": "432ca74d845f0df6752ebef87ca36e6c836b6adc6200f82cecef8d8a6df53ac1",
+    "revision": "6406929",
+    "plan": "5e0012e595bcb2eabfac12004ddf6d430c5810e860c6f553f7fc0c0bf9a26663",
+    "receipt": "80325733630f49a797fb51393a91af051b494b04b31e9efdaa68928b1e888759",
+    "verified_requests": 64,
+    "rankings": 144,
+    "gate_decisions": 16,
+    "api_calls": 0
+  }
+}
