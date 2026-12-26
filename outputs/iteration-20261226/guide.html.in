@@ -210,8 +210,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <article class="block">
 <div class="topic"><span class="kicker">交大中期　/　按答辩群通知</span>
 <h2>5 分钟英文汇报，3–5 分钟中文问答</h2>
-<p>按 2027 年 1 月 4 日暂定场次准备。PPT 第 8 页停，后 5 页备问。英文 445 词，排练目标 4:35。核对专业、题目来源及类型，按实际签字。现场带两份纸质中期报告。</p>
-<p><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pptx">主讲 PPT</a><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pdf">投影 PDF</a><a href="../midterm-2027-01-04/打开练习室.html">中期练习室</a><a href="../midterm-2027-01-04/training/考前一页卡.pdf">考前一页卡</a><a href="../midterm-2027-01-04/training/逐页双语讲稿.pdf">逐页双语稿</a><a href="../midterm-2027-01-04/training/中文问答30题.pdf">30 题</a></p>
+<p>按 2027 年 1 月 4 日暂定场次准备。PPT 第 8 页停，后 5 页备问。英文 __MIDTERM_WORDS__ 词，排练目标 4:35。第 8 页结束计时可查看逐页用时，中文问答另有两组模拟评委追问。核对专业、题目来源及类型，按实际签字。现场带两份纸质中期报告。</p>
+<p><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pptx">主讲 PPT</a><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pdf">投影 PDF</a><a href="../midterm-2027-01-04/打开练习室.html">中期练习室</a><a href="../midterm-2027-01-04/training/考前一页卡.pdf">考前一页卡</a><a href="../midterm-2027-01-04/training/逐页双语讲稿.pdf">逐页双语稿</a><a href="../midterm-2027-01-04/training/中文问答30题.pdf">30 题</a><a href="../midterm-2027-01-04/training/模拟评委审查与答辩.pdf">模拟评委复盘</a></p>
 <p><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.docx">交大报告 Word</a><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf">黑白 PDF</a><a href="../midterm-2027-01-04/school/填表与中文对照.md">填表说明</a></p>
 </div>
 <div class="topic"><span class="kicker">利兹结题　/　审阅稿</span><h2>技术报告、Viva 与 Symposium</h2>

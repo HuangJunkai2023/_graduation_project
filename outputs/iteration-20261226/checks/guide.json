@@ -1,5 +1,5 @@
 {
-  "guide": "97c162d081fd087f117bdb411b1ba2b6701cc8df66a3cab8df491e0c354ed4ed",
+  "guide": "921522c5277d9cd9c47666bbf4177351a683669bc4ad4beba42cf01d9c72bba1",
   "pdfs": {
     "OCS_Viva_QA_CN_EN": {
       "pages": 9,
@@ -29,7 +29,7 @@
   "configurations": 5,
   "verified_primary_cells": 35,
   "matched_variants": 4,
-  "links_including_loopback": 37,
+  "links_including_loopback": 38,
   "viewports": [
     1380,
     1024,

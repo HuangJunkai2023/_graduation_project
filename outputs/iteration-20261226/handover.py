@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright, expect
 from guide import BASE, MID, ROOT, read, receipt, data, GUIDE, table
 from verify_guide import exercise, digest
 
-DEST=BASE/'OCS_个人审阅包_20261226.zip'
+DEST=BASE/'OCS_个人审阅包_20261226_评委复审版.zip'
 WORK=ROOT/'project/qa_system/runtime/iteration-20261226'
 CORE='OCS_QA_source.zip'
 MIDNAME='交大中期'
@@ -25,7 +25,7 @@ INTRO="""接触网问答系统 · 个人审阅包　2026-12-26
 先解压整个压缩包。用 Edge 或 Chrome 打开“打开项目手册.html”，点“文件与复核”即可选材料。
 请保留原目录，浏览器若不能直接预览 Markdown，用记事本或编辑器打开。PPT 和 Word 请用 Office。
 
-一、交大中期。交大中期文件夹自带练习室，8 页主讲和 5 页隐藏备答。报告按个人真实登记核实、签字，现场携带两份。中期检查表另行办理。
+一、交大中期。交大中期文件夹自带练习室，8 页主讲和 5 页隐藏备答。第 8 页计时结束后可以查看逐页用时。点“两位评委追问”可练习十道题。报告按个人真实登记核实、签字，现场携带两份。中期检查表另行办理。
 二、利兹审阅。report 放论文及合并审阅稿，viva 放演示和双语讲稿，video 放无声录屏、字幕和本机录音页。portfolio 放清单和两页工作表。文件尚不能直接交学校。
 三、程序复现。OCS_QA_source.zip 内的 START_HERE.md 说明如何运行无外部请求的虚构样例。受控研究复算、本人打分、录音合成和提交预检须回原项目电脑。离线包内的本机网页链接仅在已启动对应服务的电脑有效。
 四、研究口径。初评由同一助手制题和评分，实际学生复核、本人反思、真实认可、录音、签字、校内访问与提交仍需核实。请保留初评和补充实验的边界。
@@ -80,7 +80,9 @@ def inventory():
     midzip=MID/'OCS_中期答辩离线包.zip'
     assert digest(midzip)==receipt("kit",MID/'validation')["sha256"]
     with ZipFile(midzip) as z:
-        assert len(z.namelist())==40 and not z.testzip()
+        kit=receipt("kit",MID/'validation')
+        assert len(z.namelist())==kit['files']==42 and not z.testzip()
+        assert kit['panel_questions']==10 and 'training/模拟评委审查与答辩.pdf' in z.namelist()
         for name in z.namelist():
             clean_name(name)
             src=MID/name
@@ -245,12 +247,18 @@ def rehearsal(root):
         for i in range(13):
             page.select_option('#goto',str(i))
             page.wait_for_function("()=>document.querySelector('img').complete && document.querySelector('img').naturalWidth>0")
-            if i==1:
-                assert '249 software tests' in page.inner_text('#en')
+            assert page.inner_text('#en')==read(MID/'source/talk.txt').splitlines()[i].split('|')[2]
+            if i==8:assert '249 automated tests and 21 browser checks' in page.inner_text('#en')
         page.select_option('#goto','7')
         expect(page.locator('#counter')).to_have_text('8 / 8')
         page.click('#modeQuiz')
         expect(page.locator('#question')).to_be_visible()
+        page.click('#modePanel')
+        for i,label in [(4,'评委甲'),(5,'评委乙')]:
+            page.select_option('#group',index=i)
+            assert label in page.inner_text('#index')
+            page.locator('#evidence button').first.click()
+            page.wait_for_function("()=>document.getElementById('ref').complete && document.getElementById('ref').naturalWidth>0")
         page.goto((root/'video/录音与跟读.html').as_uri())
         movie=page.locator("video")
         expect(movie).to_have_js_property('duration',267,timeout=15000)
@@ -260,7 +268,7 @@ def rehearsal(root):
             assert movie.evaluate("el=>!el.error")
         browser.close()
     assert not errors,errors
-    return dict(handbook_links=guide_links,midterm=13,video_seconds=267,external_requests=0,errors=[])
+    return dict(handbook_links=guide_links,midterm=13,faculty_practice_groups=2,video_seconds=267,external_requests=0,errors=[])
 
 
 def main(check_only=False):

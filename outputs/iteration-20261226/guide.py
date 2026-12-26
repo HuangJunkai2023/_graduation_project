@@ -86,7 +86,11 @@ def data():
     assert b3['answerable_without_output']==['test-007','test-059']
     assert b3['unanswerable_with_partial_output']==['test-079','test-080']
     assert receipt('software')['current']['passed']==249 and len(receipt('browser')['checks'])==21
-    assert receipt('delivery',MID/'validation')['words']==445
+    talk=read(MID/'source/talk.txt').strip().splitlines()
+    delivered=receipt('delivery',MID/'validation')
+    assert len(talk)==13 and sum(int(v.split('|')[1]) for v in talk[:8])==275
+    assert delivered['words']==sum(len(v.split('|')[2].split()) for v in talk[:8])
+    assert delivered['words']==receipt('current-deck',MID/'validation')['english_words']
     assert receipt('video')['frames']==8010 and receipt('player')['current']==267
     assert receipt('viva')['notes_match']==26 and receipt('paper')['documents']['report']['pages']==5
     assert [q['questions'] for q in analysis['review_design'].values()]==[5,24,25,26,20]
@@ -130,7 +134,7 @@ def data():
 
 def build():
     contents=json.dumps(data(),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    source=read(BASE/'guide.html.in')
+    source=read(BASE/'guide.html.in').replace('__MIDTERM_WORDS__',str(receipt('delivery',MID/'validation')['words']))
     assert source.count('/*__DATA__*/')==1
     GUIDE.write_text(source.replace('/*__DATA__*/',contents),encoding='utf8',newline='\n')
     print(GUIDE.name,GUIDE.stat().st_size)
