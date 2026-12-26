@@ -1,0 +1,15 @@
+{
+  "software_sha256": "48e3aa08171157e404e5f96068b605d1a3290a8c52c5e40d9451870311d00488",
+  "predecessor": "e211031c4016e00e61d4b4bbea909a56eed27603d814207587e8203dafe52909",
+  "input_files": 66,
+  "changed_or_added": [
+    "project/qa_system/README.md",
+    "project/qa_system/app.py",
+    "project/qa_system/ocs_qa/flash_archive.py",
+    "project/qa_system/tests/test_flash_archive.py"
+  ],
+  "start_guide_appended": true,
+  "contains_original_standards": false,
+  "contains_env": false,
+  "generated_credentials": false
+}
