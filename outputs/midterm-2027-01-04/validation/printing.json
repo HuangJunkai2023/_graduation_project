@@ -1,11 +1,15 @@
 {
+  "模拟评委审查与答辩": {
+    "pages": 5,
+    "min_footer_gap_px": 65
+  },
   "逐页双语讲稿": {
     "pages": 4,
-    "min_footer_gap_px": 157
+    "min_footer_gap_px": 142
   },
   "English": {
     "pages": 2,
-    "min_footer_gap_px": 263
+    "min_footer_gap_px": 88
   },
   "中文问答30题": {
     "pages": 10,
@@ -13,7 +17,7 @@
   },
   "大白话项目手册": {
     "pages": 4,
-    "min_footer_gap_px": 203
+    "min_footer_gap_px": 172
   },
   "考前一页卡": {
     "pages": 1,

@@ -1,7 +1,8 @@
 {
-  "files": 40,
-  "sha256": "01492c5aba5f4efc709d8430fa1fbdcc75b0a5afc8769c7c35e7f9e225be1ede",
+  "files": 42,
+  "sha256": "4d46c659441a5680e3c85641a61f6035eaa07cd3092891c2a226e74e2623938c",
   "slides": 13,
   "questions": 30,
-  "tested": "Offline unpack, links, image loads, script alignment, timer, keyboard, 3 rounds, random round, retry, mobile width."
+  "panel_questions": 10,
+  "tested": "Offline unpack, links, image loads, script alignment, timer, per-slide time comparison and reset, keyboard, 3 rounds, random round, both faculty rounds, all panel preview toggles, retry, mobile width."
 }
