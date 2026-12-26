@@ -1,0 +1,28 @@
+{
+  "package": "OCS_个人审阅包_20261226.zip",
+  "sha256": "756fe3277cb95a527b4d7dd807c223dfe81380a5719d5a26301eaa9d933a5fce",
+  "bytes": 59979858,
+  "files": 111,
+  "hash_readback": 110,
+  "review_only": true,
+  "archive_contents_sha256": "b3d4734df7727a155f715b9ec0e03c2e76d9019e0f860376a2bcb1be03c64b5b",
+  "no_plain_provider_keys_detected": true,
+  "no_database_or_private_review_files": true,
+  "pdf_pages": 107,
+  "local_links_verified": 152,
+  "offline_chrome": {
+    "handbook_links": 37,
+    "midterm": 13,
+    "video_seconds": 267,
+    "external_requests": 0,
+    "errors": []
+  },
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "includes": [
+    "question-answering source package",
+    "private rehearsal documents",
+    "provisional experiment tables",
+    "silent subtitled demo",
+    "unsigned review drafts"
+  ]
+}
