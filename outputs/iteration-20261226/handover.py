@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright, expect
 from guide import BASE, MID, ROOT, read, receipt, data, GUIDE, table
 from verify_guide import exercise, digest
 
-DEST=BASE/'OCS_个人审阅包_20261226_评委复审版.zip'
+DEST=BASE/'OCS_个人审阅包_20261226_双语讲稿版.zip'
 WORK=ROOT/'project/qa_system/runtime/iteration-20261226'
 CORE='OCS_QA_source.zip'
 MIDNAME='交大中期'
@@ -247,7 +247,7 @@ def rehearsal(root):
         for i in range(13):
             page.select_option('#goto',str(i))
             page.wait_for_function("()=>document.querySelector('img').complete && document.querySelector('img').naturalWidth>0")
-            assert page.inner_text('#en')==read(MID/'source/talk.txt').splitlines()[i].split('|')[2]
+            assert ' '.join(page.inner_text('#en').split())==read(MID/'source/talk.txt').splitlines()[i].split('|')[2]
             if i==8:assert '249 automated tests and 21 browser checks' in page.inner_text('#en')
         page.select_option('#goto','7')
         expect(page.locator('#counter')).to_have_text('8 / 8')

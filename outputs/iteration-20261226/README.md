@@ -10,7 +10,7 @@
 |---|---|---|
 | 交大中期 | [交大模板英文 PPT](../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pptx) · [投影 PDF](../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pdf) · [离线练习室](../midterm-2027-01-04/打开练习室.html) | 暂按 2027 年 1 月 4 日。按群通知英文 5 分钟，讲完成工作。8 页主讲，5 页隐藏备答，在第 8 页停 |
 | 中期纸质材料 | [附件二 Word](../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.docx) · [黑白 PDF](../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf) · [字段及中文对照](../midterm-2027-01-04/school/填表与中文对照.md) | 核实专业、题目来源和类型。按实际日期签字，带两份。附件一检查表另办 |
-| 中期问答 | [中英讲稿](../midterm-2027-01-04/training/逐页双语讲稿.pdf) · [模拟评委追问](../midterm-2027-01-04/training/模拟评委审查与答辩.pdf) · [30 题](../midterm-2027-01-04/training/中文问答30题.pdf) · [一页卡](../midterm-2027-01-04/training/考前一页卡.pdf) | 排练 4:35，432 词。中文问答 3–5 分钟。合成语音仅用于估时，需本人另行计时 |
+| 中期问答 | [中英讲稿](../midterm-2027-01-04/training/逐页双语讲稿.pdf) · [模拟评委追问](../midterm-2027-01-04/training/模拟评委审查与答辩.pdf) · [30 题](../midterm-2027-01-04/training/中文问答30题.pdf) · [一页卡](../midterm-2027-01-04/training/考前一页卡.pdf) | 排练 4:35，469 词。中文问答 3–5 分钟。合成语音仅用于估时，需本人另行计时 |
 | 本人核对 | [步骤和分批数](本人原文复核.md) · [原机启动入口](../../project/qa_system/start_review.cmd) | 先做 008、041、050、051、059 的原题，再做本批 16 条评分和 37 项主张。姓名及判断只在授权电脑录入 |
 | Week 18 | [Symposium 短稿](viva/Week18_Symposium_Rehearsal.pdf) · [讨论与反馈提示](viva/Week18_Symposium_Rehearsal.md) | 使用下面的 Viva 页序，约四分钟供练习。实际时长、出席和反馈按活动安排 |
 | 利兹报告 | [英文 Word](report/OCS_Final_Report_EN.docx) · [英文 PDF](report/OCS_Final_Report_EN.pdf) · [五页总览](report/previews/report-overview.png) | 原模板、3 图、原生公式、12 条参考文献、Reflection 和 16 项 LO。报告结论与反思需根据本人核查和真实经历定稿 |
@@ -47,6 +47,6 @@
 
 [软件与浏览器](checks/software.json) · [全新环境安装](checks/clean-install.json) · [复核口径自检](checks/comparison.json) · [21 项离线界面检查](checks/browser.json) · [历史恢复](checks/restoration.json) · [补充请求](checks/supplement-results.json) · [报告](checks/paper.json) · [Viva](checks/viva.json) · [交互手册](checks/guide.json) · [逐帧核对](checks/video.json) · [全程播放](checks/player.json)
 
-在本机解压 `OCS_个人审阅包_20261226_评委复审版.zip` 后，打开根目录的 `打开项目手册.html`。在原仓库使用本机文档环境运行 `outputs/iteration-20261226/handover.py --check` 可在临时目录重验清单、文档链接、离线练习和视频入口。去掉 `--check` 可生成审阅包，同名内容不同会停止，避免覆盖已有文件。
+在本机解压 `OCS_个人审阅包_20261226_双语讲稿版.zip` 后，打开根目录的 `打开项目手册.html`。在原仓库使用本机文档环境运行 `outputs/iteration-20261226/handover.py --check` 可在临时目录重验清单、文档链接、离线练习和视频入口。去掉 `--check` 可生成审阅包，同名内容不同会停止，避免覆盖已有文件。
 
 在仓库根目录使用本机文档环境运行 `outputs/iteration-20261226/verify_guide.py` 可同步问答、短稿、讲稿 PDF 及离线手册。核对报告正文与合并稿后再打包。个人资料与演示片段仅供授权范围内审阅，请勿把审阅包整包公开发布。
