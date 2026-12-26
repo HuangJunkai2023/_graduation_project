@@ -111,3 +111,24 @@ def test_complete_status_and_missing_explanation_do_not_coexist():
     assert check_for_display(answer, src)["error_code"] == "conflicting_completeness"
     assert check_for_display(answer | {"status":"partial"}, src)["status"] == "partial"
     assert check_for_display(answer | {"missing":"无。"}, src)["status"] == "answered"
+
+@pytest.mark.parametrize("q,text,visible", [
+    ("试件的质量是多少？", "试件长度为40 mm。", False),
+    ("试件的质量是多少？", "试件质量为40 kg。", True),
+    ("频率应为多少？", "输入电压为100 V。", False),
+    ("试验温度应为多少？", "试验温度为45 ℃。", True),
+    ("试验温度应为多少？", "试验频率为50 Hz。", False),
+    ("加速度最大值是多少？", "加速度为10 m/s²。", True),
+    ("扭矩测试仪精度是多少？", "仪器精度为±3%。", True),
+    ("工作电压相对误差为多少？", "测量结果误差为5%。", True),
+    ("紧固力矩为多少？", "紧固力矩为50 N·m。", True),
+    ("紧固力矩是多少？", "铜线的拉力为50 N。", False),
+    ("材料的质量合格率是多少？", "材料的合格率为95%。", True),
+    ("试件直径是多少？", "试件质量为40 kg。", False),
+])
+def test_dimension_intent_is_distinct_from_a_device_or_accuracy(q, text, visible):
+    from ocs_qa.reader import check_for_display
+    result=check_for_display(response(text,text),[dict(source=1,text=text)],q)
+    assert (result["status"]=="answered") is visible, result
+    if not visible:
+        assert result["error_code"]=="requested_dimension"

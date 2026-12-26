@@ -74,7 +74,14 @@ def main():
     record = dict(status="post_hoc_regression_only", reviewer="Codex", review_method="assistant_source_review",
                   reader_sha256=hashed(APP/"ocs_qa/reader.py"), previous=hashed(SUMMARY),
                   controls=diagnostics, prior_population=dict(population), prior_status_changes=deltas)
-    once(HERE/"checks/after-display-fix.json", record)
+    original=HERE/"checks/after-display-fix.json"
+    first=read(original)
+    if first["reader_sha256"] == record["reader_sha256"]:
+        require(first==record,"Display check mismatch")
+    else:
+        # Preserve the initial mass safeguard trial and record this broader check separately.
+        record["previous_check_sha256"]=hashed(original)
+        once(HERE/"checks/display-extended.json", record)
     print(population, deltas[:12])
 
 
