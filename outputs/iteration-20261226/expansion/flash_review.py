@@ -34,6 +34,19 @@ def pools(data, jobs, group):
                 citations=Counter(c for r in selected for c in r["citations"]))
 
 
+def dependencies(data, queue, records):
+    """Other outputs sharing a displayed claim must stay blind until they are marked."""
+    needed = Counter()
+    for link in data["links"].values():
+        cid = link["content"]
+        if cid in queue["content"] or ("content",cid) in records:
+            continue
+        if any(uid in queue["citations"] and ("citations",uid) not in records
+               for uid in link["citations"]):
+            needed[cid] += 1
+    return needed
+
+
 def choices(kind, task, item):
     if kind != "content":
         return CHOICES[kind]
@@ -56,6 +69,8 @@ def valid(r, data, info):
     require(r["binding"]==canonical_hash([data["records"],kind,uid,t]) and r["method"]=="human" and
             r["time"] and r["reviewer"].strip() and r["reason"].strip(),"请填写本人姓名、原文位置和判断依据")
     require(r["decision"] in choices(kind,t,info[q]),"请选择合适的判断")
+    when = datetime.fromisoformat(r["time"])
+    require(when.tzinfo is not None and when <= datetime.now(timezone.utc),"无效的核对时间")
 
 
 def saved(data,info,home=HOME):
@@ -65,7 +80,14 @@ def saved(data,info,home=HOME):
         valid(r,data,info)
         require(file.name==r["uid"]+".json" and file.parent.name==r["kind"],"记录位置异常")
         records[r["kind"],r["uid"]] = r
-    require(len({r["reviewer"] for r in records.values()})<=1,"多名执行者请另建独立复核批次")
+    require(len({r["reviewer"].strip() for r in records.values()})<=1,"多名执行者请另建独立复核批次")
+    # Saving a claim after viewing the evidence must never unlock an unmarked response.
+    order = sorted(records.values(),key=lambda r:(datetime.fromisoformat(r["time"]),list(PHASES).index(r["kind"])))
+    preceding = {}
+    for r in order:
+        k,uid = r["kind"],r["uid"]
+        require(ready(k,uid,data,preceding),"复核记录不完整或顺序异常，请检查同一条引文关联的回答")
+        preceding[k,uid] = r
     return records
 
 
@@ -107,6 +129,16 @@ def render(st,lock,persons,name,panel):
         count = sum((k,x) in records for x in queue[k])
         total = len(queue[k])
         st.sidebar.progress(count/max(1,total),text=f"{label} · {count}/{total} 项")
+    remaining = dependencies(data,queue,records)
+    focus = False
+    if remaining and mode!="references":
+        st.sidebar.caption(f"另有 {len(remaining)} 条回答与本批共用引文。须先判内容，避免提前看到引文。")
+        if mode=="content":
+            focus = st.sidebar.checkbox("只看跨批次共用引文的待判回答",
+                        value=all(("content",k) in records for k in queue["content"]),
+                        key="shared-content-"+group)
+        elif mode=="citations":
+            st.info("有些引文也出现在其他批次。请切换到② 判断答案内容，勾选共用引文选项补完相关回答。")
     if mode=="content":
         n = sum(k for uid,k in queue[mode].items() if (mode,uid) in records)
         st.sidebar.caption(f"内容判断覆盖 {n}/{sum(queue[mode].values())} 个位置。同题同内容只核对一次。")
@@ -114,7 +146,10 @@ def render(st,lock,persons,name,panel):
     st.caption("独立保存在本机。隐藏条件、原判与模型回执。核对内容后再看引文。措辞仍可能透露来源。")
     st.caption("原 400 次首测及 296 份初评与这里分开。若新题依据需修订，暂停其答案核查。")
     include = st.sidebar.checkbox("查看已保存的补充项")
-    active = sorted(i for i in queue[mode] if (include or (mode,i) not in records)
+    if focus:
+        st.info(f"当前仅列出共用引文的 {len(remaining)} 条待判回答。每条只需判断一次。")
+    pool = remaining if focus else queue[mode]
+    active = sorted(i for i in pool if (include or (mode,i) not in records)
                     and ready(mode,i,data,records))
     if not active:
         st.info("当前没有可核对项。请检查本批进度或先完成对应题目和内容判断。")
@@ -136,7 +171,7 @@ def render(st,lock,persons,name,panel):
             if state(task["status"]) in ("hold","error"):
                 st.caption("暂缓展示和接口失败不能算正确拒答。")
             if item["split"]=="diagnostic":
-                st.caption("先核对事实本身。指定证据是否足够在第二阶段单独分析。")
+                st.caption("按参考原文判断事实。拒答时选“需要回答或其他处理”。指定片段是否足够另行分析。")
         if mode=="citations":
             st.markdown("**单条主张**")
             st.text(task["claim"])
