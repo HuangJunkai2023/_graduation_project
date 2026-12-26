@@ -27,8 +27,15 @@ changes = {
  '二十例为预选的 B3 风险案例，不能估计总体一致率。':'本人看过原结果，事后复核仍有偏差，不能称为独立评阅。',
  '，另请第二位读者独立核查 20 个重点案例。':'。本人已看过原结果，将按单人事后复核报告分歧和影响，暂无独立评分人。',
  'The software also passed 145 tests and fourteen browser checks.':
- 'In December, the system passed 145 software tests and fourteen browser checks.',
- '软件还通过了 145 项测试和 14 项浏览器检查。':'12 月的验收记录显示，软件通过了 145 项测试和 14 项浏览器检查。',
+ 'In December, the system passed 249 software tests and twenty-one browser checks.',
+ 'In December, the system passed 145 software tests and fourteen browser checks.':
+ 'In December, the system passed 249 software tests and twenty-one browser checks.',
+ '软件还通过了 145 项测试和 14 项浏览器检查。':'12 月 26 日复测通过 249 项软件测试和 21 项浏览器检查。',
+ '12 月的验收记录显示，软件通过了 145 项测试和 14 项浏览器检查。':'12 月 26 日复测通过 249 项软件测试和 21 项浏览器检查。',
+ '三个权重在开发集两项指标上均并列，按预设规则选 0.50，未使用测试集选参。':
+ '开发集两项指标上三个权重均并列，按预设规则选 0.50，未用测试集选参。另用 12 个事实各问四次，仅看检索。在不指定编号的 12 个口语问法中，BM25、Dense、Hybrid 各命中 2、8、9 次。与 64 道主测试题分别报告，不能推及所有用户。',
+ '固定列表重放只观察门控对同一批候选段落的筛选行为。':
+ '固定列表重放只检验候选筛选。另用 4 对固定证据案例，门控放行全部 8 个。在设计为证据不足的 4 个案例中，模型拒答 2 个，当前展示检查拦住另 2 个。G4 的质量与长度混淆是在观察错误后才修复的，不能回填成原来的成绩。',
 }
 def revised(text):
     for a,b in changes.items():
@@ -41,7 +48,7 @@ def parse_text(body):
     sections=body.strip().split('\n## ')[1:]
     assert len(sections)==13
     rows=[]
-    sources=['项目 Proposal 第 1 页','12 月 23 日程序验收记录','12 月 003 回放，文件第 6 页','原始五组配置与首次记录','冻结检索结果与 041 原页','双版条款诊断和主实验分层','固定候选回放及 050 初评','单人事后复核安排','当前查询程序','开发集权重试验','开发阈值与门控回放','首次结果与 296 条评分映射','12 月配对回放']
+    sources=['项目 Proposal 第 1 页','12 月 26 日程序复测','12 月 003 回放，文件第 6 页','原始五组配置与首次记录','冻结检索结果与 041 原页','双版条款诊断和主实验分层','固定候选回放及 050 初评','单人事后复核安排','当前查询程序','开发集权重试验与另行改写检索','开发阈值与固定证据对照','首次结果与 296 条评分映射','12 月配对回放']
     for i,section in enumerate(sections):
         fields=section.strip().split('\n\n')
         title=fields[0].split('—')[-1].split('（')[0].strip()
@@ -56,7 +63,7 @@ def update(src,dest):
     edits = {(5,'403'):'64 answerable questions. Provisional grading for correctness.',
              (8,'420'):'Report how grading disagreements affect the findings.',
              (12,'407'):'Provisional grades. Student review pending.',
-             (2,'434'):'23 December 2026     145 software tests and 14 browser checks passed'}
+             (2,'434'):'26 December 2026     249 software tests and 21 browser checks passed'}
     found=set()
     with ZipFile(src) as original, ZipFile(dest,'w') as updated:
         for info in original.infolist():

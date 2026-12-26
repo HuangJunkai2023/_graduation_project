@@ -6,7 +6,7 @@ Good morning. I’m Junkai Huang. I’ll show how my system answers questions ab
 
 ## 02　0:13–0:46　Project Progress
 
-I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 145 software tests and fourteen browser checks. Manual verification is the next step.
+I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 249 software tests and twenty-one browser checks. Manual verification is the next step.
 
 ## 03　0:46–1:20　System Implementation
 

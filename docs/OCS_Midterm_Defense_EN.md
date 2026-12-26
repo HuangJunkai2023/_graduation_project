@@ -12,9 +12,9 @@ Good morning. I’m Junkai Huang. I’ll show how my system answers questions ab
 
 ## Slide 2 — Project Progress（33 秒）
 
-I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 145 software tests and fourteen browser checks. Manual verification is the next step.
+I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 249 software tests and twenty-one browser checks. Manual verification is the next step.
 
-我从十五个文件中整理出二十五份标准，为三千三百四十一段文本分别建立了向量。基准共一百道题，已完成五种配置下的四百次测试，12 月的验收记录显示，软件通过了 145 项测试和 14 项浏览器检查。下一步是人工核验。
+我从十五个文件中整理出二十五份标准，为三千三百四十一段文本分别建立了向量。基准共一百道题，已完成五种配置下的四百次测试，12 月 26 日复测通过 249 项软件测试和 21 项浏览器检查。下一步是人工核验。
 
 **讲述提示**　先指 25 和 3,341，再指 400。软件测试和浏览器检查验证功能，不能当作准确率。
 
@@ -54,7 +54,7 @@ Clause three point eight describes transmission efficiency in one edition and dr
 
 For unanswerable questions, the gate removed twenty-two of fifty passages and saved four model calls. Each setting still produced one unsupported answer. In question fifty, all five passages passed, but the answer applied a requirement to the wrong device. A separate check caught another problem. Text extraction changed a plus-or-minus sign into a Chinese character. The system withheld the answer and directed the reader to the original page.
 
-在不可回答题中，门控剔除了五十个候选段次中的二十二个，少调用模型四次。两组仍各有一次无依据回答。第 050 题的五段证据都通过门控，回答却把要求用在错误的设备上。另一项独立检查发现，文本提取把正负号变成了汉字“士”。系统暂缓展示回答，提示读者核对原页。
+在不可回答题中，在不可回答题中，门控剔除了五十个候选段次中的二十二个，少调用模型四次。两组仍各有一次无依据回答。第 050 题的五段证据都通过门控，回答却把要求用在错误的设备上。另一项独立检查发现，文本提取把正负号变成了汉字“士”。系统暂缓展示回答，提示读者核对原页。
 
 **讲述提示**　左侧讲 050 的语义错误，右侧回到 041 的符号问题。量值核验是后续改进，不能计作门控成效。
 
@@ -72,11 +72,11 @@ BM25 had the highest recall here. Filtering helped locate clauses, and the gate 
 
 ## 备用第 10 页　Hybrid Retrieval
 
-三个权重在开发集两项指标上均并列，按预设规则选 0.50，未使用测试集选参。
+开发集两项指标上三个权重均并列，按预设规则选 0.50，未用测试集选参。另用 12 个事实各问四次，仅看检索。在不指定编号的 12 个口语问法中，BM25、Dense、Hybrid 各命中 2、8、9 次。与 64 道主测试题分别报告，不能推及所有用户。
 
 ## 备用第 11 页　Evidence Gate
 
-第 006、069 题在原始两组运行中的排名不同。固定列表重放只观察门控对同一批候选段落的筛选行为。
+第 006、069 题在原始两组运行中的排名不同。固定列表重放只检验候选筛选。另用 4 对固定证据案例，门控放行全部 8 个。在设计为证据不足的 4 个案例中，模型拒答 2 个，当前展示检查拦住另 2 个。G4 的质量与长度混淆是在观察错误后才修复的，不能回填成原来的成绩。
 
 ## 备用第 12 页　Detailed Experimental Results
 

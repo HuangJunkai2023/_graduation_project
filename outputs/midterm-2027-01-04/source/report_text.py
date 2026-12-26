@@ -30,7 +30,7 @@ sub('Benchmark and experimental controls'),
 'The development set contained 16 answerable and four unanswerable questions. The test set contained 64 and 16 respectively. Related questions stayed in the same set. The 20 development questions determined the retrieval weight and screening thresholds before testing.',
 'On 12 November 2026, I froze the corpus, questions, prompts and model settings for the DeepSeek Flash evaluation. Each of the five configurations ran on the same 80 test questions. BM25, Dense and Hybrid shared both checks. Two further Hybrid runs disabled either the edition check or the Evidence Gate. All 400 first attempts entered the analysis, including nine citation failures. The archive keeps the nine retries separate.',
 sub('Verification status'),
-'On 23 December, 145 software tests passed in an isolated copy. A further 14 browser checks covered search, follow-up questions, source navigation and stored responses without new model calls.',
+'On 26 December, 249 software tests passed both in the working project and in a fresh extraction on the same computer. A further 21 offline browser checks covered searches, follow-ups, source navigation and saved examples.',
 'The same AI assistant drafted the questions and assigned preliminary grades with configuration labels hidden. Attempts shared a grade only when the frozen question, answer, claims, ordered source passages and response status matched exactly. This yielded 296 grading records for all 400 first attempts. Masking cannot remove bias shared by the question writer and grader. Scores remain provisional until manual review under the proposed rubric.'
 ],
 [
@@ -50,12 +50,12 @@ sub('RQ3. Evidence screening'),
 [
 sub('Source verification and error analysis'),
 'I plan to check all 100 reference decisions against the source material and manually score all 296 records using the same rubric, with configuration labels and prior grades hidden. I will document differences from the initial grades and their effect on the findings. I have seen the results, so this is a retrospective review by one reader.',
-'Two cases will guide the next checks. For question 041, I will test whether the system flags a corrupted sign while accepting the correctly transcribed value. For question 050, I will hold the quotation fixed and vary the device or condition one at a time. I will record both unsupported claims that pass the check and valid answers that it blocks.',
-'Before completing the project in Week 24, I will document permissions and transcription quality for the older editions. If these remain inadequate for answer generation, I will limit the edition comparison to clause retrieval. The final report will distinguish the November experiment from later software changes.'
+'I will review errors introduced by later checks. Replaying the 64 Hybrid cases with the revised display rules withheld 12 answers, nine initially graded correct. I will check these against the originals, including alternative evidence for 008 and the symbol in 041.',
+'The older scans lack extractable text. I will keep the edition comparison at clause level unless I obtain usable, permitted copies. By Week 24 I will report the student review separately from the initial grades and document any changes to the conclusions.'
 ],
 [
 sub('Coverage and interpretation'),
-'The 64 answerable questions draw on five PDFs. Of these questions, 52 specify the standard and year directly and 12 inherit them from earlier turns. This concentration may favour precise keyword matches. The current results do not establish how well the methods handle unrestricted searches across all 25 documents.',
+'The 64 answerable questions draw on five PDFs. All specify the standard and year, 52 directly and 12 through earlier turns. In a separate December diagnostic, each of 12 facts had four query forms. For the 12 plain-language queries without an identifier, BM25, Dense and Hybrid found 2, 8 and 9 target passages respectively. These selected cases test retrieval only.',
 'The cited passages supported 140 of the 141 claims in Hybrid answers. That measure overlooks missing facts. An answer can quote a correct passage and still omit the condition that determines when it applies. Whole-answer scoring therefore remains essential.',
-'Questions 006 and 069 had different initial rankings in the runs with and without the gate. A separate replay on fixed lists isolated the screening step. It retained all 320 candidate passages for answerable questions and 28 of 50 for unanswerable questions. These counts show where screening stopped generation. They cannot establish whether the remaining text supports each claim.'
+'Initial rankings differed on 006 and 069. With rankings fixed, the gate kept 320/320 candidate passages on answerable questions and 28/50 on unanswerable ones. In four further pairs, all eight passages passed, including four designed to lack a required fact. The model declined two of those four. A draft giving length when asked for mass led to a later display check.'
 ]]
