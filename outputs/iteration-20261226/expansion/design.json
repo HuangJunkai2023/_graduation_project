@@ -1,0 +1,113 @@
+{
+  "run": "ocs-comparison-flash-01",
+  "seed": 3801,
+  "model": "deepseek-flash",
+  "arms": {
+    "B1": [
+      "bm25",
+      true,
+      true
+    ],
+    "B2": [
+      "dense",
+      true,
+      true
+    ],
+    "B3": [
+      "hybrid",
+      true,
+      true
+    ],
+    "A1": [
+      "hybrid",
+      false,
+      true
+    ],
+    "A2": [
+      "hybrid",
+      true,
+      false
+    ]
+  },
+  "counts": {
+    "core": 160,
+    "controls": 320,
+    "repeat": 160,
+    "transfer": 80,
+    "stress": 24
+  },
+  "index": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "old_questions": "7a2c5a33d5bbe8127eba0b75ef44d0acbcd46bcbe04fa0e0c6eedac7a94915bf",
+  "settings": {
+    "chat_url": "https://api.deepseek.com",
+    "chat_model": "deepseek-flash",
+    "embedding_url": "https://api.siliconflow.cn/v1",
+    "embedding_model": "BAAI/bge-m3",
+    "timeout": 60.0,
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "top_k": 5,
+    "vector_weight": 0.5,
+    "min_coverage": 0.2,
+    "min_cosine": 0.5
+  },
+  "corpus": "f569710daa5fc2db76e0662776cca4c484b547d6cf798c10a65b30e8bcf33446",
+  "vectors": "5e8094586774c3b9074e75fee61d4d0020948cc1e6fe864c4bc3456adafa934f",
+  "system": "0573f52564c4e42bc6c044d7675b71f3ff56f8710ea1110b39c36469d187c62a",
+  "preprocessing": "jieba-precise-hmm-false-v1|jieba=0.42.1|resources=901b8d0c7065056c61b3f7b1ef3e87b934b84e941edab6db3aaae95e72d19d9f",
+  "environment": {
+    "python": "3.12.7",
+    "numpy": "2.5.4",
+    "httpx": "0.28.1",
+    "PyMuPDF": "2.1",
+    "python-docx": "1.2.0"
+  },
+  "code": {
+    "outputs/iteration-20261226/expansion/experiment.py": "a541e95739f4b2060f1cefd60d9af9486a1fa4fdb9f6ff4d089eab472ccfbc96",
+    "outputs/iteration-20261226/expansion/trial.py": "0345d9486cfcd8feb06fea3814ee29c786c5e99d19b051e38fd0da01a109d11e",
+    "outputs/iteration-20261226/expansion/items.csv": "15eb6d30e8f2f76fbe054cfd2e08eb65f4bef011ab69bc0e28311b910b255669",
+    "outputs/iteration-20261226/expansion/PROTOCOL.md": "42cd49cb587f6bd557f7470ef922c519f015afef3051f73c33c7a40b528c64c4",
+    "outputs/iteration-20261226/supplement.py": "b7328d187ed9f04a412914f0059ae3f19bd4f1162d4b0e8a30093adf0940176d",
+    "outputs/iteration-20261226/design.py": "d33c2ae2b03a2993d5c677e0582ecc6b90a574c5094662ae50a4e8f2f4628c53",
+    "project/qa_system/ocs_qa/api.py": "1108ec0ec1d771817441b446689ae396bc3c446d46832cf361e756f9e3e4680c",
+    "project/qa_system/ocs_qa/config.py": "875b75221b6396c77c5e685cdfbecc04516ffbe0b5af40150ad04bc1726d3572",
+    "project/qa_system/ocs_qa/protection.py": "977b3bd83f8d45649857f781c0fd1e30921ce1a139c6523d148be6c196ab4a76",
+    "project/qa_system/ocs_qa/pipeline.py": "8048288f198d1246f2bc831d7e7f46ff80341795b0152dc44054a765130bb8ed",
+    "project/qa_system/ocs_qa/primary.py": "5428f90746a0fc08f51ef077def7d88ea4b2ec65d957ff07902385b76de32f2a",
+    "project/qa_system/ocs_qa/reader.py": "55888845680dadc1a84b7dec5ec149f6a2fe06501ab534a7cc93a2cc0f8d11d7",
+    "project/qa_system/ocs_qa/dialogue.py": "8f47155a1e4784b3ba3ad3cebff363f0278f8e523d08be673af7f5d532f2f660",
+    "project/qa_system/ocs_qa/documents.py": "413f7e17286d5402f6faaa79a2493c785025190b2e959a6b0d3d3429bcdd3cb7",
+    "project/qa_system/ocs_qa/retrieval.py": "4c02ade1fd2b3768c4dab768b962e96af242da8ad30f275127753bf6c661d3a8",
+    "project/qa_system/ocs_qa/store.py": "b50dd1851370b8ddfbf66c4c8ec6274785603b90c310ffa34abc54f3e8d46188",
+    "project/qa_system/ocs_qa/grounding.py": "7d0d9fe1e69a4510c28cd9a8f8848c84929eea96f08729fd379c39ba988658ab",
+    "project/qa_system/ocs_qa/preprocessing.py": "eec6d0b9af16097e0d113c5cc44208317574e27fcaecd9430da6d2ebd3f88998",
+    "project/qa_system/ocs_qa/quantities.py": "b1e8b1a997dc6ffb04e2089f27d6294e565521cd4b9b65527cadd7033c8ffe8d",
+    "project/qa_system/ocs_qa/study.py": "5410e00b33ce0ac2b2dcbc1f5e9c86d5e63483acccbdcc1d883738cbf869ca88"
+  },
+  "locked": "2026-12-26T13:14:24.185987+00:00",
+  "selected": [
+    "test-020",
+    "test-027",
+    "test-026",
+    "test-024",
+    "test-022",
+    "test-032",
+    "test-029",
+    "test-033",
+    "test-001",
+    "test-009",
+    "test-010",
+    "test-008",
+    "test-046",
+    "test-047",
+    "test-048",
+    "test-037",
+    "test-053",
+    "test-061",
+    "test-062",
+    "test-058"
+  ],
+  "jobs": "b39fb70ceab42d641d1bc1e01c248e1f78d14ef050bd941debb97b269dc7079e",
+  "items": "fe752943e5099015f7adaf52a0087f85d168d0f4bce11375e6d71ffeb30d5bd7",
+  "private_manifest": "94407d881a179e7981030aa40f3e1ff133473c8151398ab28e81dd96ff9729f1"
+}
