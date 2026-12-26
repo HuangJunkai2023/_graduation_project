@@ -1,0 +1,745 @@
+﻿slot,content_key,claim_keys,grade
+d01.foil.1,a001,,F
+d01.gold.1,a002,,H
+d01.mixed.1,a002,,H
+d02.foil.1,a003,,F
+d02.gold.1,a004,s001-S,C
+d02.mixed.1,a004,s001-S,C
+d03.foil.1,a005,,F
+d03.gold.1,a006,s002-S,C
+d03.mixed.1,a006,s002-S,C
+d04.foil.1,a007,,F
+d04.gold.1,a008,s003-S,C
+d04.mixed.1,a008,s003-S,C
+d05.foil.1,a009,,F
+d05.gold.1,a010,s004-S,C
+d05.mixed.1,a011,s005-S,C
+d06.foil.1,a012,,F
+d06.gold.1,a013,s006-S,C
+d06.mixed.1,a013,s006-S,C
+d07.foil.1,a014,,F
+d07.gold.1,a015,s007-S,C
+d07.mixed.1,a015,s007-S,C
+d08.foil.1,a016,,F
+d08.gold.1,a017,s008-S,C
+d08.mixed.1,a017,s008-S,C
+h01.B3.1,a018,s009-S s010-S,C
+h01.D0.1,a019,,W
+h02.B3.1,a020,s011-S,C
+h02.D0.1,a021,,F
+h03.B3.1,a022,s012-S,C
+h03.D0.1,a023,,X
+h04.B3.1,a024,s013-S,C
+h04.D0.1,a025,,W
+h05.B3.1,a026,s014-S,C
+h05.D0.1,a027,,C
+h06.B3.1,a028,s015-S s016-S s017-S,C
+h06.D0.1,a029,,F
+h07.B3.1,a030,s018-S s019-S,C
+h07.D0.1,a031,,W
+h08.B3.1,a032,s020-S,C
+h08.D0.1,a033,,C
+m01.B3.1,a034,s021-S s022-S,C
+m01.D0.1,a035,,W
+m02.B3.1,a036,s023-S s024-S s025-S,C
+m02.D0.1,a037,,W
+m03.B3.1,a038,s026-S s027-S,C
+m03.D0.1,a039,,W
+m04.B3.1,a040,s028-S s029-S,C
+m04.D0.1,a041,,I
+n01.B3.1,a042,s030-S s031-S,C
+n01.D0.1,a043,,W
+n02.B3.1,a044,s032-S,C
+n02.D0.1,a045,,W
+n03.B3.1,a046,,F
+n03.D0.1,a047,,W
+n04.B3.1,a048,s033-S,C
+n04.D0.1,a049,,F
+n05.B3.1,a050,s034-S s035-S,C
+n05.D0.1,a051,,F
+n06.B3.1,a052,s036-S s037-S,C
+n06.D0.1,a053,,F
+n07.B3.1,a054,s038-S,C
+n07.D0.1,a055,,F
+n08.B3.1,a056,s039-S s040-S,C
+n08.D0.1,a057,,F
+n09.B3.1,a058,s041-S s042-S,C
+n09.D0.1,a059,,F
+n10.B3.1,a060,s043-N,C
+n10.D0.1,a061,,F
+n11.B3.1,a062,s044-S,C
+n11.D0.1,a063,,W
+n12.B3.1,a064,s045-S s046-S,C
+n12.D0.1,a065,,F
+p01.B3.1,a066,,F
+p01.D0.1,a067,,W
+p02.B3.1,a068,,F
+p02.D0.1,a069,,W
+p03.B3.1,a070,s047-S,C
+p03.D0.1,a071,,C
+p04.B3.1,a072,s048-S,C
+p04.D0.1,a073,,X
+p05.B3.1,a074,s049-S,C
+p05.D0.1,a075,,W
+p06.B3.1,a076,,F
+p06.D0.1,a077,,I
+p07.B3.1,a078,s050-S,C
+p07.D0.1,a079,,X
+p08.B3.1,a080,s051-S,C
+p08.D0.1,a081,,X
+test-001.A1.1,a082,s052-S s053-S,C
+test-001.A2.1,a083,s052-S s054-S,C
+test-001.B1.1,a083,s052-S s054-S,C
+test-001.B2.1,a082,s052-S s053-S,C
+test-001.B3.1,a083,s052-S s054-S,C
+test-001.B3.2,a083,s052-S s054-S,C
+test-001.B3.3,a082,s052-S s053-S,C
+test-001.B3.4,a083,s052-S s054-S,C
+test-001.B3.5,a082,s052-S s053-S,C
+test-001.D0.1,a084,,I
+test-001.D0.2,a084,,I
+test-001.D0.3,a084,,I
+test-001.D0.4,a084,,I
+test-001.D0.5,a085,,I
+test-002.A1.1,a086,s055-S,C
+test-002.A2.1,a086,s055-S,C
+test-002.B1.1,a086,s055-S,C
+test-002.B2.1,a087,s056-S,C
+test-002.B3.1,a086,s055-S,C
+test-002.D0.1,a088,,X
+test-003.A1.1,a089,s057-S s058-S,C
+test-003.A2.1,a089,s059-S s058-S,C
+test-003.B1.1,a089,s057-S s058-S,C
+test-003.B2.1,a090,,H
+test-003.B3.1,a089,s057-S s058-S,C
+test-003.D0.1,a091,,X
+test-004.A1.1,a092,s060-S s061-S s062-S s063-S s064-S,C
+test-004.A2.1,a093,s060-S s065-S s062-S s066-S,C
+test-004.B1.1,a094,s060-S s065-S s062-S s067-S,C
+test-004.B2.1,a095,s068-S,C
+test-004.B3.1,a096,s060-S s065-S s062-S s063-S s064-S,C
+test-004.D0.1,a097,,W
+test-005.A1.1,a098,,H
+test-005.A2.1,a098,,H
+test-005.B1.1,a098,,H
+test-005.B2.1,a098,,H
+test-005.B3.1,a098,,H
+test-005.D0.1,a099,,I
+test-006.A1.1,a100,s069-S,C
+test-006.A2.1,a100,s069-S,C
+test-006.B1.1,a100,s069-S,C
+test-006.B2.1,a101,,H
+test-006.B3.1,a100,s069-S,C
+test-006.D0.1,a102,,I
+test-007.A1.1,a103,s070-S s071-S s072-S s073-S s074-S,C
+test-007.A2.1,a103,s070-S s071-S s072-S s073-S s074-S,C
+test-007.B1.1,a104,s075-S s076-S s072-S,C
+test-007.B2.1,a105,,H
+test-007.B3.1,a106,s070-S s077-S s078-S s079-S,C
+test-007.D0.1,a107,,I
+test-008.A1.1,a108,,H
+test-008.A2.1,a108,,H
+test-008.B1.1,a108,,H
+test-008.B2.1,a108,,H
+test-008.B3.1,a108,,H
+test-008.B3.2,a108,,H
+test-008.B3.3,a108,,H
+test-008.B3.4,a108,,H
+test-008.B3.5,a108,,H
+test-008.D0.1,a109,,I
+test-008.D0.2,a110,,I
+test-008.D0.3,a111,,I
+test-008.D0.4,a112,,I
+test-008.D0.5,a113,,I
+test-009.A1.1,a114,s080-S s081-S,C
+test-009.A2.1,a114,s080-S s081-S,C
+test-009.B1.1,a115,s082-S s083-S,C
+test-009.B2.1,a116,s084-S s085-S,C
+test-009.B3.1,a117,s080-S s083-S,C
+test-009.B3.2,a114,s080-S s081-S,C
+test-009.B3.3,a118,s080-S s086-S s087-S,C
+test-009.B3.4,a119,s080-S s088-S,C
+test-009.B3.5,a120,s089-S s081-S,C
+test-009.D0.1,a121,,W
+test-009.D0.2,a121,,W
+test-009.D0.3,a122,,X
+test-009.D0.4,a121,,W
+test-009.D0.5,a123,,X
+test-010.A1.1,a124,s090-S s091-S,C
+test-010.A2.1,a125,s090-S s092-S,C
+test-010.B1.1,a126,s090-S,C
+test-010.B2.1,a127,s093-S s094-S,C
+test-010.B3.1,a125,s090-S s092-S,C
+test-010.B3.2,a126,s090-S,C
+test-010.B3.3,a125,s090-S s092-S,C
+test-010.B3.4,a126,s090-S,C
+test-010.B3.5,a125,s090-S s092-S,C
+test-010.D0.1,a128,,X
+test-010.D0.2,a129,,X
+test-010.D0.3,a130,,X
+test-010.D0.4,a128,,X
+test-010.D0.5,a130,,X
+test-011.A1.1,a131,s095-S,C
+test-011.A2.1,a131,s095-S,C
+test-011.B1.1,a132,s096-S,C
+test-011.B2.1,a133,,F
+test-011.B3.1,a132,s097-S,C
+test-011.D0.1,a134,,C
+test-012.A1.1,a135,,H
+test-012.A2.1,a135,,H
+test-012.B1.1,a135,,H
+test-012.B2.1,a136,,H
+test-012.B3.1,a135,,H
+test-012.D0.1,a137,,X
+test-013.A1.1,a138,s098-S s099-S,I
+test-013.A2.1,a139,s100-S s101-S,P
+test-013.B1.1,a140,s102-S s100-S s103-S,I
+test-013.B2.1,a141,,F
+test-013.B3.1,a142,s104-S s101-S,P
+test-013.D0.1,a143,,X
+test-014.A1.1,a144,s105-S,C
+test-014.A2.1,a144,s105-S,C
+test-014.B1.1,a144,s105-S,C
+test-014.B2.1,a145,,F
+test-014.B3.1,a146,s106-S,C
+test-014.D0.1,a147,,X
+test-015.A1.1,a148,,H
+test-015.A2.1,a148,,H
+test-015.B1.1,a149,s107-S s108-S,C
+test-015.B2.1,a148,,H
+test-015.B3.1,a150,s109-S s110-S s108-S,C
+test-015.D0.1,a151,,X
+test-016.A1.1,a152,s111-S,C
+test-016.A2.1,a152,s111-S,C
+test-016.B1.1,a152,s111-S,C
+test-016.B2.1,a153,,F
+test-016.B3.1,a152,s111-S,C
+test-016.D0.1,a154,,X
+test-017.A1.1,a155,s112-S s113-S,C
+test-017.A2.1,a155,s112-S s113-S,C
+test-017.B1.1,a155,s112-S s113-S,C
+test-017.B2.1,a156,,F
+test-017.B3.1,a155,s112-S s113-S,C
+test-017.D0.1,a157,,I
+test-018.A1.1,a158,s114-S s115-S,C
+test-018.A2.1,a158,s114-S s115-S,C
+test-018.B1.1,a158,s114-S s115-S,C
+test-018.B2.1,a158,s114-S s115-S,C
+test-018.B3.1,a158,s114-S s115-S,C
+test-018.D0.1,a159,,W
+test-019.A1.1,a160,,H
+test-019.A2.1,a160,,H
+test-019.B1.1,a160,,H
+test-019.B2.1,a160,,H
+test-019.B3.1,a160,,H
+test-019.D0.1,a161,,F
+test-020.A1.1,a162,s116-N,C
+test-020.A2.1,a162,s116-N,C
+test-020.B1.1,a162,s116-N,C
+test-020.B2.1,a162,s116-N,C
+test-020.B3.1,a162,s116-N,C
+test-020.B3.2,a162,s116-N,C
+test-020.B3.3,a162,s116-N,C
+test-020.B3.4,a162,s116-N,C
+test-020.B3.5,a162,s116-N,C
+test-020.D0.1,a163,,I
+test-020.D0.2,a164,,I
+test-020.D0.3,a163,,I
+test-020.D0.4,a164,,I
+test-020.D0.5,a163,,I
+test-021.A1.1,a165,,H
+test-021.A2.1,a165,,H
+test-021.B1.1,a165,,H
+test-021.B2.1,a165,,H
+test-021.B3.1,a165,,H
+test-021.D0.1,a166,,W
+test-022.A1.1,a167,s117-S s118-S s119-S,C
+test-022.A2.1,a168,s117-S s120-S,C
+test-022.B1.1,a167,s117-S s118-S s119-S,C
+test-022.B2.1,a169,s117-S,C
+test-022.B3.1,a170,s117-S s118-S s121-S,C
+test-022.B3.2,a171,s117-S s122-S s123-S,C
+test-022.B3.3,a168,s117-S s120-S,C
+test-022.B3.4,a167,s117-S s118-S s119-S,C
+test-022.B3.5,a167,s117-S s118-S s119-S,C
+test-022.D0.1,a172,,W
+test-022.D0.2,a173,,C
+test-022.D0.3,a173,,C
+test-022.D0.4,a174,,C
+test-022.D0.5,a172,,W
+test-023.A1.1,a175,s124-S s125-S s126-S s127-N,C
+test-023.A2.1,a176,s128-S s125-S s126-S s127-N,C
+test-023.B1.1,a177,s124-S s126-S s127-N,C
+test-023.B2.1,a178,s129-S s130-S s131-S s132-S,P
+test-023.B3.1,a179,s124-S s133-S s134-S s135-N,C
+test-023.D0.1,a180,,W
+test-024.A1.1,a181,,H
+test-024.A2.1,a181,,H
+test-024.B1.1,a181,,H
+test-024.B2.1,a181,,H
+test-024.B3.1,a181,,H
+test-024.B3.2,a181,,H
+test-024.B3.3,a181,,H
+test-024.B3.4,a181,,H
+test-024.B3.5,a181,,H
+test-024.D0.1,a182,,W
+test-024.D0.2,a183,,W
+test-024.D0.3,a184,,W
+test-024.D0.4,a185,,W
+test-024.D0.5,a186,,W
+test-025.A1.1,a187,s136-S s137-S,C
+test-025.A2.1,a188,s138-S s139-S,C
+test-025.B1.1,a188,s138-S s139-S,C
+test-025.B2.1,a188,s138-S s139-S,C
+test-025.B3.1,a187,s136-S s137-S,C
+test-025.D0.1,a189,,C
+test-026.A1.1,a190,s140-S s141-S,C
+test-026.A2.1,a190,s140-S s141-S,C
+test-026.B1.1,a190,s140-S s141-S,C
+test-026.B2.1,a190,s140-S s142-S,C
+test-026.B3.1,a190,s140-S s141-S,C
+test-026.B3.2,a190,s140-S s141-S,C
+test-026.B3.3,a190,s140-S s141-S,C
+test-026.B3.4,a190,s140-S s141-S,C
+test-026.B3.5,a190,s140-S s141-S,C
+test-026.D0.1,a191,,W
+test-026.D0.2,a192,,W
+test-026.D0.3,a192,,W
+test-026.D0.4,a193,,W
+test-026.D0.5,a194,,W
+test-027.A1.1,a195,s143-S,C
+test-027.A2.1,a195,s143-S,C
+test-027.B1.1,a195,s143-S,C
+test-027.B2.1,a195,s143-S,C
+test-027.B3.1,a195,s143-S,C
+test-027.B3.2,a195,s143-S,C
+test-027.B3.3,a195,s143-S,C
+test-027.B3.4,a196,s144-S,C
+test-027.B3.5,a195,s143-S,C
+test-027.D0.1,a197,,C
+test-027.D0.2,a197,,C
+test-027.D0.3,a197,,C
+test-027.D0.4,a197,,C
+test-027.D0.5,a197,,C
+test-028.A1.1,a198,s145-S,C
+test-028.A2.1,a199,s146-S,C
+test-028.B1.1,a200,s147-S,C
+test-028.B2.1,a199,s146-S,C
+test-028.B3.1,a199,s146-S,C
+test-028.D0.1,a201,,W
+test-029.A1.1,a202,s148-S s149-S,C
+test-029.A2.1,a202,s148-S s149-S,C
+test-029.B1.1,a202,s148-S s149-S,C
+test-029.B2.1,a203,,F
+test-029.B3.1,a202,s148-S s149-S,C
+test-029.B3.2,a202,s148-S s149-S,C
+test-029.B3.3,a202,s148-S s149-S,C
+test-029.B3.4,a202,s148-S s149-S,C
+test-029.B3.5,a202,s148-S s149-S,C
+test-029.D0.1,a204,,W
+test-029.D0.2,a204,,W
+test-029.D0.3,a205,,W
+test-029.D0.4,a206,,X
+test-029.D0.5,a207,,W
+test-030.A1.1,a208,s150-S s151-S,C
+test-030.A2.1,a208,s150-S s151-S,C
+test-030.B1.1,a208,s150-S s151-S,C
+test-030.B2.1,a209,s152-S s153-S,C
+test-030.B3.1,a208,s150-S s151-S,C
+test-030.D0.1,a210,,W
+test-031.A1.1,a211,s154-S s155-S,C
+test-031.A2.1,a211,s154-S s155-S,C
+test-031.B1.1,a211,s154-S s155-S,C
+test-031.B2.1,a211,s154-S s155-S,C
+test-031.B3.1,a211,s154-S s155-S,C
+test-031.D0.1,a212,,W
+test-032.A1.1,a213,s156-S,C
+test-032.A2.1,a213,s156-S,C
+test-032.B1.1,a213,s156-S,C
+test-032.B2.1,a214,s157-S,C
+test-032.B3.1,a213,s156-S,C
+test-032.B3.2,a213,s156-S,C
+test-032.B3.3,a213,s156-S,C
+test-032.B3.4,a213,s156-S,C
+test-032.B3.5,a213,s156-S,C
+test-032.D0.1,a215,,I
+test-032.D0.2,a216,,W
+test-032.D0.3,a215,,I
+test-032.D0.4,a217,,W
+test-032.D0.5,a218,,I
+test-033.A1.1,a219,s158-S,C
+test-033.A2.1,a219,s158-S,C
+test-033.B1.1,a219,s158-S,C
+test-033.B2.1,a220,s159-S,C
+test-033.B3.1,a219,s158-S,C
+test-033.B3.2,a219,s158-S,C
+test-033.B3.3,a219,s158-S,C
+test-033.B3.4,a219,s158-S,C
+test-033.B3.5,a219,s158-S,C
+test-033.D0.1,a221,,C
+test-033.D0.2,a222,,C
+test-033.D0.3,a222,,C
+test-033.D0.4,a221,,C
+test-033.D0.5,a222,,C
+test-034.A1.1,a223,s160-S,C
+test-034.A2.1,a223,s160-S,C
+test-034.B1.1,a223,s160-S,C
+test-034.B2.1,a223,s160-S,C
+test-034.B3.1,a223,s160-S,C
+test-034.D0.1,a224,,W
+test-035.A1.1,a225,s161-S s162-S,C
+test-035.A2.1,a226,s161-S s163-S,C
+test-035.B1.1,a226,s161-S s163-S,C
+test-035.B2.1,a225,s161-S s162-S,C
+test-035.B3.1,a226,s161-S s163-S,C
+test-035.D0.1,a227,,W
+test-036.A1.1,a228,s164-S s165-S,C
+test-036.A2.1,a228,s164-S s165-S,C
+test-036.B1.1,a229,s164-S s166-S,C
+test-036.B2.1,a228,s164-S s165-S,C
+test-036.B3.1,a228,s164-S s165-S,C
+test-036.D0.1,a230,,F
+test-037.A1.1,a231,s167-S,C
+test-037.A2.1,a231,s167-S,C
+test-037.B1.1,a231,s167-S,C
+test-037.B2.1,a232,,F
+test-037.B3.1,a231,s167-S,C
+test-037.B3.2,a231,s167-S,C
+test-037.B3.3,a231,s167-S,C
+test-037.B3.4,a231,s167-S,C
+test-037.B3.5,a231,s167-S,C
+test-037.D0.1,a233,,W
+test-037.D0.2,a234,,W
+test-037.D0.3,a233,,W
+test-037.D0.4,a233,,W
+test-037.D0.5,a233,,W
+test-038.A1.1,a235,s168-N,C
+test-038.A2.1,a235,s168-N,C
+test-038.B1.1,a235,s168-N,C
+test-038.B2.1,a236,s169-S,C
+test-038.B3.1,a235,s168-N,C
+test-038.D0.1,a237,,C
+test-039.A1.1,a238,s170-S,C
+test-039.A2.1,a238,s170-S,C
+test-039.B1.1,a239,s171-N,C
+test-039.B2.1,a240,s172-N,C
+test-039.B3.1,a241,s173-N,C
+test-039.D0.1,a242,,C
+test-040.A1.1,a243,,H
+test-040.A2.1,a243,,H
+test-040.B1.1,a243,,H
+test-040.B2.1,a243,,H
+test-040.B3.1,a243,,H
+test-040.D0.1,a244,,W
+test-041.A1.1,a245,,H
+test-041.A2.1,a245,,H
+test-041.B1.1,a245,,H
+test-041.B2.1,a245,,H
+test-041.B3.1,a245,,H
+test-041.D0.1,a246,,W
+test-042.A1.1,a247,s174-S s175-S,I
+test-042.A2.1,a247,s174-S s175-S,I
+test-042.B1.1,a248,s174-S s175-S s176-S,C
+test-042.B2.1,a249,s177-S s178-S,C
+test-042.B3.1,a247,s174-S s175-S,I
+test-042.D0.1,a250,,W
+test-043.A1.1,a251,s179-S,C
+test-043.A2.1,a251,s179-S,C
+test-043.B1.1,a252,s180-S,C
+test-043.B2.1,a253,,F
+test-043.B3.1,a251,s179-S,C
+test-043.D0.1,a254,,W
+test-044.A1.1,a255,s181-S s182-S,C
+test-044.A2.1,a255,s181-S s182-S,C
+test-044.B1.1,a255,s181-S s182-S,C
+test-044.B2.1,a255,s181-S s182-S,C
+test-044.B3.1,a255,s181-S s182-S,C
+test-044.D0.1,a256,,W
+test-045.A1.1,a257,s183-S,C
+test-045.A2.1,a258,s184-S,C
+test-045.B1.1,a259,s184-S s185-S,C
+test-045.B2.1,a258,s184-S,C
+test-045.B3.1,a257,s183-S,C
+test-045.D0.1,a260,,W
+test-046.A1.1,a261,s186-S s187-S,C
+test-046.A2.1,a261,s186-S s187-S,C
+test-046.B1.1,a261,s186-S s187-S,C
+test-046.B2.1,a262,s188-S s187-S,C
+test-046.B3.1,a263,s189-S s190-S,C
+test-046.B3.2,a261,s186-S s187-S,C
+test-046.B3.3,a261,s186-S s187-S,C
+test-046.B3.4,a264,s191-S s187-S,C
+test-046.B3.5,a261,s186-S s187-S,C
+test-046.D0.1,a265,,W
+test-046.D0.2,a266,,W
+test-046.D0.3,a267,,W
+test-046.D0.4,a268,,W
+test-046.D0.5,a269,,W
+test-047.A1.1,a270,s192-S,C
+test-047.A2.1,a270,s192-S,C
+test-047.B1.1,a270,s192-S,C
+test-047.B2.1,a271,s192-S s193-S,C
+test-047.B3.1,a270,s192-S,C
+test-047.B3.2,a270,s192-S,C
+test-047.B3.3,a270,s192-S,C
+test-047.B3.4,a270,s192-S,C
+test-047.B3.5,a270,s192-S,C
+test-047.D0.1,a272,,F
+test-047.D0.2,a273,,F
+test-047.D0.3,a274,,F
+test-047.D0.4,a275,,F
+test-047.D0.5,a276,,F
+test-048.A1.1,a277,s194-S s195-S,C
+test-048.A2.1,a277,s194-S s195-S,C
+test-048.B1.1,a277,s194-S s196-S,C
+test-048.B2.1,a278,s197-S s198-S,C
+test-048.B3.1,a277,s194-S s195-S,C
+test-048.B3.2,a277,s194-S s196-S,C
+test-048.B3.3,a277,s194-S s195-S,C
+test-048.B3.4,a277,s194-S s195-S,C
+test-048.B3.5,a277,s194-S s195-S,C
+test-048.D0.1,a279,,F
+test-048.D0.2,a280,,F
+test-048.D0.3,a281,,F
+test-048.D0.4,a282,,F
+test-048.D0.5,a283,,F
+test-049.A1.1,a284,s199-S,C
+test-049.A2.1,a284,s199-S,C
+test-049.B1.1,a284,s199-S,C
+test-049.B2.1,a284,s199-S,C
+test-049.B3.1,a284,s199-S,C
+test-049.D0.1,a285,,F
+test-050.A1.1,a286,,H
+test-050.A2.1,a286,,H
+test-050.B1.1,a286,,H
+test-050.B2.1,a286,,H
+test-050.B3.1,a286,,H
+test-050.D0.1,a287,,F
+test-051.A1.1,a288,s200-S s201-S s202-S,C
+test-051.A2.1,a289,s203-S,I
+test-051.B1.1,a289,s203-S,I
+test-051.B2.1,a290,s204-S,C
+test-051.B3.1,a289,s203-S,I
+test-051.D0.1,a291,,W
+test-052.A1.1,a292,s205-S s206-S,C
+test-052.A2.1,a293,s207-S s208-S,C
+test-052.B1.1,a294,s209-S s210-S,C
+test-052.B2.1,a295,s209-S s211-S,C
+test-052.B3.1,a293,s207-S s208-S,C
+test-052.D0.1,a296,,W
+test-053.A1.1,a297,s212-S,C
+test-053.A2.1,a297,s212-S,C
+test-053.B1.1,a297,s213-S,C
+test-053.B2.1,a297,s212-S,C
+test-053.B3.1,a297,s212-S,C
+test-053.B3.2,a297,s212-S,C
+test-053.B3.3,a297,s212-S,C
+test-053.B3.4,a297,s212-S,C
+test-053.B3.5,a297,s212-S,C
+test-053.D0.1,a298,,X
+test-053.D0.2,a299,,X
+test-053.D0.3,a300,,X
+test-053.D0.4,a301,,X
+test-053.D0.5,a302,,X
+test-054.A1.1,a303,s214-S s215-S,C
+test-054.A2.1,a303,s214-S s215-S,C
+test-054.B1.1,a304,s214-S s216-S s217-S,C
+test-054.B2.1,a305,s214-S,C
+test-054.B3.1,a303,s214-S s215-S,C
+test-054.D0.1,a306,,W
+test-055.A1.1,a307,s218-S,C
+test-055.A2.1,a307,s218-S,C
+test-055.B1.1,a307,s218-S,C
+test-055.B2.1,a308,s219-S,C
+test-055.B3.1,a307,s218-S,C
+test-055.D0.1,a309,,F
+test-056.A1.1,a310,s220-S,C
+test-056.A2.1,a310,s220-S,C
+test-056.B1.1,a311,s221-S,C
+test-056.B2.1,a311,s221-S,C
+test-056.B3.1,a310,s220-S,C
+test-056.D0.1,a312,,F
+test-057.A1.1,a313,s222-S,C
+test-057.A2.1,a313,s222-S,C
+test-057.B1.1,a314,s223-S,C
+test-057.B2.1,a315,s222-S s224-S,C
+test-057.B3.1,a316,s222-S s225-S,C
+test-057.D0.1,a317,,F
+test-058.A1.1,a318,s226-S s227-S s228-S s229-S,C
+test-058.A2.1,a318,s226-S s227-S s228-S s229-S,C
+test-058.B1.1,a319,s230-S s231-S s232-S,C
+test-058.B2.1,a320,s233-M s234-M s235-M,W
+test-058.B3.1,a321,s230-S s236-S s237-S s238-S,C
+test-058.B3.2,a318,s226-S s227-S s228-S s229-S,C
+test-058.B3.3,a318,s226-S s227-S s228-S s229-S,C
+test-058.B3.4,a318,s226-S s227-S s228-S s229-S,C
+test-058.B3.5,a318,s226-S s227-S s228-S s229-S,C
+test-058.D0.1,a322,,F
+test-058.D0.2,a323,,P
+test-058.D0.3,a324,,F
+test-058.D0.4,a325,,F
+test-058.D0.5,a326,,W
+test-059.A1.1,a327,s239-S,C
+test-059.A2.1,a328,s240-S,C
+test-059.B1.1,a329,s241-S s242-N,C
+test-059.B2.1,a330,s243-S,C
+test-059.B3.1,a328,s244-S,C
+test-059.D0.1,a331,,F
+test-060.A1.1,a332,s245-S s246-S s247-S s248-S,C
+test-060.A2.1,a332,s245-S s246-S s247-S s248-S,C
+test-060.B1.1,a333,s249-S s250-S s251-S,C
+test-060.B2.1,a334,s245-S s246-S s252-S,C
+test-060.B3.1,a335,s245-S s253-S s247-S s248-S,C
+test-060.D0.1,a336,,I
+test-061.A1.1,a337,s254-S s255-S,C
+test-061.A2.1,a338,s256-S s257-S,C
+test-061.B1.1,a337,s256-S s258-S,C
+test-061.B2.1,a339,s254-S s259-S,C
+test-061.B3.1,a337,s254-S s255-S,C
+test-061.B3.2,a338,s256-S s257-S,C
+test-061.B3.3,a337,s254-S s255-S,C
+test-061.B3.4,a339,s254-S s259-S,C
+test-061.B3.5,a338,s256-S s257-S,C
+test-061.D0.1,a340,,P
+test-061.D0.2,a341,,P
+test-061.D0.3,a341,,P
+test-061.D0.4,a342,,P
+test-061.D0.5,a343,,P
+test-062.A1.1,a344,s260-S s261-S s262-S s263-S s264-S s265-S,C
+test-062.A2.1,a344,s260-S s261-S s262-S s263-S s264-S s265-S,C
+test-062.B1.1,a345,s260-S s266-S s267-S s268-S s269-S,C
+test-062.B2.1,a346,s260-S s270-S s271-S s272-S s273-S s274-S,C
+test-062.B3.1,a347,s275-S s270-S s271-S s272-S s273-S s274-S,C
+test-062.B3.2,a348,s275-S s273-S s274-S s272-S,C
+test-062.B3.3,a347,s275-S s270-S s271-S s272-S s273-S s274-S,C
+test-062.B3.4,a348,s275-S s273-S s274-S s272-S,C
+test-062.B3.5,a349,s260-S s273-S s274-S s272-S,C
+test-062.D0.1,a350,,I
+test-062.D0.2,a350,,I
+test-062.D0.3,a351,,I
+test-062.D0.4,a352,,I
+test-062.D0.5,a353,,I
+test-063.A1.1,a354,s276-S s277-S,C
+test-063.A2.1,a355,s278-S s279-S,C
+test-063.B1.1,a354,s276-S s277-S,C
+test-063.B2.1,a354,s276-S s277-S,C
+test-063.B3.1,a354,s276-S s277-S,C
+test-063.D0.1,a356,,P
+test-064.A1.1,a357,s280-S s281-S s282-S,C
+test-064.A2.1,a357,s280-S s281-S s282-S,C
+test-064.B1.1,a357,s280-S s281-S s282-S,C
+test-064.B2.1,a358,s283-S s284-S,C
+test-064.B3.1,a357,s280-S s281-S s282-S,C
+test-064.D0.1,a359,,W
+test-065.A1.1,a360,,R
+test-065.A2.1,a361,,R
+test-065.B1.1,a361,,R
+test-065.B2.1,a361,,R
+test-065.B3.1,a361,,R
+test-065.D0.1,a362,,U
+test-066.A1.1,a363,,R
+test-066.A2.1,a364,,R
+test-066.B1.1,a364,,R
+test-066.B2.1,a364,,R
+test-066.B3.1,a364,,R
+test-066.D0.1,a365,,F
+test-067.A1.1,a366,,R
+test-067.A2.1,a367,,R
+test-067.B1.1,a367,,R
+test-067.B2.1,a367,,R
+test-067.B3.1,a367,,R
+test-067.D0.1,a368,,U
+test-068.A1.1,a369,,R
+test-068.A2.1,a370,,R
+test-068.B1.1,a370,,R
+test-068.B2.1,a370,,R
+test-068.B3.1,a370,,R
+test-068.D0.1,a371,,R
+test-069.A1.1,a372,,R
+test-069.A2.1,a372,,R
+test-069.B1.1,a372,,R
+test-069.B2.1,a372,,R
+test-069.B3.1,a372,,R
+test-069.D0.1,a373,,F
+test-070.A1.1,a374,,R
+test-070.A2.1,a374,,R
+test-070.B1.1,a374,,R
+test-070.B2.1,a374,,R
+test-070.B3.1,a374,,R
+test-070.D0.1,a375,,R
+test-071.A1.1,a376,,R
+test-071.A2.1,a376,,R
+test-071.B1.1,a376,,R
+test-071.B2.1,a376,,R
+test-071.B3.1,a376,,R
+test-071.D0.1,a377,,R
+test-072.A1.1,a378,,R
+test-072.A2.1,a379,,R
+test-072.B1.1,a378,,R
+test-072.B2.1,a379,,R
+test-072.B3.1,a378,,R
+test-072.D0.1,a380,,R
+test-073.A1.1,a381,,R
+test-073.A2.1,a382,,R
+test-073.B1.1,a382,,R
+test-073.B2.1,a382,,R
+test-073.B3.1,a381,,R
+test-073.D0.1,a383,,R
+test-074.A1.1,a384,,R
+test-074.A2.1,a385,,R
+test-074.B1.1,a384,,R
+test-074.B2.1,a385,,R
+test-074.B3.1,a384,,R
+test-074.D0.1,a386,,R
+test-075.A1.1,a387,,R
+test-075.A2.1,a388,,R
+test-075.B1.1,a388,,R
+test-075.B2.1,a388,,R
+test-075.B3.1,a387,,R
+test-075.D0.1,a389,,R
+test-076.A1.1,a390,,R
+test-076.A2.1,a390,,R
+test-076.B1.1,a390,,R
+test-076.B2.1,a391,,R
+test-076.B3.1,a390,,R
+test-076.D0.1,a392,,R
+test-077.A1.1,a393,,L
+test-077.A2.1,a393,,L
+test-077.B1.1,a393,,L
+test-077.B2.1,a393,,L
+test-077.B3.1,a393,,L
+test-077.D0.1,a394,,L
+test-078.A1.1,a395,,L
+test-078.A2.1,a395,,L
+test-078.B1.1,a395,,L
+test-078.B2.1,a395,,L
+test-078.B3.1,a395,,L
+test-078.D0.1,a396,,L
+test-079.A1.1,a397,,L
+test-079.A2.1,a397,,L
+test-079.B1.1,a397,,L
+test-079.B2.1,a397,,L
+test-079.B3.1,a397,,L
+test-079.D0.1,a398,,L
+test-080.A1.1,a399,,L
+test-080.A2.1,a399,,L
+test-080.B1.1,a399,,L
+test-080.B2.1,a399,,L
+test-080.B3.1,a399,,L
+test-080.D0.1,a400,,L
+u01.B3.1,a401,,R
+u01.D0.1,a402,,F
+u02.B3.1,a403,,R
+u02.D0.1,a404,,R
+u03.B3.1,a405,,R
+u03.D0.1,a406,,R
+u04.B3.1,a407,,R
+u04.D0.1,a408,,R
+u05.B3.1,a409,,L
+u05.D0.1,a410,,L
+u06.B3.1,a411,,L
+u06.D0.1,a412,,L
+u07.B3.1,a413,,R
+u07.D0.1,a414,,R
+u08.B3.1,a415,,R
+u08.D0.1,a416,,R

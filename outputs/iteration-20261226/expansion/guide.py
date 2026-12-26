@@ -46,11 +46,18 @@ def payload():
         set(a) != {"B3", "D0", "B1", "B2", "A1", "A2"} for a in orig.values()
     ) or any(set(a) != {"B3", "D0"} for a in new.values()):
         raise ValueError("Guide expects the two complete populations")
+    earlier = {}
+    keys = ("arm","question_answer_key","claim_list_key","ordered_evidence_key","status","grade_key")
+    with (ROOT/"lineage/november.csv").open(encoding="utf-8-sig",newline="") as handle:
+        for entry in csv.DictReader(handle):
+            earlier.setdefault(entry["question_id"],[]).append([entry[k] for k in keys])
+    if len(earlier)!=80 or any(len(t)!=5 for t in earlier.values()):
+        raise ValueError("Missing first-attempt groups")
     qa = questions()
     pairs = json.loads((ROOT/"tables/summary.json").read_text(encoding="utf-8"))["paired"]
     if len(qa) != 36 or len(pairs) != 34:
         raise ValueError("Guide scope mismatch")
-    return json.dumps(dict(sets=sets, questions=qa, pairs=pairs), ensure_ascii=False,
+    return json.dumps(dict(sets=sets, questions=qa, pairs=pairs, earlier=earlier), ensure_ascii=False,
                       separators=(",", ":")).replace("<", r"\u003c")
 
 

@@ -10,7 +10,7 @@
 | 利兹报告 | [6 页技术报告 PDF](completion/OCS_Final_Report_Flash_EN.pdf) · [Word](completion/OCS_Final_Report_Flash_EN.docx) · [含行政页未签稿](completion/OCS_Submission_Flash_Review_Draft.docx) · [4 页补充研究](report/Flash_Supplement_EN.pdf) |
 | 练习 Viva | [英文 PPT](defense/OCS_Viva_Flash_EN.pptx) · [静态 PDF](defense/OCS_Viva_Flash_EN.pdf) · [逐页中英讲稿](defense/OCS_Viva_Flash_CN_EN.pdf) · [双语问答](defense/OCS_Viva_Flash_QA_CN_EN.pdf) · [中文两页速查](report/Flash_Defense_CN.pdf) |
 | 准备视频 | [4:54 无声画面](demo/OCS_Flash_Demo_EN_Visual_Draft.mp4) · [录音与跟读](demo/录音与跟读.html) · [合并及试听](demo/README.md) |
-| 证据与复算 | [设计约定](PROTOCOL.md) · [评分与局限](SCORING.md) · [逐次运行](tables/slots.csv) · [差值与区间](tables/paired.csv) · [稳健性](tables/robustness.json) · [应用源码](reproduce/OCS_Flash_QA_Source.zip) |
+| 证据与复算 | [设计约定](PROTOCOL.md) · [评分与局限](SCORING.md) · [两批判分映射](lineage/README.md) · [逐次运行](tables/slots.csv) · [差值与区间](tables/paired.csv) · [稳健性](tables/robustness.json) · [应用源码](reproduce/OCS_Flash_QA_Source.zip) |
 
 ## 先读懂一组数字
 
@@ -30,7 +30,7 @@
 
 ## 如何核验
 
-**解压后的审阅包**　使用 Python 3.12。在含本说明的目录先运行 `python -B verify_package.py` 检查清单和 SHA-256，再在已装 NumPy 的环境运行 `python -B verify_public.py`。后者从 744 行数据及配套表复算 8 个组别汇总、34 个配对比较、两组重复实验和三种干扰条件，不需要 API 或原文。它无法代替人核对引文。原仓库没有解压后的清单，直接运行后一条即可。
+**解压后的审阅包**　使用 Python 3.12。在含本说明的目录先运行 `python -B verify_package.py` 检查清单和 SHA-256，再在已装 NumPy 的环境运行 `python -B verify_public.py`。后者从 744 行数据及配套表复算 8 个组别汇总、34 个配对比较、两组重复实验和三种干扰条件，不需要 API 或原文。再运行 `python -B verify_lineage.py` 核对两批实验的判分映射，复算十一月的 300 项总体和分类计数、40 个区间以及 15 行延时。这些计算无法代替人核对引文。原仓库没有解压后的清单，直接使用两条数据复算命令。
 
 **软件单独安装**　解压 [OCS_Flash_QA_Source.zip](reproduce/OCS_Flash_QA_Source.zip)，按包内 START_HERE.md 建立 Windows Python 3.12 环境，再运行离线样例。新环境在同一台电脑用本地依赖安装并通过 [252 项测试](reproduce/clean-install.json)。源码默认空库和本地检索。便携包省略真实归档和密钥，不能在新电脑凭空恢复 80 对原文回答。受控环境的浏览器检查见[记录](reproduce/local-ui.json)。不随便携包分享受限标准。
 
@@ -43,6 +43,7 @@ $d = '.\outputs\iteration-20261226'
 & $p -B -X utf8 "$d\expansion\ledger.py" --replay
 & $p -B -X utf8 "$d\expansion\robustness.py" --private-check
 & $p -B -X utf8 "$d\expansion\verify_public.py"
+& $p -B -X utf8 "$d\expansion\verify_lineage.py"
 & $p -B -X utf8 "$d\expansion\student_outcomes.py"
 ```
 

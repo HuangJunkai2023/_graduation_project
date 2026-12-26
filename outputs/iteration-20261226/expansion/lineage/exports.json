@@ -1,0 +1,14 @@
+{
+  "november": {
+    "rows": 400,
+    "sha256": "618d06bb8e245abdcac0ba044443ab21c2959148fea09891a389aa617a97bf5e"
+  },
+  "december": {
+    "rows": 744,
+    "sha256": "997ab5910d3da62a9d2acceb318a1073d5d9a659cdd812f8777d1a03a14604c7"
+  },
+  "source_receipts": {
+    "november": "ef7720194a483e238a9808a6c13dc7c75911f156dbefc20e044a757fa6db329b",
+    "december": "c66a887b150d98f1610aeef58899f4e7d34e1c58d5f66d399266a79e536598d4"
+  }
+}

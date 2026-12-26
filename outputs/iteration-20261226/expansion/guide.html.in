@@ -167,6 +167,15 @@ code{font:14px Consolas,monospace;overflow-wrap:anywhere}
 </tbody></table></div>
 <p>十二月只用 Flash。十一月的 400 次首次运行、9 次恢复和 296 条去重初评单独保留。两次实验不能合并做分母。重复回答也不能当成多道新题。</p>
 </details></section>
+<section class="details"><details id="mapping"><summary>十一月首测 400 次，为什么只需做 296 份初评？</summary>
+<p>任选一道题，看看五个配置能否共享评分。相同字母加数字表示该列的内容完全一致。代号只供对照，复核台使用另一个编号体系。</p>
+<div class="controls"><label><b>题号</b><select id="lineID" aria-label="选一道十一月原题"></select></label><button id="sample">回到 001</button></div>
+<div class="tablewrap" role="region" aria-label="十一月同题评分映射" tabindex="0"><table><thead><tr><th>配置</th><th>题目及回答</th><th>主张</th><th>按顺序的证据</th><th>状态</th><th>整份评分</th></tr></thead><tbody id="lineage"></tbody></table></div>
+<div class="notebar" id="howmany" aria-live="polite"></div>
+<p>对 80 道题，只看题目和回答文字会合并到 229 份。加入主张、有序来源和状态，45 道题需要再细分。240 份评分各用一次，另有 56 份共同覆盖 160 次，共计 400 次。9 次失败仍在首测内。9 次重试单列。</p>
+<p>十二月把内容和引文分开判。一次内容判断可能对应多次回答，也可能有多条需核的主张。744 个位置一共对应 416 份内容判断和 284 条主张与证据。这些映射只解释计数，评分是否公正仍须对照原件。</p>
+<div class="jumps"><a href="lineage/november.csv">十一月 400 行 ↗</a><a href="lineage/december.csv">十二月 744 行 ↗</a><a href="lineage/README.md">复算方法 ↗</a></div>
+</details></section>
 <section class="details"><details><summary>评委追问统计、偏差和研究范围时怎么答？</summary>
 <p>每次重抽整组相关问题，组里的问题一起进出。固定随机种子 3801，重复 2,000 次，取差值的 2.5% 和 97.5% 分位数。区间只反映题目变动，不涵盖评分偏差、模型更新或换文档后的不确定性。</p>
 <p>完整性和引文支持分开判。在 64 道可答题中，B3 展示了 55 个回答，52 个答全，其中 48 个同时满足逐条引文支持。直接提问的 D0 没有拿到原件，所以不评引文。对直接回答放宽到部分正确及含额外信息的答案，计数升至 27，完整性判分会影响差值。</p>
@@ -294,6 +303,20 @@ function chooseArm(cur){
  options($("ref"),Object.entries(names).filter(([k])=>$("pop").value==="original"||k==="D0").map(([k,v])=>[k,k+"　"+v]),cur);
  chooseEndpoint($("metric").value);
 }
+function mapping(){
+ const q=$("lineID").value, lines=data.earlier[q];
+ const count=i=>new Set(lines.map(a=>a[i])).size;
+ const statuses={answered:"回答",partial:"部分回答",invalid_citation:"引文失败",missing_edition:"缺版",insufficient_evidence:"证据不足",clarify_context:"澄清指代"};
+ $("lineage").replaceChildren(...lines.map(line=>{
+  const tr=document.createElement("tr");
+  line.forEach((c,i)=>{const td=make("td",statuses[c]||c);if(i===5){td.style.fontWeight="bold";td.style.color="var(--sea)"}tr.append(td)});
+  return tr
+ }));
+ const more=q==="test-001"?"B1 与 B3 回答、主张及状态都相同，证据位置和文字有差别。B3、A1、A2 的全部判分输入一致，所以共用一份。":count(1)<count(5)?"同一回答在不同配置下的判分输入有差别，所以保留不同评分记录。":"这道题仅按回答区分与按完整输入区分，计数恰好相同。";
+ $("howmany").textContent=q+" 运行 5 次。只看题目和回答有 "+count(1)+" 份，按完整输入有 "+count(5)+" 份。"+more
+}
+options($("lineID"),Object.keys(data.earlier).map(q=>[q,q]),"test-001");$("lineID").onchange=mapping;
+$("sample").onclick=()=>{$("lineID").value="test-001";mapping()};mapping();
 function available(){return data.pairs.filter(p=>p.population===$("pop").value && p.reference===$("ref").value)}
 function chooseEndpoint(cur){
  options($("metric"),available().map(p=>[p.endpoint,endpoints[p.endpoint][0]]),cur);compare();

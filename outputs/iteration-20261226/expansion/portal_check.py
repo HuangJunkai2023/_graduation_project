@@ -27,6 +27,7 @@ def linked(page, path):
 
 def study(pg, root):
     pg.locator('nav a[href="#study"]').click()
+    expect(pg.locator("#study")).to_be_visible()
     pairs = json.loads((root/"tables/summary.json").read_text(encoding="utf-8"))["paired"]
     count=0
     for p in pairs:
@@ -55,11 +56,24 @@ def study(pg, root):
         detail.locator("summary").click()
         assert detail.locator("p").first.is_visible()
         detail.locator("summary").click()
+    pg.locator("#mapping summary").click()
+    assert pg.locator("#lineID option").count()==80
+    if root==ROOT:
+        pg.locator("#mapping").screenshot(path=str(PICS/"lineage.png"))
+    for i in range(1,81):
+        code=f"test-{i:03d}"
+        pg.locator("#lineID").select_option(code)
+        assert pg.locator("#howmany").text_content().startswith(code)
+        assert pg.locator("#lineage tr").count()==5
+    pg.locator("#sample").click()
+    assert "有 2 份" in pg.locator("#howmany").text_content() and "有 3 份" in pg.locator("#howmany").text_content()
+    pg.locator("#mapping summary").click()
     return len(pairs), count
 
 
 def drill(pg):
     pg.locator('nav a[href="#drill"]').click()
+    expect(pg.locator("#drill")).to_be_visible()
     total=0
     for i,(zh,en,reply,cn,sheet) in enumerate(questions()):
         pg.locator("#choices button").nth(i).click()
@@ -110,7 +124,7 @@ def check(doc, capture):
             pg.set_viewport_size(dict(width=w,height=h))
             for item in VIEWS:
                 pg.locator(f'nav a[href="#{item}"]').click()
-                assert pg.locator("#"+item).is_visible()
+                expect(pg.locator("#"+item)).to_be_visible(timeout=3500)
                 assert pg.locator(".view:visible").count()==1
                 assert pg.evaluate("document.documentElement.scrollWidth")<=w,(w,item)
                 if item=="story":
@@ -129,7 +143,7 @@ def check(doc, capture):
         b.close()
     assert not errors and not calls,(errors[:3],len(calls))
     return dict(sha256=sha256(doc.read_bytes()).hexdigest(),offline=True,browser="Chrome",viewports=widths,
-                views=list(VIEWS),paired=pairs,matched_case_cells=n,drills=count,links=links,
+                views=list(VIEWS),paired=pairs,november_groups=80,matched_case_cells=n,drills=count,links=links,
                 citations="Viva page links matched for all questions",
                 no_horizontal_overflow=True,case_views=["003","041"],external_requests=0,errors=0)
 

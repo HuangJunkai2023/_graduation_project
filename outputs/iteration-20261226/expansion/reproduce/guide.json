@@ -1,5 +1,5 @@
 {
-  "sha256": "87e4bbd42eded73a85c5db77216ff9720885e6ff789b2ae53fc01330c79dd702",
+  "sha256": "16137a552b3220dfd0876e94de4ef834cfc31b543e8602b6f69992d19ae5d6b9",
   "offline": true,
   "browser": "Chrome",
   "viewports": [
@@ -27,9 +27,10 @@
     "files"
   ],
   "paired": 34,
+  "november_groups": 80,
   "matched_case_cells": 1816,
   "drills": 36,
-  "links": 37,
+  "links": 40,
   "citations": "Viva page links matched for all questions",
   "no_horizontal_overflow": true,
   "case_views": [
