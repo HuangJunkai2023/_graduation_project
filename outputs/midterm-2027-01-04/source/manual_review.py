@@ -11,9 +11,11 @@ HERE=Path(__file__).resolve().parent
 import threading
 import time
 
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[2]/'project/qa_system'))
 from ocs_qa.student import Review, packet, repeat_tasks
 from ocs_qa.study import canonical_hash
+from review_report import export as export_report
 
 
 PROBLEMS = {
@@ -109,20 +111,19 @@ def main():
         st.write(f"已映射 {status['slots']}/400 个首次槽位。留有争议但按原口径评定 {status['retained_disputes']} 题。")
         st.caption(f"已保存项目页面停留时间合计 {status['minutes_on_saved_items']} 分钟，含可能的离开时间。")
         if not current.complete:
-            st.info("100 道原题全部核对或裁定、296 条重评全部完成后，才能单独生成差异与本人评分报告。")
+            st.info("100 道原题全部核对或裁定、296 条重评全部完成后，才能单独生成差异、分数和中文复核摘要。")
         else:
             if len(current.repeats) < 20:
                 st.info("如计划延后自查，建议先在全部记录完成 20 条复看再查看差异。")
-            if st.button("另存本次汇总和差异到本机"):
-                with lock:
-                    folder = Review(p).compare()
-                import json
-                changes = json.loads((folder/"differences.json").read_text(encoding="utf-8"))
-                st.success(f"评分变化 {len(changes['changed_records'])} 条，映射到 {changes['changed_slots']} 个首次槽位。")
-                st.caption(f"另有 {len(changes['diagnostic_changes'])} 条原因分类变化，"
-                           f"{len(changes['not_applicable_encoding'])} 条存在不适用字段的格式差异。"
-                           "这些类别可能重叠，不相加。")
-                st.code(str(folder))
+            if st.button("另存本次汇总、差异和中文复核摘要"):
+                try:
+                    with lock:
+                        target = export_report(Review(p))
+                    st.success("已保存至本机，同批评分的分子、分母与区间已重新核对。")
+                    st.code(str(target))
+                    st.markdown(target.read_text(encoding="utf8"))
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    st.error(f"未能生成完整复核摘要。{exc}")
         return
 
     if mode == "reference":

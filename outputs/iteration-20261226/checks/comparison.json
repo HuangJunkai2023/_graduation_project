@@ -18,5 +18,11 @@
   "diagnostic_code_separate": true,
   "invalid_comparisons_rejected": 6,
   "distinct_decision_mutations_detected": 2,
-  "student_records_written": 0
+  "student_records_written": 0,
+  "incomplete_report_blocked": true,
+  "display_rows": {
+    "metrics": 30,
+    "paired": 8
+  },
+  "inconsistent_tables_rejected": 2
 }

@@ -1,11 +1,15 @@
 """Read-only scoring compatibility test. No reviewer identity or human decisions are generated."""
 from collections import Counter, defaultdict
+from copy import deepcopy
+from types import SimpleNamespace
 from pathlib import Path
 import json
 import sys
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE.parents[1]/'project/qa_system'))
+sys.path.insert(0, str(BASE.parent/'midterm-2027-01-04/source'))
+from review_report import export as export_report, tables
 from ocs_qa.primary import RECEIPT, read_json
 from ocs_qa.student import (DATA, applicable_fields, canonical_hash, grade_differences,
                             load_questions, packet, repeat_tasks)
@@ -96,6 +100,19 @@ def main():
     rejected(lambda: change(claim_support=[]))
     rejected(lambda: change(run_slots=[]))
     assert canonical_hash(grades) == digest == canonical_hash(load_questions(DATA/'scoring/grades.jsonl'))
+    # Exercise the numerical renderer on two reads of the *same* initial results.
+    # No report is created and incomplete personal review must not reach the export path.
+    rejected(lambda: export_report(SimpleNamespace(complete=False)))
+    display = tables(receipt, receipt)
+    assert len([r for r in display if r.startswith("| RQ")]) == 8
+    assert len([r for r in display if r.startswith(("| B", "| A"))]) == 30
+    assert any("57/64" in row and "完整正确" in row and "0.00" in row for row in display)
+    shifted = deepcopy(receipt)
+    shifted["configurations"]["B3"]["answer_correctness"]["denominator"] = 63
+    rejected(lambda: tables(receipt, shifted))
+    shifted = deepcopy(receipt)
+    shifted["analysis"]["paired_comparisons"]["B3_minus_B1"]["answer_correctness"]["absolute_difference"] = 0.9
+    rejected(lambda: tables(receipt, shifted))
     summary = dict(purpose="Software check of two encodings of the same provisional scores. No student ratings.",
                    grades_sha256=digest, records=len(grades), slots=result['compared_slots'],
                    claims=sum(len(g['claim_support']) for g in grades),
@@ -103,7 +120,8 @@ def main():
                    score_changes=result['changed_slots'], unchanged_metric_pairs=sum(map(len, metrics.values())),
                    repeated_subset_mapping=len(part), diagnostic_code_separate=True,
                    invalid_comparisons_rejected=6, distinct_decision_mutations_detected=2,
-                   student_records_written=0)
+                   student_records_written=0, incomplete_report_blocked=True,
+                   display_rows=dict(metrics=30, paired=8), inconsistent_tables_rejected=2)
     target = BASE/'checks/comparison.json'
     target.write_text(json.dumps(summary, indent=2)+'\n', encoding='utf8', newline='\n')
     print(summary)
