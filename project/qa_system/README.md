@@ -159,7 +159,7 @@ EMBEDDING_MODEL=该服务的文本向量模型名
 
 2026-11-12已完成25份来源、3341块／3341个1024维向量的研究库，以及100题两轮助手原文核查、开发校准和400槽位正式实验。核查与评分使用 `assistant_source_review` 并保留执行者、时间和依据。方法调整由学生在本次计划中授权，研究报告记录共享助手准备与评价带来的局限。原库 `runtime/research/kb.sqlite3` 已封存。查阅界面和默认 CLI 在首次启动时复制到 `runtime/demo/kb.sqlite3`，以后复用副本。
 
-研究命令见[开题计划执行说明](../../outputs/research/WORKFLOW_CN.md)，已完成结果见[实测汇总](../../outputs/research/closing-experiment/measured_results.json)。双击 `start_review.cmd` 打开本机本人复核台 <http://127.0.0.1:8516>。旧核查台仅供练习库使用。统一命令 `python -m ocs_qa.research` 支持状态检查、补建向量、开发校准、冻结、正式执行、独立恢复、评分汇总与参数启用。冻结检查核查记录及实际数据身份。历史费用未知时记录明确预算预留与依据。本次原实验设计及核查方式调整共同构成执行协议。
+研究命令见[开题计划执行说明](../../outputs/research/WORKFLOW_CN.md)，已完成结果见[实测汇总](../../outputs/research/closing-experiment/measured_results.json)。双击 `start_review.cmd` 打开本机本人复核台 <http://127.0.0.1:8516>。[本人原文复核说明](../../outputs/iteration-20261226/本人原文复核.md)列出五批任务及单独汇总方法。旧核查台仅供练习库使用。统一命令 `python -m ocs_qa.research` 支持状态检查、补建向量、开发校准、冻结、正式执行、独立恢复、评分汇总与参数启用。冻结检查核查记录及实际数据身份。历史费用未知时记录明确预算预留与依据。本次原实验设计及核查方式调整共同构成执行协议。
 
 ## 测试与边界
 

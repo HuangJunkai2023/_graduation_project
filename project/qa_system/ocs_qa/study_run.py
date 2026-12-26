@@ -281,6 +281,14 @@ def summarize_scored(run_dir, grade_path, output_path, *, freeze=None, receipt=N
     if manual:
         if any(g.get("review_method") != "human" for g in grades):
             raise ValueError("本人重评不允许混用助手或无来源评分。")
+        if len(grades) != 296 or sum(len(g.get("claim_support", [])) for g in grades) != 534:
+            raise ValueError("尚未完成 296 条评分及 534 条主张核查。")
+        from .student import Review, packet
+        student = Review(packet())
+        if (not student.complete or student.p.freeze != lock.get("freeze_sha256")
+                or student.gfile.resolve() != Path(grade_path).resolve()
+                or canonical_hash(student.grades) != canonical_hash(grades)):
+            raise ValueError("请先在本人复核工作区完成冻结题目核查、争议裁定和重评。")
     elif lock.get("grades_sha256") and canonical_hash(grades) != lock["grades_sha256"]:
         raise ValueError("原评分与回执不一致。重评须明确使用 --manual。")
     lookup = {}

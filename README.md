@@ -6,7 +6,7 @@ English title: **A Study on a Large-Model-Based Intelligent Question-Answering S
 
 使用[主讲 8 页的英文 PPT](docs/OCS_Midterm_Defense_EN.pptx)、[配套 PDF](docs/OCS_Midterm_Defense_EN.pdf)及[双语稿](docs/OCS_Midterm_Defense_EN.md)。[离线练习室](outputs/midterm-2027-01-04/打开练习室.html)第 8 页结束，备用页 9–13 可跳转。现场携带[交大报告](outputs/midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf)两份。旧版入口仅供历史复查。
 
-[查阅系统](project/qa_system/README.md)使用独立演示库。[本人复核](project/qa_system/start_review.cmd)单独保存原文判断及评分。原实验的 400 条首次记录、296 条初评和 9 次恢复记录分开保留。初评尚待本人核对。
+[查阅系统](project/qa_system/README.md)使用独立演示库。[本人复核](project/qa_system/start_review.cmd)单独保存原文判断及评分。原实验的 400 条首次记录、296 条初评和 9 次恢复记录分开保留。初评尚待本人核对。请先按[本人原文复核说明](outputs/iteration-20261226/本人原文复核.md)做 5 题试评。
 
 12 月 13 日的[中期第二版](outputs/midterm-v2/README.md)保留[17 篇文献与研究定位](outputs/midterm-v2/research/相关工作与研究定位.md)和[模型核验与逐题归因](outputs/midterm-v2/research/模型核验与逐题归因.md)。
 
