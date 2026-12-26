@@ -77,13 +77,21 @@ def main():
     choices = ["reference"] + (["passage"] if batch == "dev" else ["grade"]) + ["resolve", "result"]
     if batch == "all":
         choices += ["passage", "repeat"]
-    mode = st.sidebar.radio("复核阶段", choices, format_func=STAGE.get)
+        choices += ["extra"]
+    mode = st.sidebar.radio("复核阶段", choices, format_func=lambda x:"补充 8 题" if x=="extra" else STAGE[x])
     st.sidebar.progress(len(current.ready) / 100, text=f"原文已处理 {len(current.ready)}/100")
     st.sidebar.progress(len(current.done) / 296, text=f"已评分 {len(current.done)}/296 · 主张 {status['claims']}/534")
     st.sidebar.progress(status["passages"] / 152, text=f"开发段落 {status['passages']}/152")
     st.sidebar.caption(f"待裁定 {len(current.pending)} 题 · 本批已处理 {len(current.ready & set(ids))}/{len(ids)} 题")
     st.sidebar.caption("先核对本批原题，再逐条判分。开发候选标签单列，不会重新选择参数。")
     include_done = st.sidebar.checkbox("包含已完成项")
+    if mode=="extra":
+        from ocs_qa.review_extra import render
+        try:
+            render(st,lock,current.people,name,include_done,panel,ask)
+        except (ValueError, KeyError, OSError) as exc:
+            st.error(f"补充核查未保存。{exc}")
+        return
     if mode == "result":
         st.subheader("全部批次")
         st.table([{"批次": BATCH[b], "题目": w["questions"], "已处理": len(current.ready & set(p.batches[b])),
