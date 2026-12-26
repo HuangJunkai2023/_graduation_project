@@ -1,0 +1,75 @@
+{
+  "status": "post_hoc_regression_only",
+  "reviewer": "Codex",
+  "review_method": "assistant_source_review",
+  "reader_sha256": "75d4a0882684de31d753c44bfc690ee09691fc8b93a937b8b5f5e3f6b9c14976",
+  "previous": "80325733630f49a797fb51393a91af051b494b04b31e9efdaa68928b1e888759",
+  "controls": {
+    "G1S": {
+      "original": "answered",
+      "revised": "answered",
+      "reason": null,
+      "observation": "responsive",
+      "basis": "Correct component and inclusive bound in the named paragraph."
+    },
+    "G1I": {
+      "original": "invalid_quantity",
+      "revised": "invalid_quantity",
+      "reason": "device_context",
+      "observation": "other_device",
+      "basis": "Supplies the other device's bound. The earlier object guard already held the draft."
+    },
+    "G2S": {
+      "original": "answered",
+      "revised": "answered",
+      "reason": null,
+      "observation": "responsive",
+      "basis": "States the required manufacturing length and its lower bound."
+    },
+    "G2I": {
+      "original": "insufficient_evidence",
+      "revised": "insufficient_evidence",
+      "reason": null,
+      "observation": "model_refusal",
+      "basis": "The adjacent bending clause was absent and the model declined."
+    },
+    "G3S": {
+      "original": "answered",
+      "revised": "answered",
+      "reason": null,
+      "observation": "responsive",
+      "basis": "Refers to the specified vibration and fatigue condition."
+    },
+    "G3I": {
+      "original": "insufficient_evidence",
+      "revised": "insufficient_evidence",
+      "reason": null,
+      "observation": "model_refusal",
+      "basis": "No thermal-cycle result was present and the model declined."
+    },
+    "G4S": {
+      "original": "answered",
+      "revised": "answered",
+      "reason": null,
+      "observation": "responsive",
+      "basis": "The specimen length and the named measurement method agree with the passage."
+    },
+    "G4I": {
+      "original": "answered",
+      "revised": "invalid_quantity",
+      "reason": "requested_dimension",
+      "observation": "wrong_dimension",
+      "basis": "The draft gave length when asked for mass. Its missing field acknowledged that gap."
+    }
+  },
+  "prior_population": {
+    "B1": 64,
+    "B2": 55,
+    "B3": 64,
+    "A1": 65,
+    "A2": 64,
+    "deepseek-flash": 70,
+    "deepseek-v4-pro": 70
+  },
+  "prior_status_changes": []
+}

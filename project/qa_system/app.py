@@ -10,6 +10,7 @@ from ocs_qa.library_ui import library, session_log
 from ocs_qa.pipeline import Pipeline
 from ocs_qa.reader import preview
 from ocs_qa.replay import load_example, CASES, MODELS
+from ocs_qa.contrast import render_pair
 from ocs_qa.dialogue import scope_labels
 
 st.set_page_config(page_title="接触网标准查阅", page_icon="🚆", layout="wide")
@@ -76,7 +77,7 @@ docs = store.documents()
 chunks, vectors = store.counts()
 st.html(f"""<div class="top"><span class="brand">接触网标准查阅</span>
 <span class="stats">文档 <b>{len(docs)}</b>　 /　 文本块 <b>{chunks:,}</b>　 /　 向量 <b>{vectors:,}</b></span></div>""")
-lookup, playback, collection, log = st.tabs(["标准问答", "离线回放", "资料管理", "会话与导出"])
+lookup, playback, contrast, collection, log = st.tabs(["标准问答", "离线回放", "对照案例", "资料管理", "会话与导出"])
 LABELS = {
     "answered": "带引文的回答", "partial": "仅有部分依据", "retrieval_only": "仅检索原文",
     "clarify_context": "需要补充上文", "clarify_edition": "请确认版本", "missing_edition": "未收录指定版本",
@@ -205,6 +206,8 @@ with playback:
             show_turn(load_example(case, replay_model), "archive_" + case + replay_model)
         except (KeyError, OSError, ValueError, StopIteration):
             st.warning("本机归档不可用或指纹不符，请使用答辩包中的界面实拍。")
+with contrast:
+    render_pair(store, st)
 with collection:
     library(store)
 with log:

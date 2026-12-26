@@ -84,3 +84,30 @@ def test_citation_diagnostics(quote, n, code):
     got = validate_response(response("不应展示", quote, n), [{"source": 1, "text": "试验条件及校准说明。"}])
     assert got["status"] == "invalid_citation" and got["error_code"] == code
     assert not got["claims"] and "不应展示" not in got["answer"]
+
+
+@pytest.mark.parametrize("question,text,expected", [
+    ("应取多重的试样（g）？","试样长度为40 mm。","invalid_quantity"),
+    ("试样重量是多少？","试样质量应为40 kg。","answered"),
+    ("工作电压是多少？","运行电流为10 kA。","invalid_quantity"),
+    ("测量应持续多长时间？","测量应持续10 min。","answered"),
+    ("需要多长的试样？","浸泡时间为10 min。","invalid_quantity"),
+    ("工作速度是多少？","工作速度为10 km/h。","answered"),
+    ("试样长度是多少？","试样长度为40 mm。","answered"),
+])
+def test_asked_quantity(question,text,expected):
+    from ocs_qa.reader import check_for_display
+    r = check_for_display(response(text, text), [{"source":1, "text":text}], question)
+    assert r["status"] == expected
+    if expected != "answered":
+        assert r["error_code"] == "requested_dimension" and not r["claims"]
+
+
+def test_complete_status_and_missing_explanation_do_not_coexist():
+    from ocs_qa.reader import check_for_display
+    text = "试样长度为40 mm。"
+    answer = response(text,text) | {"missing":"未说明其他要求。"}
+    src = [{"source":1, "text":text}]
+    assert check_for_display(answer, src)["error_code"] == "conflicting_completeness"
+    assert check_for_display(answer | {"status":"partial"}, src)["status"] == "partial"
+    assert check_for_display(answer | {"missing":"无。"}, src)["status"] == "answered"
