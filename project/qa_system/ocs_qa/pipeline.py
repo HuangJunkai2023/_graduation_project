@@ -107,4 +107,4 @@ class Pipeline:
         meta = getattr(self.client, "last_request_metadata", None) or {}
         result["returned_model"] = meta.get("returned_model")
         result["usage"] = usage
-        return finish(**check_for_display(data, result["sources"]))
+        return finish(**check_for_display(data, result["sources"], query))

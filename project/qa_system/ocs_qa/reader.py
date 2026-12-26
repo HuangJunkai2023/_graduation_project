@@ -11,33 +11,8 @@ from .grounding import validate_response
 from .preprocessing import content_terms
 
 
-def _spacing(text):
-    # Normalise only line/word spacing in an explicit unit or a split decimal.
-    text = re.sub(r"(\d)\.\s+(?=\d)", r"\1.", text)
-    text = re.sub(r"(?<=\d)\s*m\s+in(?![a-zA-Z])", " min", text)
-    return re.sub(r"(?<=\d)\s*km\s*/\s*h(?![a-zA-Z])", " km/h", text)
-
-
-def check_for_display(data, sources):
-    """Run the locked validation with equivalent spacing, then return verbatim citations."""
-    base = validate_response(data, sources)
-    if base["status"] not in ("answered", "partial", "invalid_quantity"):
-        return base
-    if not all(isinstance(c, dict) for c in data["claims"]):
-        return base
-    clean = [{**c, "citations": [{**q, "quote": _spacing(q["quote"])} for q in c["citations"]]}
-             for c in data["claims"] if isinstance(c, dict) and isinstance(c.get("citations"), list)
-             and all(isinstance(q, dict) and isinstance(q.get("quote"), str) for q in c["citations"])]
-    if len(clean) != len(data["claims"]):
-        return base
-    checked = validate_response({**data, "claims": clean}, sources)
-    if checked["status"] in ("answered", "partial"):
-        for item, raw in zip(checked["claims"], data["claims"]):
-            for citation, original in zip(item["citations"], raw["citations"]):
-                citation["quote"] = original["quote"]
-        if base["status"] == "invalid_quantity":
-            checked["review_warnings"].append("原文小数或单位存在断空格，已按连续字符比对。请核对原页。")
-    return checked
+def check_for_display(data, sources, question=""):
+    return validate_response(data, sources, question)
 
 
 def preview(source, query, *, quoted="", full=False):

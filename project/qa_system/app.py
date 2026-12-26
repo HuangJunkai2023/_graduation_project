@@ -115,6 +115,11 @@ def show_turn(r, turn):
     <div class="body">{escape(r['answer'])}</div></div>""")
     for w in r.get("review_warnings", []):
         st.warning(w)
+    for finding in r.get("review_context", []):
+        number = finding["source"]
+        cited.setdefault(number, []).append(finding["quote"])
+        st.caption(f"请核对来源 {number} 的原文及前后条件。以下仅为本地摘录，未展示模型草稿。")
+        st.text(finding["before"] + "【" + finding["quote"] + "】" + finding["after"])
     if r.get("clarification_options"):
         choices = r["clarification_options"]
         for i, col in enumerate(st.columns(len(choices))):
@@ -126,7 +131,8 @@ def show_turn(r, turn):
         if len(sources) > 1:
             selected = st.selectbox("定位原文", [s["source"] for s in ordered],
                     format_func=lambda n: f"来源 {n}　{next(s['location'] for s in ordered if s['source']==n)}" +
-                                         ("　已引用" if n in cited else "　候选段落"),
+                                         ("　待核对" if n in cited and r.get("review_context") else
+                                          "　已引用" if n in cited else "　候选段落"),
                     key=f"select_{turn}_{picked['id']}_{bool(cited)}", label_visibility="collapsed")
             picked = next(s for s in sources if s["source"] == selected)
         doc = picked["document"]

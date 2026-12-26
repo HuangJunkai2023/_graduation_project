@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from .config import APP_ROOT
-from .grounding import build_prompt, validate_response
+from .grounding import build_prompt, validate_archive_response
 
 CASES = {"test-003": "紧固力矩试验", "test-041": "仪器精度", "test-069": "现场故障次数"}
 MODELS = ("deepseek-v4-pro", "deepseek-flash")
@@ -24,7 +24,7 @@ def load_example(case, model, root=APP_ROOT):
     saved = json.loads(raw)
     row = next(r for r in map(json.loads,b3.splitlines()) if r["question_id"] == case)["result"]
     prompt = build_prompt(row["question"], row["resolved_query"], row["sources"])
-    checked = validate_response(saved["response"], row["sources"])
+    checked = validate_archive_response(saved["response"], row["sources"])
     if (saved["prompt_sha256"] != sha256(prompt.encode()).hexdigest()
             or saved["prompt_sha256"] != plan["prompts"][case]
             or saved["event"]["returned_model"] != model or checked["status"] != record["status"]):

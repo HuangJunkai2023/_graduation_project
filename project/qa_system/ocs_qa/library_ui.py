@@ -72,7 +72,7 @@ def export_turn(turn):
                               "quote_truncated": len(excerpt) < len(quote), "quote_length": len(quote),
                               "quote_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest()})
         claims.append({"text": claim["text"], "citations": citations})
-    return {k: v for k, v in turn.items() if k not in {"retrieved_sources", "sources", "claims"}} | {
+    return {k: v for k, v in turn.items() if k not in {"retrieved_sources", "sources", "claims", "review_context"}} | {
         "claims": claims,
         "sources": [{k:s[k] for k in ("source","id","document_id","location","score")}
                     for s in turn["sources"]]}

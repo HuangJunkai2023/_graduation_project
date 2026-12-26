@@ -43,8 +43,8 @@ def build_prompt(question, query, sources):
     return json.dumps({"question": question, "resolved_query": query, "evidence": evidence}, ensure_ascii=False)
 
 
-def validate_response(data, sources):
-    """Return only publishable claims. A matched span proves traceability, not entailment."""
+def validate_archive_response(data, sources):
+    """Frozen replay only. Online answers use the stricter display validator."""
     def reject(status, answer):
         return {"status": status, "answer": answer, "claims": []}
 
@@ -81,6 +81,83 @@ def validate_response(data, sources):
         checked.append({"text": statement, "citations": clean})
         ids = sorted({c["source"] for c in clean})
         lines.append(statement + " " + " ".join(f"[来源{i}]" for i in ids))
+    if status == "partial":
+        lines.append("以上仅覆盖有引文的部分，其余内容尚无法确认。")
+    return {"status": status, "answer": "\n\n".join(lines), "claims": checked,
+            "review_warnings": sorted(flags)}
+
+
+def _span(source, quote):
+    """Locate compact match but use the document's own spaces and digits for validation."""
+    text = source["text"]
+    needle = compact(quote)
+    offset = compact(text).find(needle)
+    if offset < 0:
+        return None
+    ix = [i for i, c in enumerate(text) if not c.isspace()]
+    left, right = ix[offset], ix[offset + len(needle) - 1] + 1
+    return {"source": source["source"], "quote": text[left:right],
+            "before": text[max(0, left-110):left], "after": text[right:right+85]}
+
+
+def validate_response(data, sources, question=""):
+    """Validate every claim against the cited spans. Do not display any failed draft."""
+    from .quantities import check_measures, cropped_bound, device_warning, spacing
+
+    def hold(code, reason, context=None, status="invalid_citation"):
+        result = {"status": status, "answer": reason, "claims": [], "error_code": code}
+        if context:
+            result["review_context"] = context
+        return result
+
+    if not isinstance(data, dict):
+        return hold("response_schema", "模型返回格式异常。", status="invalid_response")
+    status, claims, missing = data.get("status"), data.get("claims"), data.get("missing", "")
+    if status == "insufficient" and isinstance(missing, str):
+        return {"status": "insufficient_evidence", "claims": [],
+                "answer": "当前原文不足以回答。请补充标准编号、年份或试验对象。"}
+    if (status not in ("answered", "partial") or not isinstance(claims, list)
+            or not 1 <= len(claims) <= 20 or not isinstance(missing, str)):
+        return hold("response_schema", "模型未返回有效的带引用答案。", status="invalid_response")
+    by_number = {s["source"]: s for s in sources}
+    lines, checked, flags = [], [], set()
+    for claim in claims:
+        if not isinstance(claim, dict) or not isinstance(claim.get("text"), str):
+            return hold("claim_schema", "陈述格式无效。")
+        statement = re.sub(r"\[来源\s*\d+\]", "", claim["text"]).strip()
+        cites = claim.get("citations")
+        if not statement or not isinstance(cites, list) or not cites:
+            return hold("missing_citation", "陈述缺少可核对的引用。")
+        contexts = []
+        for cite in cites:
+            if not isinstance(cite, dict) or not isinstance(cite.get("quote"), str):
+                return hold("citation_schema", "引用格式无效。")
+            n, quote = cite.get("source"), cite["quote"]
+            if type(n) is not int or n not in by_number:
+                return hold("unknown_source", "引用序号不属于本次候选原文。")
+            if len(compact(quote)) < 8:
+                return hold("quote_too_short", f"来源 {n} 的引用去空白后不足 8 字符，无法核对完整依据。")
+            context = _span(by_number[n], quote)
+            if not context:
+                return hold("quote_not_contiguous", f"来源 {n} 中未找到连续匹配的引文，可能有改写或拼接。")
+            issue = device_warning(question, statement, context["quote"], context["before"], context["after"])
+            if issue:
+                return hold(issue.code, issue.message, [context], "invalid_quantity")
+            if cropped_bound(context["before"], context["quote"]):
+                return hold("cropped_bound", "引文开头可能截掉了比较词或符号，请核对上下文。",
+                            [context], "invalid_quantity")
+            contexts.append(context)
+        issue = check_measures(statement, [c["quote"] for c in contexts])
+        if issue:
+            return hold(issue.code, issue.message, contexts, "invalid_quantity")
+        for c in contexts:
+            if re.search(r"优千|[士土]\s*\d|[\ufffd]", c["quote"]):
+                flags.add(WARNING)
+            if spacing(c["quote"]) != unicodedata.normalize("NFKC", c["quote"]):
+                flags.add("原文小数、符号或单位的排版已统一后比对。请核对原页。")
+        clean = [{"source": c["source"], "quote": c["quote"]} for c in contexts]
+        checked.append({"text": statement, "citations": clean})
+        lines.append(statement + " " + " ".join(f"[来源{i}]" for i in sorted({c["source"] for c in clean})))
     if status == "partial":
         lines.append("以上仅覆盖有引文的部分，其余内容尚无法确认。")
     return {"status": status, "answer": "\n\n".join(lines), "claims": checked,

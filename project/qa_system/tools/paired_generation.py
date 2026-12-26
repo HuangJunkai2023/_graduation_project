@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ocs_qa.api import APIError, ModelClient
 from ocs_qa.config import Settings
-from ocs_qa.grounding import SYSTEM, build_prompt, compact, validate_response
+from ocs_qa.grounding import SYSTEM, build_prompt, compact, validate_archive_response
 from ocs_qa.store import Store
 
 DATA = ROOT / "runtime/research/results/B3.jsonl"
@@ -117,7 +117,7 @@ def report(plan, pairs):
             assert ev["requested_model"] == model
             if "response" in rec:
                 assert ev["returned_model"] == model
-                checked = validate_response(rec["response"], row["result"]["sources"])
+                checked = validate_archive_response(rec["response"], row["result"]["sources"])
             else:
                 checked = {"status": "api_error", "claims": []}
             if row["answerable"]:

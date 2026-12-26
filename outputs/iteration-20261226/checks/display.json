@@ -1,0 +1,126 @@
+{
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "meaning": "Display rules only. Old grades are provisional. No new generation or grading.",
+  "november_input": "Only surviving displayed answers. Original rejected drafts were not retained.",
+  "november": {
+    "B1": {
+      "total": 64,
+      "transitions": {
+        "answered -> answered": 53,
+        "answered -> invalid_quantity": 7,
+        "partial -> invalid_quantity": 2,
+        "partial -> partial": 2
+      },
+      "diagnostics": {
+        "measure_mismatch": 3,
+        "range_mismatch": 1,
+        "uncertain_symbol": 5
+      },
+      "withheld_previously_correct": 7
+    },
+    "B2": {
+      "total": 55,
+      "transitions": {
+        "answered -> answered": 41,
+        "answered -> invalid_quantity": 9,
+        "partial -> invalid_quantity": 4,
+        "partial -> partial": 1
+      },
+      "diagnostics": {
+        "measure_mismatch": 1,
+        "range_mismatch": 2,
+        "relation_mismatch": 1,
+        "uncertain_symbol": 8,
+        "unparsed_measure": 1
+      },
+      "withheld_previously_correct": 7
+    },
+    "B3": {
+      "total": 64,
+      "transitions": {
+        "answered -> answered": 50,
+        "answered -> invalid_quantity": 10,
+        "partial -> invalid_quantity": 2,
+        "partial -> partial": 2
+      },
+      "diagnostics": {
+        "device_context": 1,
+        "measure_mismatch": 3,
+        "range_mismatch": 1,
+        "uncertain_symbol": 7
+      },
+      "withheld_previously_correct": 9
+    },
+    "A1": {
+      "total": 65,
+      "transitions": {
+        "answered -> answered": 52,
+        "answered -> invalid_quantity": 9,
+        "partial -> invalid_quantity": 2,
+        "partial -> partial": 2
+      },
+      "diagnostics": {
+        "device_context": 1,
+        "measure_mismatch": 2,
+        "range_mismatch": 1,
+        "uncertain_symbol": 7
+      },
+      "withheld_previously_correct": 8
+    },
+    "A2": {
+      "total": 64,
+      "transitions": {
+        "answered -> answered": 51,
+        "answered -> invalid_quantity": 9,
+        "partial -> invalid_quantity": 2,
+        "partial -> partial": 2
+      },
+      "diagnostics": {
+        "device_context": 1,
+        "measure_mismatch": 2,
+        "range_mismatch": 1,
+        "uncertain_symbol": 7
+      },
+      "withheld_previously_correct": 8
+    }
+  },
+  "b3_reasons": {
+    "test-003": "uncertain_symbol",
+    "test-005": "uncertain_symbol",
+    "test-008": "uncertain_symbol",
+    "test-015": "range_mismatch",
+    "test-019": "uncertain_symbol",
+    "test-021": "uncertain_symbol",
+    "test-023": "measure_mismatch",
+    "test-024": "measure_mismatch",
+    "test-040": "uncertain_symbol",
+    "test-041": "uncertain_symbol",
+    "test-050": "device_context",
+    "test-079": "measure_mismatch"
+  },
+  "december": {
+    "total": 140,
+    "transitions": {
+      "answered -> answered": 103,
+      "answered -> invalid_quantity": 5,
+      "insufficient_evidence -> insufficient_evidence": 10,
+      "invalid_citation -> invalid_citation": 2,
+      "invalid_quantity -> answered": 6,
+      "invalid_quantity -> invalid_quantity": 11,
+      "partial -> invalid_quantity": 1,
+      "partial -> partial": 2
+    },
+    "diagnostics": {
+      "measure_mismatch": 4,
+      "quote_too_short": 2,
+      "range_mismatch": 1,
+      "relation_mismatch": 1,
+      "uncertain_symbol": 11
+    }
+  },
+  "december_input": "Paired stored model drafts, both models.",
+  "code": {
+    "quantities.py": "7c2f2ba32b248d7241b620e2e1957b38209017fb09b7eec7fe534381e263bd07",
+    "grounding.py": "7d0d9fe1e69a4510c28cd9a8f8848c84929eea96f08729fd379c39ba988658ab"
+  }
+}

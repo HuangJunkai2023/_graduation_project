@@ -133,7 +133,7 @@ def check_saved_responses(grades, runs):
     for key, row in runs["B3"].items():
         result = row["result"]
         if result["status"] in ("answered", "partial"):
-            status = check_for_display(result, result["sources"])["status"]
+            status = check_for_display(result, result["sources"], result["resolved_query"])["status"]
             if status == "invalid_quantity":
                 stops.append(key)
             if key == "test-050":
@@ -151,7 +151,7 @@ def check_saved_responses(grades, runs):
         prompt = build_prompt(r["question"], r["resolved_query"], r["sources"])
         assert sha256(prompt.encode()).hexdigest() == plan["prompts"][key] == raw["prompt_sha256"]
         assert raw["event"]["returned_model"] == model
-        current = check_for_display(raw["response"], r["sources"])
+        current = check_for_display(raw["response"], r["sources"], r["resolved_query"])
         changes[row["status"], current["status"]] += 1
     print("December responses checked:", sum(changes.values()),
           "status changes:", {k: n for k, n in changes.items() if k[0] != k[1]})
