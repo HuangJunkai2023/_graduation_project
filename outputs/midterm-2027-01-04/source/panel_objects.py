@@ -111,7 +111,7 @@ class Page:
                     self.rels.remove(r)
             self.text(71,4,623 if i>8 else 724,48,title,29,WHITE,True,role="Title")
             if i>8:
-                self.text(706,17,65,24,"Backup",14,WHITE,True,"ctr",bg="28649B",role="Section")
+                self.text(702,14,86,29,"Backup",15,WHITE,True,"ctr",bg="28649B",role="Section")
         else:
             self.replace(401,title,role="Title")
 

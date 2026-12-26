@@ -68,6 +68,22 @@ def check_sources():
     assert all(len(v)==80 and all(r['freeze_sha256']==grade['freeze'] for r in v) for v in rows.values())
     b3=rows['B3']
     assert all(r['requested_standard'] and r['requested_edition'] for r in b3 if r['answerable'])
+    addressed=[r for r in b3 if r['answerable']]
+    assert len({r['requested_standard'] for r in addressed})==5
+    assert sum(bool(r['question_snapshot']['history']) for r in addressed)==12
+    trial=load(D/'checks/replay-population.json')['counts']['B3']
+    assert (trial['displayed'],trial['displayed_answerable'],trial['withheld'],trial['withheld_previously_correct'])==(64,62,12,9)
+    flags=list(csv.DictReader(read(D/'tables/display-population.csv').splitlines()))
+    assert [(r['diagnostic'],r['display_hold'],r['provisional_correct_before_hold']) for r in flags
+            if r['arm']=='B3' and r['test_item']=='test-041']==[('uncertain_symbol','1','1')]
+    calls={k:{r['question_id'] for r in rows[k] if r['result']['usage']} for k in ('A1','A2','B3')}
+    for k,nums in [('A1',range(65,69)),('A2',range(72,76))]:
+        assert calls[k] > calls['B3']
+        assert calls[k]-calls['B3']=={f'test-{n:03}' for n in nums}
+    assert all(r['edition_stratum']=='not_applicable' and not r['requested_edition']
+               and len(r['result']['retrieved_sources'])==5 for r in b3[71:75])
+    assert all(not r['result']['retrieved_sources'] for r in b3[64:68])
+    assert all(r['result']['status']=='insufficient_evidence' for r in rows['A1'][64:68])
     assert sum(r['result']['status']=='invalid_citation' for k in MODES for r in rows[k])==9
     missing=[[r for r in rows[k] if r['edition_stratum']=='missing'] for k in ('B3','A1')]
     assert len(missing[0])==len(missing[1])==4
@@ -98,6 +114,8 @@ def check_sources():
     assert [details['body_only']['total'][k]['target'] for k in ('off','on')]==[8,16]
     assert details['body_only']['total']['off']['tied']==8
     ranked=list(csv.DictReader(read(D/'tables/rankings.csv').splitlines()))
+    assert len({v['standard'] for v in ranked})==4
+    assert not {v['standard'] for v in ranked} & {r['requested_standard'] for r in addressed}
     diag=[]
     for s,wording in [('named','technical'),('named','plain'),('open','technical'),('open','plain')]:
         subset=[r for r in ranked if r['scope']==s and r['style']==wording]
@@ -121,6 +139,7 @@ def clips(pack,b3):
             (3,6,(77,201,547,263),'procedure'),
             (41,10,(79,403,403,420),'instrument'),
             (50,8,(123,164,746,232),'shift'),
+            (50,8,(128,1373,351,1403),'lift_title'),
             (50,8,(128,1464,924,1502),'lift')]:
         src=b3[num-1]['result']['sources'][0]
         path=Path(src['document']['path'])
@@ -157,12 +176,12 @@ def front(pack,config,diag):
     # The two interface images come directly from the original deck. The adjacent
     # evidence is rendered from the matching original PDF file pages, not retyped.
     p=page(2)
-    p.text(35,68,888,43,"How should I apply torque to the bolt?",26,NAVY,True,role="Subtitle")
+    p.text(35,68,888,43,"Q003    How should I apply torque to the bolt?",26,NAVY,True,role="Subtitle")
     p.picture("003.png",34,127,558,231,"Question 003. The saved interface links to source 1 on PDF page 6.")
     p.rule(611,126,1,222)
-    p.heading(636,122,295,"Answer in English")
+    p.heading(636,122,295,"English summary")
     p.text(636,158,296,62,"Apply torque slowly to the bolt.",22,TEAL,True)
-    p.text(636,224,294,84,"Check the bolt and fittings for damage or permanent deformation.",20)
+    p.text(636,224,294,84,"Inspect the parts for damage\nor permanent deformation.",20)
     p.text(636,313,294,40,"December V4 Pro replay",16,GREY)
     p.rule(34,361,892)
     p.picture("procedure.png",34,369,626,91,"Original clause 3.4 describes slow application of torque and the inspection.")
@@ -171,27 +190,28 @@ def front(pack,config,diag):
     p.ribbon("The index covers 15 source files and 3,341 passages, each with a search vector.",18)
 
     p=page(3)
-    p.text(35,68,888,43,"How accurate must the torque tester be?",26,NAVY,True,role="Subtitle")
+    p.text(35,68,888,43,"Q041    How accurate must the torque tester be?",26,NAVY,True,role="Subtitle")
     p.text(35,118,268,54,"TB/T 2074-2020\nClause 5.6.2, PDF page 10",17,BLUE,True)
     p.picture("instrument.png",311,116,609,58,"The source page specifies an accuracy better than plus or minus three percent.")
     p.rule(36,183,888)
-    p.text(36,193,193,36,"Original PDF",20,BLUE,True)
-    p.text(36,235,193,74,"±3%",50,TEAL,True)
-    p.text(36,313,195,48,"Plus or minus",19,TEAL,True)
-    p.text(253,193,210,36,"Extracted text",20,BLUE,True)
-    p.text(253,235,210,74,"士3%",46,RUST,True)
-    p.text(253,313,210,48,"Chinese character",19,RUST,True)
-    p.rule(474,200,1,155)
-    p.heading(501,193,421,"December replay")
-    p.picture("041.png",498,237,430,102,"The current display check withholds the answer and refers the reader to the PDF.",crop=(0,.326,0,.347))
-    p.text(501,341,422,48,"The interface asks the reader to check the original page.",18)
-    p.text(36,394,891,61,"The November answer matched the PDF. A later check withheld it because the extracted sign differed.",19,NAVY,True)
-    p.ribbon("A correct passage can still contain a text extraction error.")
+    p.text(36,191,425,34,"The PDF requires accuracy better than ±3%.",19,NAVY,True)
+    p.text(36,231,200,35,"Original PDF",18,BLUE,True)
+    p.text(36,266,200,73,"±3%",49,TEAL,True)
+    p.text(36,342,190,42,"Plus or minus",19,TEAL,True)
+    p.text(239,231,220,35,"Extracted text",18,BLUE,True)
+    p.text(239,266,220,73,"士3%",46,RUST,True)
+    p.text(239,342,220,42,"Chinese character",19,RUST,True)
+    p.rule(474,200,1,177)
+    p.heading(501,193,421,"December V4 Pro replay")
+    p.picture("041.png",498,236,430,78,"The current display check withholds the answer and refers the reader to the PDF.",crop=(0,.326,.274,.347))
+    p.text(501,320,422,63,"The warning directs the reader to the PDF.",18)
+    p.text(36,394,891,61,"I also checked the saved November Flash answer. It was correct, but the new rule flagged the sign.",18.5,NAVY,True)
+    p.ribbon("The check held back 12 of 64 archived Hybrid replies. Of those 12, 9 had initially earned full credit.",17.5)
 
     p=page(4)
     p.text(34,72,434,38,"20 questions to choose settings",22,BLUE,True,role="Panel heading")
     p.text(34,112,431,32,"16 answerable and 4 unanswerable",18)
-    p.text(492,72,433,38,"80 questions for the final test",22,BLUE,True,role="Panel heading")
+    p.text(492,72,433,38,"80 questions for the main test",22,BLUE,True,role="Panel heading")
     p.text(492,112,432,32,"64 answerable and 16 unanswerable",18)
     p.rule(469,79,1,60)
     p.table(34,158,[184,298,220,190],[
@@ -202,72 +222,74 @@ def front(pack,config,diag):
         ["A1   Hybrid","Same as B3","Family only","On"],
         ["A2   Hybrid","Same as B3","On","Off"]],rh=37,sz=18,high=(3,),name="Five configurations with DeepSeek Flash")
     p.text(34,387,892,38,"80 questions × 5 configurations = 400 first attempts, including 9 citation failures.",19,BLUE,True,'ctr')
-    p.text(34,431,892,35,"DeepSeek Flash generated answers. Related questions stayed in the same split.",17,GREY,False,'ctr')
-    p.text(32,475,896,48,"The same AI assistant drafted questions and assigned provisional scores.",19,RUST,True,'ctr',bg=SAND)
+    p.text(34,431,892,35,"I used DeepSeek Flash throughout this test and kept related questions in the same split.",17,GREY,False,'ctr')
+    p.text(32,469,896,57,"The same AI assistant drafted the questions and gave provisional scores.\nI hid the configuration names. Human review is pending.",17.5,RUST,True,'ctr',bg=SAND)
 
     p=page(5)
     p.text(35,68,892,46,"A hit means the reference passage appeared in the top five before screening",20,NAVY,True,role="Subtitle")
     p.heading(35,130,433,"Main test",22)
     p.heading(495,130,432,"Additional retrieval test",22)
-    p.text(35,166,435,55,"64 answerable questions with a known standard and edition",18)
-    p.text(495,166,434,55,"12 everyday questions without a standard number or year",18)
+    p.text(35,166,435,55,"64 questions across 5 standards\nThe system knew the number and year.",18)
+    p.text(495,166,434,55,"12 everyday questions from 4 other standards\nI left out the standard number and year.",18)
     p.rule(478,131,1,305)
     p.chart(1,28,227,430,160,"Main test. Top-five hits out of 64")
     p.chart(5,486,227,435,160,"Additional retrieval test. Top-five hits out of 12")
-    p.text(33,391,432,60,"BM25 found one more reference passage than Hybrid.",18,BLUE,True)
-    p.text(495,391,434,60,"Hybrid led on these 12 selected cases. The sample is small.",18,TEAL,True)
-    p.ribbon("For the torque tester, Dense found a torque limit (N·m). Hybrid found accuracy (%).",18)
+    p.text(33,391,432,60,"BM25 beat Hybrid by one hit on this set.",18,BLUE,True)
+    p.text(495,391,434,60,"Hybrid led on these 12 selected examples.",18,TEAL,True)
+    p.ribbon("Q041 asked for accuracy (%). Dense found a torque tolerance (N·m). Hybrid found the right clause.",18)
 
     p=page(6)
-    p.heading(35,77,407,"Main test with DeepSeek Flash",21)
-    p.heading(480,77,446,"Separate test on two editions",21)
+    p.heading(35,77,407,"Main test with B3 and A1",21)
+    p.heading(480,77,446,"Separate search across two editions",21)
     p.rule(455,82,1,368)
     p.text(35,124,393,58,"64 requests had a matching edition.\n4 requested an unavailable edition.",18.5)
     p.text(35,191,384,77,"0/68",46,BLUE,True)
     p.text(35,270,392,61,"wrong-edition answers with filtering on or off (provisional)",19,NAVY,True)
-    p.text(35,351,395,92,"With filtering, all four missing editions stopped before generation. Without it, all four reached the model.",18.5)
-    p.text(480,124,447,60,"BM25 ranked excerpts labelled with the standard number and year.",18.5)
+    p.text(35,336,399,115,"The filter stopped Q065–068 before search.\nWith it off, the model declined all four.",18)
+    p.text(480,124,447,60,"BM25 ranked excerpts tagged by year and ID.\n8 topics, 2 editions each, retrieval only.",18.5)
     p.text(480,192,447,36,"Correct clause and edition at rank 1",18,BLUE,True)
     p.chart(2,473,231,448,102,"BM25 on paired excerpts. Correct first matches out of 16")
     p.text(480,342,445,36,"TB/T 2074-2020, clause 3.8",18,BLUE,True)
     p.text(480,382,445,31,"Off     2010 transmission efficiency test",17.5,RUST,True)
     p.text(480,416,445,31,"On     2020 dropper fatigue test",17.5,TEAL,True)
-    p.ribbon("The main index had only one searchable edition per family. The effect on answers remains open.",17.5)
+    p.ribbon("Only one edition per family was searchable in the main test. We cannot show a drop in errors.",17.5)
 
     p=page(7)
     p.text(35,69,891,49,"The Evidence Gate stops generation if no passage passes its relevance check",20,NAVY,True,role="Subtitle")
-    p.heading(35,135,383,"80 questions per setting",20)
+    p.heading(35,135,390,"80 questions per setting",20)
     p.rule(444,135,1,305)
-    p.table(35,183,[218,82,82],[
-        ["First attempts","On","Off"],["Model calls","70","74"],
+    p.table(35,183,[205,95,95],[
+        ["First attempts","B3 on","A2 off"],["Model calls","70","74"],
         ["Unsupported answers","1/80","1/80"],["Justified stops","14/16","14/16"],
         ["False refusals","0/64","0/64"]],rh=42,sz=17.5,name="B3 and A2. First attempts and provisional assessments",right=True,pad=8)
     p.text(35,400,387,60,"Provisional scores. A justified stop can be a refusal or a clarification.",16,GREY)
-    p.heading(470,135,460,"Question 050 mixed two devices",20)
-    p.text(470,177,456,37,"Requested wire-shifting device",18,TEAL,True)
-    p.text(470,216,456,53,"≥ 600 mm on each side",25,TEAL,True)
-    p.picture("shift.png",469,269,459,47,"TB/T 2180-2018 clause 4.10.5. The requested device has a minimum range on each side.")
-    p.text(470,322,459,37,"Extra claim about a different device",18,RUST,True)
-    p.text(470,359,458,47,"> 600 mm from the centreline",23,RUST,True)
-    p.picture("lift.png",470,406,458,38,"Clause 4.10.11.2 refers to the lifting and shifting device, not the device in the question.")
-    p.ribbon("The gate saved four calls. Both settings produced the same unsupported claim.",18.5)
+    p.heading(466,126,464,"The answer to Q050 mixed up two devices",20)
+    p.text(467,163,458,29,"TB/T 2180-2018, PDF page 8",16,GREY)
+    p.text(467,195,457,32,"Requested wire-shifting device",18,TEAL,True)
+    p.text(467,229,458,39,"≥ 600 mm on each side",25,TEAL,True)
+    p.picture("shift.png",466,269,459,47,"TB/T 2180-2018 clause 4.10.5. The requested device has a minimum range on each side.")
+    p.text(467,324,306,33,"Lifting and shifting device",18,RUST,True)
+    p.picture("lift_title.png",776,324,145,33,"The heading of clause 4.10.11 identifies the second device.")
+    p.text(467,358,458,43,"> 600 mm from the centreline",23,RUST,True)
+    p.picture("lift.png",467,405,458,38,"Clause 4.10.11.2 refers to the lifting and shifting device, not the device in the question.")
+    p.ribbon("The gate saved four calls on out-of-scope questions (072–075). It missed the device error.",18.5)
 
     p=page(8)
-    p.heading(35,81,408,"What the system does",22)
-    p.heading(490,81,440,"My remaining checks",22)
+    p.heading(35,81,408,"Main findings",22)
+    p.heading(490,81,440,"My next steps",22)
     p.rule(36,126,402)
     p.rule(492,126,432)
     for i,(k,v) in enumerate([
-            ("Retrieval","BM25 led by one hit when the edition was known."),
+            ("Retrieval","BM25 found one more reference passage than Hybrid in the main test."),
             ("Edition check","The system stopped four requests for missing editions."),
-            ("Evidence Gate","It saved four calls but missed a mix-up between two devices.")]):
+            ("Evidence Gate","The gate saved four calls. Both settings mixed up the two devices.")]):
         y=141+i*97
         p.text(36,y,401,30,k,19,BLUE,True)
         p.text(36,y+31,401,60,v,18)
     for i,(k,v) in enumerate([
-            ("Verify 100 questions","Check the answers and conditions against the original pages."),
-            ("Rescore 296 records","Identical answers and evidence for the same question share one grade."),
-            ("Report any changes","Compare my scores with the initial grades and explain disagreements.")]):
+            ("Week 20    Check 100 questions","Check the answers, units and conditions\nagainst the original pages."),
+            ("Week 20    Rescore 296 records","Compare my decisions with the initial scores and document each change."),
+            ("Weeks 21 and 24    Final submission","Prepare the report and video in Week 21.\nCheck the final files in Week 24.")]):
         y=141+i*97
         p.text(491,y,432,30,k,19,BLUE,True)
         p.text(491,y+31,432,60,v,18)
@@ -289,8 +311,8 @@ def backups(pack,config,diag):
         if i==10:
             p.heading(35,80,372,"Selection on the development set",20)
             p.text(35,135,375,67,"S = (1 − w)B + wD",27,BLUE,True,'ctr',bg=SKY)
-            p.text(35,217,378,58,"B measures keyword overlap.\nD measures semantic similarity.",17.5)
-            p.text(35,288,379,61,"The system normalises each score separately within the search scope.",17)
+            p.text(35,217,378,58,"B is the BM25 keyword score.\nD is the cosine similarity score.",17.5)
+            p.text(35,288,379,61,"I used separate min–max scaling for each score within the search scope.",17)
             p.text(35,365,377,48,"Weights   0.25, 0.50, 0.75",19,BLUE,True)
             p.text(35,416,375,45,"All tied. The tie-break chose 0.50.",17.5,TEAL,True)
             p.rule(432,86,1,366)
@@ -299,9 +321,9 @@ def backups(pack,config,diag):
             p.table(455,213,[215,83,85,88],[
                 ['Question wording','BM25','Dense','Hybrid'],
                 *[[label,*[str(v) for v in data]] for label,data in zip(
-                    ['ID and technical','ID and everyday','No ID, technical','No ID, everyday'],diag)]],
+                    ['ID, technical','ID, everyday','No ID, technical','No ID, everyday'],diag)]],
                     rh=37,sz=16,high=(4,),name="Four ways to ask each diagnostic question",right=True,pad=7)
-            p.text(455,410,471,48,"ID includes the standard number and year.",17,GREY)
+            p.text(455,410,471,48,"ID means standard number and year.\nWithout an ID, the search covers a wider set.",16.5,GREY)
             p.ribbon("I chose the weight using Recall@5, then MRR@5, before testing any of the 80 questions.",17.5)
         if i==11:
             p.replace(403,"Term coverage ≥ 0.20",20)
@@ -320,13 +342,13 @@ def backups(pack,config,diag):
                 series=[config[k][key] for k in MODES]
                 table.append([name]+[f"{int(v['numerator'])}/{v['denominator']}" for v in series])
             p.table(32,77,[247,130,130,130,130,129],table,rh=36,sz=17.5,high=(-3,),name="Seven metrics and all five configurations",right=True,pad=12)
-            p.text(35,373,890,41,"240 records cover one attempt each. Another 56 cover 160 attempts.",19,BLUE,True)
+            p.text(35,373,890,41,"296 grades cover 400 attempts. 240 apply once each. The other 56 cover 160 attempts.",19,BLUE,True)
             p.text(35,416,890,50,"Sharing a grade requires the same question, answer, claims, ordered evidence and status.",17.5,NAVY)
             p.ribbon("The 400 attempts include 9 citation failures. The 9 retries do not count.",18.5)
         if i==13:
             p.replace(403,"Separate December replay with DeepSeek Flash and V4 Pro",22,role="Panel heading")
             p.replace(404,"Each model received the same 70 inputs. The quotation test covered the 64 answerable questions.",18)
-            p.replace(407,"Target quotations in 64 answers",16)
+            p.replace(407,"Matches on 64 answerable questions",16)
             p.replace(411,"Quotation matching cannot establish answer correctness.\nThe 140 replays are separate from the main test.",16)
     return pages
 
