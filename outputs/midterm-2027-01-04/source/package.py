@@ -5,7 +5,7 @@ from urllib.parse import unquote
 from zipfile import ZipFile, ZIP_DEFLATED
 page=O/'打开练习室.html'
 raw=get('practice.html')
-for key,data in [('SLIDES',rows),('BANK',qa),('PANEL',panel),('TIMES',[clock(i) for i in range(1,9)])]:
+for key,data in [('SLIDES',rows),('SPEECH',[spoken_parts(i) for i in range(1,14)]),('PROMPTS',prompts),('BANK',qa),('PANEL',panel),('TIMES',[clock(i) for i in range(1,9)])]:
     raw=raw.replace('__'+key+'__',json.dumps(data,ensure_ascii=False))
 page.write_text(raw,encoding='utf8')
 dest=O/'OCS_中期答辩离线包.zip'
@@ -33,7 +33,12 @@ with tempfile.TemporaryDirectory() as tmp:
         for i in range(13):
             p.select_option('#goto',str(i))
             p.wait_for_function("()=>document.querySelector('img').complete && document.querySelector('img').naturalWidth>0")
-            assert p.inner_text('#en')==rows[i][2]
+            assert ' '.join(p.inner_text('#en').split())==rows[i][2]
+            assert p.locator('#en span').all_text_contents()==spoken_parts(i+1)
+            assert p.text_content('#zh')==rows[i][3] and p.text_content('#cue')==rows[i][4]
+            if i>=8:
+                assert p.inner_text('#qaPrompt')==prompts[i+1][0] and p.is_visible('#zh')
+            else:assert p.is_hidden('#qaPrompt')
         p.select_option('#goto','7')
         assert p.inner_text('#next')=='结束计时'
         p.click('#next')

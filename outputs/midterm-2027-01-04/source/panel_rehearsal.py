@@ -2,9 +2,10 @@
 from html import escape
 
 
-def panel_handout(questions, frame, write, words, pdfs):
+def panel_handout(questions, frame, write, words, pdfs, plan):
     assert len(questions)==10 and all(len(q)==6 for q in questions)
     assert all(1<=int(slide)<=13 for q in questions for slide in q[0].split("、"))
+    at=lambda n: f"{sum(plan[:n-1])//60}:{sum(plan[:n-1])%60:02}"
     panels=[
         ('甲','方法与证据',[
             ('研究目标和进展',20,17,18,19),('方法和对照',25,19,23,24),('证据和可追溯性',25,21,23,24),
@@ -13,10 +14,10 @@ def panel_handout(questions, frame, write, words, pdfs):
             ('五分钟结构',20,17,18,19),('视觉和投影',25,19,22,23),('非专业评委可理解性',20,15,18,19),
             ('工程成果',20,17,18,19),('英文讲述和问答',15,12,13,14)])]
     title='模拟评委审查与答辩'
-    intro=('两位模拟评委看同一版投影片，分别追问。学生席按原始记录作答。三轮评分后，两位评委复查了最后的措辞修改。'
-           '分数只评价本次材料和模拟回答，不代表校方成绩、导师认可或本人实讲。')
+    intro=('两位模拟评委分三轮看投影片、提问、复查。本表保留之前的评审记录。讲稿后来重写，时间提示已更新。'
+           '评分仅对应当时的材料和模拟回答，不代表新版讲稿得分、本人实讲或校方成绩。')
     md=['# '+title, intro, '## 本次结论',
-        f'两位模拟评委都同意进入正式排练。英文主讲 {words} 词，目标 4:35。主讲结束后停在第 8 页。现场 3–5 分钟问答可用中文。']
+        f'上轮评审同意进入排练。新版英文主讲 {words} 词，目标 4:35。主讲结束后停在第 8 页。现场 3–5 分钟问答可用中文。']
     html='<aside>'+intro+'</aside><div class="scorepair">'
     for tag,role,rubric in panels:
         sums=[sum(r[i] for r in rubric) for i in range(1,5)]
@@ -38,14 +39,14 @@ def panel_handout(questions, frame, write, words, pdfs):
         ('复审　主动说清哪里仍有不确定性',
          '11 月存档复检和 12 月模型回放分别说明。暂缓的 12 份里有 7 份涉及符号。评分为同一助手出题和初评，隐藏组名不能消除偏差。人工复核仍待完成。'),
         ('最后验收　守住四个时间点',
-         '0:45 讲符号，1:23 讲实验，2:07 讲检索，4:00 进入总结。第 21 周准备报告初稿和视频，第 24 周终检提交。本人需要另做一次完整计时。')]
+         f'{at(3)} 讲符号，{at(4)} 讲实验，{at(5)} 讲检索，{at(8)} 进入总结。第 21 周准备报告初稿和视频，第 24 周终检提交。本人需要另做一次完整计时。')]
     for heading,body in changes:
         md+=['### '+heading,body]
         html+=f'<h2>{heading}</h2><p>{body}</p>'
     tail='训练时先遮住回答。一题先讲约 20 秒，再听追问。需要展开时，按标注的页码打开投影 PDF，指着一个数字或一条原文说。'
     md+=['## 两轮现场追问',tail,'以下十题按评审中的真实追问与意见整理，口述稿采用第一人称，已纠正模拟作答时的疏漏。']
     html+=f'<aside>{tail}</aside>'
-    pages=[frame('两位模拟评委都同意进入正式排练',f'{words} WORDS　 /　 4:35',html,1)]
+    pages=[frame('两位模拟评委的追问与修改记录',f'{words} WORDS　 /　 4:35',html,1)]
     def example(i):
         pg,q,short,long,follow,reply=questions[i]
         tag='甲乙'[i//5]+str(i%5+1)

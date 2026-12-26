@@ -1,33 +1,121 @@
-# Midterm defence · English script
+# Midterm defence
 
-## 01　0:00–0:12　Midterm presentation
+Slides 1–8 form the five-minute talk. Use slides 9–13 only for questions.
 
-Good morning. I’m Junkai Huang. I’ll show how my system answers two questions about the same railway test.
+## 01　0:00–0:16　Midterm presentation
 
-## 02　0:12–0:45　A working system for 25 standards
+Good morning. I’m Junkai Huang. My system answers questions about railway overhead line standards.
 
-I indexed twenty-five standards from fifteen files. My system checks the edition and sends relevant passages to DeepSeek. Here the reader asks how to tighten a bolt. The answer says to apply torque slowly and check for damage or deformation. Clicking the citation opens clause three point four on page six.
+If it cites the right page, can we trust the answer?
 
-## 03　0:45–1:23　When a symbol needs a second look
+## 02　0:16–0:44　A working system for 25 standards
 
-What about the torque tester? The standard requires accuracy better than plus or minus three percent. Search found the clause, but extraction turned the sign into a Chinese character. In December, the interface asked the reader to check the PDF. I also ran the new check on November’s saved Flash answer. It flagged that answer too, even though it was correct.
+I indexed twenty-five standards. How should I tighten a bolt during a torque test?
 
-## 04　1:23–2:07　How I tested five configurations
+My system sends relevant passages from the requested edition to DeepSeek.
 
-I chose settings on twenty questions, then ran the same eighty test questions five ways with DeepSeek Flash. BM25 matches keywords. Dense searches by meaning. Hybrid combines both. I turned off the edition check or the Evidence Gate, one at a time. All four hundred first attempts count. The same AI assistant drafted questions and scored answers with configuration names hidden. Those scores are provisional.
+The green answer says to apply torque slowly and check for damage. Click the citation, and both instructions appear on page six.
 
-## 05　2:07–2:47　RQ1    Which search found the right passage?
+## 03　0:44–1:31　When a symbol needs a second look
 
-First, did Hybrid find more evidence? I counted a hit if the reference passage appeared in the top five. The system knew the standard and edition for all sixty-four answerable questions. BM25 beat Hybrid by one hit. I then selected twelve facts from four other standards. With everyday wording and no number or year, Hybrid found nine and BM25 found two. The two sets cover different standards.
+How accurate must the tester be? The PDF says “better than plus or minus three percent”. In November, Flash got it right.
 
-## 06　2:47–3:22　RQ2    Did filtering prevent wrong-edition answers?
+But look at the sign. During text extraction, it became a Chinese character. My new check compared the saved answer with that faulty text. The symbols didn’t match, so it blocked a correct answer.
 
-Second, did edition filtering help? Neither setting produced a wrong-edition answer. Only one edition per family was searchable. The filter stopped four requests for missing editions before search. Without it, the model declined all four. In a separate test on excerpts from two editions, filtering moved the requested fatigue test to first place.
+In a separate December replay, the warning tells readers to check the PDF. Of twelve replies blocked overall, nine had initially been marked correct.
 
-## 07　3:22–4:00　RQ3    Did screening reduce unsupported answers?
+## 04　1:31–2:09　How I tested five configurations
 
-Third, did the Evidence Gate prevent unsupported answers? It stops generation if no passage looks relevant. It saved four calls on questions outside the standards, including tomorrow’s weather. Both settings still made the same mistake. The answer gave the right limit for one device, then added a rule for another. At exactly six hundred millimetres, only the first condition is met.
+That check runs after generation. My main experiment tested three steps before Flash answers.
 
-## 08　4:00–4:35　What the tests show and what remains
+I used twenty questions to choose settings, then ran eighty more five ways. That’s four hundred first attempts.
 
-I can now trace an answer back to its source. I still need to check whether the source supports every claim. Identical outputs for the same question can share a grade. By week twenty, I aim to verify all one hundred questions and rescore all two hundred and ninety-six records. I’ll report any changes. Thank you.
+I compared three search methods. Then I kept Hybrid and switched off either the edition filter or the Evidence Gate.
+
+The same AI assistant drafted the questions and graded the answers, so the scores are provisional.
+
+## 05　2:09–2:48　RQ1    Which search found the right passage?
+
+First, I counted a hit if the right passage appeared in the top five. BM25 uses keywords. Dense searches by meaning. Hybrid combines them.
+
+With a known standard and year, BM25 led Hybrid by one hit.
+
+On twelve everyday questions without a standard number or year, Hybrid found nine passages and BM25 found two. The standards differed too, so wording alone may not explain the change.
+
+## 06　2:48–3:28　RQ2    Did filtering prevent wrong-edition answers?
+
+Next, why were there no wrong-edition answers? Only one edition per standard was searchable. The filter stopped four requests for missing editions. Without it, Flash declined all four anyway.
+
+I then tested excerpts from two editions. Here, one clause number refers to different tests. Filtering put the requested fatigue test first.
+
+This shows better retrieval. Its effect on answers remains unclear.
+
+## 07　3:28–4:04　RQ3    Did screening reduce unsupported answers?
+
+Finally, the Evidence Gate skips generation if no passage looks relevant. It saved four calls on questions like tomorrow’s weather.
+
+Yet both settings made the same mistake. The reader asked about the device in green. Exactly six hundred millimetres is enough.
+
+The answer added the red rule requiring more than six hundred. It looked relevant, but it covered another device on the same page.
+
+## 08　4:04–4:35　What the tests show and what remains
+
+So the right page alone isn’t enough. We still need to check each symbol and ask which device the rule covers.
+
+By week twenty, I plan to check all one hundred questions against the originals.
+
+Identical results on the same question share a grade, leaving two hundred and ninety-six records to rescore. I’ll report any changes. Thank you.
+
+## 09　Q&A　How the current system works
+
+**How does the system get from a question to the source?**
+
+Take the bolt question. Before anyone asks it, I’ve already split the standards into passages and saved the edition and page for each one.
+
+When the question comes in, my system checks the edition, ranks the passages and screens the top five.
+
+DeepSeek writes from the passages that pass. My program then checks the citations. The newer version also checks quantities. The reader can open the page and verify the wording.
+
+The system passed 249 automated tests and 21 browser checks.
+
+## 10　Q&A　Hybrid weights and the 48 extra queries
+
+**How did you choose the weight and test the effect of wording?**
+
+A keyword score and a similarity score use different scales. I first rescale each one to the same range. A weight of one half gives them equal influence in the formula.
+
+All three weights tied on the development set, so I followed the tie-break rule.
+
+For the effect of wording, compare the bottom two rows. The same twelve facts appear without identifiers. Switching to everyday language cut keyword hits from ten to two. Hybrid went from ten to nine.
+
+## 11　Q&A　What the Evidence Gate can filter
+
+**What does the gate remove, and why did it miss the device error?**
+
+The gate asks whether a passage is worth sending to the model.
+
+It passes if term coverage reaches twenty percent or if the raw cosine similarity reaches zero point five. BM25 only supplies the first signal.
+
+To isolate the gate, I kept the saved rankings fixed and applied the rule again. It kept twenty-eight of fifty passages on unanswerable questions.
+
+On the device question, all five passed. They looked relevant, but relevance alone couldn’t tell us which rule applied.
+
+## 12　Q&A　First attempts and provisional scores
+
+**Why are there 296 grades for 400 first attempts?**
+
+All four hundred first attempts count. If two runs of the same question produced the same answer, claims and status, I also checked that the evidence matched in content and order. Only then could they share a grade.
+
+Two hundred and forty grades each cover one attempt. Another fifty-six cover the remaining one hundred and sixty.
+
+That’s why I have two hundred and ninety-six records to review. I’ll keep the original scores and report any disagreements.
+
+## 13　Q&A　Flash and Pro on the same inputs
+
+**Why do the examples show Pro? Was it more accurate than Flash?**
+
+The main experiment used Flash. To see what changed with a different model, I later gave Flash and Pro the same seventy inputs each.
+
+For the sixty-four answerable questions, Pro matched the target quotation in six more cases. The median time was about one and a quarter seconds for Flash and two seconds for Pro.
+
+A model can quote the right page and still apply the wrong rule, as we saw with the two devices. I can’t conclude that Pro was more accurate.

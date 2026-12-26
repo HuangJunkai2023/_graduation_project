@@ -4,12 +4,12 @@
     "min_footer_gap_px": 65
   },
   "逐页双语讲稿": {
-    "pages": 4,
-    "min_footer_gap_px": 142
+    "pages": 7,
+    "min_footer_gap_px": 72
   },
   "English": {
-    "pages": 2,
-    "min_footer_gap_px": 88
+    "pages": 4,
+    "min_footer_gap_px": 61
   },
   "中文问答30题": {
     "pages": 10,

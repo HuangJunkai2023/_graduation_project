@@ -4,6 +4,7 @@ rows=parse()
 words=sum(len(row[2].split()) for row in rows[:8])
 from html import escape
 from panel_rehearsal import panel_handout
+from panel_copy import spoken_parts
 from playwright.sync_api import sync_playwright
 import pymupdf as fitz
 T=O/'training'
@@ -18,31 +19,79 @@ def frame(title,subtitle,content,idx):
     return f'<section><header><b>SWJTU–LEEDS　 /　 OCS</b><span>{subtitle}</span></header><h1>{title}</h1>{content}<footer>黄俊凯　 /　 MIDTERM DEFENCE　　2027<span>{idx:02}</span></footer></section>'
 style="""@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#19364b;font:16px/1.65 Arial,'Microsoft YaHei',sans-serif}section{break-after:page;width:210mm;height:296.6mm;padding:14mm 15mm 17mm;position:relative}section:last-child{break-after:auto}header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.5px;color:#436078}footer{position:absolute;bottom:8mm;left:15mm;right:15mm;border-top:1px solid #a1b7c8;padding-top:5px}h1{font-size:28px;line-height:1.24;color:#134c91;margin:9px 0 21px}h2{font-size:18px;line-height:1.38;color:#134c91;margin:12px 0 7px}b{color:#08776f}strong{color:#91430d}p{margin:7px 0}article{border-top:1px solid #b6ccd9;padding:6px 0 12px}small{font-size:13px;color:#436078}div.en{font-size:18px;line-height:1.47;margin:5px 0}article.qa{font-size:15.5px;line-height:1.62;min-height:280px}article.qa h2{font-size:18px}aside{padding:12px 16px;background:#eef5fa;border-left:4px solid #134c91;margin:12px 0}div.learn{font-size:17px;line-height:1.82}div.learn h2{margin:24px 0 9px;font-size:20px}div.learn p{margin:0 0 16px}div.speak{line-height:1.5;font-size:15px}div.mem{font-size:20px;line-height:1.46}article:has(.mem){padding:1px 0 6px}article:has(.mem) h2{font-size:17px;margin:10px 0 6px}div.mem h2{font-size:16px;color:#08776f}div.mem p{margin-bottom:18px}"""
 style+="""div.scorepair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}div.scorepair table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}div.scorepair th,div.scorepair td{padding:5px 3px;border-bottom:1px solid #d0dce3;text-align:center;font-variant-numeric:tabular-nums}div.scorepair th:first-child,div.scorepair td:first-child{text-align:left}div.scorepair th{color:#fff;background:#154d8d}div.scorepair tr:last-child{font-weight:bold;background:#eef5fa;color:#134c91}article.drill{font-size:15.3px;line-height:1.58;padding:4px 0 14px}article.drill h2{font-size:17.5px;margin:11px 0 9px}article.drill p{margin:6px 0}"""
+style+="""
+.script h2{font-size:17.5px;line-height:1.35;margin:7px 0 8px}
+.script h2 b{font-variant-numeric:tabular-nums;margin-right:6px}
+.script .oral{font:18px/1.39 Arial;color:#122e47}
+.script .oral span{display:block;margin:0 0 4px}
+.script .translate{font:15px/1.57 'Microsoft YaHei';color:#324e64;margin:9px 0}
+.script .cue{font:14px/1.55 'Microsoft YaHei';color:#60441e;margin:6px 0 1px}
+.script .cue b{font-size:13px;color:#81501d}
+.script article{padding:6px 0 14px}
+.script.only .oral{font-size:19px;line-height:1.35}
+.script.only article{padding:4px 0 9px}
+.script.only .oral span{margin-bottom:4px}
+.script.qaonly .translate{font-size:16px;color:#122e47}
+.script.qaonly .oral{font-size:16.5px;color:#324e64}
+.script aside{font-size:15px}
+.script .prompt{color:#0b6c66;font-weight:bold;margin:5px 0}
+"""
 pdfs={}
-panel_handout(panel,frame,write,words,pdfs)
-md=[f'# 5 分钟英文汇报 · 中文对照\n\n主讲 {words} 词。排练目标 4:35，累计时间包括翻页和指图。第 8 页停，9–13 页仅备问。']
-eng=['# Midterm defence · English script']
-for i,(title,_,en,cn,cue,src) in enumerate(rows,1):
-    head=f'## {i:02}　{clock(i) if i<=8 else "Backup"}　{title}'
-    md.extend([head,en,cn,'**现场提示**　'+cue,'**证据**　'+src])
-    if i<=8:eng.extend([head,en])
+panel_handout(panel,frame,write,words,pdfs,plan)
+prompts={
+    9:('系统收到问题后，怎么一步步找到原文？','How does the system get from a question to the source?'),
+    10:('权重为什么取一半？换个问法真的会影响检索吗？','How did you choose the weight and test the effect of wording?'),
+    11:('门控实际筛掉了什么？为什么还会混淆装置？','What does the gate remove, and why did it miss the device error?'),
+    12:('400 次首次运行，为什么只有 296 条评分记录？','Why are there 296 grades for 400 first attempts?'),
+    13:('为什么界面用 Pro，主实验却用 Flash？换模型更准吗？','Why do the examples show Pro? Was it more accurate than Flash?')
+}
+md=['# 中期答辩逐页双语讲稿',f'英文主讲 {words} 词，目标 4:35，包含翻页和指图。第 8 页结束主讲。第 9–13 页按需作答，中文在前。']
+eng=['# Midterm defence','Slides 1–8 form the five-minute talk. Use slides 9–13 only for questions.']
+for i,(title,sec,en,cn,cue,src) in enumerate(rows,1):
+    head=f'## {i:02}　{clock(i) if sec else "Q&A"}　{title}'
+    turns=spoken_parts(i)
+    md.append(head)
+    eng.append(head)
+    if sec:
+        md.extend([*turns,cn])
+    else:
+        md.extend(['**评委可能会问**　'+prompts[i][0],cn,*turns])
+        eng.append('**'+prompts[i][1]+'**')
+    md.extend(['**指图提示**　'+cue,'**核对依据**　'+src])
+    eng.extend(turns)
 write('逐页双语讲稿.md','\n\n'.join(md))
 write('English.md','\n\n'.join(eng))
-for name,groups in [('逐页双语讲稿',[(1,3),(4,5),(6,7),(8,8)]),('English',[(1,4),(5,8)])]:
+for name,groups in [('逐页双语讲稿',[(1,2),(3,4),(5,6),(7,8),(9,10),(11,12),(13,13)]),
+                    ('English',[(1,4),(5,8),(9,11),(12,13)])]:
     pages=[]
+    single=name=='English'
     for ix,(first,last) in enumerate(groups,1):
+        qa_page=first>8
         items=''
         for i in range(first,last+1):
-            h,_,en,cn,cue,src=rows[i-1]
-            items+=f'<article><h2><b>{i:02}　{clock(i)}</b>　{h}</h2>'
-            if name=='English':items+=f'<div class="mem">{en}</div>'
-            else:items+=f'<div class="en">{en}</div><p>{cn}</p><small>{cue}</small>'
+            h,sec,en,cn,cue,_=rows[i-1]
+            label=f'{i:02}' if qa_page else f'{i:02}　{clock(i)}'
+            items+=f'<article><h2><b>{label}</b> {escape(h)}</h2>'
+            en_html='<div class="oral" lang="en">'+''.join(f'<span>{escape(part)}</span>' for part in spoken_parts(i))+'</div>'
+            zh_html=f'<p class="translate">{escape(cn)}</p>'
+            if qa_page:
+                items+=f'<p class="prompt">{escape(prompts[i][int(single)])}</p>'
+            items+=en_html if single else (zh_html+en_html if qa_page else en_html+zh_html)
+            if not single:
+                items+=f'<p class="cue"><b>提示　</b>{escape(cue)}</p>'
             items+='</article>'
-        if first==8 and name!='English':
-            items+='<aside>第 8 页结束。以下是问答时的备用页索引。</aside>'
-            for n,desc in [(9,'如何从文件找到原始证据'),(10,'选参和同一事实的四种问法'),(11,'门控放行和拦截的范围'),(12,'296 条评分如何覆盖 400 条首次记录'),(13,'配对模型回放的适用范围')]:
-                items+=f'<p><b>{n:02}　{rows[n-1][0]}</b>　{desc}</p>'
-        pages.append(frame('English rehearsal' if name=='English' else '英文汇报与中文对照',f'{clock(first).split("–")[0]} – {clock(last).split("–")[1]}　 /　 4:35',f'<div class="speak">{items}</div>',ix))
+        if first==1 and not single:
+            items+='<aside>英文分段处可停一下，留给评委看图。中文是对照稿，棕色提示帮助指图。第 8 页讲完后，停在总结页听问题。</aside>'
+        if first==13 and not single:
+            items+='<aside><b>问题对应哪一页</b><br>03　符号提取出错与显示检查　　05、10　关键词和语义检索<br>06　缺版请求与双版本节选　　　　07、11　门控与两种装置<br>09　系统工作流程　　　　　　　　12　评分记录和人工复核<br>13　Flash 与 Pro 的引文匹配和耗时</aside>'
+        if qa_page:
+            title='Questions from the panel' if single else '中文备答与英文对照'
+            sub='Q&A ONLY　 /　 '+f'{first:02}–{last:02}' if first!=last else 'Q&A ONLY　 /　 13'
+        else:
+            title='English rehearsal' if single else '英文汇报与中文对照'
+            sub=f'{tm(sum(plan[:first-1]))} – {tm(sum(plan[:last]))}　 /　 4:35'
+        tag='only' if single else ('qaonly' if qa_page else 'paired')
+        pages.append(frame(title,sub,f'<div class="script {tag}">{items}</div>',ix))
     pdfs[name]=pages
 pages=[];md=['# 中文问答 30 题\n\n前15题优先。先读题合上答案，用一句话作答。展开时选一个数字或案例，最后说清适用范围。短答与展开按约15秒和40秒的上限准备，无须填满时间。']
 for i,(page,q,short,long,follow,reply) in enumerate(qa,1):
@@ -66,14 +115,14 @@ write('大白话项目手册.md','\n\n'.join(md))
 card="""<aside><b>英文主讲 4:35　　中文问答 3–5 分钟　　交大报告纸质两份</b><br>1 月 4 日暂定，核实教室、场次、签字和填表信息。只共享放映窗口。</aside>
 <h2>8 页主讲节奏</h2>"""
 for i,word in enumerate([
-    'Introduce two questions about the same torque test.',
+    'If it cites the right page, can we trust the answer?',
     '003. Point to the answer, then clause 3.4 on PDF page six.',
-    '041. Compare the two signs. Separate the Flash check and the Pro replay.',
+    '041. The answer was correct. The check used text that had lost the ± sign.',
     '20 to choose settings, 80 to test, 400 attempts. Explain provisional grading.',
     'BM25 led 62 to 61. The 12 extra examples came from other standards.',
     '0/68 in both groups. Four missing editions. The excerpts test search only.',
-    'Four other calls avoided. At 600 mm only the first condition holds.',
-    'Verify 100 questions and rescore 296 records. Thank the panel.'],1):
+    'Four fewer calls. Only the first device allows exactly 600 mm.',
+    'Answer the opening question. Check 100 questions and rescore 296 records.'],1):
     card+=f'<p><b>{i:02}　{clock(i)}　</b>{word}</p>'
 card+="""
 <h2>追问时用 PDF 页码直达</h2>
@@ -82,7 +131,8 @@ card+="""
 <p><b>11　门控</b>　覆盖率 ≥ 0.20 或余弦 ≥ 0.50。不可答题 50 段留 28 段。</p>
 <p><b>12　评分</b>　240 条各覆盖一次，56 条覆盖 160 次。初评存在同源偏差。</p>
 <p><b>13　模型</b>　Flash 50/64，Pro 56/64。引文匹配无法证明答案正确。</p>
-<aside><strong>留足结尾时间</strong>　4:00 进入总结，保留第 4 页评分限制。讲完第 8 页停留，问答时再打开备用页或演示视频。</aside>"""
+<aside><strong>留足结尾时间</strong>　__LAST__ 进入总结，保留第 4 页评分限制。讲完第 8 页停留，问答时再打开备用页或演示视频。</aside>"""
+card=card.replace('__LAST__',tm(sum(plan[:7])))
 pdfs['考前一页卡']=[frame('中期答辩随身卡',f'5 MINUTES　 /　 {words} WORDS',card,1)]
 def build():
     with sync_playwright() as pw:
