@@ -1,0 +1,26 @@
+{
+  "run": "0c34ee3b8c6ea2bb2f9ae1bf7e7a7e584983fa163a96740b0392085124f7e6a8",
+  "records": "228b27746b04bcf83f991dfe058cf5e82875c58680af3d01cb2f27c7f5e89a35",
+  "mask_sha256": "8fe81b9250fb328855bacf1e0f2690dd2eb5d6c19bac6355857c27fa35513435",
+  "label_sha256": "469d07849cbda18c8aa1b3122cea05890692352c6afff95246ecd39622ac5156",
+  "counts": {
+    "content": {
+      "W": 57,
+      "C": 179,
+      "R": 40,
+      "I": 26,
+      "X": 22,
+      "F": 54,
+      "H": 15,
+      "L": 12,
+      "P": 9,
+      "U": 2
+    },
+    "citations": {
+      "S": 272,
+      "N": 9,
+      "M": 3
+    }
+  },
+  "method": "Codex provisional content and cited-span review, condition labels hidden, status rules for non-displays on answerable items, no student verification"
+}

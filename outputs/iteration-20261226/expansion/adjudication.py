@@ -161,3 +161,19 @@ def outline():
             decisions[k]=("F","存在参考答案，当前未给出实质性陈述。仅干扰段条件的拒答另行评价")
     record_batch("content",decisions,"assistant_status_rule")
     print("Fixed by status",len(decisions))
+
+
+def seal():
+    """Seal the semantic worksheet before merging it with condition labels."""
+    data = tasks()
+    labels = verify_labels(data)
+    for stage in ("content","citations"):
+        require(set(labels[stage])==set(data[stage]), "Ungraded task")
+    info = dict(run=data["run"], records=data["records"], mask_sha256=hashed(QUEUE/"tasks.json"),
+                label_sha256=canonical_hash(labels),
+                counts={k:dict(Counter(r["code"] for r in v.values())) for k,v in labels.items()},
+                method="Codex provisional content and cited-span review, condition labels hidden, "
+                       "status rules for non-displays on answerable items, no student verification")
+    once(HERE/"receipts"/"provisional.json",info)
+    print(info["counts"])
+    return labels
