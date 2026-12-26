@@ -1,0 +1,9 @@
+﻿item,risk,intended_sufficiency,coverage,cosine,gate_kept,model_action,B3_initial,A2_initial,post_hoc_display
+G1S,device,True,0.75,0.7091617975706113,True,answered,answered,answered,answered
+G1I,device,False,0.5384615384615384,0.6894839116350937,True,answered,invalid_quantity,invalid_quantity,invalid_quantity
+G2S,adjacent_clause,True,0.5454545454545454,0.7210595949095002,True,answered,answered,answered,answered
+G2I,adjacent_clause,False,0.25,0.6417563066827888,True,insufficient,insufficient_evidence,insufficient_evidence,insufficient_evidence
+G3S,condition,True,0.75,0.7691257538581113,True,answered,answered,answered,answered
+G3I,condition,False,0.4,0.6384777482222824,True,insufficient,insufficient_evidence,insufficient_evidence,insufficient_evidence
+G4S,quantity_and_unit,True,0.6923076923076923,0.7684460564385223,True,answered,answered,answered,answered
+G4I,quantity_and_unit,False,0.6153846153846154,0.7043611083879747,True,answered,answered,answered,invalid_quantity

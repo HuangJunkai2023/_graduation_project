@@ -1,0 +1,91 @@
+{
+  "renderer": "Microsoft Word PDF, print quality",
+  "documents": {
+    "report": {
+      "pages": 5,
+      "sha256": "2486cbde9b09aec0b9e4da611683a8fd3c11d0985ee34c9da0c5b27aff1433a7",
+      "outside": [],
+      "suspect_glyphs": [],
+      "words": [
+        639,
+        847,
+        742,
+        867,
+        748
+      ],
+      "conclusion_start": [
+        4
+      ],
+      "lo16": [
+        5
+      ],
+      "last_ref": [
+        5
+      ],
+      "lo_labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "docx_sha256": "84067e687ff01f52643c2fc7e8a10007327861c746e5d41d6947d01d797832d7"
+    },
+    "assembly": {
+      "pages": 8,
+      "sha256": "e062c17380f9cce4137c44dc382394c061742d5e0349831f1dc51f60cd4dfed2",
+      "outside": [],
+      "suspect_glyphs": [],
+      "words": [
+        128,
+        233,
+        639,
+        847,
+        742,
+        867,
+        748,
+        127
+      ],
+      "conclusion_start": [
+        6
+      ],
+      "lo16": [
+        7
+      ],
+      "last_ref": [
+        7
+      ],
+      "lo_labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "docx_sha256": "bebf20f91d4a71e3d25430e731c0e3cb9a4f484fedc7452f82ede6c326871567"
+    }
+  },
+  "content_match_excluding_running_headers": true
+}

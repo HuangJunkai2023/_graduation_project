@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="246.24pt" height="177.12pt" viewBox="0 0 246.24 177.12" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 177.12
+L 246.24 177.12
+L 246.24 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 3.44736 43.57152
+L 113.02416 43.57152
+L 113.02416 23.20272
+L 3.44736 23.20272
+z
+" clip-path="url(#p340ad23e16)" style="fill: #e6edf1"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.62016 43.74864
+Q 57.62016 48.35376 57.62016 52.008551
+" clip-path="url(#p340ad23e16)" style="fill: none; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 59.02016 49.208551
+L 57.62016 52.008551
+L 56.22016 49.208551
+z
+" clip-path="url(#p340ad23e16)" style="fill: #14354a; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 3.44736 73.68192
+L 113.02416 73.68192
+L 113.02416 53.31312
+L 3.44736 53.31312
+z
+" clip-path="url(#p340ad23e16)" style="fill: #e6edf1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 57.62016 73.85904
+Q 57.62016 78.46416 57.62016 82.118951
+" clip-path="url(#p340ad23e16)" style="fill: none; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 59.02016 79.318951
+L 57.62016 82.118951
+L 56.22016 79.318951
+z
+" clip-path="url(#p340ad23e16)" style="fill: #14354a; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 3.44736 103.79232
+L 113.02416 103.79232
+L 113.02416 83.42352
+L 3.44736 83.42352
+z
+" clip-path="url(#p340ad23e16)" style="fill: #14354a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 57.62016 103.96944
+Q 57.62016 108.57456 57.62016 112.229351
+" clip-path="url(#p340ad23e16)" style="fill: none; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 59.02016 109.429351
+L 57.62016 112.229351
+L 56.22016 109.429351
+z
+" clip-path="url(#p340ad23e16)" style="fill: #14354a; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 3.44736 133.90272
+L 113.02416 133.90272
+L 113.02416 113.53392
+L 3.44736 113.53392
+z
+" clip-path="url(#p340ad23e16)" style="fill: #e6edf1"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 57.62016 134.07984
+Q 57.62016 138.68496 57.62016 142.339751
+" clip-path="url(#p340ad23e16)" style="fill: none; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 59.02016 139.539751
+L 57.62016 142.339751
+L 56.22016 139.539751
+z
+" clip-path="url(#p340ad23e16)" style="fill: #14354a; stroke: #14354a; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 3.44736 164.01312
+L 113.02416 164.01312
+L 113.02416 143.64432
+L 3.44736 143.64432
+z
+" clip-path="url(#p340ad23e16)" style="fill: #e6edf1"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="7.63344" y="12.118084" transform="rotate(-0 7.63344 12.118084)">Processing</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="12.128475" transform="rotate(-0 122.62752 12.128475)">Checks and actions</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="7.87968" y="35.73693" transform="rotate(-0 7.87968 35.73693)">Index the text</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.65px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="35.646289" transform="rotate(-0 122.62752 35.646289)">File ID, page or row</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="7.87968" y="65.84733" transform="rotate(-0 7.87968 65.84733)">Check the edition</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.65px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="65.758717" transform="rotate(-0 122.62752 65.758717)">Absent or unclear? Stop.</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #ffffff" x="7.87968" y="95.952808" transform="rotate(-0 7.87968 95.952808)">Rank passages</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.65px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="95.869117" transform="rotate(-0 122.62752 95.869117)">Score the first five here.</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="7.87968" y="126.06813" transform="rotate(-0 7.87968 126.06813)">Screen evidence</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.65px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="125.994384" transform="rotate(-0 122.62752 125.994384)">No candidate left? Stop.</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="7.87968" y="156.196108" transform="rotate(-0 7.87968 156.196108)">Generate and verify</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.65px; font-family: 'Calibri'; text-anchor: start; fill: #14354a" x="122.62752" y="156.089917" transform="rotate(-0 122.62752 156.089917)">Open each cited source.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p340ad23e16">
+   <rect x="0" y="0" width="246.24" height="177.12"/>
+  </clipPath>
+ </defs>
+</svg>

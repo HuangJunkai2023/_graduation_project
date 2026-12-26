@@ -1,0 +1,10 @@
+﻿arm,qid,first_status,attempt_id,recovery_status
+B1,test-004,invalid_citation,2,answered
+B1,test-059,invalid_citation,2,invalid_citation
+B2,test-012,invalid_citation,2,invalid_citation
+B2,test-059,invalid_citation,2,answered
+B3,test-007,invalid_citation,2,answered
+B3,test-059,invalid_citation,2,invalid_citation
+A1,test-059,invalid_citation,2,answered
+A2,test-012,invalid_citation,2,answered
+A2,test-059,invalid_citation,2,invalid_citation
