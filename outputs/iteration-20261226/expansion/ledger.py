@@ -61,7 +61,30 @@ def verify_request(event, sha, key, kind, attempt, identity, payload):
     return raw["value"]
 
 
+def verify_retrieval(replayed, archived, counter):
+    """Check every field. Bound tolerances strictly to score fields affected by summation."""
+    left, right = dict(replayed),dict(archived)
+    for name in ("sources","retrieved_sources"):
+        if name not in left and name not in right:
+            continue
+        a,b = left.pop(name),right.pop(name)
+        require([s["id"] for s in a]==[s["id"] for s in b],"Retrieved IDs or rank changed")
+        for x,y in zip(a,b):
+            source,record = dict(x),dict(y)
+            for k in ("bm25_score","bm25_normalized","dense_normalized","score","vector_score"):
+                if k not in source and k not in record:
+                    continue
+                u,v = source.pop(k),record.pop(k)
+                if u!=v:
+                    require(u is not None and v is not None and abs(u-v)<=1e-12,"Numerical score drift")
+                    counter[k]+=1
+                    counter["max_diff"]=max(counter["max_diff"],abs(u-v))
+            require(source==record,"Source content, gate data or citations changed")
+    require(left==right,"Other stage differences")
+
+
 def audit(batch=None, replay=False):
+    counter = Counter()
     if replay:
         db, plan = for_execution()
         cache = Cache()
@@ -97,9 +120,9 @@ def audit(batch=None, replay=False):
                     ref = pipe.answer(item["question"],history=item["history"],mode=mode,top_k=5,generate=False,
                                       evidence_check=gate,edition_filter=edition)
                     ref.pop("timings")
-                    require(ref=={k:v for k,v in res.items() if k!="timings"},"Retrieval replay drift "+name)
+                    verify_retrieval(ref,{k:v for k,v in res.items() if k!="timings"},counter)
                 elif arm!="D0":
-                    require(probe(db,item,arm,cache)==res,"Evidence assignment mismatch")
+                    verify_retrieval(probe(db,item,arm,cache),res,counter)
             expected = direct_payload(item) if arm=="D0" else (
                 (SYSTEM,build_prompt(item["question"],res["resolved_query"],res["sources"]))
                 if res["status"]=="retrieval_only" else None)
@@ -141,6 +164,8 @@ def audit(batch=None, replay=False):
                    tokens=sum(t["event"]["usage"].get("total_tokens",0) for t,_,_ in runs if t["event"]),
                    estimated_yuan=round(sum(cny(t["event"]) or 0 for t,_,_ in runs),8),
                    unpriced_calls=sum(cny(t["event"]) is None for t,_,_ in runs))
+    if replay:
+        print("Score-only differences",dict(counter))
     return summary, runs
 
 

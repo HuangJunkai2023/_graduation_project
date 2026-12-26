@@ -83,6 +83,18 @@ def main():
     if "saved_review" in st.session_state:
         st.success(st.session_state.pop("saved_review"))
     name = st.sidebar.text_input("实际复核人姓名")
+    flash = HERE.parents[1]/"iteration-20261226"/"expansion"
+    local = HERE.parents[2]/"project/qa_system/runtime/comparison-v1/review/tasks.json"
+    if local.is_file() and (flash/"receipts/queue.json").is_file() and (flash/"flash_review.py").is_file():
+        if st.sidebar.toggle("Flash 补充实验复核", key="flash_mode"):
+            if str(flash) not in sys.path:
+                sys.path.insert(0,str(flash))
+            from flash_review import render as render_flash
+            try:
+                render_flash(st,lock,current.people,name,panel)
+            except (ValueError,KeyError,OSError) as exc:
+                st.error(f"请核对补充实验材料。{exc}")
+            return
     batch = st.sidebar.selectbox("批次", list(BATCH), format_func=BATCH.get)
     ids = p.batches[batch] if batch != 'all' else [q["question_id"] for q in p.questions]
     choices = ["reference"] + (["passage"] if batch == "dev" else ["grade"]) + ["resolve", "result"]
