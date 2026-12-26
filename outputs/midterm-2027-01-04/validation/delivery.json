@@ -6,19 +6,19 @@
   "report_monochrome": true,
   "matched_metric_cells": 35,
   "slots": [
-    12,
-    33,
+    16,
+    28,
+    47,
     38,
-    44,
+    39,
     40,
-    35,
-    38,
-    35
+    36,
+    31
   ],
   "video_frames": 1378,
   "video_sha256": "c4ade7197896ee413d2e48682cfbae0f3739018afa989ea0f0bc79799084005b",
   "seconds": 45.93333333333333,
-  "synthetic_timing_seconds": 226.33,
+  "synthetic_timing_seconds": 249.98,
   "student_rehearsal": "not recorded",
-  "words": 432
+  "words": 469
 }

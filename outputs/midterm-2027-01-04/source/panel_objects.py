@@ -7,6 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import re
 
 from lxml import etree as E
+from panel_copy import spoken_parts
 from PIL import Image
 import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -82,9 +83,15 @@ def revise_notes(blobs,i,row):
         if item.tag.endswith('}p'):tx.remove(item)
     lines(tx,"Notes",13,BLUE,True,'l')
     lines(tx,("Slide %d    %s"%(i, f"{sec} seconds" if sec else "Questions only")),11,GREY,True,'l',bullet=True)
-    lines(tx,en,13,NAVY,False,'l',bullet=True)
-    lines(tx,cn,12,NAVY,False,'l',bullet=True,zh=True)
-    lines(tx,cue,11,TEAL,False,'l',bullet=True,zh=True)
+    parts=spoken_parts(i)
+    assert ' '.join(parts)==en
+    if not sec:
+        lines(tx,cn,13,NAVY,False,'l',bullet=True,zh=True)
+    for part in parts:
+        lines(tx,part,13 if sec else 12,NAVY,False,'l',bullet=True)
+    if sec:
+        lines(tx,"中文对照　"+cn,12,NAVY,False,'l',bullet=True,zh=True)
+    lines(tx,"提示　"+cue,11,TEAL,False,'l',bullet=True,zh=True)
     lines(tx,'\n',8,NAVY,False,'l')
     lines(tx,"Sources",12,BLUE,True,'l')
     lines(tx,source,10,GREY,False,'l',bullet=True)

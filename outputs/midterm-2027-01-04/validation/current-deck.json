@@ -2,7 +2,7 @@
   "main": 8,
   "hidden": 5,
   "seconds": 275,
-  "english_words": 432,
+  "english_words": 469,
   "notes_in_two_languages": 13,
   "charts": 5,
   "embedded_workbooks": 5,
@@ -12,9 +12,9 @@
   "native_layout_warnings": [],
   "template_source_sha256": "1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794",
   "files": {
-    ".pptx": "d75028fb74cf74be7d0f26e194865f84b812af6246c278d34a8fdfac8232be92",
+    ".pptx": "ed0b29378a5178c93c724767694bd8080110db618ffc4f6c2bc12f089750b480",
     ".pdf": "d5792f25ae463c237205484097180ad195c6804c329a51e6cceaf0cf7dd05865",
-    ".md": "6f0d5b40b616ddce00828c299ddde7263a34e45789e215b49a50bc4fb1026519"
+    ".md": "8030a2e7bf6fbfd16bb98168d2784df1cb5575edf35180437313b4e8c01ac07c"
   },
   "integrity": {
     "findings": 0,
@@ -49,5 +49,13 @@
       }
     ]
   },
-  "editable": "PowerPoint save and reopen of a temporary copy. Text edit, table edit, chart resize and native data verified."
+  "editable": "PowerPoint save and reopen of a temporary copy. Text edit, table edit, chart resize and native data verified.",
+  "notes_revision": {
+    "prior_file_sha256": "d75028fb74cf74be7d0f26e194865f84b812af6246c278d34a8fdfac8232be92",
+    "changed_notes_only": 13,
+    "native_notes_readback": 13,
+    "identical_projection_pages": 13,
+    "main_scripts": 8,
+    "question_scripts": 5
+  }
 }

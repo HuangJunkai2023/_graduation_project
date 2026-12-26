@@ -2,15 +2,15 @@
   "voice": "SAPI Zira",
   "rate": -2,
   "seconds": [
-    10.26,
-    25.46,
-    30.58,
-    36.4,
-    34.67,
-    29.42,
-    32.45,
-    27.09
+    14.85,
+    24.11,
+    41.72,
+    35.08,
+    36.19,
+    36.88,
+    32.25,
+    28.9
   ],
-  "script_sha256": "069f96b393bb8446c33b5a0b2342ecbe5fe4f03a3eb2b61803faf7ccee05d81b",
+  "script_sha256": "b3ee08b9aee8730ba89330f836924bb50117b9c5e84c5c6e54b4cb6d5f986755",
   "student_rehearsal": false
 }

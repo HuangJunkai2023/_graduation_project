@@ -12,7 +12,7 @@ from lxml import etree as E
 import openpyxl
 import pymupdf as fitz
 
-from panel_copy import PLAN as plan, ROWS, script
+from panel_copy import PLAN as plan, ROWS, script, spoken_parts
 from panel_deck import BASE, O, PRIVATE, ROOT, HASH, ORIGINAL, build, check_sources, load, render, save
 from panel_objects import NS
 
@@ -80,9 +80,17 @@ def verify(path,rows):
             notes=E.fromstring(archive.read(f'ppt/notesSlides/notesSlide{i}.xml'))
             tx=notes.xpath('//p:sp[.//p:ph[@type="body"]]/p:txBody',namespaces=NS)[0]
             sec=f"{row[1]} seconds" if row[1] else "Questions only"
-            assert tx.xpath('.//a:t/text()',namespaces=NS)==[
-                'Notes', f'Slide {i}    {sec}', *row[2:5], 'Sources', row[5]], i
-            assert len(tx.xpath('.//a:buChar',namespaces=NS))==5
+            parts=spoken_parts(i)
+            assert ' '.join(parts)==row[2]
+            speech=[*parts,'中文对照　'+row[3]] if row[1] else [row[3],*parts]
+            expected=['Notes',f'Slide {i}    {sec}',*speech,'提示　'+row[4],'','','Sources',row[5]]
+            paragraphs=tx.xpath('./a:p',namespaces=NS)
+            assert [''.join(p.xpath('.//a:t/text()',namespaces=NS)) for p in paragraphs]==expected,i
+            for paragraph,line in zip(paragraphs,expected):
+                bullet=bool(paragraph.xpath('./a:pPr/a:buChar',namespaces=NS))
+                assert bullet==(line not in ('Notes','Sources','')),(i,line)
+                if line in ('Notes','Sources'):
+                    assert paragraph.xpath('.//a:rPr/@b',namespaces=NS)==['1']
             if i==10:
                 vals=sl.xpath('//a:tbl/a:tr[position()>1]',namespaces=NS)
                 assert [[int(c) for c in line.xpath('a:tc[position()>1]//a:t/text()',namespaces=NS)]
