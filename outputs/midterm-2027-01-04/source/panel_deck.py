@@ -33,6 +33,54 @@ METRICS=('recall_at_5','answer_correctness','citation_support','wrong_edition_ra
 DESCRIPTIONS=('Recall@5','Correct answers','Citation support','Wrong edition','Refusal recall','False refusals','Unsupported answers')
 
 
+# The year column is a worked example of a request, not a restriction on all 80 questions.
+CONFIG_TABLE=[
+    ["Test group","How I rank passages","If asked for the 2020 edition","What goes to Flash?"],
+    ["B1   BM25","Keyword matches","2020 edition only","Likely matches only"],
+    ["B2   Dense","Similarity in meaning","2020 edition only","Likely matches only"],
+    ["B3   Hybrid","Both scores","2020 edition only","Likely matches only"],
+    ["A1   Hybrid","Both scores","Same standard, any year","Likely matches only"],
+    ["A2   Hybrid","Both scores","2020 edition only","All retrieved passages"],
+]
+METHOD_TABLE=[
+    ["Method","How I score each passage","First result for Q041"],
+    ["BM25","Jieba splits text into words. Rarer matches add more to the score.","Tester accuracy (%)"],
+    ["Dense","I compare BGE-M3 question and passage vectors by cosine similarity.","Torque tolerance (N·m)"],
+    ["Hybrid","I scale both scores to 0–1, then average them for each passage.","Tester accuracy (%)"],
+]
+SCORE_TABLE=[
+    ["Passage","BM25 (B)","Dense (D)","Hybrid"],
+    ["Accuracy","1.000","0.746","0.873"],
+    ["Tolerance","0.717","1.000","0.859"],
+]
+
+
+def check_method_example(manifest,rows):
+    """Tie the on-screen switches and worked example to the actual first attempts."""
+    assert manifest["config"]["embedding_model"]=="BAAI/bge-m3" and manifest["config"]["top_k"]==5
+    expected=[("bm25",True,True),("dense",True,True),("hybrid",True,True),
+              ("hybrid",False,True),("hybrid",True,False)]
+    keys=("mode","edition_filter","evidence_check")
+    for arm,settings,row in zip(MODES,expected,CONFIG_TABLE[1:]):
+        assert tuple(manifest["configurations"][arm][k] for k in keys)==settings
+        assert row[0].lower().split()==[arm.lower(),settings[0]]
+        assert (row[2]=="2020 edition only",row[3]=="Likely matches only")==settings[1:]
+        assert all(tuple(rec["result"][k] for k in keys)==settings for rec in rows[arm])
+    sample=[rows[k][40] for k in MODES[:3]]
+    assert all(x["question_id"]=="test-041" and "2074-2020" in x["result"]["question"] for x in sample)
+    keywords,dense,hybrid=[x["result"]["retrieved_sources"] for x in sample]
+    assert [int(x["metrics"]["recall_at_5"]) for x in sample]==[1,0,1]
+    assert keywords[0]["id"]==hybrid[0]["id"] and dense[0]["id"]==hybrid[1]["id"]
+    assert "精度" in hybrid[0]["text"] and "士3%" in hybrid[0]["text"]
+    assert "扭矩允许误差" in hybrid[1]["text"] and "N·m" in hybrid[1]["text"]
+    for passage,shown in zip(hybrid[:2],SCORE_TABLE[1:]):
+        values=[passage[key] for key in ["bm25_normalized","dense_normalized","score"]]
+        assert abs(sum(values[:2])/2-values[2])<1e-10
+        assert [f"{v:.3f}" for v in values]==shown[1:]
+    for name in ("ocs_qa/preprocessing.py","ocs_qa/retrieval.py","ocs_qa/resources/domain_words.txt"):
+        assert manifest["code_sha256"][name]==sha256((QA/name).read_bytes()).hexdigest(),name
+
+
 def read(f):
     return Path(f).read_text(encoding='utf-8-sig')
 
@@ -66,6 +114,7 @@ def check_sources():
     assert split=={('dev',True):16,('dev',False):4,('test',True):64,('test',False):16}
     rows={k:jsonl(R/f'results/{k}.jsonl') for k in MODES}
     assert all(len(v)==80 and all(r['freeze_sha256']==grade['freeze'] for r in v) for v in rows.values())
+    check_method_example(m,rows)
     b3=rows['B3']
     assert all(r['requested_standard'] and r['requested_edition'] for r in b3 if r['answerable'])
     addressed=[r for r in b3 if r['answerable']]
@@ -211,34 +260,29 @@ def front(pack,config,diag):
     p.ribbon("Later display checks flagged 12 of 64 saved Hybrid replies, including 9 initially judged correct.",17.5)
 
     p=page(4)
-    p.text(34,72,434,38,"20 questions to choose settings",22,BLUE,True,role="Panel heading")
-    p.text(34,112,431,32,"16 answerable and 4 unanswerable",18)
-    p.text(492,72,433,38,"80 questions for the main test",22,BLUE,True,role="Panel heading")
-    p.text(492,112,432,32,"64 answerable and 16 unanswerable",18)
-    p.rule(469,79,1,60)
-    p.table(34,158,[184,298,220,190],[
-        ["Configuration","Search method","Edition check","Evidence Gate"],
-        ["B1   BM25","Keywords","On","On"],
-        ["B2   Dense","Meaning (BGE-M3)","On","On"],
-        ["B3   Hybrid","Keywords and meaning","On","On"],
-        ["A1   Hybrid","Same as B3","Family only","On"],
-        ["A2   Hybrid","Same as B3","On","Off"]],rh=37,sz=18,high=(3,),name="Five configurations with DeepSeek Flash")
-    p.text(34,387,892,38,"80 questions × 5 configurations = 400 first attempts, including 9 citation failures.",19,BLUE,True,'ctr')
-    p.text(34,431,892,35,"I used DeepSeek Flash throughout this test and kept related questions in the same split.",17,GREY,False,'ctr')
+    p.text(34,69,434,37,"20 questions to choose settings",22,BLUE,True,role="Panel heading")
+    p.text(34,106,431,31,"16 answerable and 4 unanswerable",18)
+    p.text(492,69,433,37,"80 questions for the main test",22,BLUE,True,role="Panel heading")
+    p.text(492,106,432,31,"64 answerable and 16 unanswerable",18)
+    p.rule(469,75,1,58)
+    p.table(34,149,[153,217,266,256],CONFIG_TABLE,rh=[40,36,36,36,36,36],sz=18,
+            high=(3,),changes=((4,2),(5,3)),name="Five test groups and the two changes relative to B3")
+    p.text(32,377,896,40,"The Evidence Gate screens the top five for relevance. If none pass, the system skips DeepSeek Flash.",17,GREY,False,'ctr')
+    p.text(34,419,892,39,"80 questions × 5 configurations = 400 first attempts, including 9 citation failures.",19,BLUE,True,'ctr')
     p.text(32,469,896,57,"The same AI assistant drafted the questions and gave provisional scores.\nI hid the configuration names. Human review is pending.",17.5,RUST,True,'ctr',bg=SAND)
 
     p=page(5)
-    p.text(35,68,892,46,"A hit means the reference passage appeared in the top five before screening",20,NAVY,True,role="Subtitle")
-    p.heading(35,130,433,"Main test",22)
-    p.heading(495,130,432,"Additional retrieval test",22)
-    p.text(35,166,435,55,"64 questions across 5 standards\nThe system knew the number and year.",18)
-    p.text(495,166,434,55,"12 everyday questions from 4 other standards\nI left out the standard number and year.",18)
-    p.rule(478,131,1,305)
-    p.chart(1,28,227,430,160,"Main test. Top-five hits out of 64")
-    p.chart(5,486,227,435,160,"Additional retrieval test. Top-five hits out of 12")
-    p.text(33,391,432,60,"BM25 beat Hybrid by one hit on this set.",18,BLUE,True)
-    p.text(495,391,434,60,"Hybrid led on these 12 selected examples.",18,TEAL,True)
-    p.ribbon("Q041 asked for accuracy (%). Dense found a torque tolerance (N·m). Hybrid found the right clause.",18)
+    p.text(34,67,893,37,"Q041    How accurate must the torque tester be?",21,NAVY,True,role="Subtitle")
+    p.table(34,109,[106,555,231],METHOD_TABLE,rh=[35,36,36,36],sz=17.5,
+            changes=((2,2),),name="How the three methods rank the passages for the torque tester",left=(1,))
+    p.heading(35,265,433,"Main test with a standard number and year",20)
+    p.heading(494,265,437,"Extra test without a standard number or year",20)
+    p.text(35,300,429,28,"64 questions across 5 standards",17.5)
+    p.text(494,300,434,28,"12 everyday questions from 4 other standards",17.5)
+    p.rule(478,267,1,189)
+    p.chart(1,28,332,430,130,"Main test. Top-five hits out of 64")
+    p.chart(5,486,332,435,130,"Additional retrieval test. Top-five hits out of 12")
+    p.ribbon("A hit means the reference passage ranked in the top five before the Evidence Gate ran.",18)
 
     p=page(6)
     p.heading(35,77,407,"Main test with B3 and A1",21)
@@ -311,12 +355,12 @@ def backups(pack,config,diag):
             p.replace(434,"Ask if the request is unclear.\nReport a missing edition.",16)
             p.replace(435,"Decline if evidence is missing.\nFlag uncertain values for review.",16)
         if i==10:
-            p.heading(35,80,372,"Selection on the development set",20)
-            p.text(35,135,375,67,"S = (1 − w)B + wD",27,BLUE,True,'ctr',bg=SKY)
-            p.text(35,217,378,58,"B is the BM25 keyword score.\nD is the cosine similarity score.",17.5)
-            p.text(35,288,379,61,"I used separate min–max scaling for each score within the search scope.",17)
-            p.text(35,365,377,48,"Weights   0.25, 0.50, 0.75",19,BLUE,True)
-            p.text(35,416,375,45,"All tied. The tie-break chose 0.50.",17.5,TEAL,True)
+            p.heading(35,80,380,"How the two passages scored on Q041",20)
+            p.text(35,124,378,50,"S = (1 − w)B + wD",24,BLUE,True,'ctr',bg=SKY)
+            p.text(35,179,380,68,"I scale the BM25 scores (B) and cosine similarities (D) separately to 0–1, then average them at w = 0.50.",17)
+            p.table(35,258,[106,90,94,88],SCORE_TABLE,rh=34,sz=16.5,high=(1,),pad=7,
+                    name="Q041 scores after scaling, rounded to three decimals",right=True)
+            p.text(35,371,381,85,"On 20 development questions, the weights 0.25, 0.50 and 0.75 tied.\nThe tie-break rule selected 0.50.",17.5,TEAL,True)
             p.rule(432,86,1,366)
             p.heading(455,80,478,"Later check on 12 selected facts",20)
             p.text(455,131,468,66,"Each row uses the same 12 facts. The counts show hits in the top five.",18)
@@ -419,6 +463,8 @@ def render(path):
                         for cc in range(1,tab.Columns.Count+1):
                             cell=tab.Cell(rr,cc).Shape
                             tr=cell.TextFrame.TextRange
+                            if i in (4,5,10) and tr.Lines().Count>1:
+                                warnings.append([i,f"wrapped table cell {rr}/{cc}",tr.Text])
                             if tr.BoundWidth>cell.Width+1 or tr.BoundHeight>cell.Height+1:
                                 warnings.append([i,f"table {rr}/{cc}",tr.Text,round(tr.BoundWidth),round(cell.Width),round(tr.BoundHeight),round(cell.Height)])
                 if item.HasChart:native.append([i,"Chart",item.Name])

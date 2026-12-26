@@ -36,12 +36,12 @@ def check():
         for i, phrases in {
             2:['Q003','TB/T 2074-2020','December V4 Pro replay','3,341 passages'],
             3:['Q041','better than ±3%','士3%','November Flash','12 of 64','9 initially judged correct'],
-            4:['80 questions × 5 configurations = 400','9 citation failures','same AI assistant','Human review is pending.'],
-            5:['64 questions across 5 standards','4 other standards','62/64','49/64','61/64','2/12','8/12','9/12','torque tolerance'],
+            4:['If asked for the 2020 edition','Same standard, any year','All retrieved passages','80 questions × 5 configurations = 400','9 citation failures','same AI assistant','Human review is pending.'],
+            5:['64 questions across 5 standards','4 other standards','62/64','49/64','61/64','2/12','8/12','9/12','Torque tolerance','Jieba','BGE-M3','cosine similarity'],
             6:['0/68','Q065–068','13/16','16/16','dropper fatigue test'],
             7:['072–075','answer to Q050','≥ 600 mm','> 600 mm','Lifting and shifting device','1/80','14/16','0/64'],
             8:['Check 100 questions','Rescore 296 records','Week 21 draft and Week 24 submission'],
-            10:['0.25','0.50','0.75','No ID, everyday'],
+            10:['0.25','0.50','0.75','0.873','0.859','No ID, everyday'],
             11:['0.20','0.50','320/320','28/50'],
             12:['296 grades cover 400 attempts.','240 apply once each','56 cover 160 attempts'],
             13:['Matches on 64 answerable questions','50/64','56/64','1.24','2.01']}.items():

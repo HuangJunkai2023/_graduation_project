@@ -209,7 +209,7 @@ class Page:
         place(root,x,y,w,h,True)
         return el(el(root,A,'graphic'),A,'graphicData',uri=uri)
 
-    def table(self,x,y,widths,data,rh=40,sz=18,high=(),*,name="Results",right=False,pad=9):
+    def table(self,x,y,widths,data,rh=40,sz=18,high=(),*,name="Results",right=False,pad=9,changes=(),left=()):
         heights=[rh]*len(data) if isinstance(rh,(int,float)) else rh
         assert len(heights)==len(data)
         item=self.gf(x,y,sum(widths),sum(heights),A.rsplit("/",1)[0]+"/table",name)
@@ -226,9 +226,11 @@ class Page:
                 el(tx,A,"bodyPr")
                 el(tx,A,"lstStyle")
                 accent=j in high or (-k in high and k!=0)
-                al='l' if k==0 else ('r' if right else 'ctr')
+                al='l' if k==0 or k in left else ('r' if right else 'ctr')
                 color=WHITE if j==0 else (BLUE if accent else NAVY)
                 shade=BLUE if j==0 else (EMPH if accent else LIGHT if j%2 else 'E9EFF6')
+                if (j,k) in changes:
+                    color,shade,accent=RUST,SAND,True
                 lines(tx,value,sz,color,(j==0 or accent),al)
                 pr=el(tc,A,'tcPr',marL=pad*UNIT,marR=pad*UNIT,marT=0,marB=0,anchor='ctr')
                 for k0 in ('lnL','lnR','lnT','lnB'):fill(el(pr,A,k0,w=UNIT),WHITE)

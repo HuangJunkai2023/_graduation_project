@@ -2,19 +2,19 @@
   "main": 8,
   "hidden": 5,
   "seconds": 275,
-  "english_words": 469,
+  "english_words": 462,
   "notes_in_two_languages": 13,
   "charts": 5,
   "embedded_workbooks": 5,
-  "tables": 4,
+  "tables": 6,
   "matched_primary_metric_cells": 35,
   "matched_supplementary_cells": 12,
   "native_layout_warnings": [],
   "template_source_sha256": "1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794",
   "files": {
-    ".pptx": "ed0b29378a5178c93c724767694bd8080110db618ffc4f6c2bc12f089750b480",
-    ".pdf": "d5792f25ae463c237205484097180ad195c6804c329a51e6cceaf0cf7dd05865",
-    ".md": "8030a2e7bf6fbfd16bb98168d2784df1cb5575edf35180437313b4e8c01ac07c"
+    ".pptx": "4c530d8909e17d8484f13169605205818b4bf73740ad3140e169e64388543882",
+    ".pdf": "0ee835c65c5d644c80fb1bf5785c2551c391f1fb537b8ebce86c20e7befca5a4",
+    ".md": "4d24b6db0a66307c2790dcc6f33f7078780237afc949bdbfd9aa98273f92515a"
   },
   "integrity": {
     "findings": 0,
@@ -49,13 +49,5 @@
       }
     ]
   },
-  "editable": "PowerPoint save and reopen of a temporary copy. Text edit, table edit, chart resize and native data verified.",
-  "notes_revision": {
-    "prior_file_sha256": "d75028fb74cf74be7d0f26e194865f84b812af6246c278d34a8fdfac8232be92",
-    "changed_notes_only": 13,
-    "native_notes_readback": 13,
-    "identical_projection_pages": 13,
-    "main_scripts": 8,
-    "question_scripts": 5
-  }
+  "editable": "PowerPoint save and reopen of a temporary copy. Text edit, table edit, chart resize and native data verified."
 }

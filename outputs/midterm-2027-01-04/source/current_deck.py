@@ -15,6 +15,7 @@ import pymupdf as fitz
 from panel_copy import PLAN as plan, ROWS, script, spoken_parts
 from panel_deck import BASE, O, PRIVATE, ROOT, HASH, ORIGINAL, build, check_sources, load, render, save
 from panel_objects import NS
+from panel_deck import CONFIG_TABLE, METHOD_TABLE, SCORE_TABLE
 
 
 def tm(n):
@@ -91,11 +92,17 @@ def verify(path,rows):
                 assert bullet==(line not in ('Notes','Sources','')),(i,line)
                 if line in ('Notes','Sources'):
                     assert paragraph.xpath('.//a:rPr/@b',namespaces=NS)==['1']
+            if i in (4,5,10):
+                native=sl.xpath('//a:tbl',namespaces=NS)
+                expected_table={4:CONFIG_TABLE,5:METHOD_TABLE,10:SCORE_TABLE}[i]
+                actual=[[''.join(c.xpath('.//a:t/text()',namespaces=NS)) for c in line.xpath('a:tc',namespaces=NS)]
+                        for line in native[0].xpath('a:tr',namespaces=NS)]
+                assert actual==expected_table,(i,actual)
             if i==10:
-                vals=sl.xpath('//a:tbl/a:tr[position()>1]',namespaces=NS)
+                vals=native[1].xpath('a:tr[position()>1]',namespaces=NS)
                 assert [[int(c) for c in line.xpath('a:tc[position()>1]//a:t/text()',namespaces=NS)]
                         for line in vals]==diag
-        assert charts==[5,5,6,13,13] and tables==[4,7,10,12]
+        assert charts==[5,5,6,13,13] and tables==[4,5,7,10,10,12]
         labels=['BM25','Dense','Hybrid']
         check_chart(archive,1,labels,[config[k]['recall_at_5']['numerator'] for k in ('B1','B2','B3')])
         check_chart(archive,2,['Filter off','Filter on'],[13,16])
@@ -175,7 +182,7 @@ def publish(folder, dry=False):
     rows=parse_text(ppt.with_suffix('.md').read_text(encoding='utf8'))
     verify(ppt,rows)
     native=load(folder/'powerpoint.json')
-    assert not native['warnings'] and len(native['native'])==9
+    assert not native['warnings'] and len(native['native'])==11
     with fitz.open(ppt.with_suffix('.pdf')) as doc:
         assert len(doc)==13
         for n,slide in enumerate(doc):
@@ -183,7 +190,7 @@ def publish(folder, dry=False):
             assert '�' not in text and len(text)>40
             if n:assert ' '.join(rows[n][0].split()) in text,(n+1,text[:80])
     summary=dict(main=8,hidden=5,seconds=sum(plan),english_words=sum(len(r[2].split()) for r in rows[:8]),
-                 notes_in_two_languages=13,charts=5,embedded_workbooks=5,tables=4,
+                 notes_in_two_languages=13,charts=5,embedded_workbooks=5,tables=6,
                  matched_primary_metric_cells=35,matched_supplementary_cells=12,
                  native_layout_warnings=native['warnings'],template_source_sha256=HASH,
                  files={x:sha256(ppt.with_suffix(x).read_bytes()).hexdigest() for x in ('.pptx','.pdf','.md')})
