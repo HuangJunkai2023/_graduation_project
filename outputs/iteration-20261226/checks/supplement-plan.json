@@ -1,0 +1,844 @@
+{
+  "run_id": "supplement-20261226-v1",
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "frozen_settings": {
+    "chat_url": "https://api.deepseek.com",
+    "chat_model": "deepseek-flash",
+    "embedding_url": "https://api.siliconflow.cn/v1",
+    "embedding_model": "BAAI/bge-m3",
+    "timeout": 60.0,
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "top_k": 5,
+    "vector_weight": 0.5,
+    "min_coverage": 0.2,
+    "min_cosine": 0.5
+  },
+  "code": {
+    "outputs/iteration-20261226/design.py": "d33c2ae2b03a2993d5c677e0582ecc6b90a574c5094662ae50a4e8f2f4628c53",
+    "outputs/iteration-20261226/supplement.py": "b7328d187ed9f04a412914f0059ae3f19bd4f1162d4b0e8a30093adf0940176d",
+    "outputs/iteration-20261226/PROTOCOL.md": "439f69c5358f4f3c8054fd9f5c998021d8d5fc2cc893bdcc0e946416e01b4d13",
+    "project/qa_system/ocs_qa/api.py": "1108ec0ec1d771817441b446689ae396bc3c446d46832cf361e756f9e3e4680c",
+    "project/qa_system/ocs_qa/retrieval.py": "4c02ade1fd2b3768c4dab768b962e96af242da8ad30f275127753bf6c661d3a8",
+    "project/qa_system/ocs_qa/grounding.py": "7d0d9fe1e69a4510c28cd9a8f8848c84929eea96f08729fd379c39ba988658ab",
+    "project/qa_system/ocs_qa/quantities.py": "7c2f2ba32b248d7241b620e2e1957b38209017fb09b7eec7fe534381e263bd07",
+    "project/qa_system/ocs_qa/documents.py": "413f7e17286d5402f6faaa79a2493c785025190b2e959a6b0d3d3429bcdd3cb7",
+    "project/qa_system/ocs_qa/preprocessing.py": "eec6d0b9af16097e0d113c5cc44208317574e27fcaecd9430da6d2ebd3f88998",
+    "project/qa_system/ocs_qa/config.py": "875b75221b6396c77c5e685cdfbecc04516ffbe0b5af40150ad04bc1726d3572",
+    "project/qa_system/ocs_qa/store.py": "b50dd1851370b8ddfbf66c4c8ec6274785603b90c310ffa34abc54f3e8d46188",
+    "project/qa_system/ocs_qa/study.py": "5410e00b33ce0ac2b2dcbc1f5e9c86d5e63483acccbdcc1d883738cbf869ca88"
+  },
+  "system_sha256": "dc6696f3ea315ad70790af7e409eb6130fca41f09fad6ede88327ee236e9b8c3",
+  "corpus": "f569710daa5fc2db76e0662776cca4c484b547d6cf798c10a65b30e8bcf33446",
+  "vectors": "5e8094586774c3b9074e75fee61d4d0020948cc1e6fe864c4bc3456adafa934f",
+  "environment": {
+    "python": "3.12.7",
+    "numpy": "2.5.4",
+    "httpx": "0.28.1",
+    "preprocessing": "jieba-precise-hmm-false-v1|jieba=0.42.1|resources=901b8d0c7065056c61b3f7b1ef3e87b934b84e941edab6db3aaae95e72d19d9f"
+  },
+  "queries": [
+    {
+      "id": "F01-named-technical",
+      "fact": "F01",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 2809-2017，接触线载流量试验中的过载载流量试验持续多久？",
+      "location": "段落173",
+      "clause": "overload duration",
+      "targets": [
+        "b63cdb4ad021c5f2bfc65c19338c9610"
+      ]
+    },
+    {
+      "id": "F01-named-plain",
+      "fact": "F01",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 2809-2017，给接触线做过载通电测试，要保持多长时间？",
+      "location": "段落173",
+      "clause": "overload duration",
+      "targets": [
+        "b63cdb4ad021c5f2bfc65c19338c9610"
+      ]
+    },
+    {
+      "id": "F01-open-technical",
+      "fact": "F01",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "technical",
+      "query": "接触线载流量试验中的过载载流量试验持续多久？",
+      "location": "段落173",
+      "clause": "overload duration",
+      "targets": [
+        "b63cdb4ad021c5f2bfc65c19338c9610"
+      ]
+    },
+    {
+      "id": "F01-open-plain",
+      "fact": "F01",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "plain",
+      "query": "给接触线做过载通电测试，要保持多长时间？",
+      "location": "段落173",
+      "clause": "overload duration",
+      "targets": [
+        "b63cdb4ad021c5f2bfc65c19338c9610"
+      ]
+    },
+    {
+      "id": "F02-named-technical",
+      "fact": "F02",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 2809-2017，接触线是否允许存在焊接接头？",
+      "location": "段落183",
+      "clause": "joint prohibition",
+      "targets": [
+        "16dd18c2ae1230e4190855c6257827ca"
+      ]
+    },
+    {
+      "id": "F02-named-plain",
+      "fact": "F02",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 2809-2017，给电车供电的接触线能用焊接的办法接起来吗？",
+      "location": "段落183",
+      "clause": "joint prohibition",
+      "targets": [
+        "16dd18c2ae1230e4190855c6257827ca"
+      ]
+    },
+    {
+      "id": "F02-open-technical",
+      "fact": "F02",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "technical",
+      "query": "接触线是否允许存在焊接接头？",
+      "location": "段落183",
+      "clause": "joint prohibition",
+      "targets": [
+        "16dd18c2ae1230e4190855c6257827ca"
+      ]
+    },
+    {
+      "id": "F02-open-plain",
+      "fact": "F02",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "plain",
+      "query": "给电车供电的接触线能用焊接的办法接起来吗？",
+      "location": "段落183",
+      "clause": "joint prohibition",
+      "targets": [
+        "16dd18c2ae1230e4190855c6257827ca"
+      ]
+    },
+    {
+      "id": "F03-named-technical",
+      "fact": "F03",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 2809-2017，接触线卷绕在线盘上时，层间应使用何种衬垫？",
+      "location": "段落186",
+      "clause": "layer separator",
+      "targets": [
+        "b25b8bbff50f65c908308ffd372b28ad"
+      ]
+    },
+    {
+      "id": "F03-named-plain",
+      "fact": "F03",
+      "doc": "TBT2809",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 2809-2017，把接触线一层层绕在盘上，两层之间该垫什么？",
+      "location": "段落186",
+      "clause": "layer separator",
+      "targets": [
+        "b25b8bbff50f65c908308ffd372b28ad"
+      ]
+    },
+    {
+      "id": "F03-open-technical",
+      "fact": "F03",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "technical",
+      "query": "接触线卷绕在线盘上时，层间应使用何种衬垫？",
+      "location": "段落186",
+      "clause": "layer separator",
+      "targets": [
+        "b25b8bbff50f65c908308ffd372b28ad"
+      ]
+    },
+    {
+      "id": "F03-open-plain",
+      "fact": "F03",
+      "doc": "TBT2809",
+      "scoped": false,
+      "style": "plain",
+      "query": "把接触线一层层绕在盘上，两层之间该垫什么？",
+      "location": "段落186",
+      "clause": "layer separator",
+      "targets": [
+        "b25b8bbff50f65c908308ffd372b28ad"
+      ]
+    },
+    {
+      "id": "F04-named-technical",
+      "fact": "F04",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 3329-2013，槽道及 T 型螺栓表面禁止出现哪些缺陷？",
+      "location": "段落177",
+      "clause": "5.1.5",
+      "targets": [
+        "aef0ac1b1cf2b46ab8dcd6033d93a3ab"
+      ]
+    },
+    {
+      "id": "F04-named-plain",
+      "fact": "F04",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 3329-2013，隧道里固定用的槽道和配套的 T 形螺丝，外表有什么毛病就不能用？",
+      "location": "段落177",
+      "clause": "5.1.5",
+      "targets": [
+        "aef0ac1b1cf2b46ab8dcd6033d93a3ab"
+      ]
+    },
+    {
+      "id": "F04-open-technical",
+      "fact": "F04",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "technical",
+      "query": "槽道及 T 型螺栓表面禁止出现哪些缺陷？",
+      "location": "段落177",
+      "clause": "5.1.5",
+      "targets": [
+        "aef0ac1b1cf2b46ab8dcd6033d93a3ab"
+      ]
+    },
+    {
+      "id": "F04-open-plain",
+      "fact": "F04",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "plain",
+      "query": "隧道里固定用的槽道和配套的 T 形螺丝，外表有什么毛病就不能用？",
+      "location": "段落177",
+      "clause": "5.1.5",
+      "targets": [
+        "aef0ac1b1cf2b46ab8dcd6033d93a3ab"
+      ]
+    },
+    {
+      "id": "F05-named-technical",
+      "fact": "F05",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 3329-2013，预埋槽道与锚杆在材质选择上有什么一致性要求？",
+      "location": "段落180",
+      "clause": "5.2.2",
+      "targets": [
+        "627fdf3cf838a3eeea9c2979a9b7d937"
+      ]
+    },
+    {
+      "id": "F05-named-plain",
+      "fact": "F05",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 3329-2013，埋在隧道里的槽道和固定它的锚杆，能用两种不同的料吗？",
+      "location": "段落180",
+      "clause": "5.2.2",
+      "targets": [
+        "627fdf3cf838a3eeea9c2979a9b7d937"
+      ]
+    },
+    {
+      "id": "F05-open-technical",
+      "fact": "F05",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "technical",
+      "query": "预埋槽道与锚杆在材质选择上有什么一致性要求？",
+      "location": "段落180",
+      "clause": "5.2.2",
+      "targets": [
+        "627fdf3cf838a3eeea9c2979a9b7d937"
+      ]
+    },
+    {
+      "id": "F05-open-plain",
+      "fact": "F05",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "plain",
+      "query": "埋在隧道里的槽道和固定它的锚杆，能用两种不同的料吗？",
+      "location": "段落180",
+      "clause": "5.2.2",
+      "targets": [
+        "627fdf3cf838a3eeea9c2979a9b7d937"
+      ]
+    },
+    {
+      "id": "F06-named-technical",
+      "fact": "F06",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB/T 3329-2013，槽道扭转度的限值是多少，是否允许等于该值？",
+      "location": "段落205",
+      "clause": "5.3.1.4",
+      "targets": [
+        "828f826834354f22db349205914f9ca5"
+      ]
+    },
+    {
+      "id": "F06-named-plain",
+      "fact": "F06",
+      "doc": "TBT3329",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB/T 3329-2013，一米长的槽道最多能扭多少度，正好到限值算合格吗？",
+      "location": "段落205",
+      "clause": "5.3.1.4",
+      "targets": [
+        "828f826834354f22db349205914f9ca5"
+      ]
+    },
+    {
+      "id": "F06-open-technical",
+      "fact": "F06",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "technical",
+      "query": "槽道扭转度的限值是多少，是否允许等于该值？",
+      "location": "段落205",
+      "clause": "5.3.1.4",
+      "targets": [
+        "828f826834354f22db349205914f9ca5"
+      ]
+    },
+    {
+      "id": "F06-open-plain",
+      "fact": "F06",
+      "doc": "TBT3329",
+      "scoped": false,
+      "style": "plain",
+      "query": "一米长的槽道最多能扭多少度，正好到限值算合格吗？",
+      "location": "段落205",
+      "clause": "5.3.1.4",
+      "targets": [
+        "828f826834354f22db349205914f9ca5"
+      ]
+    },
+    {
+      "id": "F07-named-technical",
+      "fact": "F07",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB 10421-2018，腕臂预配时，连接螺栓紧固到位后用何种工具画标示线？",
+      "location": "PDF第89页",
+      "clause": "5.15.1(2)",
+      "targets": [
+        "918cc39b2aa7d3b010b4fe35023dde89"
+      ]
+    },
+    {
+      "id": "F07-named-plain",
+      "fact": "F07",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB 10421-2018，装腕臂时把螺栓拧紧后，用什么笔做记号？",
+      "location": "PDF第89页",
+      "clause": "5.15.1(2)",
+      "targets": [
+        "918cc39b2aa7d3b010b4fe35023dde89"
+      ]
+    },
+    {
+      "id": "F07-open-technical",
+      "fact": "F07",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "technical",
+      "query": "腕臂预配时，连接螺栓紧固到位后用何种工具画标示线？",
+      "location": "PDF第89页",
+      "clause": "5.15.1(2)",
+      "targets": [
+        "918cc39b2aa7d3b010b4fe35023dde89"
+      ]
+    },
+    {
+      "id": "F07-open-plain",
+      "fact": "F07",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "plain",
+      "query": "装腕臂时把螺栓拧紧后，用什么笔做记号？",
+      "location": "PDF第89页",
+      "clause": "5.15.1(2)",
+      "targets": [
+        "918cc39b2aa7d3b010b4fe35023dde89"
+      ]
+    },
+    {
+      "id": "F08-named-technical",
+      "fact": "F08",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB 10421-2018，曲线区段接触线吊弦线夹连接螺栓的穿向如何规定？",
+      "location": "PDF第95页",
+      "clause": "5.20.4",
+      "targets": [
+        "0111ae3373b18928f6a21a6903f811d3"
+      ]
+    },
+    {
+      "id": "F08-named-plain",
+      "fact": "F08",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB 10421-2018，铁路线拐弯的地方，固定接触线吊弦夹子的螺栓应该从哪边穿到哪边？",
+      "location": "PDF第95页",
+      "clause": "5.20.4",
+      "targets": [
+        "0111ae3373b18928f6a21a6903f811d3"
+      ]
+    },
+    {
+      "id": "F08-open-technical",
+      "fact": "F08",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "technical",
+      "query": "曲线区段接触线吊弦线夹连接螺栓的穿向如何规定？",
+      "location": "PDF第95页",
+      "clause": "5.20.4",
+      "targets": [
+        "0111ae3373b18928f6a21a6903f811d3"
+      ]
+    },
+    {
+      "id": "F08-open-plain",
+      "fact": "F08",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "plain",
+      "query": "铁路线拐弯的地方，固定接触线吊弦夹子的螺栓应该从哪边穿到哪边？",
+      "location": "PDF第95页",
+      "clause": "5.20.4",
+      "targets": [
+        "0111ae3373b18928f6a21a6903f811d3"
+      ]
+    },
+    {
+      "id": "F09-named-technical",
+      "fact": "F09",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据TB 10421-2018，压接型电连接线夹的压接操作应以什么文件为依据？",
+      "location": "PDF第101页",
+      "clause": "5.23.4",
+      "targets": [
+        "dc4d3338dc85104dca12403383f1fd1b"
+      ]
+    },
+    {
+      "id": "F09-named-plain",
+      "fact": "F09",
+      "doc": "TB10421",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据TB 10421-2018，做电连接时要把线夹压紧，具体怎么压该看哪份说明？",
+      "location": "PDF第101页",
+      "clause": "5.23.4",
+      "targets": [
+        "dc4d3338dc85104dca12403383f1fd1b"
+      ]
+    },
+    {
+      "id": "F09-open-technical",
+      "fact": "F09",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "technical",
+      "query": "压接型电连接线夹的压接操作应以什么文件为依据？",
+      "location": "PDF第101页",
+      "clause": "5.23.4",
+      "targets": [
+        "dc4d3338dc85104dca12403383f1fd1b"
+      ]
+    },
+    {
+      "id": "F09-open-plain",
+      "fact": "F09",
+      "doc": "TB10421",
+      "scoped": false,
+      "style": "plain",
+      "query": "做电连接时要把线夹压紧，具体怎么压该看哪份说明？",
+      "location": "PDF第101页",
+      "clause": "5.23.4",
+      "targets": [
+        "dc4d3338dc85104dca12403383f1fd1b"
+      ]
+    },
+    {
+      "id": "F10-named-technical",
+      "fact": "F10",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据Q/CR 9658-2017，附加导线相对承力索和接触线宜按何种顺序架设？",
+      "location": "PDF第113页",
+      "clause": "6.6.4(2)",
+      "targets": [
+        "d8262f83c59970b6e99e71152f75df5c"
+      ]
+    },
+    {
+      "id": "F10-named-plain",
+      "fact": "F10",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据Q/CR 9658-2017，附加的那根线，通常该在承力索和接触线之前还是之后装？",
+      "location": "PDF第113页",
+      "clause": "6.6.4(2)",
+      "targets": [
+        "d8262f83c59970b6e99e71152f75df5c"
+      ]
+    },
+    {
+      "id": "F10-open-technical",
+      "fact": "F10",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "technical",
+      "query": "附加导线相对承力索和接触线宜按何种顺序架设？",
+      "location": "PDF第113页",
+      "clause": "6.6.4(2)",
+      "targets": [
+        "d8262f83c59970b6e99e71152f75df5c"
+      ]
+    },
+    {
+      "id": "F10-open-plain",
+      "fact": "F10",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "plain",
+      "query": "附加的那根线，通常该在承力索和接触线之前还是之后装？",
+      "location": "PDF第113页",
+      "clause": "6.6.4(2)",
+      "targets": [
+        "d8262f83c59970b6e99e71152f75df5c"
+      ]
+    },
+    {
+      "id": "F11-named-technical",
+      "fact": "F11",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据Q/CR 9658-2017，定位装置预配时，水平或抬头的定位管应加装什么端部配件？",
+      "location": "PDF第125页",
+      "clause": "6.11.3(3)",
+      "targets": [
+        "25bb134a85d6ec18f19e3ab7bf5dd416",
+        "baa273d9dc92fb0b45932faf185c51c6"
+      ]
+    },
+    {
+      "id": "F11-named-plain",
+      "fact": "F11",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据Q/CR 9658-2017，定位管是平的或者管头朝上，管口要配个什么东西？",
+      "location": "PDF第125页",
+      "clause": "6.11.3(3)",
+      "targets": [
+        "25bb134a85d6ec18f19e3ab7bf5dd416",
+        "baa273d9dc92fb0b45932faf185c51c6"
+      ]
+    },
+    {
+      "id": "F11-open-technical",
+      "fact": "F11",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "technical",
+      "query": "定位装置预配时，水平或抬头的定位管应加装什么端部配件？",
+      "location": "PDF第125页",
+      "clause": "6.11.3(3)",
+      "targets": [
+        "25bb134a85d6ec18f19e3ab7bf5dd416",
+        "baa273d9dc92fb0b45932faf185c51c6"
+      ]
+    },
+    {
+      "id": "F11-open-plain",
+      "fact": "F11",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "plain",
+      "query": "定位管是平的或者管头朝上，管口要配个什么东西？",
+      "location": "PDF第125页",
+      "clause": "6.11.3(3)",
+      "targets": [
+        "25bb134a85d6ec18f19e3ab7bf5dd416",
+        "baa273d9dc92fb0b45932faf185c51c6"
+      ]
+    },
+    {
+      "id": "F12-named-technical",
+      "fact": "F12",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "technical",
+      "query": "依据Q/CR 9658-2017，电连接线夹与承力索、接触线等的接触面清洁后应涂什么？",
+      "location": "PDF第131页",
+      "clause": "6.13.8(1)",
+      "targets": [
+        "d94f0fec0b84f2651ae6f71b22ee96e1"
+      ]
+    },
+    {
+      "id": "F12-named-plain",
+      "fact": "F12",
+      "doc": "QCR9658",
+      "scoped": true,
+      "style": "plain",
+      "query": "依据Q/CR 9658-2017，把电连接夹跟线接触的地方擦干净后，接着要抹什么？",
+      "location": "PDF第131页",
+      "clause": "6.13.8(1)",
+      "targets": [
+        "d94f0fec0b84f2651ae6f71b22ee96e1"
+      ]
+    },
+    {
+      "id": "F12-open-technical",
+      "fact": "F12",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "technical",
+      "query": "电连接线夹与承力索、接触线等的接触面清洁后应涂什么？",
+      "location": "PDF第131页",
+      "clause": "6.13.8(1)",
+      "targets": [
+        "d94f0fec0b84f2651ae6f71b22ee96e1"
+      ]
+    },
+    {
+      "id": "F12-open-plain",
+      "fact": "F12",
+      "doc": "QCR9658",
+      "scoped": false,
+      "style": "plain",
+      "query": "把电连接夹跟线接触的地方擦干净后，接着要抹什么？",
+      "location": "PDF第131页",
+      "clause": "6.13.8(1)",
+      "targets": [
+        "d94f0fec0b84f2651ae6f71b22ee96e1"
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "id": "G1S",
+      "pair": "G1",
+      "risk": "device",
+      "doc": "TBT2180",
+      "source": "4c7a10003ccbfdeaff5180c18358ddf2",
+      "query": "依据TB/T 2180-2018，导线拨线装置的拨线范围，左右各不应小于多少毫米？",
+      "sufficient": true,
+      "location": "PDF第8页"
+    },
+    {
+      "id": "G1I",
+      "pair": "G1",
+      "risk": "device",
+      "doc": "TBT2180",
+      "source": "4c7a10003ccbfdeaff5180c18358ddf2",
+      "query": "依据TB/T 2180-2018，抬拨线装置距线路中心的左右拨线值应大于多少毫米？",
+      "sufficient": false,
+      "location": "PDF第8页"
+    },
+    {
+      "id": "G2S",
+      "pair": "G2",
+      "risk": "adjacent_clause",
+      "doc": "TBT3329",
+      "source": "aa5ed307bac9d0bfaabfe0a62fdbcbc4",
+      "query": "依据TB/T 3329-2013，第5.3.1.2条对槽道制造长度的下限有何规定？",
+      "sufficient": true,
+      "location": "段落203"
+    },
+    {
+      "id": "G2I",
+      "pair": "G2",
+      "risk": "adjacent_clause",
+      "doc": "TBT3329",
+      "source": "aa5ed307bac9d0bfaabfe0a62fdbcbc4",
+      "query": "依据TB/T 3329-2013，第5.3.1.3条对槽道总弯曲度的上限有何规定？",
+      "sufficient": false,
+      "location": "段落203"
+    },
+    {
+      "id": "G3S",
+      "pair": "G3",
+      "risk": "condition",
+      "doc": "TBT2809",
+      "source": "2e06610166173b612f7a36b395c0274a",
+      "query": "依据TB/T 2809-2017，在规定试验张力下完成振动和疲劳试验后，试样是否允许断裂？",
+      "sufficient": true,
+      "location": "段落161"
+    },
+    {
+      "id": "G3I",
+      "pair": "G3",
+      "risk": "condition",
+      "doc": "TBT2809",
+      "source": "2e06610166173b612f7a36b395c0274a",
+      "query": "依据TB/T 2809-2017，仅完成高温热循环试验后，试样是否允许断裂？",
+      "sufficient": false,
+      "location": "段落161"
+    },
+    {
+      "id": "G4S",
+      "pair": "G4",
+      "risk": "quantity_and_unit",
+      "doc": "TBT2809",
+      "source": "71f67adf9832d5205039d8f80a3b70fe",
+      "query": "依据TB/T 2809-2017，用浮力法测量接触线密度时，应制备多长的试样（mm）？",
+      "sufficient": true,
+      "location": "段落198"
+    },
+    {
+      "id": "G4I",
+      "pair": "G4",
+      "risk": "quantity_and_unit",
+      "doc": "TBT2809",
+      "source": "71f67adf9832d5205039d8f80a3b70fe",
+      "query": "依据TB/T 2809-2017，用浮力法测量接触线密度时，应制备多重的试样（g）？",
+      "sufficient": false,
+      "location": "段落198"
+    }
+  ],
+  "version_reserve": [
+    {
+      "id": "A2010",
+      "topic": "A",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "4.2",
+      "prompt": "按TB/T 2073-2010，第4.2条列举了哪些定位零部件？",
+      "span_sha256": "8f50e86db625f95ddf55175129605ce59093ae6a02522012a755336608174a5c"
+    },
+    {
+      "id": "A2020",
+      "topic": "A",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "4.2",
+      "prompt": "按TB/T 2073-2020，第4.2条列举了哪些定位零部件？",
+      "span_sha256": "bb8abe455df9679f1ff72834d98a60ef1990ca7658e20a497c8bf42390a57ae7"
+    },
+    {
+      "id": "C2010",
+      "topic": "C",
+      "standard": "TBT2073",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.12",
+      "prompt": "按TB/T 2073-2010，载流量的定义是什么？",
+      "span_sha256": "50c217240190b6c736748a61fa4eab67a8880a6280ea00b15f4c3f86e26b8191"
+    },
+    {
+      "id": "C2020",
+      "topic": "C",
+      "standard": "TBT2073",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.12",
+      "prompt": "按TB/T 2073-2020，载流量的定义是什么？",
+      "span_sha256": "4c3413b454c29f594e18179d8c24083e4867eaa7e6f6018939850f750eebd53d"
+    },
+    {
+      "id": "E2010",
+      "topic": "E",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "changed",
+      "pdf_page": 5,
+      "clause": "3.8",
+      "prompt": "按TB/T 2074-2010，术语定义中第3.8条对应哪项试验？",
+      "span_sha256": "31ca1c98986275a241b307e5af4138cb2efe6a24de7404095ba032619a944231"
+    },
+    {
+      "id": "E2020",
+      "topic": "E",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "changed",
+      "pdf_page": 6,
+      "clause": "3.8",
+      "prompt": "按TB/T 2074-2020，术语定义中第3.8条对应哪项试验？",
+      "span_sha256": "ed69f71552b4ac97a3a5e7164c7ccab1660c18010b419d5776a42e6705614661"
+    },
+    {
+      "id": "G2010",
+      "topic": "G",
+      "standard": "TBT2074",
+      "year": "2010",
+      "type": "control",
+      "pdf_page": 5,
+      "clause": "3.4",
+      "prompt": "按TB/T 2074-2010，紧固力矩试验使用什么仪器施加力矩？",
+      "span_sha256": "950b8c71a352630a0ccdd63211a8beea2630ea50d7e8aaa127b44f563ccdb703"
+    },
+    {
+      "id": "G2020",
+      "topic": "G",
+      "standard": "TBT2074",
+      "year": "2020",
+      "type": "control",
+      "pdf_page": 6,
+      "clause": "3.4",
+      "prompt": "按TB/T 2074-2020，紧固力矩试验使用什么仪器施加力矩？",
+      "span_sha256": "950b8c71a352630a0ccdd63211a8beea2630ea50d7e8aaa127b44f563ccdb703"
+    }
+  ],
+  "version_status": "blocked_scan_only",
+  "version_result_sha256": "918ac5835c682cadf1f3cb498fc0d26061dac10140dca2076b1fd0e4bce7fda6"
+}
