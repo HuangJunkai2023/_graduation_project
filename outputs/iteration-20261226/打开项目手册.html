@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>接触网标准问答系统 · 研究与答辩手册</title>
+<style>
+:root{--ink:#132d49;--slate:#456077;--muted:#586c7f;--accent:#006b60;--light:#e3f3ed;--line:#cfdae3;--blue:#174f93;--ocher:#914811;--pale:#fff5e8;--sheet:#fff;--bg:#f5f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main,nav,.mast>div,footer{width:min(1120px,92%);margin:auto}
+[hidden]{display:none!important}
+.mast{background:var(--ink);color:white}
+.mast>div{display:flex;align-items:center;justify-content:space-between;padding:21px 0;gap:12px}
+.mast b{font-size:20px;letter-spacing:.25px}
+.mast span{font-size:14px;color:#d6e3ef;text-align:right}
+.mast em{font:700 14px/1 "Segoe UI";color:#88decb;margin-right:18px}
+nav{display:flex;align-items:stretch;gap:12px;border-bottom:1px solid var(--line)}
+button,select,a{font:inherit;cursor:pointer}
+button,select{border:1px solid #bbcbda;background:white;border-radius:7px;color:var(--ink);padding:7px 16px;min-height:43px;font-weight:600;line-height:1.5;transition:background .12s}
+button:hover,select:hover{background:#eaf2f9}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button.primary:hover,button[aria-pressed=true]:hover{background:var(--blue)}
+nav button{padding:16px 15px 14px;border:none;border-bottom:4px solid transparent;border-radius:0;background:transparent;color:var(--slate)}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:transparent;color:var(--blue);border-color:var(--blue)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #c76114;outline-offset:4px}
+main{min-height:70vh;padding:29px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.9vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.5px;margin:1px 0 11px}
+h2{font-size:21px;line-height:1.5;margin:0 0 9px}
+h3{font-size:17px;margin:0 0 4px}
+p+p{margin-top:9px}
+.lead{color:var(--slate);font-size:17px;max-width:900px;margin:0 0 22px}
+small,.note{font-size:14px;color:var(--muted)}
+.kicker{display:block;text-transform:uppercase;font-size:13px;letter-spacing:1.2px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.block{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:24px 28px;min-width:0}
+.block+.block,.row+.block,.block+.row,.block+.tools{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:start}
+.row>.block+.block{margin-top:0}
+.line{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.actions,.tools,.pair{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tools{margin:15px 0 18px}
+.pair{justify-content:space-between}
+.callout{border-left:4px solid var(--accent);padding:12px 17px;background:var(--light);color:#11554d;margin:16px 0}
+.warn{border-color:#b56120;background:var(--pale);color:#7b410f}
+.callout:last-child{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0;list-style:none;padding:0;gap:7px}
+.steps li{padding:13px 16px 15px;border-top:3px solid var(--blue);position:relative;background:white}
+.steps li:nth-child(n+4){border-color:var(--accent)}
+.steps b{font-size:18px;display:block;margin-bottom:3px}
+.steps b span{font:600 14px "Segoe UI";color:var(--muted);margin-right:8px}
+.steps li+li:before{position:absolute;content:'›';color:var(--blue);font-size:27px;font-weight:600;left:-8px;top:27%}
+.steps small{display:block}
+#caseList button{flex:1;min-width:52px;padding:7px}
+#caseQuestion{margin-top:4px}
+.exhibit{margin-top:16px;padding:16px 18px;background:#f1f5fa;border-radius:6px}
+summary{cursor:pointer;color:var(--blue);font-weight:650}
+details[open]>summary{margin-bottom:10px}
+.mini{padding:11px 14px;background:#f4f7fa;border-radius:8px;text-align:center;min-width:81px;font-size:14px;line-height:1.4}
+.mini b{font-size:27px;display:block}
+.triplet{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0}
+.triplet .mini{flex:1}
+.triplet .mini.u{background:var(--light);color:var(--accent)}
+#arms{gap:7px}
+#arms button{flex-grow:1}
+#armLabel{margin:2px 0 9px}
+.measure{display:grid;grid-template-columns:1.5fr .7fr .8fr;align-items:center;border-top:1px solid #dde6ec;padding:8px 0;gap:10px}
+.measure>strong{text-align:right;font-size:17px}
+.measure>span:last-child{text-align:right;font-size:14px}
+.manual{color:var(--ocher)}
+.code{color:var(--accent)}
+#bars,.barlist{margin:18px 0}
+.bar{display:grid;grid-template-columns:65px 1fr 55px;gap:10px;align-items:center;font-weight:600;margin-top:10px}
+.bar>span{font-size:15px;text-align:right}
+.track{background:#e8edf2;overflow:hidden;border-radius:3px}
+.fill{height:20px;background:var(--blue)}
+.bar:nth-child(2) .fill{background:#718298}
+.bar:nth-child(3) .fill{background:var(--accent)}
+#counts{font-size:16px;min-height:3.4em}
+label{font-size:15px;color:var(--slate);font-weight:600;display:inline-flex;align-items:center;gap:9px;max-width:100%}
+select{min-width:0;max-width:100%;padding:7px 12px}
+aside .tools label{flex:1;min-width:159px;display:grid;gap:2px}
+#quiz .block{max-width:920px;margin:auto}
+#quiz .lead{max-width:920px;margin:0 auto 20px}
+#quiz h1{max-width:920px;margin-left:auto;margin-right:auto}
+.subq{font:600 23px/1.48 "Segoe UI",sans-serif;color:var(--blue);margin:5px 0}
+#question{font-size:23px;margin-bottom:4px}
+#response{background:#f4f7fa;margin-top:16px;padding:15px 19px;border-radius:7px}
+#response p[lang]{font:18px/1.6 "Segoe UI",sans-serif}
+#response p+p{padding-top:12px;border-top:1px solid var(--line)}
+#show{background:var(--accent);border-color:var(--accent);color:white}
+#show:hover{background:#005649}
+#timer{font:600 26px/1 "Segoe UI",sans-serif;min-width:74px}
+#quiz select{max-width:100%}
+.topic{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.topic:last-child{border:none;padding-bottom:0;margin-bottom:0}
+.topic a{display:inline-block;margin-right:14px;line-height:2.05}
+ol.instructions{padding-left:1.3em;margin:5px 0}
+.instructions li{margin:0 0 10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:16px 0 24px}
+@media(max-width:850px){.row{grid-template-columns:1fr;gap:16px}.steps{grid-template-columns:repeat(3,1fr)}.steps li+li:before{content:none}nav{gap:6px}nav button{padding:13px 9px}.mast b{font-size:18px}.mast em{margin-right:10px}.block{padding:21px}.row>.block+.block{margin-top:0}}
+@media(max-width:570px){.mast>div{display:block;padding:12px 0}.mast span{display:block;text-align:left;font-size:12px}.mast b{font-size:17px}.mast em{font-size:12px}main{padding-top:20px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:0}nav button{padding:8px 3px;border-bottom-width:3px;font-size:15px}.steps{grid-template-columns:repeat(2,1fr);margin:17px 0}.steps li{padding:10px 11px}.steps li:last-child{grid-column:span 2}.block{padding:17px}h2,#question,.subq{font-size:19px}.lead{font-size:16px}.tools{gap:7px}button{padding:7px 12px;font-size:15px}#caseList button{min-width:28%}.mini{font-size:13px;padding:9px 4px}.mini b{font-size:22px}.triplet{gap:4px}.measure{font-size:15px;grid-template-columns:1.45fr .88fr .8fr;gap:6px}#quiz .pair{align-items:start}.topic a{margin-right:11px}.actions{gap:8px}#quiz .tools label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style></head>
+<body>
+<header class="mast"><div><b><em>OCS / RAG</em>接触网标准问答系统</b><span>答辩与复核手册　·　2026 年 12 月 26 日</span></div></header>
+<nav aria-label="选择内容">
+<button data-page="intro" aria-pressed="true">01　从案例入手</button>
+<button data-page="evidence" aria-pressed="false">02　读懂实验</button>
+<button data-page="quiz" aria-pressed="false">03　模拟答辩</button>
+<button data-page="files" aria-pressed="false">04　文件与复核</button>
+</nav>
+<main>
+<section id="intro">
+<h1>找到了正确的页，就一定答对了吗？</h1>
+<p class="lead">第 050 题里，两个装置的条款都出现了 600 mm。一个允许刚好等于这个数，另一个要求严格大于。要判断答案能不能用，得把装置、数值和条件放回原文一起读。</p>
+<ol class="steps">
+<li><b><span>01</span>确认要查哪版</b><small>查标准号、年版和上文。说不清就先澄清。</small></li>
+<li><b><span>02</span>找候选原文</b><small>按关键词、向量或两者的加权分数排出前五段。</small></li>
+<li><b><span>03</span>筛选段落</b><small>用词项覆盖率或余弦相似度初筛。全被筛掉就停。</small></li>
+<li><b><span>04</span>起草和校验</b><small>获准时由 DeepSeek 起草。程序再核引文和量值。</small></li>
+<li><b><span>05</span>回到原件</b><small>打开 PDF 页或 Word 段落，核对对象和适用条件。</small></li>
+</ol>
+<div class="row">
+<article class="block"><span class="kicker">六个可追溯的例子</span>
+<div id="caseList" class="tools" role="group" aria-label="选择案例"></div>
+<div aria-live="polite">
+<h2 id="caseQuestion"></h2><p id="caseSource" class="note"></p>
+<div class="exhibit"><h3>自己先查</h3><p id="caseAction"></p></div>
+</div>
+<details class="line" id="caseDetails"><summary>看判断依据和容易说错的地方</summary>
+<p id="caseObs"></p><p class="manual" id="caseLimit"></p></details>
+</article>
+<aside class="block">
+<span class="kicker">给评委的一分钟解释</span>
+<h2>我研究的是怎样查到依据、用对依据。</h2>
+<p>把 15 个许可文件整理成 25 份标准，保留 3,341 段原文及对应向量。先找证据再组织答案，读者可以看到它用了哪一版、哪段话，也能看到系统为什么停下。</p>
+<p>研究关注三个决定。怎样排序能多找对几段？按年份过滤能否少用错版？哪些段落值得交给模型？每个问题都用相同测试题作对照。</p>
+<div class="callout">本系统用于技术文档学习和查询。工程认证、实际运营和标准适用性判定均超出本项目范围。</div>
+<div class="actions"><button class="primary" data-jump="evidence">查看研究结果 →</button><a href="大白话讲清项目.md">读完整讲解</a></div>
+</aside></div>
+</section>
+
+<section id="evidence" hidden>
+<h1>看数字之前，先说清分母。</h1>
+<p class="lead">20 道开发题用于选参数，80 道测试题用于五组比较。每组 64 道可回答题、16 道不可回答题。原研究设置、后续诊断和新版展示规则分别报告。</p>
+<div class="row"><article class="block">
+<span class="kicker">主实验　/　11 月冻结结果</span>
+<div id="arms" class="tools" role="group" aria-label="对照配置"></div>
+<h2 id="armLabel"></h2>
+<p id="armExplain" class="note"></p>
+<div class="line" id="measures" aria-live="polite"></div>
+<p class="note">执行记录来自程序。制题和初评由同一助手完成，隐藏配置名后仍需本人核对。引用支持按主张计数。误拒只看 64 道可答题。</p>
+</article>
+<aside class="block">
+<span class="kicker">RQ1　/　另做的问法对照</span>
+<h2>换个问法，再找这 12 个事实</h2>
+<p>选中条件，看三种方法分别把多少个指定段落排进了前五。</p>
+<div class="tools">
+<label for="scope">检索范围<select id="scope"><option value="open">不指定编号</option><option value="named">指定编号及年份</option></select></label>
+<label for="style">问题表述<select id="style"><option value="plain">日常口语</option><option value="technical">标准术语</option></select></label>
+</div>
+<div id="bars" aria-live="polite"></div><p id="counts"></p>
+<div class="callout">每个事实有四种问法。48 次查询共 144 个排序，样本单位仍是 12 个事实。这里只比较检索。</div>
+<p class="note"><a href="tables/rankings.csv">检查每个问题的名次</a>　<a href="figures/query-conditions.pdf">并排看四种问法</a></p>
+</aside></div>
+<div class="block">
+<h2>把五组放在一起怎么解释？</h2>
+<div class="line"><h3>RQ1　命中和答对是两件事</h3>
+<p>主测试的 64 题都从问题或上文获得了版本。Hybrid 比 Dense 多命中 12 题，比 BM25 少 1 题。按 50 个题组配对重采样，差值分别为 +18.75 和 −1.56 个百分点，95% 区间分别为 [6.90, 32.00] 与 [−4.35, 0.00]。</p>
+<p>Hybrid 命中 61 题，其中初评完整正确 56 题。008 没命中预设位置，另外两处证据却支持答案，所以合计是 57 题。</p></div>
+<div class="line"><h3>RQ2　两个 0/68 能说明什么？</h3>
+<p>64 个有对应版本，另 4 个缺版。B3 可在生成前挡下缺版，A1 保留系列限制并多调模型 4 次。两组错版初评均为 0/68。库中同一系列没有可竞争的两版全文。另用两版节选做首位检索，带编号和年份时由 13/16 到 16/16。完整问答的效果仍待检验。</p></div>
+<div class="line"><h3>RQ3　筛段落省了多少调用？</h3>
+<p>不可答题的 50 个候选段次去掉 22 个，少发 4 个生成请求。可答题的 320 个段次全保留。B3 与 A2 均有 1/80 次无依据回答。另做四对固定段落实验，8 次全过门控。四个刻意缺少事实的例子中，模型拒答两个，现行展示检查暂缓另两个。</p></div>
+<div class="line"><h3>两组 64 为什么不完全相同？</h3>
+<p>可答题 64 道，007 和 059 引文失败，只有 62 条可供回放。另两条来自 079 和 080，它们是歧义题的部分回答。新版规则分别暂缓了 11 条和 1 条。12 条中有 9 条原先初评正确，需查明是否误拦。<a href="tables/display-population.csv">按题核对回放范围</a></p></div>
+<div class="line"><h3>400 次只用 296 条评分，少掉了什么？</h3>
+<p>没有去掉首次结果。240 条各计一次，56 条共同覆盖另 160 次。同题的快照、回答、主张、状态、证据的位置和文字及顺序都相同，才允许共用评分。9 次首次引文失败保留，9 次恢复另计。</p></div>
+<div class="actions line"><a href="tables/pooled-and-category.csv">全组和分题型结果</a><a href="tables/intervals.csv">置信区间</a><a href="tables/failed-first-attempts.csv">9 条失败记录</a><button class="primary" data-jump="quiz">练习追问 →</button></div>
+</div>
+</section>
+
+<section id="quiz" hidden>
+<h1>先试着自己说，再看中英文参考答案。</h1>
+<p class="lead">按三组主题各练五道，或从 25 题里随机抽五道。每轮先用英文讲结论，接着用中文说明数字和限制。建议一轮 3–5 分钟。这里只做口头练习，操作不会写入研究评分。</p>
+<article class="block">
+<div class="pair"><label>选题<select aria-label="模拟题组" id="set"></select></label>
+<div class="actions"><span id="timer" role="timer">0:00</span><button id="start">开始计时</button><button id="reset">归零</button></div></div>
+<div class="tools"><button id="shuffle">随机抽五题</button><label id="selectOne">跳转<select id="which" aria-label="选择题号"></select></label></div>
+<div class="pair line"><span id="position" class="kicker"></span><span id="qref" class="note"></span></div>
+<div aria-live="polite" id="questionRegion"><h2 id="question"></h2><p id="questionEn" lang="en" class="subq"></p></div>
+<div class="tools">
+<button id="prev">上一题</button><button id="show" aria-expanded="false" aria-controls="response">看参考答案</button><button id="next">下一题</button>
+</div>
+<div id="response" hidden><p lang="en" id="en"></p><p id="cn"></p></div>
+<div id="extra" class="callout" hidden></div>
+<div class="pair line"><button id="mark" aria-pressed="false">标为待练</button><button id="again" disabled>重练 0 题</button>
+<a href="viva/OCS_Viva_QA_CN_EN.pdf">打印双语问答</a></div>
+<p class="note" style="margin-top:12px">只在当前页面保留待练题号，刷新后清空。计时不中断答题。个人经历、实验分工和复核数量请按实际情况作答。</p>
+</article>
+</section>
+<section id="files" hidden>
+<h1>先准备交大中期，再按实际进度更新结题材料。</h1>
+<p class="lead">汇报文件按用途分开。个人信息、声明、签字、认可和校内链接仍需本人核实。请先完整解压，网页、视频和子目录保持原有相对位置。</p>
+<div class="row">
+<article class="block">
+<div class="topic"><span class="kicker">交大中期　/　按答辩群通知</span>
+<h2>5 分钟英文汇报，3–5 分钟中文问答</h2>
+<p>按 2027 年 1 月 4 日暂定场次准备。PPT 第 8 页停，后 5 页备问。英文 445 词，排练目标 4:35。核对专业、题目来源及类型，按实际签字。现场带两份纸质中期报告。</p>
+<p><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pptx">主讲 PPT</a><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pdf">投影 PDF</a><a href="../midterm-2027-01-04/打开练习室.html">中期练习室</a><a href="../midterm-2027-01-04/training/考前一页卡.pdf">考前一页卡</a><a href="../midterm-2027-01-04/training/逐页双语讲稿.pdf">逐页双语稿</a><a href="../midterm-2027-01-04/training/中文问答30题.pdf">30 题</a></p>
+<p><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.docx">交大报告 Word</a><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf">黑白 PDF</a><a href="../midterm-2027-01-04/school/填表与中文对照.md">填表说明</a></p>
+</div>
+<div class="topic"><span class="kicker">利兹结题　/　审阅稿</span><h2>技术报告、Viva 与 Symposium</h2>
+<p>技术报告共 5 页，包含 Reflection 和 16 项学习成果。Viva 主讲 19 页，含四个分节页，另有 7 页备答。7:20 是练习分配。Week 18 活动另有短稿。</p>
+<p><a href="report/OCS_Final_Report_EN.docx">Word</a><a href="report/OCS_Final_Report_EN.pdf">技术报告 PDF</a><a href="viva/OCS_Viva_EN.pptx">Viva PPT</a><a href="viva/OCS_Viva_EN.pdf">Viva PDF</a><a href="viva/OCS_Viva_CN_EN_Script.pdf">双语讲稿</a><a href="viva/OCS_Viva_QA_CN_EN.pdf">双语问答</a><a href="viva/Week18_Symposium_Rehearsal.pdf">Week 18 短稿</a></p></div>
+<div class="topic"><h2>本人英文旁白尚待录制</h2>
+<p>4:27 的无声英文字幕画面稿，720p、30 fps。跟读工具仅在主动录制时使用本机麦克风。</p>
+<p><a href="video/录音与跟读.html">跟读和录音</a><a href="video/OCS_Demo_EN_Visual_Draft.mp4">看无声稿</a><a href="video/OCS_Demo_CN_EN_Script.md">双语解说</a><a href="video/README.md">合成步骤</a></p></div>
+</article>
+<aside class="block">
+<span class="kicker">仅限授权电脑操作</span>
+<h2>下一步，亲自核对首批五题</h2>
+<p>先核题目和原页，再按统一口径评分。原题有问题先记录争议。打开复核页查看当天进度，任何练习记录都不能充当复核。</p>
+<div class="triplet"><div class="mini"><b>5</b>试评题</div><div class="mini"><b>16</b>评分记录</div><div class="mini u"><b>37</b>主张</div></div>
+<ol class="instructions">
+<li>按 008、041、050、051、059 的顺序看原页并记理由。</li>
+<li>按题目、答案、引文分别判。保留初评与改判差异，剩余 75 道测试题按 24、25、26 分三批。</li>
+<li>开发集 20 题和 152 个候选段落单列。本人复核属于事后单人复评，不能表述为独立双人审核。</li>
+</ol>
+<p><a href="http://127.0.0.1:8516" target="_blank" rel="noreferrer">本人复核</a>　<a href="http://127.0.0.1:8501" target="_blank" rel="noreferrer">问答系统</a>　<a href="本人原文复核.md">操作说明</a></p>
+<div class="callout warn"><b>暂不能直接提交。</b> 还要据实核对个人反思、10 份 Review Documents、导师认可、本人录音、视频访问和正式签署。</div>
+<p><a href="portfolio/README.md">两校材料清单</a>　<a href="portfolio/Review_Document_Working_Template.docx">两页工作表</a></p>
+<div class="line"><h3>程序与证据</h3>
+<p><a href="../midterm-2027-01-04/OCS_QA_source.zip">脱敏源码包</a>　<a href="repro/REPRODUCE.md">复现步骤</a>　<a href="PROTOCOL.md">补充实验约定</a>　<a href="成本与权限.md">权限与费用</a></p></div>
+</aside></div>
+</section>
+</main>
+<footer>西南交通大学–利兹学院　/　黄俊凯 · 2023115799　　个人审阅用　·　引文、初评与演示案例请回到授权原件复核</footer>
+<script>
+'use strict';
+const data={"arms":{"B1":[[62,64],[59,64],[135,135],[0,68],[14,16],[0,64],[0,80],[72,80]],"B2":[[49,64],[45,64],[105,107],[0,68],[15,16],[8,64],[2,80],[73,80]],"B3":[[61,64],[57,64],[140,141],[0,68],[14,16],[0,64],[1,80],[70,80]],"A1":[[61,64],[58,64],[138,139],[0,68],[14,16],[0,64],[1,80],[74,80]],"A2":[[61,64],[58,64],[136,137],[0,68],[14,16],[0,64],[1,80],[74,80]]},"extra":{"named-technical":[11,11,12],"named-plain":[6,8,10],"open-technical":[10,9,10],"open-plain":[2,8,9]},"questions":[{"no":"01","group":"系统与个人掌握","title":"这个项目交付了什么？","ref":"第 4–7 页","en":"What did you build, and who is it for?","english":"A reader can ask a Chinese standards question, choose an edition and inspect a cited passage in the original file. The tool also explains why a request stopped. It supports document study. The person responsible for an engineering decision must establish the applicable requirements separately.","chinese":"读者可以问中文标准问题、选年版、点回原件，也能看出系统为什么停下。用途是查资料、学标准，工程适用性和认证仍须另行核实。"},{"no":"02","group":"系统与个人掌握","title":"为什么不直接问 DeepSeek，或者直接微调？","ref":"第 7 页","en":"Why use retrieval instead of relying on model memory or fine-tuning?","english":"The reader needs a checkable edition and location. Updating a local index is practical when documents change. Fine-tuning might improve style or behaviour, but it would not by itself supply a verifiable citation. This experiment did not compare RAG with fine-tuning, so I make no performance claim about it.","chinese":"年版和出处必须可查，补一份新标准也应当能直接更新索引。微调可以研究，但不会自动给出可核验引文。没有做微调对照，因此不能宣称性能优于微调。"},{"no":"03","group":"系统与个人掌握","title":"创新在哪里？","ref":"第 7、15、17 页","en":"Which part is your engineering contribution?","english":"BM25, vector search and RAG are established methods. The distinctive work here is making the edition, retrieved evidence, gate decision, quoted claim and source page inspectable together. Controlled variants locate the point of failure. The length-versus-mass pair shows why a relevant citation can still answer the wrong question.","chinese":"基础算法已有。工程贡献在于把版本、候选、门控、回答主张和原件位置关联起来，并设计可以定位失败环节的对照。长度和质量的例子说明，相关证据也会支持一个答非所问的句子。"},{"no":"04","group":"系统与个人掌握","title":"具体有哪些工作是你本人完成的？","ref":"口头回答","en":"What did you personally implement and verify?","english":"The repository records software assistance with development, benchmark construction, preliminary assessment and drafting. I distinguish those records from my own decisions, tests and source checks. I can demonstrate the pipeline, explain why a trace failed and identify the work that still needs my verification.","chinese":"按真实经历回答。先讲自己能现场复现的一次查询或一次设计选择，再明确工具参与了哪些环节。本人未做完逐条复核时要报真实进度。此回答不能替代你本人对提交内容和使用辅助工具情况的核准。"},{"no":"05","group":"系统与个人掌握","title":"如何证明系统记住了上下文？","ref":"第 5 页","en":"What happens if a follow-up mentions “that standard”?","english":"If two standards are still possible, the system asks the reader to choose. The selection supplies the missing scope. Search can still stop for insufficient evidence. Clearing the session removes those choices. I can reproduce all three transitions locally without generation.","chinese":"先提两个标准，再问“那该标准的最小长度呢”。选择 TB/T 2073–2020 后，范围确定，但没有候选留下。清空对话再追问就没有原先的选项。三步能分清记忆、澄清和证据不足。"},{"no":"06","group":"系统与个人掌握","title":"PDF 的页和引文怎样对应？","ref":"口头回答","en":"How can you trace a quote back to the file?","english":"Each chunk records a document identity and a file page or Word paragraph or table row. The reader checks the source fingerprint before previewing it. For PDFs the displayed number counts physical file pages. A printed clause number and a file page answer different questions.","chinese":"切块存文档身份和位置。打开原件前校验指纹。PDF 按文件实际页序定位，Word 按段落或表行。条款号和文件页码用途不同，不能把印刷页码直接冒充 PDF 页序。"},{"no":"07","group":"研究设计与评价可信度","title":"同一个助手出题又打分，怎么证明客观？","ref":"第 9 页","en":"Can the scoring be called independent?","english":"No. Masking configuration names reduces one source of preference, but a mistaken reference can affect the item and its grade. The rank counts are reproducible against fixed targets. Semantic grades remain provisional. The separate student review checks sources and claims, and it cannot establish inter-rater agreement.","chinese":"不能称独立。隐藏配置名只能降低一类偏好，错误参考答案可能同时污染出题和评分。检索命中能按冻结目标复算，但目标本身也要复核。本人事后核验能纠错，仍不能得出多人一致性。"},{"no":"08","group":"研究设计与评价可信度","title":"400 次为什么只评了 296 条？","ref":"第 9 页","en":"Did you remove 104 outcomes?","english":"All 400 first attempts remain. The 240 single records each cover one slot. Another 56 records cover 160 slots. Reuse requires the same frozen question, answer, claims, status and ordered evidence with exact locations and text. Each decision maps back to all corresponding slots. Matching answer strings alone would be insufficient.","chinese":"统计仍用 400 次。240 条各对应一次，另 56 条对应 160 次。只有题目快照、回答、主张、状态、来源顺序、位置和内容都相同时才共用判定。判完再按原映射还原，不能只按回答文本合并。"},{"no":"09","group":"研究设计与评价可信度","title":"100 道题够吗？","ref":"第 8、12 页","en":"What can you generalise from this sample?","english":"There are twenty development and eighty test questions. All sixty-four answerable test items have a known scope. Thirty-nine draw on just two files. This supports a controlled comparison within the collection. It cannot estimate performance for all railway staff or unseen standards. The twelve-fact diagnostic also has a narrow sampling frame.","chinese":"适合做本库受控对照。主测可答题都知道标准和版本，39/64 集中于两份文件，不能当作行业总体。补充实验也只有 12 个选定事实。下一步需要未参与规则设计的读者和跨文件新问题。"},{"no":"10","group":"研究设计与评价可信度","title":"如何避免调参偷看测试集？","ref":"第 21 页","en":"How were the settings fixed?","english":"The development set selected the weight and gate settings. The first test used frozen inputs, code and model settings. Later fixes were motivated by observed failures, so I replayed them separately. I would need a fresh test population to estimate performance of the revised rules.","chinese":"原实验只用开发集选参数。见到失败后才做的程序改动，另存回放；若要验证新规则的泛化效果，要另设未参与规则设计的测试集。"},{"no":"11","group":"研究设计与评价可信度","title":"这五组究竟公平在哪里？","ref":"第 8、14 页","en":"What exactly changes in A1 and A2?","english":"All arms receive the same questions. A1 keeps family filtering and removes edition checks. A2 bypasses only the retrieval gate and retains prompting, citation checks and error handling. A live service can return different text for the same input. Equal settings do not guarantee identical generations.","chinese":"A1 仍限同系列，关年份、缺版和版本歧义相关检查。A2 只绕过门控。比较尽量固定输入和条件，但线上生成仍有波动。因此对照设计和每一次观测的因果归属需要分开。"},{"no":"12","group":"研究设计与评价可信度","title":"为什么保留九次失败？","ref":"第 23 页","en":"Would the result improve if you replaced unsuccessful attempts?","english":"That would estimate a different service policy. The primary result concerns the first request. Nine citation failures are retained, with recovery attempts logged separately. For case 059 a later Flash draft contained a five-character quotation. The original rejected text was not retained, so I cannot assign that cause to the November failures.","chinese":"用户第一次看到什么就统计什么。重试是另一种服务策略。059 的原始拒收草稿没留下，后来 Flash 的五字符短引文只能说明一种可复现原因，不能反推 11 月的五组全是同因。"},{"no":"13","group":"研究设计与评价可信度","title":"为什么用分组 bootstrap？","ref":"第 11 页","en":"Why resample groups rather than individual questions?","english":"Some questions are follow-ups or concern related facts. Sampling them separately would ignore that dependence. Each replicate resamples the same group IDs for both arms and recomputes the pooled difference. There were fifty test groups and two thousand replicates with seed 3801. The intervals describe sampling variation within this benchmark.","chinese":"关联追问和同一事实不能当完全独立样本。每轮两组抽同样的问题组，按抽取次数重算总分子和总分母之差。50 个测试组、2,000 次、种子 3801。区间没有包含评分偏差和模型波动。"},{"no":"14","group":"如何解释三个研究结果","title":"Hybrid 为什么不总能赢？","ref":"第 11、21 页","en":"Why did Hybrid miss a target BM25 retrieved?","english":"A weighted sum can move a strong exact match below fifth place if its semantic score is lower. Hybrid gained twelve hits over Dense but lost one against BM25. In case 008 it missed the designated passage while two other passages supported the answer. A narrow target can penalise a useful result.","chinese":"融合分数会重排候选，原来排在前五的关键词匹配段可能落到第六以后。008 题指定第 6 页，但其他两处证据也可能把安装方式和测量对象讲清，所以单一目标会漏记可用答案。"},{"no":"15","group":"如何解释三个研究结果","title":"Hybrid 和 Dense 在新实验中谁更好？","ref":"第 12 页","en":"Why does one system lead in hit rate and the other in MRR?","english":"Hybrid found 41 designated targets in 48 queries. Dense found 36 but had a higher mean reciprocal rank, 0.597 versus 0.590. A first-place hit earns one, while a fifth-place hit earns one fifth. The preferred measure depends on whether the user reads several candidates or only the first one.","chinese":"命中率只问前五有没有，MRR 还奖励排得靠前。Hybrid 找到更多目标，Dense 的平均倒数排名略高。若用户只看第一条，与模型能读五段时，重视的指标就不同。"},{"no":"16","group":"如何解释三个研究结果","title":"补充 48 题是不是用来挽救不理想的结论？","ref":"口头回答","en":"Was the new set designed to overturn the primary result?","english":"The primary result stays exactly as reported. The later diagnostic crossed terminology and identifier availability for twelve selected facts. Its questions and target rules were locked before the new calls. A later check found alternative evidence for one fact. Crediting it would add two BM25 hits and one Hybrid hit. I keep that as a sensitivity result.","chinese":"主结果一项未改。补充实验是看到主测都有限定范围之后提出的新问题，额外锁定目标再调用。F01 若放宽位置，BM25 多 2 个、Hybrid 多 1 个、Dense 不变，只列敏感性分析，不改主口径。"},{"no":"17","group":"如何解释三个研究结果","title":"两个 0/68 能说明版本过滤没用吗？","ref":"第 13 页","en":"How should we interpret two zero error rates?","english":"There was no observed difference in final wrong-edition answers. The four absent editions did stop earlier with checking on. No two searchable full editions of the same family competed in the main experiment. That missing condition limits the inference.","chinese":"能说没观察到错版作答率差异。四道缺版题开启检查后更早停止。真实双版本竞争没有测到，既不能据此证明完全有效，也不能判定没有用。"},{"no":"18","group":"如何解释三个研究结果","title":"13/16 对 16/16 是什么？","ref":"第 13 页","en":"Is the separate edition experiment a full question-answering test?","english":"It tests top-one BM25 clause lookup on selected excerpts from two families. With identifiers included the count changed from thirteen to sixteen. With only clause numbers and text it changed from eight to sixteen. Ties and input order matter. No model generated answers in that comparison.","chinese":"它测的是节选条款能否排到第一。带编号时 13 到 16，仅条款号和正文时 8 到 16，都以 16 为分母。平分与输入顺序会影响结果。它不代表完整版本库上的生成错版率。"},{"no":"19","group":"如何解释三个研究结果","title":"门控究竟挡住了什么？","ref":"第 14、24 页","en":"Can you credit the gate for the two model refusals?","english":"No. The gate removed 22 of 50 candidate occurrences on unanswerable items in the main study. Four questions avoided a generation call. In the separate fixed-passage check all eight candidates passed. Two refusals came from the model and two holds came from the later display checks.","chinese":"不能。主实验删掉的是 22 段次，4 题不再调用生成。补充实验的八个单段例子全通过门控，随后两次由模型拒答，另外两份草稿由展示检查暂缓。"},{"no":"20","group":"如何解释三个研究结果","title":"温度设为零，为何仍有差异？","ref":"第 14 页","en":"Can you attribute the extra correct answer in A2 to bypassing the gate?","english":"No. Sixty-seven B3 and A2 pairs had matching reconstructed model inputs. Twenty-seven displayed strings differed. All three changes in complete credit occurred within those matched inputs. Backend variation is possible, but the logs do not establish a specific provider-side cause.","chinese":"67 对重建输入相同，27 对展示文本不同。完整正确变化的 004、007、012 都在同输入组中。温度零不保证服务逐字稳定，日志无法证实具体后台原因，不能把净差一题算成门控的效果。"},{"no":"21","group":"如何解释三个研究结果","title":"为什么引用支持 140/141，但完整正确只有 57/64？","ref":"第 20、22 页","en":"How can high citation support coexist with incomplete answers?","english":"Support asks whether a displayed claim is backed by its quotation. Correctness requires every necessary fact. Omitting a required condition creates an incomplete answer without a false quoted claim. Some validation failures display no claim at all, so they lower answer correctness without adding an unsupported sentence.","chinese":"一句话有证据，不代表整题都答全。漏条件可能造成正确率下降，却没有多出错误断言。引文失败时甚至一条主张也展示不出来。两项分母不能互换。"},{"no":"22","group":"如何解释三个研究结果","title":"严格检查是否越多越好？","ref":"第 17 页","en":"What is the cost of being conservative?","english":"The display replay includes 62 outputs from answerable questions and two partial responses to ambiguous questions. The revised screen held 11 of the first group and one of the second. Nine held outputs had provisional full credit. Some original symbols were corrupted during extraction. The reader can inspect the original before using the value. A new evaluation should measure both unnecessary holds and erroneous releases.","chinese":"007 和 059 引用失败，没有可回放答案。079 和 080 是不可答题的部分回答。暂缓 12 条中有 9 条原先初评正确，不能直接视为误拦。要回到原页人工复核，并另做未参与开发的样本，测漏放和误拦。"},{"no":"23","group":"如何解释三个研究结果","title":"遇到向量接口不可用或收费变化怎么办？","ref":"第 25 页","en":"How does the system behave when a provider is unavailable?","english":"Local BM25 and original-file inspection remain available. I can explicitly use that mode, or replay a clearly labelled stored response. In an experiment, a failed request stays attached to its configuration. Silently switching to another retriever would invalidate the comparison.","chinese":"演示时明确切到本地 BM25、关闭生成，或使用带标签的回放。正式实验保留原组失败，不偷偷换检索方式。换向量模型需重建匹配的向量库，另开实验版本。"},{"no":"24","group":"如何解释三个研究结果","title":"版权、隐私、安全和环境怎么考虑？","ref":"口头回答","en":"How do you control external processing and environmental cost?","english":"Local lookup avoids transmitting the question. Vector retrieval sends the query to the embedding service. Generation uses only passages cleared for that use. The software package excludes credentials, the index and protected sources. Avoiding requests reduces remote activity, but the project measured no carbon or energy saving.","chinese":"检索方式决定哪些信息出机。在线向量服务会收到问题，生成服务只应收到获准的候选段。软件包剔除密钥、受限库和原文。减少请求能减少远程处理，但没有实测能耗，不能报减碳百分比。"},{"no":"25","group":"如何解释三个研究结果","title":"如果再做一次，你最先改什么？","ref":"口头回答","en":"What would you change before another experiment?","english":"I would collect questions from readers who did not design the system. I would check whether the rubric asks for more than the question, mark alternative valid passages and obtain permitted competing editions. I would preserve rejected drafts only under a clear retention policy. These changes would make the conclusions easier to interpret.","chinese":"先解决评估能不能真实反映用户需求。让未参与开发的人出题，先核题面与必答点、标多个可接受出处，再补获准双版。只有在明确保存权限和期限后才保留被拒草稿。"}],"sets":[{"label":"A 工程操作","ids":[1,3,5,6,23],"prompt":"现场关闭生成，展示缺版和证据不足","end":"两种停止原因说得清，能指出原件位置"},{"label":"B 研究可信度","ids":[7,8,10,12,13],"prompt":"画出 240、56、160、296、400 的映射","end":"分母正确，承认共同偏差，解释保留失败的原因"},{"label":"C 结论边界","ids":[14,16,17,19,22],"prompt":"不看稿解释 050 和 G4","end":"能把检索、生成、引文、人工判定四步分开"}],"cases":[{"no":"008","title":"漏了指定段落，还可能答对吗？","source":"TB/T 2074–2020 文件第 6、8、14 页","check":"对比第 6 页和第 8、14 页，分别说出两处替代材料提供了什么。","observation":"没命中第 6 页指定位置，另外两处合起来支持安装方式和效率对象","limit":"有替代证据不代表可以事后改命中标签"},{"no":"041","title":"同一页上的百分比和牛米，选哪个？","source":"TB/T 2074–2020第 10 页","check":"找仪器精度与装配要求。对照 PDF 上的符号和抽取文本。","observation":"仪器精度和装配公差不同。原页的正负号在抽取文字中可能变成“士”","limit":"Pro 的回放暂缓和 11 月 B3 的初评属于不同记录"},{"no":"050","title":"两个条款都写 600 mm，能合成一个答案吗？","source":"TB/T 2180–2018 文件第 8 页，4.10.5 和 4.10.11.2","check":"先读装置名称。再把数值恰好等于 600 mm 代入，两条是否都成立？","observation":"两个装置都有 600 mm，其中一个含等号，另一个是严格大于","limit":"数字一样、页码一样，适用对象仍可能错"},{"no":"051","title":"只问速度范围，需要回答运行状态吗？","source":"TB/T 2180–2018第 9 页，4.10.12.1","check":"并排阅读题面、必答项和回答，决定缺掉的那句话是否属于题目所问。","observation":"问句要 0–10 km/h 的范围，评分还要求运行平稳。若只判范围，各组都加一题","limit":"这是敏感性分析，原判保留"},{"no":"059","title":"后来重试成功，第一次失败还算吗？","source":"首次失败表","check":"在失败清单里找出同一题的五条首次记录，区分失败状态和失败原因。","observation":"五组都没过引文校验。后来 Flash 有一段引文只有 5 个非空白字符，规则至少 8 个","limit":"11 月失败草稿没有留存，不能断言原因相同"},{"no":"G4","title":"引文里的长度能用来回答质量吗？","source":"TB/T 2809–2017 第 198 段","check":"本机打开“对照案例”，读取“长度与质量”，比较两边门控、模型和展示的动作。","observation":"同一段问长度能答，问质量却得到长度。后来展示层拦住了","limit":"这道题参与规则设计，只是回归示例"}]};
+const el=id=>document.getElementById(id);
+const all=s=>[...document.querySelectorAll(s)];
+function put(id,value){el(id).textContent=value}
+function box(tag,cls,text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function navigate(id){
+ if(!['intro','evidence','quiz','files'].includes(id))id='intro';
+ all('main > section').forEach(n=>{n.hidden=n.id!==id});
+ all('[data-page]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.page===id));
+ if(id!=='quiz' && tick) pause();
+ window.scrollTo(0,0)
+}
+function go(id){if(location.hash==='#'+id){navigate(id)}else{location.hash=id}}
+all('[data-page]').forEach(n=>n.onclick=()=>go(n.dataset.page));
+all('[data-jump]').forEach(n=>n.onclick=()=>go(n.dataset.jump));
+window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+function group(id,options,initial,render){
+ const buttons=options.map(([key,label])=>{const b=box('button','',label);b.dataset.key=key;el(id).append(b);return b});
+ function pick(key){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));render(key)}
+ buttons.forEach(b=>b.onclick=()=>pick(b.dataset.key));pick(initial)
+}
+group('caseList',data.cases.map(c=>[c.no,c.no]),'050',key=>{
+ const c=data.cases.find(e=>e.no===key);
+ el('caseDetails').open=false;
+ put('caseQuestion',c.title);put('caseSource',c.source);put('caseAction',c.check);
+ put('caseObs',c.observation);put('caseLimit',c.limit)
+});
+const arms=[
+ ['B1','BM25','只用关键词排序，保留版次检查与证据门控。'],
+ ['B2','Dense','只用 BGE-M3 向量的余弦相似度排序，保留两项检查。'],
+ ['B3','Hybrid','两种检索分数分别归一化后各取一半。版次和门控都启用。'],
+ ['A1','Hybrid · 关闭年份检查','仍只在请求的标准系列中找证据。其余设置与 B3 对应。'],
+ ['A2','Hybrid · 关闭门控','保留提示词、引用校验和错误处理。其余设置与 B3 对应。']
+];
+const metric=['前五找到原文','答案完整正确','引用支持主张','使用错误版本','合理拒答或澄清','可答却拒答','无依据回答','有生成用量'];
+group('arms',arms.map(x=>[x[0],x[0]]),'B3',key=>{
+ const arm=arms.find(a=>a[0]===key);put('armLabel',key+'　'+arm[1]);put('armExplain',arm[2]);
+ const content=el('measures');content.replaceChildren();
+ data.arms[key].forEach(([n,d],i)=>{
+  const line=box('div','measure');const program=i===0||i===7;
+  const count=box('strong','',n+'/'+d);count.title=(100*n/d).toFixed(2)+'%';
+  line.append(box('span','',metric[i]),count,box('span',program?'code':'manual',program?'执行记录':'暂定初评'));
+  content.append(line)
+ })
+});
+function renderBars(){
+ const a=data.extra[el('scope').value+'-'+el('style').value];el('bars').replaceChildren();
+ a.forEach((n,i)=>{
+  const row=box('div','bar'),track=box('div','track'),fill=box('div','fill');
+  fill.style.width=100*n/12+'%';track.setAttribute('aria-hidden','true');track.append(fill);
+  row.append(box('div','',['BM25','Dense','Hybrid'][i]),track,box('span','',n+' / 12'));el('bars').append(row)
+ });
+ const delta=v=>v===0?'持平':(v>0?'多命中 ':'少命中 ')+Math.abs(v)+' 题';
+ put('counts','Hybrid 与 BM25 相比'+delta(a[2]-a[0])+'，与 Dense 相比'+delta(a[2]-a[1])+'。')
+}
+el('scope').onchange=el('style').onchange=renderBars;renderBars();
+let tick=null,elapsed=0,started=0,pos=0,ids=[],currentSet=0;
+const marked=new Set(),qs=data.questions;
+function duration(){return elapsed+(tick?performance.now()-started:0)}
+function time(){
+ const secs=Math.floor(duration()/1000);
+ put('timer',Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'));
+ el('timer').classList.toggle('manual',secs>=300)
+}
+function pause(){
+ elapsed=duration();if(tick)clearInterval(tick);tick=null;
+ put('start',elapsed>0?'继续计时':'开始计时');time()
+}
+function reset(){pause();elapsed=0;put('start','开始计时');time()}
+el('start').onclick=()=>{
+ if(tick){pause();return}
+ started=performance.now();tick=setInterval(time,150);put('start','暂停计时')
+};
+el('reset').onclick=reset;
+function option(where,value,title){
+ const op=box('option','',title);op.value=value;el(where).append(op);return op
+}
+data.sets.forEach((item,i)=>option('set',i,item.label));
+option('set',3,'全部 25 题');option('set',4,'随机五题');
+const repeatOp=option('set',5,'我的待练');repeatOp.disabled=true;
+function toggleAnswer(show){
+ el('response').hidden=!show;el('show').setAttribute('aria-expanded',show);
+ put('show',show?'合上答案':'看参考答案')
+}
+function markState(){
+ const active=marked.has(ids[pos]);
+ put('mark',active?'移出待练':'标为待练');el('mark').setAttribute('aria-pressed',active);
+ el('again').disabled=!marked.size;put('again','重练 '+marked.size+' 题');repeatOp.disabled=!marked.size
+}
+function setQuestion(index){
+ if(index<0||index>=ids.length)return;
+ pos=index;const q=qs[ids[pos]-1];
+ put('position',(pos+1)+' / '+ids.length+'　·　题 '+q.no+'　'+q.group);
+ put('qref',q.ref);put('question',q.title);put('questionEn',q.en);
+ put('en',q.english);put('cn',q.chinese);toggleAnswer(false);
+ el('which').value=pos;el('prev').disabled=pos===0;
+ put('next',pos===ids.length-1?'结束本轮':'下一题');
+ el('extra').hidden=true;markState()
+}
+function selectSet(index){
+ if(index===5&&!marked.size)index=3;
+ currentSet=index;reset();
+ let list=qs.map((_,i)=>i+1);
+ if(index===4){
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+  ids=list.slice(0,5)
+ }else if(index===5){ids=[...marked]}else if(index<3){ids=data.sets[index].ids.slice()}else{ids=list}
+ el('set').value=index;
+ el('which').replaceChildren();ids.forEach((n,i)=>option('which',i,'第 '+qs[n-1].no+' 题'));
+ setQuestion(0)
+}
+el('which').onchange=()=>setQuestion(+el('which').value);
+el('set').onchange=()=>selectSet(+el('set').value);
+el('prev').onclick=()=>setQuestion(pos-1);
+el('show').onclick=()=>toggleAnswer(el('response').hidden);
+el('next').onclick=()=>{
+ if(pos<ids.length-1){setQuestion(pos+1);return}
+ if(!el('extra').hidden){selectSet(currentSet);return}
+ pause();const round=data.sets[currentSet];
+ const end=round?'加问　'+round.prompt+'。核对要点　'+round.end+'。':'再选一题，脱稿讲清楚一条证据和一个限制。';
+ put('extra','本轮结束。'+end);el('extra').hidden=false;put('next','再练一轮')
+};
+el('shuffle').onclick=()=>selectSet(4);
+el('mark').onclick=()=>{
+ const n=ids[pos];if(marked.has(n))marked.delete(n);else marked.add(n);
+ markState()
+};
+el('again').onclick=()=>selectSet(5);
+selectSet(0);navigate(location.hash.slice(1));
+</script>
+</body></html>

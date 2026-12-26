@@ -1,0 +1,42 @@
+{
+  "guide": "97c162d081fd087f117bdb411b1ba2b6701cc8df66a3cab8df491e0c354ed4ed",
+  "pdfs": {
+    "OCS_Viva_QA_CN_EN": {
+      "pages": 9,
+      "minimum_bottom_gap_px": 139,
+      "sha256": "da585c919ed97a1b1ab75875ac0f964dc6c6d7cf9acd826452ca7e731439da49",
+      "missing": []
+    },
+    "Week18_Symposium_Rehearsal": {
+      "pages": 2,
+      "minimum_bottom_gap_px": 102,
+      "sha256": "2b48bfd21f71135a945b62a60e967ac75dad14cfec2af926177d1a6ae21cfb7f",
+      "missing": []
+    },
+    "OCS_Viva_CN_EN_Script": {
+      "pages": 13,
+      "minimum_bottom_gap_px": 89,
+      "sha256": "cd9263a7039d1f4043fa70778cf645fd5e05a090e85e858d7f2262033748148a",
+      "missing": []
+    }
+  },
+  "case_count": 6,
+  "question_count": 25,
+  "rounds": 3,
+  "timer": true,
+  "random_draw": 5,
+  "retry": true,
+  "configurations": 5,
+  "verified_primary_cells": 35,
+  "matched_variants": 4,
+  "links_including_loopback": 37,
+  "viewports": [
+    1380,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "requests_off_machine": 0,
+  "errors": []
+}

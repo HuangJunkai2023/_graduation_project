@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>接触网标准问答系统 · 研究与答辩手册</title>
+<style>
+:root{--ink:#132d49;--slate:#456077;--muted:#586c7f;--accent:#006b60;--light:#e3f3ed;--line:#cfdae3;--blue:#174f93;--ocher:#914811;--pale:#fff5e8;--sheet:#fff;--bg:#f5f7f9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main,nav,.mast>div,footer{width:min(1120px,92%);margin:auto}
+[hidden]{display:none!important}
+.mast{background:var(--ink);color:white}
+.mast>div{display:flex;align-items:center;justify-content:space-between;padding:21px 0;gap:12px}
+.mast b{font-size:20px;letter-spacing:.25px}
+.mast span{font-size:14px;color:#d6e3ef;text-align:right}
+.mast em{font:700 14px/1 "Segoe UI";color:#88decb;margin-right:18px}
+nav{display:flex;align-items:stretch;gap:12px;border-bottom:1px solid var(--line)}
+button,select,a{font:inherit;cursor:pointer}
+button,select{border:1px solid #bbcbda;background:white;border-radius:7px;color:var(--ink);padding:7px 16px;min-height:43px;font-weight:600;line-height:1.5;transition:background .12s}
+button:hover,select:hover{background:#eaf2f9}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button.primary:hover,button[aria-pressed=true]:hover{background:var(--blue)}
+nav button{padding:16px 15px 14px;border:none;border-bottom:4px solid transparent;border-radius:0;background:transparent;color:var(--slate)}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:transparent;color:var(--blue);border-color:var(--blue)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #c76114;outline-offset:4px}
+main{min-height:70vh;padding:29px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.9vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.5px;margin:1px 0 11px}
+h2{font-size:21px;line-height:1.5;margin:0 0 9px}
+h3{font-size:17px;margin:0 0 4px}
+p+p{margin-top:9px}
+.lead{color:var(--slate);font-size:17px;max-width:900px;margin:0 0 22px}
+small,.note{font-size:14px;color:var(--muted)}
+.kicker{display:block;text-transform:uppercase;font-size:13px;letter-spacing:1.2px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.block{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:24px 28px;min-width:0}
+.block+.block,.row+.block,.block+.row,.block+.tools{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:start}
+.row>.block+.block{margin-top:0}
+.line{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.actions,.tools,.pair{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tools{margin:15px 0 18px}
+.pair{justify-content:space-between}
+.callout{border-left:4px solid var(--accent);padding:12px 17px;background:var(--light);color:#11554d;margin:16px 0}
+.warn{border-color:#b56120;background:var(--pale);color:#7b410f}
+.callout:last-child{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0;list-style:none;padding:0;gap:7px}
+.steps li{padding:13px 16px 15px;border-top:3px solid var(--blue);position:relative;background:white}
+.steps li:nth-child(n+4){border-color:var(--accent)}
+.steps b{font-size:18px;display:block;margin-bottom:3px}
+.steps b span{font:600 14px "Segoe UI";color:var(--muted);margin-right:8px}
+.steps li+li:before{position:absolute;content:'›';color:var(--blue);font-size:27px;font-weight:600;left:-8px;top:27%}
+.steps small{display:block}
+#caseList button{flex:1;min-width:52px;padding:7px}
+#caseQuestion{margin-top:4px}
+.exhibit{margin-top:16px;padding:16px 18px;background:#f1f5fa;border-radius:6px}
+summary{cursor:pointer;color:var(--blue);font-weight:650}
+details[open]>summary{margin-bottom:10px}
+.mini{padding:11px 14px;background:#f4f7fa;border-radius:8px;text-align:center;min-width:81px;font-size:14px;line-height:1.4}
+.mini b{font-size:27px;display:block}
+.triplet{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0}
+.triplet .mini{flex:1}
+.triplet .mini.u{background:var(--light);color:var(--accent)}
+#arms{gap:7px}
+#arms button{flex-grow:1}
+#armLabel{margin:2px 0 9px}
+.measure{display:grid;grid-template-columns:1.5fr .7fr .8fr;align-items:center;border-top:1px solid #dde6ec;padding:8px 0;gap:10px}
+.measure>strong{text-align:right;font-size:17px}
+.measure>span:last-child{text-align:right;font-size:14px}
+.manual{color:var(--ocher)}
+.code{color:var(--accent)}
+#bars,.barlist{margin:18px 0}
+.bar{display:grid;grid-template-columns:65px 1fr 55px;gap:10px;align-items:center;font-weight:600;margin-top:10px}
+.bar>span{font-size:15px;text-align:right}
+.track{background:#e8edf2;overflow:hidden;border-radius:3px}
+.fill{height:20px;background:var(--blue)}
+.bar:nth-child(2) .fill{background:#718298}
+.bar:nth-child(3) .fill{background:var(--accent)}
+#counts{font-size:16px;min-height:3.4em}
+label{font-size:15px;color:var(--slate);font-weight:600;display:inline-flex;align-items:center;gap:9px;max-width:100%}
+select{min-width:0;max-width:100%;padding:7px 12px}
+aside .tools label{flex:1;min-width:159px;display:grid;gap:2px}
+#quiz .block{max-width:920px;margin:auto}
+#quiz .lead{max-width:920px;margin:0 auto 20px}
+#quiz h1{max-width:920px;margin-left:auto;margin-right:auto}
+.subq{font:600 23px/1.48 "Segoe UI",sans-serif;color:var(--blue);margin:5px 0}
+#question{font-size:23px;margin-bottom:4px}
+#response{background:#f4f7fa;margin-top:16px;padding:15px 19px;border-radius:7px}
+#response p[lang]{font:18px/1.6 "Segoe UI",sans-serif}
+#response p+p{padding-top:12px;border-top:1px solid var(--line)}
+#show{background:var(--accent);border-color:var(--accent);color:white}
+#show:hover{background:#005649}
+#timer{font:600 26px/1 "Segoe UI",sans-serif;min-width:74px}
+#quiz select{max-width:100%}
+.topic{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.topic:last-child{border:none;padding-bottom:0;margin-bottom:0}
+.topic a{display:inline-block;margin-right:14px;line-height:2.05}
+ol.instructions{padding-left:1.3em;margin:5px 0}
+.instructions li{margin:0 0 10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:16px 0 24px}
+@media(max-width:850px){.row{grid-template-columns:1fr;gap:16px}.steps{grid-template-columns:repeat(3,1fr)}.steps li+li:before{content:none}nav{gap:6px}nav button{padding:13px 9px}.mast b{font-size:18px}.mast em{margin-right:10px}.block{padding:21px}.row>.block+.block{margin-top:0}}
+@media(max-width:570px){.mast>div{display:block;padding:12px 0}.mast span{display:block;text-align:left;font-size:12px}.mast b{font-size:17px}.mast em{font-size:12px}main{padding-top:20px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:0}nav button{padding:8px 3px;border-bottom-width:3px;font-size:15px}.steps{grid-template-columns:repeat(2,1fr);margin:17px 0}.steps li{padding:10px 11px}.steps li:last-child{grid-column:span 2}.block{padding:17px}h2,#question,.subq{font-size:19px}.lead{font-size:16px}.tools{gap:7px}button{padding:7px 12px;font-size:15px}#caseList button{min-width:28%}.mini{font-size:13px;padding:9px 4px}.mini b{font-size:22px}.triplet{gap:4px}.measure{font-size:15px;grid-template-columns:1.45fr .88fr .8fr;gap:6px}#quiz .pair{align-items:start}.topic a{margin-right:11px}.actions{gap:8px}#quiz .tools label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style></head>
+<body>
+<header class="mast"><div><b><em>OCS / RAG</em>接触网标准问答系统</b><span>答辩与复核手册　·　2026 年 12 月 26 日</span></div></header>
+<nav aria-label="选择内容">
+<button data-page="intro" aria-pressed="true">01　从案例入手</button>
+<button data-page="evidence" aria-pressed="false">02　读懂实验</button>
+<button data-page="quiz" aria-pressed="false">03　模拟答辩</button>
+<button data-page="files" aria-pressed="false">04　文件与复核</button>
+</nav>
+<main>
+<section id="intro">
+<h1>找到了正确的页，就一定答对了吗？</h1>
+<p class="lead">第 050 题里，两个装置的条款都出现了 600 mm。一个允许刚好等于这个数，另一个要求严格大于。要判断答案能不能用，得把装置、数值和条件放回原文一起读。</p>
+<ol class="steps">
+<li><b><span>01</span>确认要查哪版</b><small>查标准号、年版和上文。说不清就先澄清。</small></li>
+<li><b><span>02</span>找候选原文</b><small>按关键词、向量或两者的加权分数排出前五段。</small></li>
+<li><b><span>03</span>筛选段落</b><small>用词项覆盖率或余弦相似度初筛。全被筛掉就停。</small></li>
+<li><b><span>04</span>起草和校验</b><small>获准时由 DeepSeek 起草。程序再核引文和量值。</small></li>
+<li><b><span>05</span>回到原件</b><small>打开 PDF 页或 Word 段落，核对对象和适用条件。</small></li>
+</ol>
+<div class="row">
+<article class="block"><span class="kicker">六个可追溯的例子</span>
+<div id="caseList" class="tools" role="group" aria-label="选择案例"></div>
+<div aria-live="polite">
+<h2 id="caseQuestion"></h2><p id="caseSource" class="note"></p>
+<div class="exhibit"><h3>自己先查</h3><p id="caseAction"></p></div>
+</div>
+<details class="line" id="caseDetails"><summary>看判断依据和容易说错的地方</summary>
+<p id="caseObs"></p><p class="manual" id="caseLimit"></p></details>
+</article>
+<aside class="block">
+<span class="kicker">给评委的一分钟解释</span>
+<h2>我研究的是怎样查到依据、用对依据。</h2>
+<p>把 15 个许可文件整理成 25 份标准，保留 3,341 段原文及对应向量。先找证据再组织答案，读者可以看到它用了哪一版、哪段话，也能看到系统为什么停下。</p>
+<p>研究关注三个决定。怎样排序能多找对几段？按年份过滤能否少用错版？哪些段落值得交给模型？每个问题都用相同测试题作对照。</p>
+<div class="callout">本系统用于技术文档学习和查询。工程认证、实际运营和标准适用性判定均超出本项目范围。</div>
+<div class="actions"><button class="primary" data-jump="evidence">查看研究结果 →</button><a href="大白话讲清项目.md">读完整讲解</a></div>
+</aside></div>
+</section>
+
+<section id="evidence" hidden>
+<h1>看数字之前，先说清分母。</h1>
+<p class="lead">20 道开发题用于选参数，80 道测试题用于五组比较。每组 64 道可回答题、16 道不可回答题。原研究设置、后续诊断和新版展示规则分别报告。</p>
+<div class="row"><article class="block">
+<span class="kicker">主实验　/　11 月冻结结果</span>
+<div id="arms" class="tools" role="group" aria-label="对照配置"></div>
+<h2 id="armLabel"></h2>
+<p id="armExplain" class="note"></p>
+<div class="line" id="measures" aria-live="polite"></div>
+<p class="note">执行记录来自程序。制题和初评由同一助手完成，隐藏配置名后仍需本人核对。引用支持按主张计数。误拒只看 64 道可答题。</p>
+</article>
+<aside class="block">
+<span class="kicker">RQ1　/　另做的问法对照</span>
+<h2>换个问法，再找这 12 个事实</h2>
+<p>选中条件，看三种方法分别把多少个指定段落排进了前五。</p>
+<div class="tools">
+<label for="scope">检索范围<select id="scope"><option value="open">不指定编号</option><option value="named">指定编号及年份</option></select></label>
+<label for="style">问题表述<select id="style"><option value="plain">日常口语</option><option value="technical">标准术语</option></select></label>
+</div>
+<div id="bars" aria-live="polite"></div><p id="counts"></p>
+<div class="callout">每个事实有四种问法。48 次查询共 144 个排序，样本单位仍是 12 个事实。这里只比较检索。</div>
+<p class="note"><a href="tables/rankings.csv">检查每个问题的名次</a>　<a href="figures/query-conditions.pdf">并排看四种问法</a></p>
+</aside></div>
+<div class="block">
+<h2>把五组放在一起怎么解释？</h2>
+<div class="line"><h3>RQ1　命中和答对是两件事</h3>
+<p>主测试的 64 题都从问题或上文获得了版本。Hybrid 比 Dense 多命中 12 题，比 BM25 少 1 题。按 50 个题组配对重采样，差值分别为 +18.75 和 −1.56 个百分点，95% 区间分别为 [6.90, 32.00] 与 [−4.35, 0.00]。</p>
+<p>Hybrid 命中 61 题，其中初评完整正确 56 题。008 没命中预设位置，另外两处证据却支持答案，所以合计是 57 题。</p></div>
+<div class="line"><h3>RQ2　两个 0/68 能说明什么？</h3>
+<p>64 个有对应版本，另 4 个缺版。B3 可在生成前挡下缺版，A1 保留系列限制并多调模型 4 次。两组错版初评均为 0/68。库中同一系列没有可竞争的两版全文。另用两版节选做首位检索，带编号和年份时由 13/16 到 16/16。完整问答的效果仍待检验。</p></div>
+<div class="line"><h3>RQ3　筛段落省了多少调用？</h3>
+<p>不可答题的 50 个候选段次去掉 22 个，少发 4 个生成请求。可答题的 320 个段次全保留。B3 与 A2 均有 1/80 次无依据回答。另做四对固定段落实验，8 次全过门控。四个刻意缺少事实的例子中，模型拒答两个，现行展示检查暂缓另两个。</p></div>
+<div class="line"><h3>两组 64 为什么不完全相同？</h3>
+<p>可答题 64 道，007 和 059 引文失败，只有 62 条可供回放。另两条来自 079 和 080，它们是歧义题的部分回答。新版规则分别暂缓了 11 条和 1 条。12 条中有 9 条原先初评正确，需查明是否误拦。<a href="tables/display-population.csv">按题核对回放范围</a></p></div>
+<div class="line"><h3>400 次只用 296 条评分，少掉了什么？</h3>
+<p>没有去掉首次结果。240 条各计一次，56 条共同覆盖另 160 次。同题的快照、回答、主张、状态、证据的位置和文字及顺序都相同，才允许共用评分。9 次首次引文失败保留，9 次恢复另计。</p></div>
+<div class="actions line"><a href="tables/pooled-and-category.csv">全组和分题型结果</a><a href="tables/intervals.csv">置信区间</a><a href="tables/failed-first-attempts.csv">9 条失败记录</a><button class="primary" data-jump="quiz">练习追问 →</button></div>
+</div>
+</section>
+
+<section id="quiz" hidden>
+<h1>先试着自己说，再看中英文参考答案。</h1>
+<p class="lead">按三组主题各练五道，或从 25 题里随机抽五道。每轮先用英文讲结论，接着用中文说明数字和限制。建议一轮 3–5 分钟。这里只做口头练习，操作不会写入研究评分。</p>
+<article class="block">
+<div class="pair"><label>选题<select aria-label="模拟题组" id="set"></select></label>
+<div class="actions"><span id="timer" role="timer">0:00</span><button id="start">开始计时</button><button id="reset">归零</button></div></div>
+<div class="tools"><button id="shuffle">随机抽五题</button><label id="selectOne">跳转<select id="which" aria-label="选择题号"></select></label></div>
+<div class="pair line"><span id="position" class="kicker"></span><span id="qref" class="note"></span></div>
+<div aria-live="polite" id="questionRegion"><h2 id="question"></h2><p id="questionEn" lang="en" class="subq"></p></div>
+<div class="tools">
+<button id="prev">上一题</button><button id="show" aria-expanded="false" aria-controls="response">看参考答案</button><button id="next">下一题</button>
+</div>
+<div id="response" hidden><p lang="en" id="en"></p><p id="cn"></p></div>
+<div id="extra" class="callout" hidden></div>
+<div class="pair line"><button id="mark" aria-pressed="false">标为待练</button><button id="again" disabled>重练 0 题</button>
+<a href="viva/OCS_Viva_QA_CN_EN.pdf">打印双语问答</a></div>
+<p class="note" style="margin-top:12px">只在当前页面保留待练题号，刷新后清空。计时不中断答题。个人经历、实验分工和复核数量请按实际情况作答。</p>
+</article>
+</section>
+<section id="files" hidden>
+<h1>先准备交大中期，再按实际进度更新结题材料。</h1>
+<p class="lead">汇报文件按用途分开。个人信息、声明、签字、认可和校内链接仍需本人核实。请先完整解压，网页、视频和子目录保持原有相对位置。</p>
+<div class="row">
+<article class="block">
+<div class="topic"><span class="kicker">交大中期　/　按答辩群通知</span>
+<h2>5 分钟英文汇报，3–5 分钟中文问答</h2>
+<p>按 2027 年 1 月 4 日暂定场次准备。PPT 第 8 页停，后 5 页备问。英文 445 词，排练目标 4:35。核对专业、题目来源及类型，按实际签字。现场带两份纸质中期报告。</p>
+<p><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pptx">主讲 PPT</a><a href="../midterm-2027-01-04/show/OCS_Midterm_5min_EN.pdf">投影 PDF</a><a href="../midterm-2027-01-04/打开练习室.html">中期练习室</a><a href="../midterm-2027-01-04/training/考前一页卡.pdf">考前一页卡</a><a href="../midterm-2027-01-04/training/逐页双语讲稿.pdf">逐页双语稿</a><a href="../midterm-2027-01-04/training/中文问答30题.pdf">30 题</a></p>
+<p><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.docx">交大报告 Word</a><a href="../midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf">黑白 PDF</a><a href="../midterm-2027-01-04/school/填表与中文对照.md">填表说明</a></p>
+</div>
+<div class="topic"><span class="kicker">利兹结题　/　审阅稿</span><h2>技术报告、Viva 与 Symposium</h2>
+<p>技术报告共 5 页，包含 Reflection 和 16 项学习成果。Viva 主讲 19 页，含四个分节页，另有 7 页备答。7:20 是练习分配。Week 18 活动另有短稿。</p>
+<p><a href="report/OCS_Final_Report_EN.docx">Word</a><a href="report/OCS_Final_Report_EN.pdf">技术报告 PDF</a><a href="viva/OCS_Viva_EN.pptx">Viva PPT</a><a href="viva/OCS_Viva_EN.pdf">Viva PDF</a><a href="viva/OCS_Viva_CN_EN_Script.pdf">双语讲稿</a><a href="viva/OCS_Viva_QA_CN_EN.pdf">双语问答</a><a href="viva/Week18_Symposium_Rehearsal.pdf">Week 18 短稿</a></p></div>
+<div class="topic"><h2>本人英文旁白尚待录制</h2>
+<p>4:27 的无声英文字幕画面稿，720p、30 fps。跟读工具仅在主动录制时使用本机麦克风。</p>
+<p><a href="video/录音与跟读.html">跟读和录音</a><a href="video/OCS_Demo_EN_Visual_Draft.mp4">看无声稿</a><a href="video/OCS_Demo_CN_EN_Script.md">双语解说</a><a href="video/README.md">合成步骤</a></p></div>
+</article>
+<aside class="block">
+<span class="kicker">仅限授权电脑操作</span>
+<h2>下一步，亲自核对首批五题</h2>
+<p>先核题目和原页，再按统一口径评分。原题有问题先记录争议。打开复核页查看当天进度，任何练习记录都不能充当复核。</p>
+<div class="triplet"><div class="mini"><b>5</b>试评题</div><div class="mini"><b>16</b>评分记录</div><div class="mini u"><b>37</b>主张</div></div>
+<ol class="instructions">
+<li>按 008、041、050、051、059 的顺序看原页并记理由。</li>
+<li>按题目、答案、引文分别判。保留初评与改判差异，剩余 75 道测试题按 24、25、26 分三批。</li>
+<li>开发集 20 题和 152 个候选段落单列。本人复核属于事后单人复评，不能表述为独立双人审核。</li>
+</ol>
+<p><a href="http://127.0.0.1:8516" target="_blank" rel="noreferrer">本人复核</a>　<a href="http://127.0.0.1:8501" target="_blank" rel="noreferrer">问答系统</a>　<a href="本人原文复核.md">操作说明</a></p>
+<div class="callout warn"><b>暂不能直接提交。</b> 还要据实核对个人反思、10 份 Review Documents、导师认可、本人录音、视频访问和正式签署。</div>
+<p><a href="portfolio/README.md">两校材料清单</a>　<a href="portfolio/Review_Document_Working_Template.docx">两页工作表</a></p>
+<div class="line"><h3>程序与证据</h3>
+<p><a href="../midterm-2027-01-04/OCS_QA_source.zip">脱敏源码包</a>　<a href="repro/REPRODUCE.md">复现步骤</a>　<a href="PROTOCOL.md">补充实验约定</a>　<a href="成本与权限.md">权限与费用</a></p></div>
+</aside></div>
+</section>
+</main>
+<footer>西南交通大学–利兹学院　/　黄俊凯 · 2023115799　　个人审阅用　·　引文、初评与演示案例请回到授权原件复核</footer>
+<script>
+'use strict';
+const data=/*__DATA__*/;
+const el=id=>document.getElementById(id);
+const all=s=>[...document.querySelectorAll(s)];
+function put(id,value){el(id).textContent=value}
+function box(tag,cls,text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function navigate(id){
+ if(!['intro','evidence','quiz','files'].includes(id))id='intro';
+ all('main > section').forEach(n=>{n.hidden=n.id!==id});
+ all('[data-page]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.page===id));
+ if(id!=='quiz' && tick) pause();
+ window.scrollTo(0,0)
+}
+function go(id){if(location.hash==='#'+id){navigate(id)}else{location.hash=id}}
+all('[data-page]').forEach(n=>n.onclick=()=>go(n.dataset.page));
+all('[data-jump]').forEach(n=>n.onclick=()=>go(n.dataset.jump));
+window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+function group(id,options,initial,render){
+ const buttons=options.map(([key,label])=>{const b=box('button','',label);b.dataset.key=key;el(id).append(b);return b});
+ function pick(key){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));render(key)}
+ buttons.forEach(b=>b.onclick=()=>pick(b.dataset.key));pick(initial)
+}
+group('caseList',data.cases.map(c=>[c.no,c.no]),'050',key=>{
+ const c=data.cases.find(e=>e.no===key);
+ el('caseDetails').open=false;
+ put('caseQuestion',c.title);put('caseSource',c.source);put('caseAction',c.check);
+ put('caseObs',c.observation);put('caseLimit',c.limit)
+});
+const arms=[
+ ['B1','BM25','只用关键词排序，保留版次检查与证据门控。'],
+ ['B2','Dense','只用 BGE-M3 向量的余弦相似度排序，保留两项检查。'],
+ ['B3','Hybrid','两种检索分数分别归一化后各取一半。版次和门控都启用。'],
+ ['A1','Hybrid · 关闭年份检查','仍只在请求的标准系列中找证据。其余设置与 B3 对应。'],
+ ['A2','Hybrid · 关闭门控','保留提示词、引用校验和错误处理。其余设置与 B3 对应。']
+];
+const metric=['前五找到原文','答案完整正确','引用支持主张','使用错误版本','合理拒答或澄清','可答却拒答','无依据回答','有生成用量'];
+group('arms',arms.map(x=>[x[0],x[0]]),'B3',key=>{
+ const arm=arms.find(a=>a[0]===key);put('armLabel',key+'　'+arm[1]);put('armExplain',arm[2]);
+ const content=el('measures');content.replaceChildren();
+ data.arms[key].forEach(([n,d],i)=>{
+  const line=box('div','measure');const program=i===0||i===7;
+  const count=box('strong','',n+'/'+d);count.title=(100*n/d).toFixed(2)+'%';
+  line.append(box('span','',metric[i]),count,box('span',program?'code':'manual',program?'执行记录':'暂定初评'));
+  content.append(line)
+ })
+});
+function renderBars(){
+ const a=data.extra[el('scope').value+'-'+el('style').value];el('bars').replaceChildren();
+ a.forEach((n,i)=>{
+  const row=box('div','bar'),track=box('div','track'),fill=box('div','fill');
+  fill.style.width=100*n/12+'%';track.setAttribute('aria-hidden','true');track.append(fill);
+  row.append(box('div','',['BM25','Dense','Hybrid'][i]),track,box('span','',n+' / 12'));el('bars').append(row)
+ });
+ const delta=v=>v===0?'持平':(v>0?'多命中 ':'少命中 ')+Math.abs(v)+' 题';
+ put('counts','Hybrid 与 BM25 相比'+delta(a[2]-a[0])+'，与 Dense 相比'+delta(a[2]-a[1])+'。')
+}
+el('scope').onchange=el('style').onchange=renderBars;renderBars();
+let tick=null,elapsed=0,started=0,pos=0,ids=[],currentSet=0;
+const marked=new Set(),qs=data.questions;
+function duration(){return elapsed+(tick?performance.now()-started:0)}
+function time(){
+ const secs=Math.floor(duration()/1000);
+ put('timer',Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'));
+ el('timer').classList.toggle('manual',secs>=300)
+}
+function pause(){
+ elapsed=duration();if(tick)clearInterval(tick);tick=null;
+ put('start',elapsed>0?'继续计时':'开始计时');time()
+}
+function reset(){pause();elapsed=0;put('start','开始计时');time()}
+el('start').onclick=()=>{
+ if(tick){pause();return}
+ started=performance.now();tick=setInterval(time,150);put('start','暂停计时')
+};
+el('reset').onclick=reset;
+function option(where,value,title){
+ const op=box('option','',title);op.value=value;el(where).append(op);return op
+}
+data.sets.forEach((item,i)=>option('set',i,item.label));
+option('set',3,'全部 25 题');option('set',4,'随机五题');
+const repeatOp=option('set',5,'我的待练');repeatOp.disabled=true;
+function toggleAnswer(show){
+ el('response').hidden=!show;el('show').setAttribute('aria-expanded',show);
+ put('show',show?'合上答案':'看参考答案')
+}
+function markState(){
+ const active=marked.has(ids[pos]);
+ put('mark',active?'移出待练':'标为待练');el('mark').setAttribute('aria-pressed',active);
+ el('again').disabled=!marked.size;put('again','重练 '+marked.size+' 题');repeatOp.disabled=!marked.size
+}
+function setQuestion(index){
+ if(index<0||index>=ids.length)return;
+ pos=index;const q=qs[ids[pos]-1];
+ put('position',(pos+1)+' / '+ids.length+'　·　题 '+q.no+'　'+q.group);
+ put('qref',q.ref);put('question',q.title);put('questionEn',q.en);
+ put('en',q.english);put('cn',q.chinese);toggleAnswer(false);
+ el('which').value=pos;el('prev').disabled=pos===0;
+ put('next',pos===ids.length-1?'结束本轮':'下一题');
+ el('extra').hidden=true;markState()
+}
+function selectSet(index){
+ if(index===5&&!marked.size)index=3;
+ currentSet=index;reset();
+ let list=qs.map((_,i)=>i+1);
+ if(index===4){
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+  ids=list.slice(0,5)
+ }else if(index===5){ids=[...marked]}else if(index<3){ids=data.sets[index].ids.slice()}else{ids=list}
+ el('set').value=index;
+ el('which').replaceChildren();ids.forEach((n,i)=>option('which',i,'第 '+qs[n-1].no+' 题'));
+ setQuestion(0)
+}
+el('which').onchange=()=>setQuestion(+el('which').value);
+el('set').onchange=()=>selectSet(+el('set').value);
+el('prev').onclick=()=>setQuestion(pos-1);
+el('show').onclick=()=>toggleAnswer(el('response').hidden);
+el('next').onclick=()=>{
+ if(pos<ids.length-1){setQuestion(pos+1);return}
+ if(!el('extra').hidden){selectSet(currentSet);return}
+ pause();const round=data.sets[currentSet];
+ const end=round?'加问　'+round.prompt+'。核对要点　'+round.end+'。':'再选一题，脱稿讲清楚一条证据和一个限制。';
+ put('extra','本轮结束。'+end);el('extra').hidden=false;put('next','再练一轮')
+};
+el('shuffle').onclick=()=>selectSet(4);
+el('mark').onclick=()=>{
+ const n=ids[pos];if(marked.has(n))marked.delete(n);else marked.add(n);
+ markState()
+};
+el('again').onclick=()=>selectSet(5);
+selectSet(0);navigate(location.hash.slice(1));
+</script>
+</body></html>
