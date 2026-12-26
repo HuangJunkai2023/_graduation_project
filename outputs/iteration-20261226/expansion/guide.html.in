@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:;script-src 'unsafe-inline';connect-src 'none';object-src 'none';form-action 'none'">
+<title>接触网标准问答 · 结题审阅手册</title>
+<style>
+:root{--base:#f5f6f3;--ink:#132e40;--night:#0b2b40;--line:#ccd8da;--mut:#455f6e;--sea:#006f68;--ice:#e5f4f1;--clay:#904413;--sand:#fdf3e4;--tint:#ebf0f4}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.69 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(31px,3vw,46px);letter-spacing:-.045em;line-height:1.34}h2{font-size:clamp(22px,2vw,31px);line-height:1.43;letter-spacing:-.025em}
+h3{font-size:19px;line-height:1.51}h4{margin:0}a{color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cd8812;outline-offset:3px}
+button,select,input[type=search]{font:inherit;font-size:15px;background:white;color:var(--ink);border:1px solid #abbec6;border-radius:6px;padding:9px 15px;cursor:pointer;line-height:1.48}
+input[type=search]{cursor:text;min-width:0}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}
+button:disabled{opacity:.6;pointer-events:none}button.current,button[aria-pressed=true],button.primary,a.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button.primary:hover,a.primary:hover{background:#005d58}a.primary{display:inline-block;text-decoration:none;border-radius:6px;padding:9px 17px;font-size:15px}
+button{touch-action:manipulation}small,.small{font-size:14px;color:var(--mut)}strong{font-weight:700}
+[hidden]{display:none!important}
+header{background:var(--night);color:white}
+.wrap{max-width:1230px;width:92%;margin:0 auto}
+.bar,.brand,nav,.row,.controls,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row{justify-content:space-between}
+.bar{padding:0}.brand{gap:15px;padding:14px 0}.brand strong{font:700 29px/1.2 Calibri,Arial;letter-spacing:.07em;color:#8fe0cb}.brand span{border-left:1px solid #7491a1;padding-left:15px;letter-spacing:.02em;font-size:16px}
+nav{gap:3px}nav a{color:#d5e4eb;text-decoration:none;padding:20px 16px 16px;border-bottom:4px solid transparent;white-space:nowrap}nav a[aria-current=page]{border-color:#6be0c7;color:white;background:#153b53}nav a:hover{color:white}
+main{padding:24px 0 28px}.meta{font-size:13px;color:var(--mut);margin-bottom:18px;letter-spacing:.03em}
+.status{color:var(--clay);font-size:13.5px;font-weight:bold;display:inline-flex;align-items:center;gap:7px}
+.status:before{content:'';width:8px;height:8px;border-radius:50%;background:#bf621a}
+.kicker,.enhead{font:700 13px/1.48 Calibri,Arial;letter-spacing:.12em;color:var(--sea);text-transform:uppercase}
+.kicker{margin-bottom:12px}section+section{margin-top:20px}
+.intro{display:grid;grid-template-columns:1.03fr 1fr;gap:4%;align-items:center;background:white;border:1px solid var(--line);padding:34px 38px;border-radius:9px}
+.intro p,.spaced{margin:16px 0;color:var(--mut)}.intro p{font-size:17px;max-width:490px}.intro h1 em{font-style:normal;color:var(--sea)}
+.actions{gap:11px;margin-top:21px}.actions a:not(.primary){font-weight:600;padding:6px 4px}
+.actions button{font-weight:600}
+.shot{border-left:1px solid var(--line);padding-left:7%;min-width:0}.shot img{max-width:100%;max-height:228px;object-fit:contain;display:block;margin:15px auto 12px}
+.shot figcaption{color:var(--mut);font-size:14px;min-height:47px}.shot button{font-size:14px;padding:6px 12px}
+.strip{display:flex;flex-wrap:wrap;gap:12px 25px;justify-content:space-between;border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin:12px 0 20px;padding:14px 6px}
+.strip strong{font:bold 30px Calibri,Arial;color:var(--night);padding-right:8px}.strip>div{display:flex;align-items:center;gap:4px;font-size:15px;color:var(--mut)}
+h2+.small{margin-top:4px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box,.pad{background:#fff;border:1px solid var(--line);border-radius:8px;padding:23px 24px;min-width:0}
+.box h3{margin:5px 0 11px}.box p,.entry p{font-size:15.5px;color:var(--mut)}.box p+p{margin-top:10px}.box strong{color:var(--ink)}
+.box blockquote{margin:17px 0 0;padding:12px 14px;background:var(--ice);color:#174940;font-size:15px;border-left:3px solid var(--sea)}
+.notebar{background:#e6eff3;border-left:4px solid #1d668b;padding:14px 20px;border-radius:0 6px 6px 0;margin:18px 0;color:#204358}
+.notebar.warn{border-color:#bc6d2b;background:var(--sand);color:#663810}.notebar a{font-weight:600}
+.jumps{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:18px 0;font-size:15px}
+.jumps a,.linklist a{text-decoration:none}.jumps a:hover,.linklist a:hover{text-decoration:underline}
+.intitle{margin-bottom:16px}.intitle p{color:var(--mut);margin:5px 0 0}
+.controls{gap:10px 16px;margin:16px 0}.controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls b{font-weight:600;font-size:15px}.controls select{padding:9px 25px 9px 11px;background:white}
+.controls .grow{flex:1}.controls input[type=search]{flex:1;min-width:140px}
+.bars{margin:18px 0 5px;display:grid;gap:20px}.track{height:15px;background:var(--tint);border-radius:3px;margin-top:5px;overflow:hidden}
+.fill{height:100%;background:var(--sea);border-radius:3px}.fill.ref{background:#5a7188}
+.score{font:bold 27px/1.14 Calibri,Arial}.score span{font-size:17px;color:var(--mut)}
+.diff{margin-top:23px;border-top:1px solid var(--line);padding-top:12px}
+.diff strong{font:700 30px Calibri,Arial;color:var(--sea);margin-right:9px}
+.hint{color:var(--mut);margin-top:7px;font-size:15px}
+.matrix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:16px 0}
+.cell{font:bold 14px Calibri,Arial;padding:5px 0;border-radius:4px;border:1px solid transparent;display:flex;gap:2px;justify-content:center;align-items:center}
+.cell.selected{outline:2px solid #121c2c;outline-offset:1px}.cell:hover{border-color:#152e43}.cell.hit:hover{color:white}
+.win{background:#d2eee8;color:#035448}.loss{background:#ffe4cb;color:#853d09}.hit{background:#184968;color:#fff}.miss{background:#e8eef1;color:#354d5f}
+.legends{display:flex;gap:6px 12px;font-size:13px;margin-top:13px;flex-wrap:wrap}.legends span{border-radius:3px;padding:3px 8px}
+#example{background:#f1f5f6;padding:12px 14px;font-size:14px;min-height:108px;border-radius:6px}
+#example b{display:inline-block;min-width:42px}
+#example p{font-size:14px;color:#204057;margin:2px 0}
+.details{background:white;border:1px solid var(--line);padding:13px 21px;border-radius:6px}
+.details summary{font-weight:bold;cursor:pointer}.details p{color:var(--mut);margin:10px 0}.tablewrap{max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55;margin:8px 0}
+th,td{border-bottom:1px solid #dce5e8;padding:8px 9px;text-align:left}th{background:#f1f6f6;font-weight:600}td.num,th.num{text-align:right}
+
+.qaLayout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:18px}.qaLayout>.pad{min-width:0}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+#choices button{font-weight:bold;font-family:Calibri,Arial;padding:8px 0}
+#choices button.revisit{color:#91430d;background:var(--sand);border-color:#c17426}
+#choices button.current{background:var(--night);color:white}
+#bigq{padding:27px 32px;min-height:370px}.prompt{font:700 clamp(23px,2vw,32px)/1.27 Calibri,Arial;margin:15px 0 6px}
+#qzh{font-size:18px;color:var(--mut)}#explain{border-top:1px solid var(--line);padding-top:19px;margin-top:22px}
+#enreply{font:21px/1.44 Calibri,Arial;color:#19394e;margin:5px 0 12px}
+#cnreply{color:#304d5c}#footlinks{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.timer{font:600 21px Consolas,monospace;color:var(--sea)}
+.files{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.files .pad h3{margin-bottom:8px}
+.linklist{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.linklist li{padding:10px 0;border-bottom:1px solid #e3ebeb;display:flex;align-items:baseline;justify-content:space-between;gap:9px}
+.linklist li:last-child{border-bottom:none}.linklist a{font-weight:600}.linklist small{text-align:right;line-height:1.48;max-width:55%}
+ol{padding-left:1.25em}li+li{margin-top:.28em}
+.folio{padding:18px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+code{font:14px Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:1020px){.intro{padding:27px;gap:3%}.bar{justify-content:center}.brand{padding:9px 0}.bar{gap:0}nav a{padding:9px 13px} .shot{padding-left:5%}.box,.pad{padding:18px}.grid{grid-template-columns:1fr}.box blockquote{margin-top:10px}.qaLayout{grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:795px){.intro,.grid.two,.files,.qaLayout{grid-template-columns:1fr}.intro{gap:22px}.shot{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}.intro p{max-width:none}.strip{display:grid;grid-template-columns:1fr 1fr;gap:9px}.strip strong{font-size:25px}.strip>div{font-size:14px}#choices{grid-template-columns:repeat(9,1fr);gap:6px}#bigq{padding:20px}.qaLayout>aside{order:2}.bar{flex-direction:column}}
+@media(max-width:510px){.wrap{width:94%}.intro{padding:20px}nav{width:100%;justify-content:space-between}nav a{padding:10px 6px;font-size:14px}.brand strong{font-size:24px}.brand span{font-size:15px}main{padding:14px 0}.meta{gap:4px;font-size:12px}.meta span{font-size:12px}.intro p{font-size:15.5px}.strip{padding:12px 2px}.box,.pad{padding:16px}.shot button{font-size:13px}.actions{gap:9px}.controls label{width:100%}.controls select{flex:1;max-width:calc(100% - 70px)}.controls input[type=search]{min-width:100px}.score{font-size:23px}.shot img{max-height:166px}.legends{gap:6px}.matrix{gap:4px}.cell{font-size:13px}.grid{gap:12px}.linklist li{font-size:15px;flex-wrap:wrap}.linklist small{text-align:left;max-width:100%}.actions button{font-size:14px;padding:8px 10px}#choices{grid-template-columns:repeat(7,minmax(0,1fr))}.desk{display:none}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .2s}}
+@media print{header,.actions,.controls,.meta,.folio,.jumps,.qaLayout>aside,.noprint{display:none!important}body{font-size:11pt;background:white}.wrap{width:100%}.grid,.qaLayout,.grid.two{grid-template-columns:1fr}.box,.pad,.intro{break-inside:avoid}.intro{padding:12px}*{print-color-adjust:exact}a{text-decoration:none}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><strong>OCS</strong><span>接触网标准问答</span></div>
+<nav aria-label="手册"><a href="#story">项目讲解</a><a href="#study">实验对照</a><a href="#drill">答辩练习</a><a href="#files">交付清单</a></nav></div></header>
+<main class="wrap">
+<div class="row meta"><span>SWJTU–LEEDS　 /　 ELEC3801　 /　 黄俊凯 <span class="desk">　·　 2026 年 12 月 26 日</span></span><span class="status">内部审阅　·　语义评分待本人核验</span></div>
+<div class="view" id="story">
+<section class="intro">
+ <div><div class="kicker">Overhead contact system　 /　 DeepSeek Flash</div>
+ <h1>查到标准以后，<br><em>答案真的有依据吗？</em></h1>
+ <p>把模型想成一位开卷答题的同学。系统替它找对版本、翻到可能相关的页，再让它标出每句话的出处。最后一步留给读者，检查引文说的是不是同一个装置、同一种条件。</p>
+ <div class="actions"><a class="primary" href="demo/OCS_Flash_Demo_EN_Visual_Draft.mp4">播放演示　4:54</a><a href="#study">看同题对照 ↗</a><a href="#files">找论文和 PPT ↗</a></div>
+ <div class="small" style="margin-top:12px">演示含英文字幕，待本人录音。只用于技术文档学习与查阅。</div></div>
+ <figure class="shot"><div class="row"><span class="enhead">归档实录</span><div class="row" style="gap:6px"><button type="button" data-case="003" aria-pressed="true">003 如何施力</button><button type="button" data-case="041" aria-pressed="false">041 符号异常</button></div></div>
+ <img id="photo" alt="003 真实 Flash 回放，施力方式和检查项目分别标出来源" src="__SHOT003__"><figcaption id="legend">定义中有缓慢施力和检查损伤两项。直接问 Flash 时，它另加了定义中没有的保持时间。打开文件第 6 页就能看出差别。</figcaption></figure>
+</section>
+<div class="strip"><div><strong>25</strong>份标准，来自 15 个文件</div><div><strong>3,341</strong>个文本块及向量</div><div><strong>400</strong>次首测（11 月）</div><div><strong>744</strong>次补充运行（12 月）</div></div>
+<section><div class="row intitle"><h2>三个问题，一条证据链</h2><a href="completion/OCS_Final_Report_Flash_EN.pdf">看 6 页英文论文 ↗</a></div>
+<div class="grid">
+ <article class="box"><div class="enhead">RQ1　 /　 Retrieval</div><h3>哪种搜索更容易找到原文？</h3><p>关键词找字面相同的词，向量找意思相近的话，混合检索把两个分数等权合并。</p>
+ <p>原测试 64 道可答题都已限定标准范围。前五段里，关键词命中 <strong>62 道</strong>，向量 49 道，混合 61 道。</p>
+ <blockquote>换成没有编号的口语问法，混合命中 9/12，关键词 2/12。小样本提示问法会影响结果。</blockquote></article>
+ <article class="box"><div class="enhead">RQ2　 /　 Edition</div><h3>缺少指定版本，会不会拿错书？</h3><p>先根据标准编号确定系列，再检查用户要求的年份。遇到歧义就追问，缺少该版就说明。</p>
+ <p>十一月四次缺版都提前停止。开关年版检查，两组最终错版答案都是 <strong>0/68</strong>。</p>
+ <blockquote>可以证明检查提前挡住了缺版请求。还缺同一系列两个完整可用版本的竞争测试。</blockquote></article>
+ <article class="box"><div class="enhead">RQ3　 /　 Evidence</div><h3>相似的段落就能回答问题吗？</h3><p>词项覆盖达到 20% 或原始余弦相似度达到 0.50，就让这段材料通过 Evidence Gate。</p>
+ <p>十一月少发了 <strong>4 次</strong>生成请求。门控打开和关闭时，无依据答案仍各有 1/80。</p>
+ <blockquote>问质量，原文却只给长度。段落相关，单位也可能抄对，仍然没有回答问题。</blockquote></article>
+</div></section>
+<section class="pad"><div class="row"><h3>在评委面前怎么讲</h3><a href="#drill">练一轮追问 ↗</a></div>
+<p class="spaced">先用 003 展示一次答对的过程，再用 041 展示系统会拦下什么。回到三个研究问题，说清检索命中、答全、逐条有引文支持分别怎么算。最后承认一个限制，同一个助手参与出题和初评，遮住配置名仍然消除不了共同偏差。</p>
+<div class="jumps"><a href="defense/OCS_Midterm_Flash_EN.pptx">中期 PPT</a><a href="defense/OCS_Midterm_Flash_CN_EN.pdf">中英讲稿</a><a href="defense/OCS_Viva_Flash_EN.pptx">Viva PPT</a><a href="defense/OCS_Viva_Flash_QA_CN_EN.pdf">双语问答</a><a href="report/Flash_Defense_CN.pdf">两页速查</a></div>
+</section>
+<div class="notebar warn">准备本人评分时，请先进入<a href="http://127.0.0.1:8516">遮蔽复核页</a>。本手册展示分组和初评结论，可能影响判断。已经看过的例题须如实说明。</div></div>
+
+<div class="view" id="study" hidden>
+<section>
+ <div class="intitle"><h2>同一道题，换一种答法</h2><p>每个格子代表同一题的两份回答。选择比较对象和指标，再点格子看这一题发生了什么。</p></div>
+ <div class="controls">
+ <label><b>题目</b><select id="pop"><option value="original">原测试题 · 80 题</option><option value="transfer">同库新事实 · 40 题</option></select></label>
+ <label><b>B3 对比</b><select id="ref"></select></label>
+ <label><b>观察指标</b><select id="metric"></select></label>
+ <button type="button" id="reset">恢复首组</button>
+ </div>
+</section>
+<section class="grid two">
+ <article class="pad" aria-live="polite">
+ <div class="kicker">December　 /　 DeepSeek Flash</div>
+ <h3 id="endpoint"></h3>
+ <div id="definition" class="hint"></div>
+ <div class="bars">
+ <div><div class="row"><b>B3　混合检索系统</b><span id="bcount" class="score"></span></div><div class="track"><div id="bbar" class="fill"></div></div></div>
+ <div><div class="row"><b id="refname"></b><span id="rcount" class="score"></span></div><div class="track"><div id="rbar" class="fill ref"></div></div></div>
+ </div>
+ <div class="diff"><div class="small">差值　B3 减比较组</div><strong id="pp"></strong>个百分点
+ <div id="ci"></div></div>
+ <p class="hint" id="stats"></p>
+ <div class="notebar" id="interpret"></div>
+ </article>
+ <article class="pad">
+ <div class="row"><h3>逐题对照</h3><span class="small" id="size"></span></div>
+ <div class="legends" id="key"></div>
+ <div id="grid" class="matrix" role="group" aria-label="按题号查看两组结果"></div>
+ <div id="example" aria-live="polite"></div>
+ <p class="hint" id="convention"></p>
+ </article>
+</section>
+<section class="details"><details><summary>为什么有 744 条记录，却只拿 64 道题计算主要差值？</summary>
+<div class="tablewrap"><table><thead><tr><th>实验</th><th>如何比较</th><th class="num">记录</th></tr></thead>
+<tbody><tr><td>E1　配对</td><td>80 题各做两遍。可答的 64 题看完整性，其余 16 题看拒答或澄清。</td><td class="num">160</td></tr>
+<tr><td>E2　对照</td><td>同一批 80 题各加四个配置，和 E1 的 B3 对照。</td><td class="num">320</td></tr>
+<tr><td>E3　稳定性</td><td>抽 20 题、两组各多跑四轮。加上首轮共五轮，B3 每轮答全同样 18 题。</td><td class="num">160</td></tr>
+<tr><td>E4–5　新事实</td><td>同一文档库另选 32 道可答、8 道其他题。两组各跑一次，单独分析。</td><td class="num">80</td></tr>
+<tr><td>E6　干扰</td><td>8 题分别只给目标段、混入干扰段、只给干扰段。直接送给模型，另算门控。</td><td class="num">24</td></tr>
+<tr><td>E7　资源</td><td>统计上面 744 条的用量。692 次生成，52 次在本地停止。另有 120 次查询向量请求。</td><td class="num">0</td></tr>
+</tbody></table></div>
+<p>十二月只用 Flash。十一月的 400 次首次运行、9 次恢复和 296 条去重初评单独保留。两次实验不能合并做分母。重复回答也不能当成多道新题。</p>
+</details></section>
+<section class="details"><details><summary>评委追问统计、偏差和研究范围时怎么答？</summary>
+<p>每次重抽整组相关问题，组里的问题一起进出。固定随机种子 3801，重复 2,000 次，取差值的 2.5% 和 97.5% 分位数。区间只反映题目变动，不涵盖评分偏差、模型更新或换文档后的不确定性。</p>
+<p>完整性和引文支持分开判。在 64 道可答题中，B3 展示了 55 个回答，52 个答全，其中 48 个同时满足逐条引文支持。直接提问的 D0 没有拿到原件，所以不评引文。对直接回答放宽到部分正确及含额外信息的答案，计数升至 27，完整性判分会影响差值。</p>
+<p>同一软件助手参与拟题和初评。遮住组名能减少提示，但措辞仍可能暴露组别。新增事实与原题汇自同一资料库，不能证明对陌生标准有效。本人复核及异议记录须单独保存。</p>
+</details></section>
+<div class="jumps"><a href="report/Flash_Supplement_EN.pdf">英文附录 ↗</a><a href="tables/paired.csv">34 组差值 CSV ↗</a><a href="tables/slots.csv">744 行明细 ↗</a><a href="SCORING.md">判分规则 ↗</a><a href="PROTOCOL.md">运行前方案 ↗</a></div>
+</div>
+
+<div class="view" id="drill" hidden>
+<section class="intitle"><h2>先用自己的话回答</h2><p>中期可中文作答，Viva 练习用英文。每题先说一句结论，再补一项证据和一个限制。计时仅供练习。</p></section>
+<section class="qaLayout">
+<aside class="pad">
+<div class="row"><h3>36 道追问</h3><span id="nchoices" class="small"></span></div>
+<div class="controls"><input type="search" id="search" placeholder="检索中英问题" aria-label="检索中英问题"></div>
+<label class="small"><input type="checkbox" id="only"> 只看待练题 <span id="nmarks"></span></label>
+<div id="choices" role="group" aria-label="选择问题"></div>
+<div class="jumps"><a href="defense/OCS_Viva_Flash_QA_CN_EN.pdf">下载双语问答</a></div>
+</aside>
+<article id="bigq" class="pad">
+<div class="row"><span id="qnumber" class="enhead"></span><div class="row"><span id="duration" class="timer">00:00</span><button id="clock">开始计时</button></div></div>
+<div id="empty" class="spaced" hidden>没有符合条件的问题。<button id="clear">显示全部</button></div>
+<div id="card">
+<h3 id="enq" class="prompt" lang="en"></h3><p id="qzh"></p>
+<div class="actions"><button class="primary" id="show" aria-expanded="false" aria-controls="explain">查看参考回答</button><button id="mark" aria-pressed="false">标为待练</button><button id="another">随机一题</button><button id="next">下一题 →</button></div>
+<div id="explain" hidden>
+ <span class="enhead">Sample answer</span><p id="enreply" lang="en"></p>
+ <p id="cnreply"></p>
+ <div class="jumps"><a id="sheet" target="_blank" rel="noopener"></a></div>
+</div></div>
+<div id="footlinks" class="small">切换题目时计时归零。标记留在本页，刷新页面即清空。正式回答请按当时的真实复核进度更新。</div>
+</article></section>
+</div>
+
+<div class="view" id="files" hidden>
+<section class="intitle"><h2>按用途找文件</h2><p>答辩用 PPT 放映可跳过隐藏页。PDF 连备答页一起显示。压缩包先完整解压，再打开本手册。</p></section>
+<div class="notebar warn"><strong>提交前还需本人完成</strong>　原件复核与署名、真实会议认可、个人英文录音、校内视频权限和签署。当前材料供私下审阅，截图与演示有少量标准摘录，请勿公开上传。</div>
+<section class="files">
+<article class="pad">
+<div class="enhead">01　 /　 Midterm</div><h3>交大中期 · 5 分钟英文</h3>
+<ul class="linklist">
+<li><a href="defense/OCS_Midterm_Flash_EN.pptx">交大模板演示文稿</a><small>8 页主讲，9 页隐藏</small></li>
+<li><a href="defense/OCS_Midterm_Flash_EN.pdf">静态投影备份</a><small>第 8 页停，等提问</small></li>
+<li><a href="defense/OCS_Midterm_Flash_CN_EN.pdf">双语逐字稿</a><small>练习约 4 分 35 秒</small></li>
+<li><a href="__SCHOOL__/5.2023115799_黄俊凯_中期检查报告.pdf">中期检查报告</a><small>5 页黑白，核准后带两份</small></li>
+<li><a href="__SCHOOL__/5.2023115799_黄俊凯_中期检查报告.docx">附件二可编辑稿</a><small><a href="__SCHOOL__/填表与中文对照.md">待核栏目与中文对照</a></small></li>
+</ul></article>
+<article class="pad">
+<div class="enhead">02　 /　 Viva</div><h3>利兹 Viva · 展示和追问</h3>
+<ul class="linklist">
+<li><a href="defense/OCS_Viva_Flash_EN.pptx">英文演示文稿</a><small>20 页主讲，10 页隐藏</small></li>
+<li><a href="defense/OCS_Viva_Flash_EN.pdf">静态投影备份</a><small>含逐项数据和来源</small></li>
+<li><a href="defense/OCS_Viva_Flash_CN_EN.pdf">双语逐字稿</a><small>8 分钟练习，按实际时限调整</small></li>
+<li><a href="defense/OCS_Viva_Flash_QA_CN_EN.pdf">36 题中英答辩手册</a><small>每题标明对应投影片</small></li>
+<li><a href="#drill">随机计时练习</a><small>支持待练标记</small></li>
+</ul></article>
+<article class="pad">
+<div class="enhead">03　 /　 Report</div><h3>利兹报告与 Portfolio</h3>
+<ul class="linklist">
+<li><a href="completion/OCS_Final_Report_Flash_EN.pdf">英文技术报告</a><small>6 页，含反思与 16 项 LO</small></li>
+<li><a href="completion/OCS_Final_Report_Flash_EN.docx">技术报告 Word</a><small>使用学校版式</small></li>
+<li><a href="completion/OCS_Submission_Flash_Review_Draft.docx">含行政页的 Word</a><small>9 页未签署审阅稿</small></li>
+<li><a href="completion/OCS_Submission_Flash_Review_Draft.pdf">组合稿预览</a><small>末页是占位，待合入真实记录</small></li>
+<li><a href="__PORTFOLIO__/Review_Document_Working_Template.docx">会议记录工作表</a><small>一份示例，十份认可待核实</small></li>
+</ul></article>
+<article class="pad">
+<div class="enhead">04　 /　 Presentation video</div><h3>准备本人的英文解说</h3>
+<ul class="linklist">
+<li><a href="demo/OCS_Flash_Demo_EN_Visual_Draft.mp4">播放带字幕画面</a><small>4:54 无声，720p / 30 fps</small></li>
+<li><a href="demo/录音与跟读.html">跟读与录音</a><small>录制与试听均在本机</small></li>
+<li><a href="demo/OCS_Flash_Demo_CN_EN_Script.md">时间轴与双语稿</a><small>49 组，631 个英文词</small></li>
+<li><a href="demo/OCS_Flash_Demo_EN.srt">英文字幕</a><small>独立 SRT</small></li>
+<li><a href="demo/README.md">合成和检查说明</a><small>合成后本人全程试听</small></li>
+</ul></article>
+<article class="pad">
+<div class="enhead">05　 /　 Evidence</div><h3>查数据与研究方法</h3>
+<ul class="linklist">
+<li><a href="report/Flash_Defense_CN.pdf">中文答辩速查</a><small>2 页，查关键数字</small></li>
+<li><a href="report/Flash_Supplement_EN.pdf">英文实验附录</a><small>4 页，设计与稳健性</small></li>
+<li><a href="tables/slots.csv">逐次明细</a><small>十二月 744 条</small></li>
+<li><a href="tables/paired.csv">配对差值和区间</a><small>34 组，按关联问题重抽样</small></li>
+<li><a href="__EARLY__/pooled-and-category.csv">原始总体与分类结果</a><small>十一月首测，单独保留</small></li>
+</ul></article>
+<article class="pad">
+<div class="enhead">06　 /　 Reproduction</div><h3>核验与收尾</h3>
+<ul class="linklist">
+<li><a href="收尾与本人复核.md">收尾与复核顺序</a><small>先核对题目，再看结论</small></li>
+<li><a href="http://127.0.0.1:8516">本人复核台</a><small>项目电脑启动后使用</small></li>
+<li><a href="http://127.0.0.1:8501">本机问答与回放</a><small>默认关闭在线生成</small></li>
+<li><a href="reproduce/OCS_Flash_QA_Source.zip">问答系统源码</a><small>不含密钥和标准原件</small></li>
+<li><a href="README.md">复算和文件说明</a><small>含离线核验命令</small></li>
+</ul></article>
+</section>
+</div>
+<noscript>请在浏览器中允许本地 JavaScript 以切换面板。文件索引也见同目录 README.md。</noscript>
+</main>
+<footer class="wrap row folio"><span>Junkai Huang　 /　 SWJTU–Leeds　 /　 2023115799</span><span>限项目内部查阅　·　研究原型</span></footer>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const make=(tag,t,cl="")=>{let x=document.createElement(tag);x.className=cl;x.textContent=t;return x};
+const names={D0:"直接提问",B1:"BM25 关键词",B2:"Dense 向量",A1:"关闭年版检查",A2:"关闭证据门控"};
+const endpoints={
+strict_complete:["完整答对","只看可答题。必须展示回答、答全必要事实、条件和单位正确，且没有矛盾或无依据的添加。引文支持另判。","correct"],
+coverage:["展示回答","可答题中有实质回答展示给用户的比例。给出一个错误答案仍算展示。","display"],
+appropriate_action:["恰当拒答或澄清","只看缺少条件、版本或材料等需拒答或澄清的问题。暂缓展示不算恰当拒答。","action_ok"],
+recall_at_5:["前五段命中","可答题中，送入门控之前排在前五的段落是否命中参考依据。D0 不检索，无法在这一项比较。","recall"],
+unsupported_any:["出现引文不支持的主张","全部题中至少有一条展示主张缺少引文支持的比例。越低越好。没有展示也不会触发，所以还要查看展示率。","unsupported"],
+false_refusal:["误拒答","可答题发生拒绝或不必要的澄清。校验暂缓另计。越低越好。","false_refusal"],
+generous_both:["宽松计分 · 两组","敏感性分析。两组都将部分正确、信息不完整或含额外未经支持细节的回答也计入。","generous"],
+generous_D0_only:["只放宽直接回答","敏感性分析。B3 仍按严格规则，D0 宽松计分。评分条件不对称，只用来检查差值会缩小多少。","correct"]};
+const modes={D0:"D0 只看用户问题和前文，不知道本地文件清单。B3 还拿到证据、指令和校验。这里比较整套流程，不能把差值全算给检索。",B1:"B1 查相同词，B3 再融合语义分。两者都有相同的年版、门控和展示规则。原题带标准范围，要留意关键词优势。",B2:"B2 只按语义接近程度排序。混合检索还用关键词，编号、器件名称和单位可能改变排名。",A1:"A1 保留标准系列过滤。四次缺版时 A1 把其他年版送给了模型，B3 提前停止。错版输入与错版答案要分开。",A2:"A2 保留提示词、引文和出错处理。它多调用四次。64 道可答题两组生成输入相同，出现的分数差异不能归于门控。"};
+
+const action={answer:"已展示",refusal:"拒答",clarification:"澄清",hold:"暂缓展示",error:"失败"};
+const grade={C:"完整正确",I:"信息不全",X:"含无依据的添加",P:"部分正确",W:"内容有误",H:"校验拦截",L:"恰当澄清",R:"恰当拒答",U:"超出库内范围",F:"处理不当",E:"版本有误"};
+const cat={term:"术语",clause:"条款",follow_up:"追问",edition:"年版",unanswerable:"需拒答或澄清",multi:"多处依据",paraphrase:"改述"};
+const label={answer:"回答",refuse:"拒答",clarify:"澄清"};
+const tieNames=["win","loss","hit","miss"],marks=["+","−","=","·"];
+const short=v=>v.replace(/^test-/,"");
+function options(sel,arr,value){
+ sel.replaceChildren(...arr.map(([k,label])=>new Option(label,k)));
+ if(arr.some(([k])=>value===k))sel.value=value;
+}
+function chooseArm(cur){
+ options($("ref"),Object.entries(names).filter(([k])=>$("pop").value==="original"||k==="D0").map(([k,v])=>[k,k+"　"+v]),cur);
+ chooseEndpoint($("metric").value);
+}
+function available(){return data.pairs.filter(p=>p.population===$("pop").value && p.reference===$("ref").value)}
+function chooseEndpoint(cur){
+ options($("metric"),available().map(p=>[p.endpoint,endpoints[p.endpoint][0]]),cur);compare();
+}
+const signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1);
+function compare(){
+ const k=$("metric").value, arm=$("ref").value,p=available().find(p=>p.endpoint===k);
+ const [name,definition,field]=endpoints[k], right=k==="generous_D0_only"?"generous":field;
+ const records=data.sets[p.population], risk=["unsupported_any","false_refusal"].includes(k);
+ const ids=Object.keys(records).filter(q=>k==="appropriate_action"?!records[q].B3.answerable:k==="unsupported_any"||records[q].B3.answerable).sort();
+ const answers=ids.map(q=>{let a=records[q].B3[field],b=records[q][arm][right];if(a==null||b==null)throw Error("Missing endpoint");return [a,b,a>b?0:a<b?1:a?2:3]});
+ const [x,y]=[0,1].map(i=>answers.reduce((z,row)=>z+Number(row[i]),0));
+ const counts=[p.wins,p.losses,p.both,p.neither];
+ if(ids.length!==p.n||counts.some((n,i)=>answers.filter(r=>r[2]===i).length!==n)||Math.abs(100*(x-y)/p.n-p.diff_pp)>1e-7)throw Error("Pairing mismatch");
+ $("endpoint").textContent=name+(risk?"　↓ 越低越好":"");$("definition").textContent=definition;
+ $("refname").textContent=arm+"　"+names[arm];
+ for(const [letter,n] of [["b",x],["r",y]]){
+   const rate=Number(100*n/p.n).toFixed(1)+"%";
+   $(letter+"count").replaceChildren(document.createTextNode(n+" / "+p.n+"　"),make("span",rate));
+   $(letter+"bar").style.width=rate;
+ }
+ $("pp").textContent=signed(p.diff_pp);$("ci").textContent="95% 配对区间　["+signed(p.lo_pp)+", "+signed(p.hi_pp)+"] 个百分点";
+ $("stats").textContent=p.groups+" 个关联组，重抽 2,000 次。"+(p.lo_pp<=0&&p.hi_pp>=0?"区间包含零，数据不足以表明有稳定差异。":"区间未覆盖评分误差。")+(p.population==="original"&&arm==="D0"&&k==="strict_complete"?"这是本次补充实验的主要对照。":"本项仅作补充描述。");
+ $("interpret").textContent=modes[arm]+(p.population==="transfer"?" 新题仍然出自同一资料库。":"");
+ $("size").textContent="比较 "+p.n+" 题";
+ const labels=["仅 B3","仅 "+arm,"两组都有","两组都无"];
+ $("key").replaceChildren(...counts.map((n,i)=>make("span",marks[i]+" "+labels[i]+" "+n,tieNames[i])));
+ $("convention").textContent="符号代表该指标是否发生。"+(risk?"这里标记的是问题发生次数，越少越好。":"加号表示只有 B3 达到该项条件。")+" 引文按主张逐条判断，D0 没有引文。";
+ function describe(row,arm){
+   let item=make("p",""); item.append(make("b",arm));
+   let line=[action[row.action],grade[row.grade]||row.grade];
+   if(row.recall!=null)line.push(row.recall?"前五命中":"前五未命中");
+   if(row.claims>0)line.push("引文支持 "+row.supported+"/"+row.claims);
+   else if(row.sent_wrong)line.push("送入了其他年版");
+   else if(row.status==="missing_edition")line.push("缺少该版");
+   item.append(line.join("　·　"));return item;
+ }
+ function select(i){
+    const q=ids[i],row=records[q],a=row.B3;
+    Array.from($("grid").children).forEach((n,j)=>{n.classList.toggle("selected",i===j);n.setAttribute("aria-current",String(i===j))});
+    $("example").replaceChildren(make("strong",q+"　"+(cat[a.category]||a.category)+"　·　应"+label[a.action_target]),describe(a,"B3"),describe(row[arm],arm));
+ }
+ $("grid").replaceChildren(...answers.map(([x,y,code],i)=>{
+    const btn=make("button",marks[code]+" "+short(ids[i]),"cell "+tieNames[code]);
+    btn.type="button";btn.title=ids[i]+" "+labels[code];btn.setAttribute("aria-label",btn.title);
+    btn.onclick=()=>select(i);return btn;
+ }));
+ select(Math.max(0,ids.indexOf("test-003")));
+}
+$("pop").onchange=()=>chooseArm($("ref").value);$("ref").onchange=()=>chooseEndpoint($("metric").value);
+$("metric").onchange=compare;
+$("reset").onclick=()=>{$("pop").value="original";$("metric").value="strict_complete";chooseArm("D0")};
+const firstImage=$("photo").src,firstAlt=$("photo").alt,firstCaption=$("legend").textContent;
+for(const btn of document.querySelectorAll("button[data-case]"))btn.onclick=()=>{
+ let isA=btn.dataset.case==="003";
+ $("photo").src=isA?firstImage:"__SHOT041__";
+ $("photo").alt=isA?firstAlt:"041 真实 Flash 回放，数值符号未通过校验，系统暂缓展示";
+ $("legend").textContent=isA?firstCaption:"041 找到了原页，但抽取文字把正负号读成了“士”。系统暂缓展示。原件必须核对，暂缓也会损失一道本可回答的题。";
+ for(const b of document.querySelectorAll("button[data-case]"))b.setAttribute("aria-pressed",String(b===btn))
+};
+
+let current=0,ids=[],flagged=new Set(),elapsed=0,since=null,tickId;
+const two=i=>String(i).padStart(2,"0");
+function tick(){
+ const t=Math.floor((elapsed+(since==null?0:Date.now()-since))/1000);
+ $("duration").textContent=two(Math.floor(t/60))+":"+two(t%60)
+}
+function stop(reset=false){
+ if(since!=null)elapsed+=Date.now()-since;since=null;clearInterval(tickId);
+ if(reset)elapsed=0;
+ $("clock").textContent=elapsed?"继续计时":"开始计时";tick()
+}
+$("clock").onclick=()=>{
+ if(since!=null){stop();return}
+ since=Date.now();tickId=setInterval(tick,250);$("clock").textContent="暂停计时"
+};
+function show(yes){
+ if(yes)stop();
+ $("explain").hidden=!yes;
+ $("show").setAttribute("aria-expanded",String(yes));$("show").textContent=yes?"收起回答":"查看参考回答"
+}
+function markUI(){
+ $("nmarks").textContent="("+flagged.size+")";
+ $("mark").setAttribute("aria-pressed",String(flagged.has(current)));
+ $("mark").textContent=flagged.has(current)?"移除待练":"标为待练";
+ $("nchoices").textContent="匹配 "+ids.length;
+ $("choices").replaceChildren(...ids.map(i=>{
+   const btn=make("button",two(i+1));btn.title=data.questions[i][0];
+   btn.setAttribute("aria-label",two(i+1)+" "+btn.title+(flagged.has(i)?" 待练":""));
+   if(current===i){btn.classList.add("current");btn.setAttribute("aria-current","true")}
+   if(flagged.has(i))btn.classList.add("revisit");
+   btn.onclick=()=>{pick(i);if(innerWidth<796)$("bigq").scrollIntoView({block:"start"})};
+   return btn
+ }))
+}
+function pick(i){
+ stop(true);show(false);current=i;markUI();
+ $("empty").hidden=ids.length>0;$("card").hidden=$("clock").disabled=!ids.length;
+ $("another").disabled=$("next").disabled=ids.length<2;
+ if(!ids.length){$("qnumber").textContent="Viva";return}
+ const [zh,en,ans,cn,page]=data.questions[i];$("qnumber").textContent="Question　"+two(i+1)+" / "+data.questions.length;
+ $("enq").textContent=en;$("qzh").textContent=zh;$("enreply").textContent=ans;$("cnreply").textContent=cn;
+ $("sheet").href="defense/OCS_Viva_Flash_EN.pdf#page="+parseInt(page,10);
+ $("sheet").textContent="对应 Viva 第 "+page+" 页 ↗"
+}
+function filter(){
+ const s=$("search").value.trim().toLowerCase();
+ ids=data.questions.map((q,i)=>i).filter(i=>(!$("only").checked||flagged.has(i))&&data.questions[i].slice(0,2).join(" ").toLowerCase().includes(s));
+ pick(ids.includes(current)?current:ids[0])
+}
+$("clear").onclick=()=>{$("only").checked=false;$("search").value="";filter()};
+$("show").onclick=()=>show($("explain").hidden);
+$("search").oninput=filter;$("only").onchange=filter;
+$("mark").onclick=()=>{if(flagged.has(current))flagged.delete(current);else flagged.add(current);if($("only").checked)filter();else markUI()};
+$("next").onclick=()=>pick(ids[(ids.indexOf(current)+1)%ids.length]);
+$("another").onclick=()=>pick(ids[(ids.indexOf(current)+1+Math.floor(Math.random()*(ids.length-1)))%ids.length]);
+function route(){
+ let key=location.hash.slice(1);
+ if(!["story","study","drill","files"].includes(key))key="story";
+ if(key!=="drill"&&since!=null)stop();
+ document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!==key);
+ document.querySelectorAll("nav a").forEach(x=>{if(x.hash==="#"+key)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ window.scrollTo(0,0)
+}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+window.addEventListener("hashchange",route);chooseArm("D0");filter();route();
+</script>
+</body></html>

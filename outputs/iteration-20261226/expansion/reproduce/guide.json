@@ -1,0 +1,41 @@
+{
+  "sha256": "87e4bbd42eded73a85c5db77216ff9720885e6ff789b2ae53fc01330c79dd702",
+  "offline": true,
+  "browser": "Chrome",
+  "viewports": [
+    [
+      1366,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      690
+    ]
+  ],
+  "views": [
+    "story",
+    "study",
+    "drill",
+    "files"
+  ],
+  "paired": 34,
+  "matched_case_cells": 1816,
+  "drills": 36,
+  "links": 37,
+  "citations": "Viva page links matched for all questions",
+  "no_horizontal_overflow": true,
+  "case_views": [
+    "003",
+    "041"
+  ],
+  "external_requests": 0,
+  "errors": 0
+}
