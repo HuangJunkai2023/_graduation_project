@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' blob: file:; connect-src 'none'; img-src 'none'">
+<title>OCS Flash · 演示跟读与录音</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#102e49;font:16px/1.6 'Microsoft YaHei',Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:14px 3.5%;background:#102e49;color:white}h1,h2,p{margin:0}h1{font-size:20px}header span{color:#a6e3da;font:17px Calibri,sans-serif}
+main{margin:20px auto;width:min(1440px,95%);display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);gap:18px}
+article,aside,.panel{border:1px solid #d5e0e8;background:white;border-radius:11px;padding:18px;min-width:0}
+video{background:#102e49;display:block;width:100%;aspect-ratio:16/9;border-radius:5px}
+h2{font-size:17px;margin:5px 0 12px}label,small{color:#46627a}small{display:block}
+#en{font:600 clamp(24px,2.35vw,37px)/1.18 Calibri,Arial,sans-serif;margin:13px 0 11px}#cn{font-size:17px}#next{font:18px/1.3 Calibri,sans-serif;color:#566c7d}
+hr{margin:15px 0;border:0;border-top:1px solid #dbe6eb}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+button,a{font:inherit;display:inline-block;cursor:pointer;background:white;color:#183a58;border:1px solid #aec2d0;border-radius:6px;text-decoration:none;padding:8px 13px}
+button:hover{border-color:#007e74}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #439ce8;outline-offset:3px}
+button:disabled,select:disabled{opacity:.46;cursor:default}#read,#save{background:#006d69;color:white;border:1px solid #006d69}
+#record{background:#9c3c19;color:white;border-color:#9c3c19}#msg{font-size:15px;padding:8px 12px;background:#ebf5f3;border-left:4px solid #006d69}
+#clip{width:100%;font:17px Calibri,sans-serif;color:#123452;padding:9px;border:1px solid #bad0d5;background:white;border-radius:5px}
+#timer{font:700 19px Calibri,sans-serif;color:#006d69;letter-spacing:.02em;margin:10px 0}
+#meter{height:5px;background:#d5e7e6;overflow:hidden;border-radius:8px;margin:10px 0}#line{width:0%;height:100%;background:#00766d}
+#listen{display:block;width:100%}#listen[hidden],a[hidden]{display:none}
+@media(max-width:920px){main{grid-template-columns:1fr}article,aside{padding:12px}#en{font-size:29px}}
+</style>
+</head>
+<body>
+<header><h1>接触网标准问答 · Flash 版跟读</h1><span>ELEC3801　/　Junkai Huang　 /　04:54</span></header>
+<main>
+<article><video id="film" muted preload="auto" controls playsinline src="OCS_Flash_Demo_EN_Visual_Draft.mp4"></video>
+<div class="actions"><button id="read">开始练习</button><button id="again">重读本句</button><button id="restart">回到开头</button>
+<button id="record">录制整段英文</button><button disabled id="stop">停止录音</button></div>
+<p id="msg" aria-live="polite">可先分段练习。点击“录制整段英文”后才会请求麦克风权限。</p>
+<div class="actions"><a id="save" hidden download="student_flash_narration.webm">下载本次录音</a>
+<a href="OCS_Flash_Demo_CN_EN_Script.md" download>双语讲稿</a><a href="OCS_Flash_Demo_EN.srt" download>英文字幕</a><a href="OCS_Flash_Demo_CN.srt" download>中文字幕</a></div>
+<audio id="listen" controls hidden></audio>
+<small>所有处理在本机完成。录音先留在当前页面，关闭前请下载。使用 Edge 或 Chrome 打开本页并将视频保留在同一目录。录音后请听完、确认，再与视频合并。</small>
+</article>
+<aside><h2>按场景练习</h2><label for="clip">选择片段</label><select id="clip"></select>
+<div id="timer">00:00 / 04:54</div><div id="meter"><div id="line"></div></div>
+<div id="en" lang="en"></div><p id="cn"></p>
+<hr><small>下一句</small><p id="next" lang="en"></p>
+<hr><small>读英文，中文只供看懂。RAG 和 BM25 读字母，3,341 可读作 “three thousand three hundred and forty-one”。不要念页码、标题和界面按钮。录制时按画面自然讲述。</small>
+</aside></main>
+<script>
+const sections=__SECTIONS__, total=__TOTAL__,all=sections.flatMap(s=>s.cues);
+const el=id=>document.getElementById(id), film=el('film'),clip=el('clip'),statusText=t=>el('msg').textContent=t;
+let stream=null,rec=null,url=null,active=false,last=-1,downloaded=true,counting=false;
+const format=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+for(const [i,s] of sections.entries())clip.add(new Option(s.time+'   '+s.title,i));
+function sync(){
+ const t=film.currentTime;
+ let at=all.findIndex(a=>t<a.end); if(at<0)at=all.length-1;
+ const a=all[at]; el('timer').textContent=format(t)+' / '+format(total)+'　　本句剩余 '+Math.ceil(Math.max(0,a.end-t))+' 秒';
+ el('line').style.width=(100*(t-a.start)/(a.end-a.start))+'%';
+ if(at!==last){last=at;el('en').textContent=a.en;el('cn').textContent=a.cn;el('next').textContent=all[at+1]?.en||'结束后试听录音并下载。';clip.value=String(sections.findIndex(s=>t<s.end || s.end===total))}
+}
+function lock(on){
+ active=on;film.controls=!on;
+ for(const id of ['read','again','restart','record','clip'])el(id).disabled=on;
+ el('stop').disabled=!on;
+}
+film.ontimeupdate=sync;film.onseeked=sync;film.onplay=()=>el('read').textContent="暂停";
+film.onpause=()=>el('read').textContent="继续练习";
+clip.onchange=()=>{film.currentTime=sections[Number(clip.value)].start+.01;sync()};
+el('read').onclick=()=>film.paused?film.play():film.pause();
+el('again').onclick=()=>{film.currentTime=all[last].start;film.play()};
+el('restart').onclick=()=>{film.pause();film.currentTime=0;sync()};
+function release(){stream?.getTracks().forEach(t=>t.stop());stream=null;lock(false)}
+function stop(){
+ film.pause();counting=false;
+ if(rec?.state==='recording'){rec.stop();statusText("正在整理音频…")}
+ else{release();statusText("已取消录制。")}
+}
+el('stop').onclick=stop;
+film.onended=()=>{if(active)stop();else statusText('跟读结束。可回到开头或挑选需要再练的片段。')};
+film.onerror=()=>{if(active)stop();statusText('无法播放。请先完整解压，并确认本页和 MP4 在同一目录。')};
+el('record').onclick=async()=>{
+ if(!downloaded&&!confirm('上一次的录音尚未下载，继续录制可能丢失。仍要继续吗？'))return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!MediaRecorder.isTypeSupported('audio/webm;codecs=opus')){
+  statusText("当前环境不支持录音，请使用桌面 Edge 或 Chrome，或使用本机录音机。");return}
+ if(film.error||film.readyState<2){statusText('请先确认视频可以播放。');return}
+ lock(true);counting=true;film.pause();film.currentTime=0;film.playbackRate=1;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});if(!counting){release();return}
+  const chunks=[];rec=new MediaRecorder(stream,{mimeType:'audio/webm;codecs=opus'});
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{
+   release();if(!chunks.length){statusText('没有收到音频。请检查麦克风。');return}
+   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));downloaded=false;
+   el('listen').src=url;el('listen').hidden=false;el('save').href=url;el('save').hidden=false;
+   statusText(film.currentTime>=total-.4?'已录完整段。请试听并下载。':'录音提前结束，这段只适合练习。')
+  };
+  for(const n of [3,2,1]){if(!counting)return;statusText('准备开始，倒数 '+n+' 秒');await new Promise(r=>setTimeout(r,1000))}
+  if(!counting)return;
+  rec.start(1000);await film.play();statusText('录音中。请按时间提示讲英文，视频结束后会自动停止。');
+ }catch(e){if(rec?.state==='recording')rec.stop();release();statusText('未能开始录制。请检查麦克风权限和视频播放状态。')}
+};
+el('save').onclick=()=>{downloaded=true};
+window.addEventListener('beforeunload',e=>{if(active||!downloaded){e.preventDefault();e.returnValue=''}});
+sync();
+</script>
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' blob: file:; connect-src 'none'; img-src 'none'">
+<title>OCS Flash · 演示跟读与录音</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#102e49;font:16px/1.6 'Microsoft YaHei',Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:14px 3.5%;background:#102e49;color:white}h1,h2,p{margin:0}h1{font-size:20px}header span{color:#a6e3da;font:17px Calibri,sans-serif}
+main{margin:20px auto;width:min(1440px,95%);display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);gap:18px}
+article,aside,.panel{border:1px solid #d5e0e8;background:white;border-radius:11px;padding:18px;min-width:0}
+video{background:#102e49;display:block;width:100%;aspect-ratio:16/9;border-radius:5px}
+h2{font-size:17px;margin:5px 0 12px}label,small{color:#46627a}small{display:block}
+#en{font:600 clamp(24px,2.35vw,37px)/1.18 Calibri,Arial,sans-serif;margin:13px 0 11px}#cn{font-size:17px}#next{font:18px/1.3 Calibri,sans-serif;color:#566c7d}
+hr{margin:15px 0;border:0;border-top:1px solid #dbe6eb}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+button,a{font:inherit;display:inline-block;cursor:pointer;background:white;color:#183a58;border:1px solid #aec2d0;border-radius:6px;text-decoration:none;padding:8px 13px}
+button:hover{border-color:#007e74}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #439ce8;outline-offset:3px}
+button:disabled,select:disabled{opacity:.46;cursor:default}#read,#save{background:#006d69;color:white;border:1px solid #006d69}
+#record{background:#9c3c19;color:white;border-color:#9c3c19}#msg{font-size:15px;padding:8px 12px;background:#ebf5f3;border-left:4px solid #006d69}
+#clip{width:100%;font:17px Calibri,sans-serif;color:#123452;padding:9px;border:1px solid #bad0d5;background:white;border-radius:5px}
+#timer{font:700 19px Calibri,sans-serif;color:#006d69;letter-spacing:.02em;margin:10px 0}
+#meter{height:5px;background:#d5e7e6;overflow:hidden;border-radius:8px;margin:10px 0}#line{width:0%;height:100%;background:#00766d}
+#listen{display:block;width:100%}#listen[hidden],a[hidden]{display:none}
+@media(max-width:920px){main{grid-template-columns:1fr}article,aside{padding:12px}#en{font-size:29px}}
+</style>
+</head>
+<body>
+<header><h1>接触网标准问答 · Flash 版跟读</h1><span>ELEC3801　/　Junkai Huang　 /　04:54</span></header>
+<main>
+<article><video id="film" muted preload="auto" controls playsinline src="OCS_Flash_Demo_EN_Visual_Draft.mp4"></video>
+<div class="actions"><button id="read">开始练习</button><button id="again">重读本句</button><button id="restart">回到开头</button>
+<button id="record">录制整段英文</button><button disabled id="stop">停止录音</button></div>
+<p id="msg" aria-live="polite">可先分段练习。点击“录制整段英文”后才会请求麦克风权限。</p>
+<div class="actions"><a id="save" hidden download="student_flash_narration.webm">下载本次录音</a>
+<a href="OCS_Flash_Demo_CN_EN_Script.md" download>双语讲稿</a><a href="OCS_Flash_Demo_EN.srt" download>英文字幕</a><a href="OCS_Flash_Demo_CN.srt" download>中文字幕</a></div>
+<audio id="listen" controls hidden></audio>
+<small>所有处理在本机完成。录音先留在当前页面，关闭前请下载。使用 Edge 或 Chrome 打开本页并将视频保留在同一目录。录音后请听完、确认，再与视频合并。</small>
+</article>
+<aside><h2>按场景练习</h2><label for="clip">选择片段</label><select id="clip"></select>
+<div id="timer">00:00 / 04:54</div><div id="meter"><div id="line"></div></div>
+<div id="en" lang="en"></div><p id="cn"></p>
+<hr><small>下一句</small><p id="next" lang="en"></p>
+<hr><small>读英文，中文只供看懂。RAG 和 BM25 读字母，3,341 可读作 “three thousand three hundred and forty-one”。不要念页码、标题和界面按钮。录制时按画面自然讲述。</small>
+</aside></main>
+<script>
+const sections=[{"title": "Overhead contact system standards", "time": "00:00", "start": 0, "end": 11, "cues": [{"start": 0, "end": 6, "en": "I am Junkai Huang. This system answers questions about railway overhead contact standards.", "cn": "我是黄俊凯。这是我研究的接触网标准问答系统。"}, {"start": 6, "end": 11, "en": "It helps a reader find a requirement and inspect the source.", "cn": "它帮助读者找到要求并核对原文。"}]}, {"title": "Two devices on the same page", "time": "00:11", "start": 11, "end": 24, "cues": [{"start": 11, "end": 18, "en": "These two devices share a number. Only the first limit includes exactly six hundred millimetres.", "cn": "两种装置都写了 600 毫米，但只有第一条包含这个边界。"}, {"start": 18, "end": 24, "en": "A correct page number can still lead to the wrong engineering interpretation.", "cn": "即使找对了页码，仍然可能把工程含义解释错。"}]}, {"title": "From a document to a cited claim", "time": "00:24", "start": 24, "end": 38, "cues": [{"start": 24, "end": 31, "en": "The system indexes permitted PDF and Word documents, retaining their editions and exact locations.", "cn": "系统为许可使用的 PDF 和 Word 文件建索引，同时保留版本和具体位置。"}, {"start": 31, "end": 38, "en": "It ranks passages, checks the evidence and verifies quotations in responses from DeepSeek.", "cn": "系统给段落排序、筛选证据并校验 DeepSeek 回答中的引文。"}]}, {"title": "1    Check the local collection", "time": "00:38", "start": 38, "end": 49, "cues": [{"start": 38, "end": 44, "en": "The local index contains twenty-five standards and 3,341 passages with matching vectors.", "cn": "本地索引包含 25 份标准、3,341 个段落和对应的向量。"}, {"start": 44, "end": 49, "en": "Generation is off. This keyword search stays on the computer.", "cn": "目前关闭生成，关键词检索完全在本机进行。"}]}, {"title": "2    Find the instrument specification", "time": "00:49", "start": 49, "end": 60, "cues": [{"start": 49, "end": 55, "en": "I select the torque instrument question. BM25 looks for matching terms within the requested edition.", "cn": "我选择扭矩测试仪问题。BM25 在指定版本中寻找匹配的词项。"}, {"start": 55, "end": 60, "en": "The result identifies the source file and page ten.", "cn": "结果给出了来源文件和第 10 页。"}]}, {"title": "3    Inspect the original symbol", "time": "01:00", "start": 60, "end": 72, "cues": [{"start": 60, "end": 66, "en": "I open the magnified passage. The reader can compare the original symbol with the extracted text.", "cn": "我打开相关原文的放大视图，对照抽取文字和原件上的符号。"}, {"start": 66, "end": 72, "en": "Instrument precision and assembly tolerance describe different things. Only a narrow excerpt is shown here.", "cn": "仪器精度和装配公差含义不同。画面仅保留一小段原文。"}]}, {"title": "4    Ask about two editions", "time": "01:12", "start": 72, "end": 83, "cues": [{"start": 72, "end": 78, "en": "Next, I mention two years without choosing one. The conversation retains the standard number.", "cn": "我在追问里给出两个年份，但没有指定哪一个。对话保留之前的标准号。"}, {"start": 78, "end": 83, "en": "The interface asks me to choose which edition to search.", "cn": "界面让我先选择要查的版本。"}]}, {"title": "5    Select an unavailable edition", "time": "01:23", "start": 83, "end": 94, "cues": [{"start": 83, "end": 89, "en": "I choose the older edition. The collection does not contain it, so the request stops.", "cn": "我选择较早版本。库中没有收录该版，所以请求停止。"}, {"start": 89, "end": 94, "en": "No replacement edition is used and no generation call is made.", "cn": "系统没有改用其他版本，也没有发起生成请求。"}]}, {"title": "6    Change the conversation", "time": "01:34", "start": 94, "end": 105, "cues": [{"start": 94, "end": 100, "en": "I clear the conversation and mention two different standards in a new query.", "cn": "我清空对话，在新查询里提到两份不同的标准。"}, {"start": 100, "end": 105, "en": "This deliberately creates two possible references for my next question.", "cn": "这就为下一句追问设置了两个可能的指代对象。"}]}, {"title": "7    Resolve an ambiguous reference", "time": "01:45", "start": 105, "end": 116, "cues": [{"start": 105, "end": 111, "en": "I ask for the minimum length in that standard. Which document does that mean?", "cn": "我问“那该标准的最小长度呢”。这里的“该标准”究竟是哪一份？"}, {"start": 111, "end": 116, "en": "Both document identifiers are offered for clarification.", "cn": "系统提供两个编号，让我选定范围。"}]}, {"title": "8    Check whether a passage survives", "time": "01:56", "start": 116, "end": 127, "cues": [{"start": 116, "end": 122, "en": "Selecting the first standard resolves the reference, but no passage clears the evidence threshold.", "cn": "选择第一份之后，指代明确了，却没有段落通过证据门槛。"}, {"start": 122, "end": 127, "en": "This stop has a different cause from the missing edition.", "cn": "这次停止的原因与缺少版本不同。"}]}, {"title": "9    Compare two answers to one question", "time": "02:07", "start": 127, "end": 138, "cues": [{"start": 127, "end": 133, "en": "Here are two saved Flash responses to the same question about a torque test.", "cn": "同一条紧固力矩试验问题，两边都是 Flash 的存档回答。"}, {"start": 133, "end": 138, "en": "With no document, Flash adds a holding time on the left.", "cn": "左边没有文档，模型多写了保持时间。"}]}, {"title": "10    Check each claim on the source page", "time": "02:18", "start": 138, "end": 149, "cues": [{"start": 138, "end": 143, "en": "The definition on page six gives no such holding time.", "cn": "第六页的定义中没有这项保持时间。"}, {"start": 143, "end": 149, "en": "The system cites separate phrases for applying torque and checking for damage.", "cn": "系统分别引用了施加力矩的方法和检查损伤的要求。"}]}, {"title": "11    Inspect a warning about the extracted symbol", "time": "02:29", "start": 149, "end": 160, "cues": [{"start": 149, "end": 154, "en": "On the instrument question, a damaged symbol triggers a warning.", "cn": "仪器精度题里，抽取符号异常触发了警告。"}, {"start": 154, "end": 160, "en": "The interface withholds the draft. Only the original page can settle this.", "cn": "界面暂缓展示草稿，读者需要回到原页核对。"}]}, {"title": "12    Change only the requested quantity", "time": "02:40", "start": 160, "end": 179, "cues": [{"start": 160, "end": 167, "en": "Here both questions use the same passage. The first asks about length, the second about mass.", "cn": "两题使用相同的段落。第一题问长度，第二题问质量。"}, {"start": 167, "end": 173, "en": "Both passed the gate. The second draft gave a length when asked for mass.", "cn": "两题都通过门控。第二份草稿用长度回答了质量问题。"}, {"start": 173, "end": 179, "en": "A revised display check now holds that draft. This example helped design the fix.", "cn": "修改后的展示检查会拦下这条草稿。这一案例也参与了规则设计。"}]}, {"title": "13    Identify which component stopped", "time": "02:59", "start": 179, "end": 191, "cues": [{"start": 179, "end": 185, "en": "In this pair the second question needs an adjacent clause that the passage lacks.", "cn": "这一组中，第二题需要相邻条款，但固定的证据段没有包含。"}, {"start": 185, "end": 191, "en": "This time the model declined. The gate had already admitted the passage.", "cn": "这次是模型拒答。门控早已放行了这段证据。"}]}, {"title": "Validation on a frozen benchmark", "time": "03:11", "start": 191, "end": 204, "cues": [{"start": 191, "end": 198, "en": "Twenty development questions fixed the settings. Eighty test questions ran under five configurations.", "cn": "用 20 道开发题选参数，80 道测试题分别运行五种配置。"}, {"start": 198, "end": 204, "en": "All four hundred first attempts count, including nine citation failures.", "cn": "400 次首次结果全部保留，包括 9 次引文失败。"}]}, {"title": "Who assessed the answers?", "time": "03:24", "start": 204, "end": 218, "cues": [{"start": 204, "end": 211, "en": "Identical responses with the same question and evidence shared one grade. There were 296 records.", "cn": "同一问题的证据与回答都相同时才共用一次判定，共得到 296 条评分记录。"}, {"start": 211, "end": 218, "en": "One AI assistant wrote the questions and scored the answers. Hiding labels cannot prevent shared bias.", "cn": "同一助手生成问题并初评回答。隐藏配置名无法消除共同偏差。"}]}, {"title": "How often was the target retrieved?", "time": "03:38", "start": 218, "end": 230, "cues": [{"start": 218, "end": 224, "en": "Hybrid found sixty-one targets, more than Dense and one fewer than BM25.", "cn": "Hybrid 命中 61 道，多于 Dense，比 BM25 少一道。"}, {"start": 224, "end": 230, "en": "Every answerable item already identified its standard and year, directly or through the conversation.", "cn": "每道可答题都直接给出或从上文继承了标准和版本。"}]}, {"title": "What changes when identifiers disappear?", "time": "03:50", "start": 230, "end": 244, "cues": [{"start": 230, "end": 237, "en": "I tested twelve facts under four wording conditions. Look at the last row.", "cn": "另选 12 个事实，每个事实设置四种问法。请看最后一行。"}, {"start": 237, "end": 244, "en": "For everyday wording without identifiers, Hybrid found nine targets and BM25 found two. The sample is small.", "cn": "无编号的口语问题中，Hybrid 命中 9 个，BM25 命中 2 个。样本仍小。"}]}, {"title": "Did the gate prevent unsupported answers?", "time": "04:04", "start": 244, "end": 256, "cues": [{"start": 244, "end": 250, "en": "In November the gate saved four calls. Both configurations had one provisionally unsupported answer in eighty.", "cn": "十一月门控节省了四次调用，两组初评的无依据作答都是 1/80。"}, {"start": 250, "end": 256, "en": "The evidence supports a reduction in calls. A safety improvement remains unproven.", "cn": "数据支持调用减少，还不能证明安全性提高。"}]}, {"title": "What did the complete system add?", "time": "04:16", "start": 256, "end": 275, "cues": [{"start": 256, "end": 262, "en": "In December I compared both approaches on the same sixty-four answerable questions.", "cn": "十二月用同样的 64 道可答题比较了两套做法。"}, {"start": 262, "end": 268, "en": "Flash alone answered six completely. The system answered fifty-two, with full support for forty-eight.", "cn": "直接回答有 6 道答全，系统有 52 道，其中 48 道的每条主张都有引文支持。"}, {"start": 268, "end": 275, "en": "Prompts and checks also changed. This comparison measures the whole system, and scoring remains provisional.", "cn": "两边的提示和校验也不同，所以只能比较整套方案，目前仍是初评。"}]}, {"title": "Use the original document to check the answer", "time": "04:35", "start": 275, "end": 294, "cues": [{"start": 275, "end": 281, "en": "Local lookup limits exposure. Remote processing requires permission for the source material.", "cn": "本地检索减少外发。远程处理需要来源材料的授权。"}, {"start": 281, "end": 287, "en": "Skipping calls also reduces remote work. I did not measure energy savings.", "cn": "减少请求也能减少远程计算，项目没有实测节能量。"}, {"start": 287, "end": 294, "en": "Use this tool for study and consultation only. Certification and operational decisions remain outside its scope.", "cn": "工具仅供学习和查询，不用于认证或运营决策。"}]}], total=294,all=sections.flatMap(s=>s.cues);
+const el=id=>document.getElementById(id), film=el('film'),clip=el('clip'),statusText=t=>el('msg').textContent=t;
+let stream=null,rec=null,url=null,active=false,last=-1,downloaded=true,counting=false;
+const format=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+for(const [i,s] of sections.entries())clip.add(new Option(s.time+'   '+s.title,i));
+function sync(){
+ const t=film.currentTime;
+ let at=all.findIndex(a=>t<a.end); if(at<0)at=all.length-1;
+ const a=all[at]; el('timer').textContent=format(t)+' / '+format(total)+'　　本句剩余 '+Math.ceil(Math.max(0,a.end-t))+' 秒';
+ el('line').style.width=(100*(t-a.start)/(a.end-a.start))+'%';
+ if(at!==last){last=at;el('en').textContent=a.en;el('cn').textContent=a.cn;el('next').textContent=all[at+1]?.en||'结束后试听录音并下载。';clip.value=String(sections.findIndex(s=>t<s.end || s.end===total))}
+}
+function lock(on){
+ active=on;film.controls=!on;
+ for(const id of ['read','again','restart','record','clip'])el(id).disabled=on;
+ el('stop').disabled=!on;
+}
+film.ontimeupdate=sync;film.onseeked=sync;film.onplay=()=>el('read').textContent="暂停";
+film.onpause=()=>el('read').textContent="继续练习";
+clip.onchange=()=>{film.currentTime=sections[Number(clip.value)].start+.01;sync()};
+el('read').onclick=()=>film.paused?film.play():film.pause();
+el('again').onclick=()=>{film.currentTime=all[last].start;film.play()};
+el('restart').onclick=()=>{film.pause();film.currentTime=0;sync()};
+function release(){stream?.getTracks().forEach(t=>t.stop());stream=null;lock(false)}
+function stop(){
+ film.pause();counting=false;
+ if(rec?.state==='recording'){rec.stop();statusText("正在整理音频…")}
+ else{release();statusText("已取消录制。")}
+}
+el('stop').onclick=stop;
+film.onended=()=>{if(active)stop();else statusText('跟读结束。可回到开头或挑选需要再练的片段。')};
+film.onerror=()=>{if(active)stop();statusText('无法播放。请先完整解压，并确认本页和 MP4 在同一目录。')};
+el('record').onclick=async()=>{
+ if(!downloaded&&!confirm('上一次的录音尚未下载，继续录制可能丢失。仍要继续吗？'))return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!MediaRecorder.isTypeSupported('audio/webm;codecs=opus')){
+  statusText("当前环境不支持录音，请使用桌面 Edge 或 Chrome，或使用本机录音机。");return}
+ if(film.error||film.readyState<2){statusText('请先确认视频可以播放。');return}
+ lock(true);counting=true;film.pause();film.currentTime=0;film.playbackRate=1;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});if(!counting){release();return}
+  const chunks=[];rec=new MediaRecorder(stream,{mimeType:'audio/webm;codecs=opus'});
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{
+   release();if(!chunks.length){statusText('没有收到音频。请检查麦克风。');return}
+   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));downloaded=false;
+   el('listen').src=url;el('listen').hidden=false;el('save').href=url;el('save').hidden=false;
+   statusText(film.currentTime>=total-.4?'已录完整段。请试听并下载。':'录音提前结束，这段只适合练习。')
+  };
+  for(const n of [3,2,1]){if(!counting)return;statusText('准备开始，倒数 '+n+' 秒');await new Promise(r=>setTimeout(r,1000))}
+  if(!counting)return;
+  rec.start(1000);await film.play();statusText('录音中。请按时间提示讲英文，视频结束后会自动停止。');
+ }catch(e){if(rec?.state==='recording')rec.stop();release();statusText('未能开始录制。请检查麦克风权限和视频播放状态。')}
+};
+el('save').onclick=()=>{downloaded=true};
+window.addEventListener('beforeunload',e=>{if(active||!downloaded){e.preventDefault();e.returnValue=''}});
+sync();
+</script>
+</body></html>

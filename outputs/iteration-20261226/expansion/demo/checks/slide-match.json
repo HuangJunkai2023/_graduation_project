@@ -1,0 +1,18 @@
+{
+  "source_version": "ce1eb16bdc436091506434d4d93bf87815f5a4bd5c3969b7fb0c81b186e8e244",
+  "current_version": "4a9a5298527725781b9568d0ae5a5056effc0d233ebf6f4aaac34f78d4aa120d",
+  "slide_numbers": [
+    4,
+    7,
+    8,
+    9,
+    11,
+    12,
+    14,
+    16,
+    19
+  ],
+  "all_nine_film_panels_pixel_identical": true,
+  "actual_041_sequence": "Live application capture of the 26 December Flash first pair.",
+  "movie_sha256": "a37961cd3a989620a85330c600cc4fb5d5cfaa2772cd8f2e791c4666c3f6bcdc"
+}

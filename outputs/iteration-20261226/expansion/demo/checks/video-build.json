@@ -1,0 +1,202 @@
+{
+  "sha256": "a37961cd3a989620a85330c600cc4fb5d5cfaa2772cd8f2e791c4666c3f6bcdc",
+  "bytes": 15415913,
+  "source_sha256": "665ba60b468ad907ba7c59253aec94a2e881d20b5ce7cdc3c4950f7d0f5d7fb3",
+  "source_duration": 66.68,
+  "screen_events": 13,
+  "live_api_calls": 0,
+  "app_sha256": "cf87229f3f4fdde152946dcd52e82ce938bd30f3c64341dbd1b3ec21a1a45396",
+  "pair_reader_sha256": "f387c8117bcc29fad3dbe0595a889581f029c8e735a1b4e6048fe4766f59669e",
+  "original_db_unchanged": true,
+  "frames": 8820,
+  "duration": 294,
+  "scenes": [
+    {
+      "start_s": 0,
+      "duration_s": 11,
+      "source": "title",
+      "heading": "Overhead contact system standards",
+      "live_screen_s": 0,
+      "tag": "Project demonstration"
+    },
+    {
+      "start_s": 11,
+      "duration_s": 13,
+      "source": 4,
+      "heading": "Two devices on the same page",
+      "live_screen_s": 0,
+      "tag": "Recorded case 050"
+    },
+    {
+      "start_s": 24,
+      "duration_s": 14,
+      "source": 7,
+      "heading": "From a document to a cited claim",
+      "live_screen_s": 0,
+      "tag": "System design"
+    },
+    {
+      "start_s": 38,
+      "duration_s": 11,
+      "source": "home",
+      "heading": "1    Check the local collection",
+      "live_screen_s": 1.67,
+      "tag": "Live local session"
+    },
+    {
+      "start_s": 49,
+      "duration_s": 11,
+      "source": "local",
+      "heading": "2    Find the instrument specification",
+      "live_screen_s": 5.35,
+      "tag": "Live BM25 search"
+    },
+    {
+      "start_s": 60,
+      "duration_s": 12,
+      "source": "page",
+      "heading": "3    Inspect the original symbol",
+      "live_screen_s": 3.22,
+      "tag": "Limited PDF excerpt"
+    },
+    {
+      "start_s": 72,
+      "duration_s": 11,
+      "source": "year",
+      "heading": "4    Ask about two editions",
+      "live_screen_s": 4.44,
+      "tag": "Live follow-up"
+    },
+    {
+      "start_s": 83,
+      "duration_s": 11,
+      "source": "absent",
+      "heading": "5    Select an unavailable edition",
+      "live_screen_s": 3.24,
+      "tag": "Live edition check"
+    },
+    {
+      "start_s": 94,
+      "duration_s": 11,
+      "source": "compare",
+      "heading": "6    Change the conversation",
+      "live_screen_s": 5.35,
+      "tag": "Live local session"
+    },
+    {
+      "start_s": 105,
+      "duration_s": 11,
+      "source": "context",
+      "heading": "7    Resolve an ambiguous reference",
+      "live_screen_s": 3.97,
+      "tag": "Live follow-up"
+    },
+    {
+      "start_s": 116,
+      "duration_s": 11,
+      "source": "stop",
+      "heading": "8    Check whether a passage survives",
+      "live_screen_s": 3.06,
+      "tag": "Live Evidence Gate"
+    },
+    {
+      "start_s": 127,
+      "duration_s": 11,
+      "source": "both",
+      "heading": "9    Compare two answers to one question",
+      "live_screen_s": 3.31,
+      "tag": "Saved Flash responses • 003"
+    },
+    {
+      "start_s": 138,
+      "duration_s": 11,
+      "source": "cited",
+      "heading": "10    Check each claim on the source page",
+      "live_screen_s": 3.31,
+      "tag": "Saved Flash response • 003"
+    },
+    {
+      "start_s": 149,
+      "duration_s": 11,
+      "source": "held",
+      "heading": "11    Inspect a warning about the extracted symbol",
+      "live_screen_s": 3.89,
+      "tag": "Saved Flash response • 041"
+    },
+    {
+      "start_s": 160,
+      "duration_s": 19,
+      "source": "mass",
+      "heading": "12    Change only the requested quantity",
+      "live_screen_s": 3.09,
+      "tag": "Fixed passage replay"
+    },
+    {
+      "start_s": 179,
+      "duration_s": 12,
+      "source": "refusal",
+      "heading": "13    Identify which component stopped",
+      "live_screen_s": 3.25,
+      "tag": "Fixed passage replay"
+    },
+    {
+      "start_s": 191,
+      "duration_s": 13,
+      "source": 8,
+      "heading": "Validation on a frozen benchmark",
+      "live_screen_s": 0,
+      "tag": "First attempts"
+    },
+    {
+      "start_s": 204,
+      "duration_s": 14,
+      "source": 9,
+      "heading": "Who assessed the answers?",
+      "live_screen_s": 0,
+      "tag": "Provisional grading"
+    },
+    {
+      "start_s": 218,
+      "duration_s": 12,
+      "source": 11,
+      "heading": "How often was the target retrieved?",
+      "live_screen_s": 0,
+      "tag": "64 answerable items"
+    },
+    {
+      "start_s": 230,
+      "duration_s": 14,
+      "source": 12,
+      "heading": "What changes when identifiers disappear?",
+      "live_screen_s": 0,
+      "tag": "Separate diagnostic"
+    },
+    {
+      "start_s": 244,
+      "duration_s": 12,
+      "source": 14,
+      "heading": "Did the gate prevent unsupported answers?",
+      "live_screen_s": 0,
+      "tag": "Main test"
+    },
+    {
+      "start_s": 256,
+      "duration_s": 19,
+      "source": 16,
+      "heading": "What did the complete system add?",
+      "live_screen_s": 0,
+      "tag": "December • separate study"
+    },
+    {
+      "start_s": 275,
+      "duration_s": 19,
+      "source": 19,
+      "heading": "Use the original document to check the answer",
+      "live_screen_s": 0,
+      "tag": "Scope and risk"
+    }
+  ],
+  "viva_pdf_sha256": "ce1eb16bdc436091506434d4d93bf87815f5a4bd5c3969b7fb0c81b186e8e244",
+  "audio": "None. Student narration required.",
+  "privacy": "Partial PDF line, restricted passage body masked, original records retained locally."
+}
