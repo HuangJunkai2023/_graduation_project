@@ -88,6 +88,8 @@ def verify():
         check(sum(r["held"]=="True" for r in probes)==g["held"],"Probe holds")
         check(len({r["question_id"] for r in table("fixed_evidence") if r["condition"]==arm
                    and r["would_pass"]=="True"})==g["gate_pass"],"Simulated gate")
+    from robustness import verify as robustness
+    robustness()
     print("Verified 744 slots, 8 arm summaries, 34 paired contrasts, 2 repetition series and 3 evidence conditions.")
 
 

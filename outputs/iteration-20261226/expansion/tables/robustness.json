@@ -1,0 +1,278 @@
+{
+  "type": "Post hoc. Separate populations, fixed prompts and assistant labels. No retuning.",
+  "interpretation": "Omissions remove scored question pairs, never documents from the retrieval index. These ranges are not confidence intervals. Asymmetric comparison changes both scoring rules.",
+  "slots_sha256_lf": "37147f5b593e1d7b9fce15fc4775e4674a221d184dc6d7cef80c9362d825986c",
+  "groups_sha256_lf": "df90ee868e68706fad104f1beae30606da2a4a92f81984517752f7f6d447a7dd",
+  "analysis": {
+    "core": {
+      "full": {
+        "n": 64,
+        "B3": 52,
+        "D0": 6,
+        "strict_pp": 71.875,
+        "B3_with_full_support": 48,
+        "D0_generous": 27,
+        "asymmetric_pp": 32.8125
+      },
+      "by_document": {
+        "D01": {
+          "n": 18,
+          "B3": 11,
+          "D0": 1,
+          "strict_pp": 55.55555555555556,
+          "B3_with_full_support": 9,
+          "D0_generous": 9,
+          "asymmetric_pp": 0.0
+        },
+        "D02": {
+          "n": 21,
+          "B3": 19,
+          "D0": 3,
+          "strict_pp": 76.19047619047619,
+          "B3_with_full_support": 18,
+          "D0_generous": 9,
+          "asymmetric_pp": 42.857142857142854
+        },
+        "D03": {
+          "n": 7,
+          "B3": 6,
+          "D0": 1,
+          "strict_pp": 71.42857142857143,
+          "B3_with_full_support": 5,
+          "D0_generous": 6,
+          "asymmetric_pp": -14.285714285714286
+        },
+        "D04": {
+          "n": 7,
+          "B3": 7,
+          "D0": 1,
+          "strict_pp": 85.71428571428571,
+          "B3_with_full_support": 7,
+          "D0_generous": 2,
+          "asymmetric_pp": 71.42857142857143
+        },
+        "D05": {
+          "n": 11,
+          "B3": 9,
+          "D0": 0,
+          "strict_pp": 81.81818181818181,
+          "B3_with_full_support": 9,
+          "D0_generous": 1,
+          "asymmetric_pp": 72.72727272727273
+        }
+      },
+      "omitting_one_document": {
+        "D01": {
+          "n": 46,
+          "B3": 41,
+          "D0": 5,
+          "strict_pp": 78.26086956521739,
+          "B3_with_full_support": 39,
+          "D0_generous": 18,
+          "asymmetric_pp": 45.65217391304348
+        },
+        "D02": {
+          "n": 43,
+          "B3": 33,
+          "D0": 3,
+          "strict_pp": 69.76744186046511,
+          "B3_with_full_support": 30,
+          "D0_generous": 18,
+          "asymmetric_pp": 27.906976744186046
+        },
+        "D03": {
+          "n": 57,
+          "B3": 46,
+          "D0": 5,
+          "strict_pp": 71.9298245614035,
+          "B3_with_full_support": 43,
+          "D0_generous": 21,
+          "asymmetric_pp": 38.59649122807018
+        },
+        "D04": {
+          "n": 57,
+          "B3": 45,
+          "D0": 5,
+          "strict_pp": 70.17543859649123,
+          "B3_with_full_support": 41,
+          "D0_generous": 25,
+          "asymmetric_pp": 28.07017543859649
+        },
+        "D05": {
+          "n": 53,
+          "B3": 43,
+          "D0": 6,
+          "strict_pp": 69.81132075471699,
+          "B3_with_full_support": 39,
+          "D0_generous": 26,
+          "asymmetric_pp": 24.528301886792452
+        }
+      },
+      "equally_weighted_documents_pp": 74.14141414141415,
+      "min_remaining_pp": 69.76744186046511,
+      "max_remaining_pp": 78.26086956521739
+    },
+    "transfer": {
+      "full": {
+        "n": 32,
+        "B3": 28,
+        "D0": 3,
+        "strict_pp": 78.125,
+        "B3_with_full_support": 27,
+        "D0_generous": 9,
+        "asymmetric_pp": 56.25
+      },
+      "by_document": {
+        "D06": {
+          "n": 10,
+          "B3": 8,
+          "D0": 0,
+          "strict_pp": 80.0,
+          "B3_with_full_support": 8,
+          "D0_generous": 3,
+          "asymmetric_pp": 50.0
+        },
+        "D07": {
+          "n": 6,
+          "B3": 4,
+          "D0": 2,
+          "strict_pp": 33.333333333333336,
+          "B3_with_full_support": 4,
+          "D0_generous": 3,
+          "asymmetric_pp": 16.666666666666668
+        },
+        "D08": {
+          "n": 2,
+          "B3": 2,
+          "D0": 0,
+          "strict_pp": 100.0,
+          "B3_with_full_support": 1,
+          "D0_generous": 0,
+          "asymmetric_pp": 50.0
+        },
+        "D09": {
+          "n": 5,
+          "B3": 5,
+          "D0": 0,
+          "strict_pp": 100.0,
+          "B3_with_full_support": 5,
+          "D0_generous": 0,
+          "asymmetric_pp": 100.0
+        },
+        "D10": {
+          "n": 1,
+          "B3": 1,
+          "D0": 1,
+          "strict_pp": 0.0,
+          "B3_with_full_support": 1,
+          "D0_generous": 1,
+          "asymmetric_pp": 0.0
+        },
+        "D11": {
+          "n": 1,
+          "B3": 1,
+          "D0": 0,
+          "strict_pp": 100.0,
+          "B3_with_full_support": 1,
+          "D0_generous": 0,
+          "asymmetric_pp": 100.0
+        },
+        "D12": {
+          "n": 5,
+          "B3": 5,
+          "D0": 0,
+          "strict_pp": 100.0,
+          "B3_with_full_support": 5,
+          "D0_generous": 0,
+          "asymmetric_pp": 100.0
+        },
+        "D13": {
+          "n": 2,
+          "B3": 2,
+          "D0": 0,
+          "strict_pp": 100.0,
+          "B3_with_full_support": 2,
+          "D0_generous": 2,
+          "asymmetric_pp": 0.0
+        }
+      },
+      "omitting_one_document": {
+        "D06": {
+          "n": 22,
+          "B3": 20,
+          "D0": 3,
+          "strict_pp": 77.27272727272727,
+          "B3_with_full_support": 19,
+          "D0_generous": 6,
+          "asymmetric_pp": 59.09090909090909
+        },
+        "D07": {
+          "n": 26,
+          "B3": 24,
+          "D0": 1,
+          "strict_pp": 88.46153846153847,
+          "B3_with_full_support": 23,
+          "D0_generous": 6,
+          "asymmetric_pp": 65.38461538461539
+        },
+        "D08": {
+          "n": 30,
+          "B3": 26,
+          "D0": 3,
+          "strict_pp": 76.66666666666667,
+          "B3_with_full_support": 26,
+          "D0_generous": 9,
+          "asymmetric_pp": 56.666666666666664
+        },
+        "D09": {
+          "n": 27,
+          "B3": 23,
+          "D0": 3,
+          "strict_pp": 74.07407407407408,
+          "B3_with_full_support": 22,
+          "D0_generous": 9,
+          "asymmetric_pp": 48.148148148148145
+        },
+        "D10": {
+          "n": 31,
+          "B3": 27,
+          "D0": 2,
+          "strict_pp": 80.64516129032258,
+          "B3_with_full_support": 26,
+          "D0_generous": 8,
+          "asymmetric_pp": 58.064516129032256
+        },
+        "D11": {
+          "n": 31,
+          "B3": 27,
+          "D0": 3,
+          "strict_pp": 77.41935483870968,
+          "B3_with_full_support": 26,
+          "D0_generous": 9,
+          "asymmetric_pp": 54.83870967741935
+        },
+        "D12": {
+          "n": 27,
+          "B3": 23,
+          "D0": 3,
+          "strict_pp": 74.07407407407408,
+          "B3_with_full_support": 22,
+          "D0_generous": 9,
+          "asymmetric_pp": 48.148148148148145
+        },
+        "D13": {
+          "n": 30,
+          "B3": 26,
+          "D0": 3,
+          "strict_pp": 76.66666666666667,
+          "B3_with_full_support": 25,
+          "D0_generous": 7,
+          "asymmetric_pp": 60.0
+        }
+      },
+      "equally_weighted_documents_pp": 76.66666666666667,
+      "min_remaining_pp": 74.07407407407408,
+      "max_remaining_pp": 88.46153846153847
+    }
+  }
+}
