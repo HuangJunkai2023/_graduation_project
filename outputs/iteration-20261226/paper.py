@@ -1,5 +1,6 @@
 """Build a separately dated technical review draft in the original ELEC3801 Word template."""
 from contextlib import redirect_stdout
+from copy import deepcopy
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
@@ -134,7 +135,7 @@ def blocks(data, selected, cases, recheck):
     sub("D. Reliability and operating costs")
     paragraph("All 400 first attempts remain in the analysis. Nine failed citation validation, including question 059 in all five configurations despite five retrieval hits. The November rejected drafts cannot identify the exact defect. In a later Flash run of this question one quote contained only five non-space characters. Five of nine separate recovery attempts displayed an answer. None replaced a first attempt.")
     paragraph("B3 completed 78 of 80 items without execution or validation error and displayed 64 answers, including two partial responses to ambiguous questions. Its median retrieval, generation and total times were 340, 1,267 and 1,627 ms. Total p95 was 2,810 ms. The corresponding BM25 median total was 1,249 ms. These figures include early stops. Network conditions and provider changes limit transfer to another deployment.")
-    paragraph("A later 70-input comparison used the same archived prompts with Flash and V4 Pro. On the 64 answerable questions, 50 Flash outputs and 56 Pro outputs passed validation and shared at least eight contiguous non-space characters with a reference span at the same location. This proxy does not establish correctness. The new diagnostic links each request to a unique local call record. Its 56 embedding and eight generation requests consumed 1,436 and 4,819 tokens respectively, with no request failures.")
+    paragraph("A later 70-input comparison used the same archived prompts with Flash and V4 Pro. On the 64 answerable questions, 50 Flash outputs and 56 Pro outputs passed validation and shared at least eight contiguous non-space characters with a reference span at the same location. This proxy does not establish correctness. The new diagnostic links each request to a unique local call record. Its 56 embedding and eight generation requests consumed 1,436 and 4,819 tokens respectively, with no request failures. The separate 26 December calls cost an estimated CNY 0.006 at the published off-peak rates. The original GBP 50 budget had a review point at GBP 40. Request counts and estimated charges remain separate from provider invoices.")
     section("V. Conclusion")
     sub("A. Achievement against objectives")
     paragraph("O1 is partly met. The indexed collection contains 25 documents against a target of 20–30. It supports source inspection, but neither desired edition pair was searchable in full. A catalogue record and a scanned page establish different kinds of evidence. Counting either as a second indexed edition would have overstated the experiment.")
@@ -150,7 +151,7 @@ def blocks(data, selected, cases, recheck):
     paragraph("Question 051 exposed a weakness in the assessment. It asks for a speed range. The frozen rubric also demands smooth running without vibration or creeping. All five answers lost credit for omitting that condition. Crediting the range alone would change B3 from 57 to 58 correct and each comparator by the same one item. The ranking would survive but the headline score would change. A better design would test each necessary condition explicitly before freezing the question.")
     paragraph("A second lesson concerns conservative validation. File page 10 of [10] distinguishes an instrument’s precision from an assembly tolerance. Its extracted text also corrupts a plus-or-minus sign. Guessing the symbol would hide uncertainty. Applying a stricter display check to 64 archived Hybrid answers held 12, nine previously judged correct. The interface therefore points back to the page and explains the hold. The later mass check caught the observed length error on replay, but that example helped design the rule and cannot establish its general performance.")
     paragraph("The design also underestimated the effect of timing. The main experiment predated the stricter checks. Replacing the original failure cases with recovered answers would make the demonstration look better while weakening the comparison. Separating the original results, later diagnostics and demonstration code preserves the reason for each change. A future study should collect a unique request identifier from the first run and retain rejected drafts under an explicit data policy.")
-    paragraph("The practical choice depends on the reader. Exact identifiers make local BM25 attractive for cost, privacy and latency. Informal queries make the vector option worth offering. Avoiding unnecessary calls reduces external processing, although no energy measurement supports a carbon estimate. Explicit text labels help users who cannot rely on colour. Reading difficulty and accessibility still need evaluation with users.")
+    paragraph("The practical choice depends on the reader. Exact identifiers make local BM25 attractive for cost, privacy and latency. Informal queries make the vector option worth offering. Avoiding unnecessary calls reduces external processing, although no energy measurement supports a carbon estimate. Text labels accompany colour. In an automated Chrome check, the paired cases were reachable from the active tab by keyboard. Their controls fitted widths of 768 and 1,024 pixels. Reading difficulty and assistive technology still require user testing.")
     add("caption","TABLE III\nEvidence for the sixteen learning outcomes")
     lo = [
         ("Apply principles","II-B explains similarity, token coverage and score normalisation."),
@@ -163,10 +164,10 @@ def blocks(data, selected, cases, recheck):
         ("Ethical concerns","III-A discloses the common origin of items and provisional grades."),
         ("Manage risk","IV-B and V-A identify the missing edition comparison."),
         ("Security risks","II-C limits remote use and separates the protected study."),
-        ("Inclusion and EDI","V-D covers text cues and an outstanding accessibility check."),
+        ("Inclusion and EDI","V-D tests keyboard selection and two viewport widths."),
         ("Practical skills","IV-D measures latency and tracks failures through recovery."),
         ("Technologies","II-A and II-C connect PDF, DOCX, SQLite and Streamlit."),
-        ("Management","III-B fixes settings and preserves first attempts."),
+        ("Management","III-B fixes the test plan. IV-D tracks calls and cost exposure."),
         ("Communication","Fig. 3 explains wording effects with matched questions."),
         ("Ongoing learning","V-D explains the rubric and display revisions after error analysis."),
     ]
@@ -212,6 +213,26 @@ def update_combined(path):
 
 def anchored_paragraph(source, text):
     element=original_paragraph(source,text)
+    formula="(1 − w)B + wD"
+    if formula in text:
+        # A single native Office Math object. Preserve surrounding template font and spacing.
+        before, after=text.split(formula)
+        run=element.find(qn("w:r"))
+        suffix=deepcopy(run)
+        run.find(qn("w:t")).text=before
+        suffix.find(qn("w:t")).text=after
+        expr=OxmlElement("m:oMath")
+        math=OxmlElement("m:r")
+        font=OxmlElement("w:rPr")
+        size=OxmlElement("w:sz")
+        size.set(qn("w:val"),"20")
+        font.append(size)
+        math.append(font)
+        content=OxmlElement("m:t")
+        content.text=formula.replace(" ","")
+        math.append(content)
+        expr.append(math)
+        element.extend([expr,suffix])
     if (text.startswith(("TABLE ", "Fig. ")) or
             re.match(r"^(?:[IVX]+|[A-D])\. ",text) or text in ("Acknowledgment","References")):
         prop=element.find(qn("w:pPr"))

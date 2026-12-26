@@ -93,6 +93,11 @@ def main():
         stats.update(conclusion_start=bounds,lo16=last,last_ref=end,lo_labels=sorted(
             set(map(int,re.findall(r"\bLO\s*(\d+)\b",combined,re.I)))))
         stats["docx_sha256"]=digest(file)
+        with ZipFile(file) as docx:
+            xml = etree.fromstring(docx.read("word/document.xml"))
+            maths=xml.findall(".//{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath")
+            assert ["".join(e.itertext()) for e in maths]==["(1−w)B+wD"]
+            stats["editable_equations"]=len(maths)
         result["documents"][tag]=stats
         print("bounds",bounds,last,end,"LO",len(stats["lo_labels"]),"issues",stats["outside"],stats["suspect_glyphs"])
     single=result["documents"]["report"]

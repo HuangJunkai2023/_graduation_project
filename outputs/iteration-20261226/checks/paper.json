@@ -3,15 +3,15 @@
   "documents": {
     "report": {
       "pages": 5,
-      "sha256": "2486cbde9b09aec0b9e4da611683a8fd3c11d0985ee34c9da0c5b27aff1433a7",
+      "sha256": "0c2c45ad821540d59bc37aacb89f421d6474afb689afba42a4a999197bf301e4",
       "outside": [],
       "suspect_glyphs": [],
       "words": [
-        639,
-        847,
+        635,
+        849,
         742,
-        867,
-        748
+        865,
+        809
       ],
       "conclusion_start": [
         4
@@ -40,21 +40,22 @@
         15,
         16
       ],
-      "docx_sha256": "84067e687ff01f52643c2fc7e8a10007327861c746e5d41d6947d01d797832d7"
+      "docx_sha256": "04500afd40d4d300159b711a1a9de22e9a9a335f959b93fb07263c0ca2063e66",
+      "editable_equations": 1
     },
     "assembly": {
       "pages": 8,
-      "sha256": "e062c17380f9cce4137c44dc382394c061742d5e0349831f1dc51f60cd4dfed2",
+      "sha256": "ec486a3807e014d842e52787455a06d0d0830a2a4ccbe6f97ddaf1cbaa0f0c7f",
       "outside": [],
       "suspect_glyphs": [],
       "words": [
         128,
         233,
-        639,
-        847,
+        635,
+        849,
         742,
-        867,
-        748,
+        865,
+        809,
         127
       ],
       "conclusion_start": [
@@ -84,7 +85,8 @@
         15,
         16
       ],
-      "docx_sha256": "bebf20f91d4a71e3d25430e731c0e3cb9a4f484fedc7452f82ede6c326871567"
+      "docx_sha256": "d5650bb79f25da074e16775131f504d2f4ae0d026bcd22618a43ba16fa64a956",
+      "editable_equations": 1
     }
   },
   "content_match_excluding_running_headers": true

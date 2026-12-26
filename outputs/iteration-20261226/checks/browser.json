@@ -83,6 +83,22 @@
       "key": "G3",
       "status": "模型判断依据不足",
       "live": false
+    },
+    {
+      "key": "keyboard_pair",
+      "status": "Tab x2, ArrowLeft x3, Tab x1, Space"
+    },
+    {
+      "key": "reflow_1024",
+      "status": "no horizontal overflow in visible comparison controls",
+      "extra": 0,
+      "visible": 7
+    },
+    {
+      "key": "reflow_768",
+      "status": "no horizontal overflow in visible comparison controls",
+      "extra": 0,
+      "visible": 7
     }
   ],
   "passed": true,

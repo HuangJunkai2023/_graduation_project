@@ -128,7 +128,7 @@ All 400 first attempts remain in the analysis. Nine failed citation validation, 
 
 B3 completed 78 of 80 items without execution or validation error and displayed 64 answers, including two partial responses to ambiguous questions. Its median retrieval, generation and total times were 340, 1,267 and 1,627 ms. Total p95 was 2,810 ms. The corresponding BM25 median total was 1,249 ms. These figures include early stops. Network conditions and provider changes limit transfer to another deployment.
 
-A later 70-input comparison used the same archived prompts with Flash and V4 Pro. On the 64 answerable questions, 50 Flash outputs and 56 Pro outputs passed validation and shared at least eight contiguous non-space characters with a reference span at the same location. This proxy does not establish correctness. The new diagnostic links each request to a unique local call record. Its 56 embedding and eight generation requests consumed 1,436 and 4,819 tokens respectively, with no request failures.
+A later 70-input comparison used the same archived prompts with Flash and V4 Pro. On the 64 answerable questions, 50 Flash outputs and 56 Pro outputs passed validation and shared at least eight contiguous non-space characters with a reference span at the same location. This proxy does not establish correctness. The new diagnostic links each request to a unique local call record. Its 56 embedding and eight generation requests consumed 1,436 and 4,819 tokens respectively, with no request failures. The separate 26 December calls cost an estimated CNY 0.006 at the published off-peak rates. The original GBP 50 budget had a review point at GBP 40. Request counts and estimated charges remain separate from provider invoices.
 
 ## V. Conclusion
 
@@ -160,7 +160,7 @@ A second lesson concerns conservative validation. File page 10 of [10] distingui
 
 The design also underestimated the effect of timing. The main experiment predated the stricter checks. Replacing the original failure cases with recovered answers would make the demonstration look better while weakening the comparison. Separating the original results, later diagnostics and demonstration code preserves the reason for each change. A future study should collect a unique request identifier from the first run and retain rejected drafts under an explicit data policy.
 
-The practical choice depends on the reader. Exact identifiers make local BM25 attractive for cost, privacy and latency. Informal queries make the vector option worth offering. Avoiding unnecessary calls reduces external processing, although no energy measurement supports a carbon estimate. Explicit text labels help users who cannot rely on colour. Reading difficulty and accessibility still need evaluation with users.
+The practical choice depends on the reader. Exact identifiers make local BM25 attractive for cost, privacy and latency. Informal queries make the vector option worth offering. Avoiding unnecessary calls reduces external processing, although no energy measurement supports a carbon estimate. Text labels accompany colour. In an automated Chrome check, the paired cases were reachable from the active tab by keyboard. Their controls fitted widths of 768 and 1,024 pixels. Reading difficulty and assistive technology still require user testing.
 
 TABLE III
 Evidence for the sixteen learning outcomes
@@ -177,10 +177,10 @@ Evidence for the sixteen learning outcomes
 | LO8 | Ethical concerns | III-A discloses the common origin of items and provisional grades. |
 | LO9 | Manage risk | IV-B and V-A identify the missing edition comparison. |
 | LO10 | Security risks | II-C limits remote use and separates the protected study. |
-| LO11 | Inclusion and EDI | V-D covers text cues and an outstanding accessibility check. |
+| LO11 | Inclusion and EDI | V-D tests keyboard selection and two viewport widths. |
 | LO12 | Practical skills | IV-D measures latency and tracks failures through recovery. |
 | LO13 | Technologies | II-A and II-C connect PDF, DOCX, SQLite and Streamlit. |
-| LO14 | Management | III-B fixes settings and preserves first attempts. |
+| LO14 | Management | III-B fixes the test plan. IV-D tracks calls and cost exposure. |
 | LO15 | Communication | Fig. 3 explains wording effects with matched questions. |
 | LO16 | Ongoing learning | V-D explains the rubric and display revisions after error analysis. |
 

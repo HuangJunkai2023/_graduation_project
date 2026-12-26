@@ -33,6 +33,39 @@ def main():
             expect(tab.get_by_text("门控通过",exact=False)).to_have_count(2)
             tab.screenshot(path=captures/"show"/f"{pair}.png")
             result["checks"].append(dict(key=pair,status=label,live=False))
+        # Focus a real tab and navigate through its radio group without a pointer.
+        current = page.get_by_role("tab", name="对照案例")
+        current.focus()
+        stage = tab.get_by_role("radio", checked=True)
+        def advance(node, limit=10):
+            for step in range(1,limit+1):
+                page.keyboard.press("Tab")
+                if node.evaluate("el => el === document.activeElement"):
+                    return step
+            raise RuntimeError("Control unreachable by Tab")
+        tabs_to_choice=advance(stage)
+        expect(stage).to_be_focused(timeout=4000)
+        for _ in range(3):
+            page.keyboard.press("ArrowLeft")
+            page.wait_for_timeout(330)
+        expect(tab.get_by_role("radio",name="长度与质量")).to_be_checked(timeout=4000)
+        expect(tab.locator(".answer")).to_have_count(0)
+        control = tab.get_by_role("button", name="读取对照", exact=True)
+        tabs_to_action=advance(control)
+        expect(control).to_be_focused(timeout=4000)
+        page.keyboard.press("Space")
+        expect(tab.locator(".answer .body").last).to_contain_text("质量")
+        result["checks"].append(dict(key="keyboard_pair",status=f"Tab x{tabs_to_choice}, ArrowLeft x3, Tab x{tabs_to_action}, Space"))
+        for width in (1024, 768):
+            page.set_viewport_size({"width":width, "height":800})
+            page.wait_for_timeout(450)
+            measurements = tab.evaluate("""panel => {
+              const nodes = [panel, ...panel.querySelectorAll('button,.answer,.body,[role=radiogroup]')]
+              const diff = nodes.filter(n=>n.offsetWidth>0).map(n=>n.scrollWidth-n.clientWidth)
+              return {extra:Math.max(...diff), visible:nodes.filter(n=>n.offsetWidth>0).length}
+            }""")
+            assert measurements["extra"]<=2 and measurements["visible"]>=5, (width,measurements)
+            result["checks"].append(dict(key=f"reflow_{width}",status="no horizontal overflow in visible comparison controls",**measurements))
         return result
 
     helper.exercise = more
