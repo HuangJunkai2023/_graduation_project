@@ -1,0 +1,105 @@
+{
+  "bundle": "OCS_Flash_结题审阅包.zip",
+  "sha256": "180f92fa758471a9d5b7d1ff1c983a3ef46b111e452f0076fa5f93336db632f0",
+  "bytes": 55494962,
+  "manifest_sha256": "6d587af471fc382078ccbf104a53a4cf1f03b9b13017ab2568b0e69875fd7320",
+  "checked": {
+    "manifested": 101,
+    "source_members": [
+      66,
+      71
+    ],
+    "frozen_files": 20,
+    "additional_files": 0,
+    "hashes": "OK"
+  },
+  "internal_links": 108,
+  "documents": {
+    "documents": 11,
+    "rendered_pages": 111,
+    "verified_bilingual_notes": 47,
+    "hidden_slides": 19
+  },
+  "recalculation": {
+    "november": {
+      "first_attempts": 400,
+      "with_claims_and_status": 243,
+      "joint_grades": 296,
+      "unique_claims": 534,
+      "claim_occurrences": 659,
+      "text_only": 229,
+      "questions_split_by_stricter_rule": 45,
+      "multiplicity": {
+        "1": 240,
+        "2": 16,
+        "3": 34,
+        "4": 4,
+        "5": 2
+      },
+      "groups": 50,
+      "metrics": 300,
+      "intervals": 40,
+      "latency_rows": 15,
+      "recovery_rows_excluded": 9
+    },
+    "december": {
+      "slots": 744,
+      "unique_content": 416,
+      "unique_claims": 284,
+      "claim_occurrences": 678
+    }
+  },
+  "numpy_versions": [
+    "2.5.4",
+    "2.4.4"
+  ],
+  "source_only_recalculation": true,
+  "recording": {
+    "frames": 8820,
+    "seconds": 294,
+    "silent": true,
+    "bytes": 15415913
+  },
+  "offline_guide": {
+    "sha256": "28b1776556e133706d4df2094c4dd60abb4c3e411651cc21afcdd998d1d3e068",
+    "offline": true,
+    "browser": "Chrome",
+    "viewports": [
+      [
+        1366,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        690
+      ]
+    ],
+    "views": [
+      "story",
+      "study",
+      "drill",
+      "files"
+    ],
+    "paired": 34,
+    "november_groups": 80,
+    "matched_case_cells": 1816,
+    "drills": 36,
+    "links": 40,
+    "citations": "Viva page links matched for all questions",
+    "no_horizontal_overflow": true,
+    "case_views": [
+      "003",
+      "041"
+    ],
+    "external_requests": 0,
+    "errors": 0
+  }
+}
