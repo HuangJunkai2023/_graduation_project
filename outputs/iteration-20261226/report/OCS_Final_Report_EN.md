@@ -18,7 +18,7 @@ RQ1 asks whether Hybrid improves evidence recall over BM25 and Dense separately.
 
 ### A. Corpus and traceability
 
-The index contains 25 permitted standards and 3,341 text chunks, each paired with a vector. A source digest links each chunk to the original file. The importer records the document family, year, file page for a PDF or paragraph or table row for a DOCX. It segments text within these locations using a 600-character window and an 80-character overlap limit. SQLite stores the records for local lookup. The interface opens the matching PDF page after checking its file digest.
+The index contains 25 permitted standards and 3,341 text chunks, each paired with a vector. A source digest links each chunk to the original file. The importer records the family, year and location, using file pages for PDF and paragraphs or table rows for DOCX. It segments text within these locations using a 600-character window and an 80-character overlap limit. SQLite stores the records for local lookup. The interface opens the matching PDF page after checking its file digest.
 
 ![source-path.png](../figures/source-path.png)
 
@@ -30,7 +30,7 @@ Screening separated duplicate files, drafts and scan-only copies from usable edi
 
 Chinese segmentation uses a shared domain dictionary. Identifiers and years constrain the candidate set before ranking. BM25 uses term frequencies and document length. Dense ranks cosine similarities from BAAI/bge-m3. Hybrid scores each candidate by (1 − w)B + wD. B and D are separately min–max normalised across eligible candidates for that query. A constant positive score maps to one and other constant scores to zero. A stable chunk identifier breaks ties.
 
-The gate keeps a passage if it contains at least 20% of the distinct query content tokens or its raw cosine similarity is at least 0.50. The content tokens exclude the standard identifier and frozen stop words. Coverage for an empty set is zero. A high score can reflect a shared device name or test procedure even when a required condition is absent.
+The gate keeps a passage if it contains at least 20% of the distinct content tokens in the query or if its raw cosine similarity reaches 0.50. The content tokens exclude the standard identifier and frozen stop words. Coverage for an empty set is zero. A high score can reflect a shared device name or test procedure even when a required condition is absent.
 
 ### C. Answer generation and source checks
 
@@ -42,7 +42,7 @@ Later revisions isolate the demonstration database from the frozen study, rechec
 
 ### A. Benchmark and assessment
 
-The development split contains 16 answerable and four unanswerable questions. The 80 test questions comprise 24 clause requests, 12 terminology items, 16 answerable edition requests, 12 follow-ups and 16 unanswerable cases. Related items share a group identifier. The latter 16 include four absent editions, four ambiguous requests and eight other questions outside the evidence. All 64 answerable items already specify a scope, 52 explicitly and 12 through previous turns. Their designated evidence comes from only five PDFs, with 39 items from two files.
+The development split contains 16 answerable and four unanswerable questions. Related items share a group identifier. The 80 test questions comprise 24 clause requests, 12 terminology items, 16 answerable edition requests, 12 follow-ups and 16 unanswerable cases. These last 16 include four absent editions, four ambiguous requests and eight other questions outside the evidence. All 64 answerable items already specify a scope, 52 explicitly and 12 through previous turns. Their designated evidence comes from only five PDFs, with 39 items from two files.
 
 The signed proposal specified manual checking. In this interim analysis, the same software assistant prepared the questions, reviewed the candidate passages and graded the outputs against the sources with configuration labels hidden. This departure can bias both the reference and its assessment. A later masked check of 48 outputs from 24 questions used the same type of assistance and does not provide independent validation.
 
@@ -87,7 +87,7 @@ Fig. 2. Differences in pre-gate Recall@5 for Hybrid minus each baseline. Bars sh
 
 Hybrid found the designated passage and received provisional full credit on 56 questions. Five more were hits without full credit, two were misses without full credit and one was a miss with full credit. In question 008 the answer used the installation and measurement details on file pages 8 and 14 of [10], although the designated passage was on page 6. Scoring a reference location can undercount usable evidence.
 
-Question 050 shows the opposite risk. The answer included the requested wire-shifting device in clause 4.10.5 of [11] and then added a statement from clause 4.10.11.2 about a lifting and shifting device. Both passages mention 600 mm on file page 8. The first lower bound is inclusive, the second strict. Page and number agreement could not resolve this mismatch.
+Question 050 shows the opposite risk. The answer included the requested wire-shifting device in clause 4.10.5 of [11] and then added a statement from clause 4.10.11.2 about a lifting and shifting device. Both passages mention 600 mm on file page 8. Only the first device permits equality at that limit. Page and number agreement could not resolve this mismatch.
 
 ### B. Edition and evidence checks
 
@@ -110,7 +110,7 @@ B3 kept all 320 candidate occurrences on answerable items. It removed 22 of 50 o
 
 ### C. Additional controlled checks
 
-After the main study, a separate protocol fixed 12 facts from four other documents, two DOCX and two PDF. Each fact was queried in technical and everyday Chinese with and without the standard identifier and year. The same query vector served Dense and Hybrid. There were 48 queries and 144 ranked lists. The unit of comparison remains the fact. The study used none of these purposively selected examples for tuning and are reported separately.
+After the main study, a separate protocol fixed 12 facts from four other documents, two DOCX and two PDF. Each fact was queried in technical and everyday Chinese with and without the standard identifier and year. The same query vector served Dense and Hybrid. There were 48 queries and 144 ranked lists. Each fact is one unit of comparison. These purposively selected items were excluded from tuning and analysed separately.
 
 ![query-conditions.png](../figures/query-conditions.png)
 
@@ -118,13 +118,13 @@ Fig. 3. Designated top-five hits among the same 12 facts per row. ID means the s
 
 BM25, Dense and Hybrid located 29, 36 and 41 targets respectively. For everyday wording with no ID, Hybrid gained seven hits over BM25. Dense nevertheless had higher aggregate MRR@5 than Hybrid, 0.597 versus 0.590. Accepting additional mentions of the overload duration in [12] would add two BM25 hits and one Hybrid hit. Fig. 3 retains the locked targets. This illustrates the sensitivity of location recall to the reference set.
 
-Four further pairs held a single passage fixed and changed the requested device, clause, condition or physical quantity. All eight candidates passed the gate. Each identical pair of B3 and A2 inputs shared one draft. The four insufficient cases distinguish rejection by the model from a later hold by the interface.
+Four further pairs held a single passage fixed and changed the requested device, clause, condition or physical quantity. All eight candidates passed the gate. B3 and A2 shared one draft for each identical input. The four insufficient cases distinguish rejection by the model from a later hold by the interface.
 
 All four insufficient candidates crossed both thresholds. The model declined when the passage described a neighbouring clause or omitted the requested test condition. The interface held a response about the wrong device. For the last question, the passage specified a specimen length [12] and the reader asked for mass. The model gave the length. Its quoted text supported that fact, yet the answer did not address the question.
 
 ### D. Reliability and operating costs
 
-All 400 first attempts remain in the analysis. Nine failed citation validation, including question 059 in all five configurations despite five retrieval hits. The November rejected drafts cannot identify the exact defect. In a later Flash run of this question one quote contained only five non-space characters. Five of nine separate recovery attempts displayed an answer. None replaced a first attempt.
+All 400 first attempts remain in the analysis. Nine failed citation validation, including question 059 in all five configurations despite five retrieval hits. The rejected November drafts were not saved, so the exact cause is unknown. In a later Flash run of this question one quote contained only five non-space characters. Five of nine separate recovery attempts displayed an answer. None replaced a first attempt.
 
 B3 completed 78 of 80 items without execution or validation error and displayed 64 answers, including two partial responses to ambiguous questions. Its median retrieval, generation and total times were 340, 1,267 and 1,627 ms. Total p95 was 2,810 ms. The corresponding BM25 median total was 1,249 ms. These figures include early stops. Network conditions and provider changes limit transfer to another deployment.
 
@@ -142,7 +142,7 @@ O4 completed the five comparisons. B3 reached 95.3% for recall, 89.1% for comple
 
 For RQ1 the hybrid gain over Dense did not extend to BM25 on the main benchmark. The wording study favours testing Hybrid for informal searches. Its 48 queries represent only twelve facts. Language style, question length and document choice also change the difficulty, so the larger gain cannot be assigned to vocabulary alone. RQ2 demonstrated earlier detection of absent editions but no reduction in observed wrong-edition answers. RQ3 showed a saving in generation calls without a measured reduction in unsupported answers. O5 remains in progress. Personal review, approved Portfolio evidence, the narrated video and scheduled course activities must be confirmed separately.
 
-One edition per family limits RQ2. A zero count cannot predict errors when two valid editions compete. Masking configuration labels also leaves shared mistakes in the questions and initial grades. A student review can document disagreements but cannot establish agreement between independent raters.
+One edition per family limits RQ2. A zero count cannot predict errors when two valid editions compete. Hiding configuration labels cannot rule out shared mistakes in the questions and initial grades. A student review can document disagreements but cannot establish agreement between independent raters.
 
 ### B. Significant technical achievement
 
@@ -172,7 +172,7 @@ Evidence for the sixteen learning outcomes
 | LO3 | Computation | III-C and Fig. 2 describe paired group resampling. |
 | LO4 | Evaluate literature | I compares search and version control [2], [7], [8]. |
 | LO5 | Design constraints | II-A identifies file formats and edition limits. |
-| LO6 | Systems approach | Fig. 1 joins indexing, retrieval, generation and traceability. |
+| LO6 | Systems approach | Fig. 1 links retrieval and generation to the source. |
 | LO7 | Wider impacts | V-D weighs local lookup against remote computation. |
 | LO8 | Ethical concerns | III-A discloses the shared question writer and grader. |
 | LO9 | Manage risk | IV-B and V-A identify the missing edition comparison. |
