@@ -2,6 +2,25 @@
 
 English title: **A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field**
 
+## Flash 补充研究与结题审阅入口
+
+**[打开结题手册](outputs/iteration-20261226/expansion/打开结题手册.html)**　[本人复核与提交顺序](outputs/iteration-20261226/expansion/收尾与本人复核.md) · [实验、复算和文件索引](outputs/iteration-20261226/expansion/README.md) · [400 次如何对应 296 份初评](outputs/iteration-20261226/expansion/lineage/README.md)
+
+| 用途 | 12 月 26 日新增 Flash 实验版 |
+|---|---|
+| 交大中期 | [交大模板 PPT](outputs/iteration-20261226/expansion/defense/OCS_Midterm_Flash_EN.pptx) · [中英稿](outputs/iteration-20261226/expansion/defense/OCS_Midterm_Flash_CN_EN.pdf) · [黑白附件二](outputs/iteration-20261226/expansion/school/5.2023115799_黄俊凯_中期检查报告.pdf) · [待核项](outputs/iteration-20261226/expansion/school/填表与中文对照.md) |
+| 利兹报告 | [英文技术报告](outputs/iteration-20261226/expansion/completion/OCS_Final_Report_Flash_EN.pdf) · [Word](outputs/iteration-20261226/expansion/completion/OCS_Final_Report_Flash_EN.docx) · [英文实验附录](outputs/iteration-20261226/expansion/report/Flash_Supplement_EN.pdf) · [录音与跟读](outputs/iteration-20261226/expansion/demo/录音与跟读.html) |
+| Viva | [PPT](outputs/iteration-20261226/expansion/defense/OCS_Viva_Flash_EN.pptx) · [中英稿](outputs/iteration-20261226/expansion/defense/OCS_Viva_Flash_CN_EN.pdf) · [36 题练习](outputs/iteration-20261226/expansion/打开结题手册.html#drill) · [问答 PDF](outputs/iteration-20261226/expansion/defense/OCS_Viva_Flash_QA_CN_EN.pdf) |
+| 问答与核验 | [问答 8501](http://127.0.0.1:8501) · [本人复核 8516](http://127.0.0.1:8516) · [252 项测试](outputs/iteration-20261226/expansion/reproduce/clean-install.json) · [逐项验收记录](outputs/iteration-20261226/expansion/验收记录.md) · [压缩包检查](outputs/iteration-20261226/expansion/reproduce/package.json) |
+
+十一月五组首测 400 次和本轮 744 个补充位置分开分析。新对照统一请求 DeepSeek Flash，64 道可答题中直接问答初评 6 道完整，B3 为 52 道，兼具完整性与逐条引用支持的有 48 道。提问方式、提供的材料和校验同时改变。初评与制题有同一软件助手参与，本人原文复核、签署、会议认可与本人英文解说待完成。
+
+本机审阅包位于 `outputs/iteration-20261226/expansion/OCS_Flash_结题审阅包.zip`。压缩包限内部审阅。Git 跟踪源文件、生成器和校验清单，省略重复的大包。完整检出后在仓库根目录运行 `python -B outputs/iteration-20261226/expansion/package.py` 可离线重建。建议用 Python 3.12 核验，解压后先读内部 README。档案主机使用项目的 `.venv-win` 环境。
+
+## 补充实验前的中期与结题资料
+
+下表保留早期版本与当时的数字。Flash 版中期主讲到第 8 页，另有 9 页隐藏备答。两版讲稿请与各自演示文稿配套使用。
+
 **2026 年 12 月 26 日**　[打开项目手册](outputs/iteration-20261226/打开项目手册.html) · [中期至结题文件清单](outputs/iteration-20261226/README.md) · [大白话讲解](outputs/iteration-20261226/大白话讲清项目.md)
 
 | 任务 | 直接入口 |
