@@ -76,6 +76,8 @@ def check_sources():
     flags=list(csv.DictReader(read(D/'tables/display-population.csv').splitlines()))
     assert [(r['diagnostic'],r['display_hold'],r['provisional_correct_before_hold']) for r in flags
             if r['arm']=='B3' and r['test_item']=='test-041']==[('uncertain_symbol','1','1')]
+    assert Counter(r['diagnostic'] for r in flags if r['arm']=='B3' and r['display_hold']=='1')=={
+        'uncertain_symbol':7,'measure_mismatch':3,'range_mismatch':1,'device_context':1}
     calls={k:{r['question_id'] for r in rows[k] if r['result']['usage']} for k in ('A1','A2','B3')}
     for k,nums in [('A1',range(65,69)),('A2',range(72,76))]:
         assert calls[k] > calls['B3']
@@ -206,7 +208,7 @@ def front(pack,config,diag):
     p.picture("041.png",498,236,430,78,"The current display check withholds the answer and refers the reader to the PDF.",crop=(0,.326,.274,.347))
     p.text(501,320,422,63,"The warning directs the reader to the PDF.",18)
     p.text(36,394,891,61,"I also checked the saved November Flash answer. It was correct, but the new rule flagged the sign.",18.5,NAVY,True)
-    p.ribbon("The check held back 12 of 64 archived Hybrid replies. Of those 12, 9 had initially earned full credit.",17.5)
+    p.ribbon("Later display checks flagged 12 of 64 saved Hybrid replies, including 9 initially judged correct.",17.5)
 
     p=page(4)
     p.text(34,72,434,38,"20 questions to choose settings",22,BLUE,True,role="Panel heading")
@@ -289,7 +291,7 @@ def front(pack,config,diag):
     for i,(k,v) in enumerate([
             ("Week 20    Check 100 questions","Check the answers, units and conditions\nagainst the original pages."),
             ("Week 20    Rescore 296 records","Compare my decisions with the initial scores and document each change."),
-            ("Weeks 21 and 24    Final submission","Prepare the report and video in Week 21.\nCheck the final files in Week 24.")]):
+            ("Week 21 draft and Week 24 submission","Prepare the report and video, then check\nthe final files before submission.")]):
         y=141+i*97
         p.text(491,y,432,30,k,19,BLUE,True)
         p.text(491,y+31,432,60,v,18)

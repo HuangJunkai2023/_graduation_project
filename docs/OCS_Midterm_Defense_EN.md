@@ -1,87 +1,133 @@
 # 中期答辩逐页双语讲稿
 
-主讲 8 页，排练目标 4 分 35 秒。第 9–13 页仅在问答时使用。
+英文汇报 8 页，排练目标 4 分 35 秒，余下 25 秒用于现场停顿。中文为对照稿。第 8 页结束后再按需打开第 9–13 页。
 
-## Slide 1 — Cover（13 秒）
+## 第 1 页　Midterm presentation（0:00 起，12 秒）
 
-Good morning. I’m Junkai Huang. I’ll show how my system answers questions about overhead contact system standards and how I tested it.
+Good morning. I’m Junkai Huang. I’ll show how my system answers two questions about the same railway test.
 
-各位老师早上好，我是黄俊凯。今天我会展示系统如何回答接触网标准问题，以及我如何测试它。
+各位老师好，我是黄俊凯。我做的是接触网标准问答系统。我先用同一个试验的两个问题，展示目前系统能做到什么。
 
-**讲述提示**　目视评委，直接进入工作进展，不读完整题目。
+**现场提示**　目视评委。下午场改说 Good afternoon。直接切换到系统实例。
 
-## Slide 2 — Project Progress（33 秒）
+**核对依据**　Project title and objectives. ELEC3801 Project Proposal Form, pp. 1–2. SWJTU presentation template, cover.
 
-I indexed twenty-five standards from fifteen files. Each of the 3,341 passages has a vector for semantic search. The benchmark contains a hundred questions. I completed four hundred test runs across five configurations. In December, the system passed 249 software tests and twenty-one browser checks. Manual verification is the next step.
+## 第 2 页　A working system for 25 standards（0:12 起，33 秒）
 
-我从十五个文件中整理出二十五份标准，为三千三百四十一段文本分别建立了向量。基准共一百道题，已完成五种配置下的四百次测试，12 月 26 日复测通过 249 项软件测试和 21 项浏览器检查。下一步是人工核验。
+I indexed twenty-five standards from fifteen files. My system checks the edition and sends relevant passages to DeepSeek. Here the reader asks how to tighten a bolt. The answer says to apply torque slowly and check for damage or deformation. Clicking the citation opens clause three point four on page six.
 
-**讲述提示**　先指 25 和 3,341，再指 400。软件测试和浏览器检查验证功能，不能当作准确率。
+我把十五个文件中的二十五份标准建成索引。系统先核对版本，再把检索到的相关段落交给 DeepSeek。这里，读者问螺栓怎么拧。系统回答要缓慢施加力矩，再检查有没有破损或变形。点击引用，就能在 PDF 第六页看到第 3.4 条。
 
-## Slide 3 — System Implementation（34 秒）
+**现场提示**　先指绿色回答，再指下方原文中的“缓慢施加”。右侧英文是摘要。截图用 12 月 Pro 回放，11 月主实验用 Flash。
 
-Here, a reader asks how to apply torque and what to inspect. The system checks the edition, then combines keyword and semantic search. If no passage passes the Evidence Gate, it stops. Otherwise, DeepSeek drafts an answer. In this saved example, the reader can open page six and check the test procedure against the original standard.
+**核对依据**　TB/T 2074-2020, clause 3.4, PDF p. 6 (printed p. 2). December V4 Pro replay, test-003. Corpus manifest and closing-v1 index. English wording summarises the Chinese text.
 
-读者想知道如何施加紧固力矩、需要检查什么。系统先核对版本，再结合关键词与语义检索。如果没有段落通过证据门控，就停止生成。否则由 DeepSeek 起草回答。在这个存档案例中，读者可以打开第六页，直接对照标准原文检查试验步骤。
+## 第 3 页　When a symbol needs a second look（0:45 起，38 秒）
 
-**讲述提示**　按编号指向问题、回答和出处。截图是 12 月 V4 Pro 回放。系统用于学习和查阅，不用于工程认证。
+What about the torque tester? The standard requires accuracy better than plus or minus three percent. Search found the clause, but extraction turned the sign into a Chinese character. In December, the interface asked the reader to check the PDF. I also ran the new check on November’s saved Flash answer. It flagged that answer too, even though it was correct.
 
-## Slide 4 — Experimental Design（41 秒）
+再问扭矩测试仪精度。原文要求“精度优于正负百分之三”。系统找对了条款，但提取文本把正负号变成了汉字“士”。右边是十二月的界面，它提示读者核对 PDF。我又让新增的检查直接复检十一月已保存的 Flash 回答。那条回答虽然正确，也被标记了。
 
-Related questions stayed in the same set. Twenty questions guided parameter selection. I tested five configurations on the remaining eighty using DeepSeek Flash. Three compare retrieval methods. Two disable either the year check or the gate. All first attempts count, including nine citation failures. The same AI assistant drafted questions and assigned preliminary grades with configuration names hidden. That still leaves a risk of bias.
+**现场提示**　依次指 ±、“士”和右侧提示。下方数字对应 B3 曾显示的 64 份回复，其中 62 份来自可答题，2 份为不可答题的部分答复。暂缓的 12 份中，9 份初评正确。12 份涉及符号 7、量值 3、区间 1、设备 1。复检未再调用 Flash。
 
-相关问题保留在同一集合中。二十道题用于选参，其余八十题用 DeepSeek Flash 在五个配置下测试。前三组比较检索方法，后两组分别关闭年份检查或证据门控。九次引用失败也保留在首次结果中。同一 AI 助手参与制题和初评，尽管隐藏了配置名称，仍可能存在同源偏差。
+**核对依据**　TB/T 2074-2020, clause 5.6.2, PDF p. 10 (printed p. 6). Archived B3 test-041, display-population.csv and replay-population.json. December V4 Pro test-041 is a separate interface replay. See paired_result.json.
 
-**讲述提示**　指向 B3 和两组消融。A1 保留标准系列，A2 保留提示词、引用校验和错误处理。九次重试另存。
+## 第 4 页　How I tested five configurations（1:23 起，44 秒）
 
-## Slide 5 — Retrieval Performance（47 秒）
+I chose settings on twenty questions, then ran the same eighty test questions five ways with DeepSeek Flash. BM25 matches keywords. Dense searches by meaning. Hybrid combines both. I turned off the edition check or the Evidence Gate, one at a time. All four hundred first attempts count. The same AI assistant drafted questions and scored answers with configuration names hidden. Those scores are provisional.
 
-For each answerable question, I checked whether the reference passage appeared in the top five. BM25 found it in sixty-two cases, Hybrid in sixty-one and Dense in forty-nine. Exact technical terms may help explain why BM25 performed well here. Why did Dense miss question forty-one? It found a tolerance in newton metres. The question asked about instrument accuracy, measured as a percentage. Hybrid found that requirement on the very same page. Here, the unit helps us spot the difference.
+我用二十道开发题选择参数，再用 DeepSeek Flash 对同一批八十道测试题运行五种配置。BM25 匹配关键词，Dense 匹配语义，Hybrid 结合两者。再以混合检索为基准，分别关闭版本检查和证据门控。四百次首次运行全部保留。同一个 AI 助手参与出题和初评，评分时隐藏了配置名。这些分数仍是初评。
 
-对每道可回答题，我检查指定证据是否进入前五。BM25 命中六十二题，Hybrid 六十一题，Dense 四十九题。精确的技术术语可能有利于 BM25。第 041 题中，Dense 找到了单位为牛米的装配扭矩允许偏差。问题问的是仪器精度，单位为百分数。Hybrid 在同一页找到了这项要求。看单位就能识别两者的差别。
+**现场提示**　依次指前三行、最后两行。九次引用失败计入首次结果，九次重试另存。配置遮蔽无法排除同源偏差。
 
-**讲述提示**　指蓝色柱和两个单位。比较按原始计数计算。当前样本中 BM25 仅多命中一题，不能断言普遍更好。
+**核对依据**　Proposal, pp. 2–3, O3–O4. closing-v1 manifest, calibration.json and first-attempt results. grading_audit.json. A1 retains family filtering. A2 retains the prompt, citation checks and error handling.
 
-## Slide 6 — Standard Edition Verification（35 秒）
+## 第 5 页　RQ1    Which search found the right passage?（2:07 起，40 秒）
 
-Clause three point eight describes transmission efficiency in one edition and dropper fatigue in another. Neither configuration gave a wrong-edition answer in the main test. But each family had only one edition available. I then tested paired excerpts from two editions. Filtering improved first-place matches from thirteen to sixteen out of sixteen. This measures clause selection only.
+First, did Hybrid find more evidence? I counted a hit if the reference passage appeared in the top five. The system knew the standard and edition for all sixty-four answerable questions. BM25 beat Hybrid by one hit. I then selected twelve facts from four other standards. With everyday wording and no number or year, Hybrid found nine and BM25 found two. The two sets cover different standards.
 
-一版的第 3.8 条讲传动效率，另一版讲吊弦疲劳。主实验两组均无错版回答，但每个系列只有一个可用版本。因此我用两个版本的条款节选做了补充测试。十六次检索中，首位命中从十三次提高到十六次。这只验证了条款定位。
+第一，混合检索能多找到证据吗？前五条里有指定证据就算命中。主测试六十四道可答题都知道标准和版本，BM25 比混合检索多命中一道。后来我从另外四份标准中选了十二个事实，换成日常说法，不给编号和年份。混合检索命中九道，BM25 命中两道。两批题的构成不同，不能直接归因。
 
-**讲述提示**　先看左侧两个 3.8，再看右侧 0/68 与 13/16、16/16。补充实验使用 BM25，节选带编号和年份。
+**现场提示**　左图 52 题明示，12 题继承对话。右图是事后选题。看第 10 页最后两行，同一批事实、同样不带编号年份，改成口语时 BM25 从 10 降到 2。取消编号年份还会扩大检索范围。
 
-## Slide 7 — Evidence Verification and Error Analysis（40 秒）
+**核对依据**　Frozen top-five positions and evidence units, 64 answerable tests. December 26 supplementary retrieval protocol, rankings.csv, 12 open-plain queries. See slide 10 for all four conditions.
 
-For unanswerable questions, the gate removed twenty-two of fifty passages and saved four model calls. Each setting still produced one unsupported answer. In question fifty, all five passages passed, but the answer applied a requirement to the wrong device. A separate check caught another problem. Text extraction changed a plus-or-minus sign into a Chinese character. The system withheld the answer and directed the reader to the original page.
+## 第 6 页　RQ2    Did filtering prevent wrong-edition answers?（2:47 起，35 秒）
 
-在不可回答题中，在不可回答题中，门控剔除了五十个候选段次中的二十二个，少调用模型四次。两组仍各有一次无依据回答。第 050 题的五段证据都通过门控，回答却把要求用在错误的设备上。另一项独立检查发现，文本提取把正负号变成了汉字“士”。系统暂缓展示回答，提示读者核对原页。
+Second, did edition filtering help? Neither setting produced a wrong-edition answer. Only one edition per family was searchable. The filter stopped four requests for missing editions before search. Without it, the model declined all four. In a separate test on excerpts from two editions, filtering moved the requested fatigue test to first place.
 
-**讲述提示**　左侧讲 050 的语义错误，右侧回到 041 的符号问题。量值核验是后续改进，不能计作门控成效。
+第二，版本过滤有没有帮助？两组都没出现错版作答。主库每个系列只能检索一个版本。过滤器在检索前拦住四次缺版请求。关掉以后，模型也拒绝了这四次。另用两版条文节选做检索，过滤后，要求的吊弦疲劳试验才排到第一。
 
-## Slide 8 — Conclusions and Next Steps（32 秒）
+**现场提示**　先指 0/68，再指 065–068。A1 保留标准系列。右图是另做的 BM25 条款定位，未测生成。第 3.8 条从旧版传动效率试验切到所问新版吊弦疲劳试验。
 
-BM25 had the highest recall here. Filtering helped locate clauses, and the gate saved calls. I plan to verify all hundred questions against the sources and manually rescore 296 distinct records. I’ll report where my judgements differ from the initial grades. Thank you. I welcome your questions.
+**核对依据**　editions.csv, B3 and A1. clause_result.json, identifier_prefix, E2020. TB/T 2073 and 2074 (2010 and 2020), 8 topics and 16 queries. Text without identifiers yielded 8/16 versus 16/16 with eight top-score ties before filtering.
 
-本次 BM25 召回率最高，版本过滤有助于定位条款，门控减少了调用。下一步我计划逐题核对一百道题的原文依据，人工重评二百九十六条不同的记录，并报告与初评分歧对结论的影响。谢谢各位老师，欢迎提问。
+## 第 7 页　RQ3    Did screening reduce unsupported answers?（3:22 起，38 秒）
 
-**讲述提示**　在此停留。若问评分，跳到第 12 页。本人看过原结果，事后复核仍有偏差，不能称为独立评阅。
+Third, did the Evidence Gate prevent unsupported answers? It stops generation if no passage looks relevant. It saved four calls on questions outside the standards, including tomorrow’s weather. Both settings still made the same mistake. The answer gave the right limit for one device, then added a rule for another. At exactly six hundred millimetres, only the first condition is met.
 
-## 备用第 9 页　System Architecture
+第三，证据门控能减少无依据回答吗？没有相关段落通过时，它会停止生成。它少调了四次模型，省下的是问明天天气这类标准以外的问题。两组却都犯了同一个错。回答先给出所问装置的正确下限，又加了另一个装置的条件。恰好六百毫米时，只满足第一条。
 
-离线阶段使用 Python 解析、分块并建索引，在线阶段由 Streamlit 展示回答及来源。 注意量值验证是后续改进，主实验使用冻结的 Flash 版本。
+**现场提示**　指 ≥ 和 >。050 的五段都过了门控。072–075 没有指定版本，是检索后才停的。065–068 指定了缺失版本，在检索前停。两组都没有误拒，14/16 含恰当拒答和澄清。
 
-## 备用第 10 页　Hybrid Retrieval
+**核对依据**　TB/T 2180-2018, PDF p. 8, clauses 4.10.5 and 4.10.11.2. B3 and A2 test-050. analysis.json, generated_slots. First attempts and provisional support grades. Fixed-list replay appears on slide 11.
 
-开发集两项指标上三个权重均并列，按预设规则选 0.50，未用测试集选参。另用 12 个事实各问四次，仅看检索。在不指定编号的 12 个口语问法中，BM25、Dense、Hybrid 各命中 2、8、9 次。与 64 道主测试题分别报告，不能推及所有用户。
+## 第 8 页　What the tests show and what remains（4:00 起，35 秒）
 
-## 备用第 11 页　Evidence Gate
+I can now trace an answer back to its source. I still need to check whether the source supports every claim. Identical outputs for the same question can share a grade. By week twenty, I aim to verify all one hundred questions and rescore all two hundred and ninety-six records. I’ll report any changes. Thank you.
 
-第 006、069 题在原始两组运行中的排名不同。固定列表重放只检验候选筛选。另用 4 对固定证据案例，门控放行全部 8 个。在设计为证据不足的 4 个案例中，模型拒答 2 个，当前展示检查拦住另 2 个。G4 的质量与长度混淆是在观察错误后才修复的，不能回填成原来的成绩。
+现在，系统能把回答追溯到原文。剩下的关键是核实原文是否支持回答里的每一项说法。同一题的输出和证据等都相同时可以共用评分。我计划到第二十周核对全部一百道题，重评二百九十六条记录，并报告改判的影响。谢谢各位老师。
 
-## 备用第 12 页　Detailed Experimental Results
+**现场提示**　停在本页接受提问。第 12 页解释 240 条单次和 56 条共享评分。“第 20 周”是对齐评估节点的复核目标，未声称已完成。本人已看过原结果，不能称为独立复评。
 
-五组各 80 条首次记录，全部保留。只有题号、题目快照、回答、主张、证据内容和顺序、返回状态相同才共享评分。240 条各对应一次，56 条对应 160 次，共 296 条。配置名已隐藏，同一 AI 制题和初评的偏差仍在。本人计划逐题核对 100 题并人工重评 296 条。本人已看过原结果，将按单人事后复核报告分歧和影响，暂无独立评分人。配对分组 bootstrap 使用 50 个测试组、2,000 次重采样，随机种子 3801。Hybrid 对 Dense 的 Recall@5 差值为 +18.75 个百分点，95% 区间 [+6.90, +32.00]。对 BM25 为 −1.56 个百分点，95% 区间 [−4.35, 0.00]。引用支持与回答正确性是不同指标。
+**核对依据**　Proposal O3–O5, grading_audit.json and the single-student retrospective review plan. No completed personal scoring or independent second review is claimed.
 
-## 备用第 13 页　Additional Model Comparison
+## 第 9 页　How the current system works（仅供问答）
 
-后续固定输入重放独立于原 400 次实验。每个模型 70 条输入，其中 64 道可回答题用于引文匹配。
+I indexed each passage with its standard, edition and source location. My system resolves follow-up questions and checks the requested edition before search. It screens passages before generation, then checks citations. The later version also checks quantities. The software passed 249 automated tests and 21 browser checks.
+
+索引保存段落的标准编号、版本和位置。PDF 记录文件页，DOCX 记录段落或表格行。在线先处理追问和版次，再检索、门控。生成后校验引用，后续版本还会检查量值。程序通过了 249 项自动化测试和 21 项浏览器检查。这些检查验证工程行为，不能当作回答正确率。
+
+**现场提示**　先解释生成前的筛选，再解释生成后的检查。量值检查属于后续版本。
+
+**核对依据**　OCS QA 0.2.0, documents.py, dialogue.py, retrieval.py, grounding.py and quantities.py. December interface. Proposal O1–O2. Local checks in software.json and browser.json.
+
+## 第 10 页　Hybrid weights and the 48 extra queries（仅供问答）
+
+The three weights tied on both development measures. I followed the predefined rule and chose one half. In the last two rows, the facts and search scope stay fixed. Switching to everyday wording cuts BM25 hits from ten to two. Removing the identifier also changes the search scope.
+
+三个混合权重在开发集的 Recall@5 和 MRR@5 上均并列，按预定规则选 0.50。后两行保持十二个事实和无编号的检索范围相同，只换成口语，BM25 命中数从十降到二。四行不能当作四十八个独立样本。移除编号和年份还会扩大检索范围。
+
+**现场提示**　008 的混合检索没命中指定的第 6 页，但引用第 8、14 页仍获初评正确。命中指定位置和回答正确是两回事。
+
+**核对依据**　closing-v1 calibration.json and weight trials. rankings.csv, 12 anchors in four conditions. item_checks.json, test-008. Paired bootstrap on 50 groups with seed 3801 and 2,000 resamples.
+
+## 第 11 页　What the Evidence Gate can filter（仅供问答）
+
+A passage passes if it meets either available threshold. BM25 has no vector score, so it uses term coverage alone. Replaying the gate on each saved ranking isolates which passages it removes. It does not generate fresh answers.
+
+覆盖率达 0.20 或原始余弦相似度达 0.50 即通过。B1 没有余弦分，只看覆盖率。十二组阈值在开发集比较，开发段落的 152 项相关性标签由助手初评。分别固定 B3、A2 当时的候选列表重放门控，两组计数一样。可答题 320 个段次全保留，不可答题 50 个段次保留 28 个。未走检索的题不会贡献候选。
+
+**现场提示**　006、069 的首轮排序不同。另有 67 对重建输入一致，其中 27 对展示文本不同，不能把所有变化归因于门控。
+
+**核对依据**　closing-v1 calibration.json. B1, B3 and A2 candidate scores. midterm_checks.py fixed-list replay. analysis.json, gate and paired_inputs. No generation during that replay.
+
+## 第 12 页　First attempts and provisional scores（仅供问答）
+
+All four hundred attempts count. A shared grade requires the same question, answer, claims, ordered evidence and status. Two hundred and forty records each cover one run. Fifty-six records cover the other one hundred and sixty runs. Masking configuration names cannot remove bias from a common author and grader.
+
+400 次首次记录全部保留。同一题号和快照下，回答、主张、按序的证据内容和位置、状态都一致才共享评分。240 条各覆盖一次，56 条覆盖 160 次，合计 296 条、534 条主张。9 次引用失败留在主分析，另存 9 次重试。初评同源，后续是本人单人事后复核。第 008 题也说明指定页没命中，其他页仍可能支撑回答。
+
+**现场提示**　对比 B3 与 B1，召回差为负 1.56 个百分点，95% 区间为负 4.35 到 0。对 B2 为正 18.75，区间为正 6.90 到 32.00。引用支持按有引用的主张计。
+
+**核对依据**　measured_results.json, configurations and paired_comparisons. grading_audit.json, all 296 masked records. Comparison compatibility check covers 534 claims. Nine retries excluded.
+
+## 第 13 页　Flash and Pro on the same inputs（仅供问答）
+
+I replayed seventy inputs with each model. Pro matched six more target quotations on the sixty-four answerable questions. It also took longer. Quotation matches alone cannot tell us whether an answer is correct.
+
+两个模型各重放七十条固定输入。六十四道可回答题中，Pro 的目标引文匹配数多六条，但生成耗时中位数也更长。引文匹配不代表语义正确，不能据此主张准确率更高。该比较与主实验的四百次首次记录分开。
+
+**现场提示**　这组回放解释第 2、3 页界面的模型标识，不替换主实验的 Flash。
+
+**核对依据**　December paired_result.json, Flash and V4 Pro. Quotation match denominator 64. Generation latency in seconds. Separate from the November experiment.

@@ -12,8 +12,8 @@ def check():
     assert tests['current']['passed']==tests['isolated_source_zip']['tests']==249
     assert tests['isolated_source_zip']['sha256']==sha256((O/'OCS_QA_source.zip').read_bytes()).hexdigest()
     assert browser['passed'] and len(browser['checks'])==21 and browser['live_calls']==0
-    assert '249 software tests and twenty-one browser checks' in rows[1][2]
-    assert '249 项软件测试和 21 项浏览器检查' in rows[1][3]
+    assert '249 automated tests and 21 browser checks' in rows[8][2]
+    assert '249 项自动化测试和 21 项浏览器检查' in rows[8][3]
     f=O/'show/OCS_Midterm_5min_EN.pptx'
     verify(f,rows)
     for ext in ('.pptx','.pdf'):
@@ -31,9 +31,22 @@ def check():
                 value=results['configurations'][arm][name]
                 assert cells[i][k]==f"{int(value['numerator'])}/{value['denominator']}"
     with fitz.open(f.with_suffix('.pdf')) as doc:
-        assert len(doc)==13 and 'Provisional grading' in doc[4].get_text()
-        assert '249 software tests and 21 browser checks' in ' '.join(doc[1].get_text().split())
-        assert 'second reader' not in doc[7].get_text()
+        text=[' '.join(page.get_text().split()) for page in doc]
+        assert len(doc)==13 and 'English summary' in text[1]
+        for i, phrases in {
+            2:['Q003','TB/T 2074-2020','December V4 Pro replay','3,341 passages'],
+            3:['Q041','better than ±3%','士3%','November Flash','12 of 64','9 initially judged correct'],
+            4:['80 questions × 5 configurations = 400','9 citation failures','same AI assistant','Human review is pending.'],
+            5:['64 questions across 5 standards','4 other standards','62/64','49/64','61/64','2/12','8/12','9/12','torque tolerance'],
+            6:['0/68','Q065–068','13/16','16/16','dropper fatigue test'],
+            7:['072–075','answer to Q050','≥ 600 mm','> 600 mm','Lifting and shifting device','1/80','14/16','0/64'],
+            8:['Check 100 questions','Rescore 296 records','Week 21 draft and Week 24 submission'],
+            10:['0.25','0.50','0.75','No ID, everyday'],
+            11:['0.20','0.50','320/320','28/50'],
+            12:['296 grades cover 400 attempts.','240 apply once each','56 cover 160 attempts'],
+            13:['Matches on 64 answerable questions','50/64','56/64','1.24','2.01']}.items():
+            assert all(v in text[i-1] for v in phrases),(i,[v for v in phrases if v not in text[i-1]])
+        assert 'second reader' not in text[7]
     with fitz.open(next((O/'school').glob('5*.pdf'))) as doc:
         assert len(doc)==5
         body=' '.join(' '.join(p.get_text().split()) for p in doc)

@@ -1,12 +1,53 @@
 {
   "main": 8,
   "hidden": 5,
-  "charts": 4,
   "seconds": 275,
-  "english_words": 445,
+  "english_words": 432,
+  "notes_in_two_languages": 13,
+  "charts": 5,
+  "embedded_workbooks": 5,
+  "tables": 4,
+  "matched_primary_metric_cells": 35,
+  "matched_supplementary_cells": 12,
+  "native_layout_warnings": [],
+  "template_source_sha256": "1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794",
   "files": {
-    ".md": "e63a25f1ec11f75819d1f2f51815517427fc04e870f4b0aa5a0ae7bb12d8deb6",
-    ".pdf": "db179bbe56994cfa6559709d2a57579e069609462374688bdd0cbcc3bdb758d9",
-    ".pptx": "1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794"
-  }
+    ".pptx": "d75028fb74cf74be7d0f26e194865f84b812af6246c278d34a8fdfac8232be92",
+    ".pdf": "d5792f25ae463c237205484097180ad195c6804c329a51e6cceaf0cf7dd05865",
+    ".md": "6f0d5b40b616ddce00828c299ddde7263a34e45789e215b49a50bc4fb1026519"
+  },
+  "integrity": {
+    "findings": 0,
+    "unchanged_cover_overhangs": []
+  },
+  "layout": {
+    "findings": 0,
+    "unchanged_cover_overhangs": [
+      {
+        "kind": "object_outside_slide_boundary",
+        "object_id": "156",
+        "object_kind": "sp",
+        "slide": 1
+      },
+      {
+        "kind": "object_outside_slide_boundary",
+        "object_id": "167",
+        "object_kind": "sp",
+        "slide": 1
+      },
+      {
+        "kind": "object_outside_slide_boundary",
+        "object_id": "168",
+        "object_kind": "sp",
+        "slide": 1
+      },
+      {
+        "kind": "object_outside_slide_boundary",
+        "object_id": "4",
+        "object_kind": "pic",
+        "slide": 1
+      }
+    ]
+  },
+  "editable": "PowerPoint save and reopen of a temporary copy. Text edit, table edit, chart resize and native data verified."
 }
