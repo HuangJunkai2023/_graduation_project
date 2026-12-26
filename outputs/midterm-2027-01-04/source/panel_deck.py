@@ -1,0 +1,432 @@
+"""Rebuild the panel revision from the last reviewed Git object, using the native PowerPoint package."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+from io import BytesIO
+import subprocess
+from collections import Counter
+import csv
+import json
+import re
+import sys
+import os
+import shutil
+from hashlib import sha256
+import pymupdf as fitz
+from lxml import etree as E
+
+from panel_copy import ROWS, PLAN, script
+from panel_objects import Page, edit_chart, revise_notes, xml, el, A, P, NS, BLUE, NAVY, GREY, RULE, WHITE, TEAL, MINT, RUST, SKY, SAND, LIGHT, EMPH
+
+S=Path(__file__).resolve().parent
+O=S.parent
+ROOT=O.parents[1]
+QA=ROOT/'project/qa_system'
+D=ROOT/'outputs/iteration-20261226'
+PRIVATE=QA/'runtime/iteration-20261226/panel'
+R=QA/'runtime/research'
+M=O.parent/'midterm-v2/research'
+BASE=ROOT/'docs/OCS_Midterm_Defense_EN'
+ORIGINAL='c92c960:docs/OCS_Midterm_Defense_EN.pptx'
+HASH='1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794'
+MODES=('B1','B2','B3','A1','A2')
+METRICS=('recall_at_5','answer_correctness','citation_support','wrong_edition_rate','refusal_recall','false_refusal','unsupported_answer_incidence')
+DESCRIPTIONS=('Recall@5','Correct answers','Citation support','Wrong edition','Refusal recall','False refusals','Unsupported answers')
+
+
+def read(f):
+    return Path(f).read_text(encoding='utf-8-sig')
+
+
+def load(f):
+    return json.loads(read(f))
+
+
+def jsonl(f):
+    return [json.loads(line) for line in read(f).splitlines() if line.strip()]
+
+
+def save(f,word):
+    Path(f).write_text(word,encoding='utf8',newline='\n')
+
+
+def check_sources():
+    primary=load(O.parent/'research/closing-experiment/measured_results.json')
+    grade=load(O/'validation/grading_audit.json')
+    assert grade["freeze"]==primary["freeze_sha256"] and grade['grade_hash']==primary['grades_sha256']
+    assert grade['groups_by_number_of_attempts']=={'1':240,'2':16,'3':34,'4':4,'5':2}
+    assert grade['verified_masked_tasks']==296 and grade['first_attempts']==400
+    assert primary['review_methods']=={'assistant_source_review':296}
+    config=primary['configurations']
+    m=load(R/'freezes/closing-v1/manifest.json')
+    assert m["config"]["chat_model"]=="deepseek-flash"
+    sel=load(R/'freezes/closing-v1/calibration.json')
+    assert sel["selected"]=={'vector_weight':.50,'min_coverage':.20,'min_cosine':.50}
+    assert sel["review_methods"]=={"assistant_source_review":152}
+    split=Counter((q['split'],q['answerable']) for q in jsonl(R/'freezes/closing-v1/questions.jsonl'))
+    assert split=={('dev',True):16,('dev',False):4,('test',True):64,('test',False):16}
+    rows={k:jsonl(R/f'results/{k}.jsonl') for k in MODES}
+    assert all(len(v)==80 and all(r['freeze_sha256']==grade['freeze'] for r in v) for v in rows.values())
+    b3=rows['B3']
+    assert all(r['requested_standard'] and r['requested_edition'] for r in b3 if r['answerable'])
+    assert sum(r['result']['status']=='invalid_citation' for k in MODES for r in rows[k])==9
+    missing=[[r for r in rows[k] if r['edition_stratum']=='missing'] for k in ('B3','A1')]
+    assert len(missing[0])==len(missing[1])==4
+    assert all(r['result']['status']=='missing_edition' for r in missing[0])
+    assert all(r['result']['status'] not in ('answered','partial','missing_edition') for r in missing[1])
+    assert all((config[k]['wrong_edition_rate']['numerator'],config[k]['wrong_edition_rate']['denominator'])==(0,68)
+               for k in ('B3','A1'))
+    b1=[s for r in rows['B1'] for s in r['result'].get('retrieved_sources',[])]
+    assert len(b1)==370 and all(s.get('vector_score') is None for s in b1)
+    f=load(O/'validation/item_checks.json')
+    for k in ('B3','A2'):
+        gate=f['fixed_rank_gate_replay']['arms'][k]
+        assert (gate['answerable']['on'],gate['unanswerable']['on'],gate['unanswerable']['off'])==(320,28,50)
+        assert f['scope'][k]['unsupported']==['test-050']
+    assert b3[49]['result']['answer']==rows['A2'][49]['result']['answer']
+    assert len(b3[49]['result']['sources'])==5
+    assert all(t in b3[49]['result']['answer'] for t in ['不应小于左右各600 mm','应大于600 mm'])
+    assert '优于±3%' in b3[40]['result']['answer']
+    assert '士3%' in ''.join(s['text'] for s in b3[40]['result']['retrieved_sources'])
+    assert b3[40]['metrics']['recall_at_5'] and not rows['B2'][40]['metrics']['recall_at_5']
+    extra=load(D/'checks/analysis.json')
+    assert [extra['generated_slots'][k] for k in ('B3','A1','A2')]==[70,74,74]
+    assert extra['paired_inputs']['A2']['equal_reconstructed_inputs']==67 and extra['paired_inputs']['A2']['unequal_display']==27
+    details=load(M/'clause_result.json')
+    comp=details['identifier_prefix']
+    assert [comp['total'][k]['target'] for k in ('off','on')]==[13,16]
+    assert {r["year_filter"]:r["first"] for r in comp['rows'] if r['question']=='E2020'}=={False:'E2010',True:'E2020'}
+    assert [details['body_only']['total'][k]['target'] for k in ('off','on')]==[8,16]
+    assert details['body_only']['total']['off']['tied']==8
+    ranked=list(csv.DictReader(read(D/'tables/rankings.csv').splitlines()))
+    diag=[]
+    for s,wording in [('named','technical'),('named','plain'),('open','technical'),('open','plain')]:
+        subset=[r for r in ranked if r['scope']==s and r['style']==wording]
+        assert len(subset)==len({r['fact_id'] for r in subset})==12
+        diag.append([sum(row[key]!='miss' and 1<=int(row[key])<=5 for row in subset) for key in ('bm25','dense','hybrid')])
+    assert diag==[[11,11,12],[6,8,10],[10,9,10],[2,8,9]]
+    models=load(M/'paired_result.json')['summary']
+    paired=[models[k] for k in ('deepseek-flash','deepseek-v4-pro')]
+    assert all(sum(v['status'].values())==70 and v['n']==64 for v in paired)
+    lat=[round(v['median_ms']/1000,2) for v in paired]
+    match=[v["hits"] for v in paired]
+    assert lat==[1.24,2.01] and match==[50,56]
+    assert [int(config[k]['recall_at_5']['numerator']) for k in MODES[:3]]==[62,49,61]
+    assert load(D/'checks/software.json')['current']['passed']==249
+    assert len(load(D/'checks/browser.json')['checks'])==21
+    return config,diag,lat,match,b3
+
+
+def clips(pack,b3):
+    for num,page,rect,file in [
+            (3,6,(77,201,547,263),'procedure'),
+            (41,10,(79,403,403,420),'instrument'),
+            (50,8,(123,164,746,232),'shift'),
+            (50,8,(128,1464,924,1502),'lift')]:
+        src=b3[num-1]['result']['sources'][0]
+        path=Path(src['document']['path'])
+        assert sha256(path.read_bytes()).hexdigest()==src['document_id']
+        with fitz.open(path) as pdf:
+            p=pdf[page-1]
+            pix=p.get_pixmap(clip=fitz.Rect(rect),matrix=fitz.Matrix(3,3),alpha=False)
+            pack['ppt/media/'+file+'.png']=pix.tobytes('png')
+
+
+def figures(pack,config,diag,lat,match):
+    cats=['BM25','Dense','Hybrid']
+    hits=[int(config[k]['recall_at_5']['numerator']) for k in MODES[:3]]
+    edit_chart(pack,1,'Reference hits in top five',cats,hits,64,'0"/64"',
+               "November 2026 first attempts, measured_results.json, Recall@5. One hit at most per answerable question.")
+    edit_chart(pack,5,'Reference hits in top five',cats,diag[3],12,'0"/12"',
+               "December retrieval diagnostic, rankings.csv, open and plain. Twelve selected facts. No generation.",
+               color=TEAL)
+    edit_chart(pack,2,'First result matches request',['Filter off','Filter on'],[13,16],16,'0"/16"',
+               "TB/T 2073 and 2074, 2010 and 2020. clause_result.json, identifier_prefix, target and n.",sz=18)
+    edit_chart(pack,3,'Quotation matches',['Flash','V4 Pro'],match,64,'0"/64"',
+               "Paired December replay, paired_result.json, hits out of 64 answerable questions.")
+    edit_chart(pack,4,'Median time (seconds)',['Flash','V4 Pro'],lat,2.5,'0.00',
+               "December paired replay, paired_result.json. Median generation time in ms divided by 1,000, rounded to two decimals.")
+
+
+def front(pack,config,diag):
+    slides=[]
+    def page(i):
+        slide=Page(pack,i,ROWS[i-1][0])
+        slides.append(slide)
+        return slide
+
+    # The two interface images come directly from the original deck. The adjacent
+    # evidence is rendered from the matching original PDF file pages, not retyped.
+    p=page(2)
+    p.text(35,68,888,43,"How should I apply torque to the bolt?",26,NAVY,True,role="Subtitle")
+    p.picture("003.png",34,127,558,231,"Question 003. The saved interface links to source 1 on PDF page 6.")
+    p.rule(611,126,1,222)
+    p.heading(636,122,295,"Answer in English")
+    p.text(636,158,296,62,"Apply torque slowly to the bolt.",22,TEAL,True)
+    p.text(636,224,294,84,"Check the bolt and fittings for damage or permanent deformation.",20)
+    p.text(636,313,294,40,"December V4 Pro replay",16,GREY)
+    p.rule(34,361,892)
+    p.picture("procedure.png",34,369,626,91,"Original clause 3.4 describes slow application of torque and the inspection.")
+    p.text(684,368,240,44,"TB/T 2074-2020",21,BLUE,True)
+    p.text(684,413,245,41,"Clause 3.4, PDF page 6",18)
+    p.ribbon("The index covers 15 source files and 3,341 passages, each with a search vector.",18)
+
+    p=page(3)
+    p.text(35,68,888,43,"How accurate must the torque tester be?",26,NAVY,True,role="Subtitle")
+    p.text(35,118,268,54,"TB/T 2074-2020\nClause 5.6.2, PDF page 10",17,BLUE,True)
+    p.picture("instrument.png",311,116,609,58,"The source page specifies an accuracy better than plus or minus three percent.")
+    p.rule(36,183,888)
+    p.text(36,193,193,36,"Original PDF",20,BLUE,True)
+    p.text(36,235,193,74,"±3%",50,TEAL,True)
+    p.text(36,313,195,48,"Plus or minus",19,TEAL,True)
+    p.text(253,193,210,36,"Extracted text",20,BLUE,True)
+    p.text(253,235,210,74,"士3%",46,RUST,True)
+    p.text(253,313,210,48,"Chinese character",19,RUST,True)
+    p.rule(474,200,1,155)
+    p.heading(501,193,421,"December replay")
+    p.picture("041.png",498,237,430,102,"The current display check withholds the answer and refers the reader to the PDF.",crop=(0,.326,0,.347))
+    p.text(501,341,422,48,"The interface asks the reader to check the original page.",18)
+    p.text(36,394,891,61,"The November answer matched the PDF. A later check withheld it because the extracted sign differed.",19,NAVY,True)
+    p.ribbon("A correct passage can still contain a text extraction error.")
+
+    p=page(4)
+    p.text(34,72,434,38,"20 questions to choose settings",22,BLUE,True,role="Panel heading")
+    p.text(34,112,431,32,"16 answerable and 4 unanswerable",18)
+    p.text(492,72,433,38,"80 questions for the final test",22,BLUE,True,role="Panel heading")
+    p.text(492,112,432,32,"64 answerable and 16 unanswerable",18)
+    p.rule(469,79,1,60)
+    p.table(34,158,[184,298,220,190],[
+        ["Configuration","Search method","Edition check","Evidence Gate"],
+        ["B1   BM25","Keywords","On","On"],
+        ["B2   Dense","Meaning (BGE-M3)","On","On"],
+        ["B3   Hybrid","Keywords and meaning","On","On"],
+        ["A1   Hybrid","Same as B3","Family only","On"],
+        ["A2   Hybrid","Same as B3","On","Off"]],rh=37,sz=18,high=(3,),name="Five configurations with DeepSeek Flash")
+    p.text(34,387,892,38,"80 questions × 5 configurations = 400 first attempts, including 9 citation failures.",19,BLUE,True,'ctr')
+    p.text(34,431,892,35,"DeepSeek Flash generated answers. Related questions stayed in the same split.",17,GREY,False,'ctr')
+    p.text(32,475,896,48,"The same AI assistant drafted questions and assigned provisional scores.",19,RUST,True,'ctr',bg=SAND)
+
+    p=page(5)
+    p.text(35,68,892,46,"A hit means the reference passage appeared in the top five before screening",20,NAVY,True,role="Subtitle")
+    p.heading(35,130,433,"Main test",22)
+    p.heading(495,130,432,"Additional retrieval test",22)
+    p.text(35,166,435,55,"64 answerable questions with a known standard and edition",18)
+    p.text(495,166,434,55,"12 everyday questions without a standard number or year",18)
+    p.rule(478,131,1,305)
+    p.chart(1,28,227,430,160,"Main test. Top-five hits out of 64")
+    p.chart(5,486,227,435,160,"Additional retrieval test. Top-five hits out of 12")
+    p.text(33,391,432,60,"BM25 found one more reference passage than Hybrid.",18,BLUE,True)
+    p.text(495,391,434,60,"Hybrid led on these 12 selected cases. The sample is small.",18,TEAL,True)
+    p.ribbon("For the torque tester, Dense found a torque limit (N·m). Hybrid found accuracy (%).",18)
+
+    p=page(6)
+    p.heading(35,77,407,"Main test with DeepSeek Flash",21)
+    p.heading(480,77,446,"Separate test on two editions",21)
+    p.rule(455,82,1,368)
+    p.text(35,124,393,58,"64 requests had a matching edition.\n4 requested an unavailable edition.",18.5)
+    p.text(35,191,384,77,"0/68",46,BLUE,True)
+    p.text(35,270,392,61,"wrong-edition answers with filtering on or off (provisional)",19,NAVY,True)
+    p.text(35,351,395,92,"With filtering, all four missing editions stopped before generation. Without it, all four reached the model.",18.5)
+    p.text(480,124,447,60,"BM25 ranked excerpts labelled with the standard number and year.",18.5)
+    p.text(480,192,447,36,"Correct clause and edition at rank 1",18,BLUE,True)
+    p.chart(2,473,231,448,102,"BM25 on paired excerpts. Correct first matches out of 16")
+    p.text(480,342,445,36,"TB/T 2074-2020, clause 3.8",18,BLUE,True)
+    p.text(480,382,445,31,"Off     2010 transmission efficiency test",17.5,RUST,True)
+    p.text(480,416,445,31,"On     2020 dropper fatigue test",17.5,TEAL,True)
+    p.ribbon("The main index had only one searchable edition per family. The effect on answers remains open.",17.5)
+
+    p=page(7)
+    p.text(35,69,891,49,"The Evidence Gate stops generation if no passage passes its relevance check",20,NAVY,True,role="Subtitle")
+    p.heading(35,135,383,"80 questions per setting",20)
+    p.rule(444,135,1,305)
+    p.table(35,183,[218,82,82],[
+        ["First attempts","On","Off"],["Model calls","70","74"],
+        ["Unsupported answers","1/80","1/80"],["Justified stops","14/16","14/16"],
+        ["False refusals","0/64","0/64"]],rh=42,sz=17.5,name="B3 and A2. First attempts and provisional assessments",right=True,pad=8)
+    p.text(35,400,387,60,"Provisional scores. A justified stop can be a refusal or a clarification.",16,GREY)
+    p.heading(470,135,460,"Question 050 mixed two devices",20)
+    p.text(470,177,456,37,"Requested wire-shifting device",18,TEAL,True)
+    p.text(470,216,456,53,"≥ 600 mm on each side",25,TEAL,True)
+    p.picture("shift.png",469,269,459,47,"TB/T 2180-2018 clause 4.10.5. The requested device has a minimum range on each side.")
+    p.text(470,322,459,37,"Extra claim about a different device",18,RUST,True)
+    p.text(470,359,458,47,"> 600 mm from the centreline",23,RUST,True)
+    p.picture("lift.png",470,406,458,38,"Clause 4.10.11.2 refers to the lifting and shifting device, not the device in the question.")
+    p.ribbon("The gate saved four calls. Both settings produced the same unsupported claim.",18.5)
+
+    p=page(8)
+    p.heading(35,81,408,"What the system does",22)
+    p.heading(490,81,440,"My remaining checks",22)
+    p.rule(36,126,402)
+    p.rule(492,126,432)
+    for i,(k,v) in enumerate([
+            ("Retrieval","BM25 led by one hit when the edition was known."),
+            ("Edition check","The system stopped four requests for missing editions."),
+            ("Evidence Gate","It saved four calls but missed a mix-up between two devices.")]):
+        y=141+i*97
+        p.text(36,y,401,30,k,19,BLUE,True)
+        p.text(36,y+31,401,60,v,18)
+    for i,(k,v) in enumerate([
+            ("Verify 100 questions","Check the answers and conditions against the original pages."),
+            ("Rescore 296 records","Identical answers and evidence for the same question share one grade."),
+            ("Report any changes","Compare my scores with the initial grades and explain disagreements.")]):
+        y=141+i*97
+        p.text(491,y,432,30,k,19,BLUE,True)
+        p.text(491,y+31,432,60,v,18)
+    p.text(34,445,892,40,"Thank you. I welcome your questions.",23,BLUE,True,'ctr')
+    p.text(34,490,892,31,"The system supports document study. Operational decisions remain outside its scope.",16,GREY,False,'ctr')
+    return slides
+
+
+def backups(pack,config,diag):
+    pages=[]
+    for i in range(9,14):
+        p=Page(pack,i,ROWS[i-1][0],keep=i in (9,11,13))
+        pages.append(p)
+        if i==9:
+            p.replace(404,"From a reader’s question to its source",19,role='Panel heading')
+            p.replace(429,"9.  Later quantity check",16)
+            p.replace(434,"Ask if the request is unclear.\nReport a missing edition.",16)
+            p.replace(435,"Decline if evidence is missing.\nFlag uncertain values for review.",16)
+        if i==10:
+            p.heading(35,80,372,"Selection on the development set",20)
+            p.text(35,135,375,67,"S = (1 − w)B + wD",27,BLUE,True,'ctr',bg=SKY)
+            p.text(35,217,378,58,"B measures keyword overlap.\nD measures semantic similarity.",17.5)
+            p.text(35,288,379,61,"The system normalises each score separately within the search scope.",17)
+            p.text(35,365,377,48,"Weights   0.25, 0.50, 0.75",19,BLUE,True)
+            p.text(35,416,375,45,"All tied. The tie-break chose 0.50.",17.5,TEAL,True)
+            p.rule(432,86,1,366)
+            p.heading(455,80,478,"Later check on 12 selected facts",20)
+            p.text(455,131,468,66,"Each row uses the same 12 facts. The counts show hits in the top five.",18)
+            p.table(455,213,[215,83,85,88],[
+                ['Question wording','BM25','Dense','Hybrid'],
+                *[[label,*[str(v) for v in data]] for label,data in zip(
+                    ['ID and technical','ID and everyday','No ID, technical','No ID, everyday'],diag)]],
+                    rh=37,sz=16,high=(4,),name="Four ways to ask each diagnostic question",right=True,pad=7)
+            p.text(455,410,471,48,"ID includes the standard number and year.",17,GREY)
+            p.ribbon("I chose the weight using Recall@5, then MRR@5, before testing any of the 80 questions.",17.5)
+        if i==11:
+            p.replace(403,"Term coverage ≥ 0.20",20)
+            p.replace(405,"Raw cosine ≥ 0.50 if available",19)
+            p.replace(410,"Does either available score pass?",19)
+            p.replace(416,"No. Remove the passage.",18)
+            p.replace(415,"Yes. Keep the passage.",18)
+            p.replace(419,"Development set",19,role='Panel heading')
+            p.replace(420,"12 threshold pairs tested",18)
+            p.replace(421,"Replay on each saved ranking",19,role='Panel heading')
+            p.replace(422,"320/320 candidates passed on answerable questions.\n28/50 passed on unanswerable questions.",16)
+            p.replace(423,"BM25 uses term coverage alone. Passing the gate cannot establish correctness.",18)
+        if i==12:
+            table=[["Measure",*MODES]]
+            for name,key in zip(DESCRIPTIONS,METRICS):
+                series=[config[k][key] for k in MODES]
+                table.append([name]+[f"{int(v['numerator'])}/{v['denominator']}" for v in series])
+            p.table(32,77,[247,130,130,130,130,129],table,rh=36,sz=17.5,high=(-3,),name="Seven metrics and all five configurations",right=True,pad=12)
+            p.text(35,373,890,41,"240 records cover one attempt each. Another 56 cover 160 attempts.",19,BLUE,True)
+            p.text(35,416,890,50,"Sharing a grade requires the same question, answer, claims, ordered evidence and status.",17.5,NAVY)
+            p.ribbon("The 400 attempts include 9 citation failures. The 9 retries do not count.",18.5)
+        if i==13:
+            p.replace(403,"Separate December replay with DeepSeek Flash and V4 Pro",22,role="Panel heading")
+            p.replace(404,"Each model received the same 70 inputs. The quotation test covered the 64 answerable questions.",18)
+            p.replace(407,"Target quotations in 64 answers",16)
+            p.replace(411,"Quotation matching cannot establish answer correctness.\nThe 140 replays are separate from the main test.",16)
+    return pages
+
+
+def build(dest):
+    dest=Path(dest)
+    dest.mkdir(parents=True,exist_ok=True)
+    config,diag,lat,match,b3=check_sources()
+    orig=PRIVATE/'midterm-c92c960.pptx'
+    content=orig.read_bytes() if orig.exists() else subprocess.check_output(['git','show',ORIGINAL],cwd=ROOT)
+    assert sha256(content).hexdigest()==HASH
+    with ZipFile(BytesIO(content)) as z:
+        pack={name:z.read(name) for name in z.namelist()}
+    keep={n:sha256(v).hexdigest() for n,v in pack.items()
+          if n.startswith(('ppt/slideMasters/','ppt/slideLayouts/','ppt/theme/')) or n=='ppt/slides/slide1.xml'}
+    clips(pack,b3)
+    figures(pack,config,diag,lat,match)
+    pages=front(pack,config,diag)+backups(pack,config,diag)
+    layout={p.i:p.save() for p in pages}
+    for i,row in enumerate(ROWS,1): revise_notes(pack,i,row)
+    # The projector should stop after the eighth slide. Keep all 13 in the PDF.
+    props=E.fromstring(pack["ppt/presProps.xml"])
+    for old in props.findall('{*}showPr'): props.remove(old)
+    show=E.Element('{'+P+'}showPr',loop='0',useTimings='0')
+    el(show,P,"present")
+    el(show,P,'sldRg',st=1,end=8)
+    props.insert(0,show)
+    pack["ppt/presProps.xml"]=xml(props)
+    assert all(sha256(pack[n]).hexdigest()==h for n,h in keep.items())
+    ppt=dest/(BASE.name+'.pptx')
+    with ZipFile(ppt,'w',compression=ZIP_DEFLATED) as z:
+        for n,data in pack.items():z.writestr(n,data)
+    save(ppt.with_suffix('.md'),script())
+    save(dest/'geometry.json',json.dumps(layout,indent=2))
+    print(ppt.name,len(pack),"parts,",len(keep),"protected template parts,",sum(len(row[2].split()) for row in ROWS[:8]),"spoken words")
+    return ppt
+
+
+def render(path):
+    from win32com.client import Dispatch
+    app=Dispatch('PowerPoint.Application')
+    pres=app.Presentations.Open(str(path.resolve()),ReadOnly=True,Untitled=True,WithWindow=False)
+    pdf=path.with_suffix('.pdf')
+    warnings=[]
+    native=[]
+    def bounds(t,box,i,name):
+        observed=(t.BoundLeft,t.BoundTop,t.BoundWidth,t.BoundHeight)
+        left,top,w,h=box
+        l,u,tw,th=observed
+        bad=max(left-l,top-u,l+tw-left-w,u+th-top-h)
+        if bad>2.4:warnings.append([i,name,round(bad,1),t.Text[:85],list(map(round,box)),list(map(round,observed))])
+    try:
+        assert pres.Slides.Count==13
+        timings=pres.SlideShowSettings
+        assert (timings.StartingSlide,timings.EndingSlide)==(1,8)
+        for sl in pres.Slides:
+            i=sl.SlideIndex
+            assert bool(sl.SlideShowTransition.Hidden)==(i>8)
+            for item in sl.Shapes:
+                if item.HasTextFrame and item.TextFrame.HasText:
+                    bounds(item.TextFrame.TextRange,(item.Left,item.Top,item.Width,item.Height),i,item.Name)
+                if item.HasTable:
+                    tab=item.Table
+                    native.append([i,'Table',tab.Rows.Count,tab.Columns.Count])
+                    for rr in range(1,tab.Rows.Count+1):
+                        for cc in range(1,tab.Columns.Count+1):
+                            cell=tab.Cell(rr,cc).Shape
+                            tr=cell.TextFrame.TextRange
+                            if tr.BoundWidth>cell.Width+1 or tr.BoundHeight>cell.Height+1:
+                                warnings.append([i,f"table {rr}/{cc}",tr.Text,round(tr.BoundWidth),round(cell.Width),round(tr.BoundHeight),round(cell.Height)])
+                if item.HasChart:native.append([i,"Chart",item.Name])
+            sl.SlideShowTransition.Hidden=0
+        timings.RangeType=1
+        pres.ExportAsFixedFormat(str(pdf),2,2,0,1,1,-1,None)
+    finally:
+        pres.Saved=True
+        pres.Close()
+    with fitz.open(pdf) as doc:
+        assert len(doc)==13
+        board=fitz.open()
+        p=board.new_page(width=1302,height=1230)
+        for i,slide in enumerate(doc):
+            assert "�" not in slide.get_text()
+            for sub,scale in [("review",.90),("previews",1.50)]:
+                folder=path.parent/sub
+                folder.mkdir(exist_ok=True)
+                slide.get_pixmap(matrix=fitz.Matrix(scale,scale)).save(folder/f'{i+1:02}.png')
+            x,y=(i%3)*434,(i//3)*246
+            p.show_pdf_page(fitz.Rect(x,y,x+426,y+240),doc,i)
+        p.get_pixmap().save(path.parent/'previews/overview.png')
+        board.close()
+    save(path.parent/'powerpoint.json',json.dumps(dict(warnings=warnings,native=native),indent=2,ensure_ascii=False))
+    print("PowerPoint exhibits",len(native),"layout warnings",warnings[:12])
+
+
+if __name__=="__main__":
+    import argparse
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('draft',nargs='?',default='preview')
+    arg=ap.parse_args()
+    assert re.fullmatch(r'[a-zA-Z0-9_-]+',arg.draft)
+    ppt=build(PRIVATE/arg.draft)
+    render(ppt)
