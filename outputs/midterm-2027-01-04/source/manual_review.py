@@ -16,6 +16,15 @@ from ocs_qa.student import Review, packet, repeat_tasks
 from ocs_qa.study import canonical_hash
 
 
+PROBLEMS = {
+    "none": "没有发现问题", "incomplete_answer": "必要事实不全", "incomplete": "其他不完整情况",
+    "invalid_citation": "引用无效", "unsupported_claim": "主张缺少所引原文支持",
+    "retrieval_miss": "未检出所需材料", "answer_mismatch": "答非所问",
+    "clarification_miss": "缺少必要澄清", "clarification_failure": "澄清内容不恰当",
+    "wrong_edition": "使用非请求版本", "false_refusal": "误拒答或不必要澄清", "other": "其他问题",
+}
+
+
 @st.cache_resource
 def material():
     return packet(), threading.RLock()
@@ -107,7 +116,13 @@ def main():
             if st.button("另存本次汇总和差异到本机"):
                 with lock:
                     folder = Review(p).compare()
-                st.success(str(folder))
+                import json
+                changes = json.loads((folder/"differences.json").read_text(encoding="utf-8"))
+                st.success(f"评分变化 {len(changes['changed_records'])} 条，映射到 {changes['changed_slots']} 个首次槽位。")
+                st.caption(f"另有 {len(changes['diagnostic_changes'])} 条原因分类变化，"
+                           f"{len(changes['not_applicable_encoding'])} 条存在不适用字段的格式差异。"
+                           "这些类别可能重叠，不相加。")
+                st.code(str(folder))
         return
 
     if mode == "reference":
@@ -198,8 +213,9 @@ def main():
                     for ref in c["citations"]:
                         st.text(f"来源 {ref['source']} · {ref['quote']}")
                     value["claim_support"].append(ask(f"第 {i} 条主张获所引原文完整支持？"))
-                value["failure_type"] = st.selectbox("主要问题", ["none", "incomplete", "invalid_citation",
-                    "unsupported_claim", "retrieval_miss", "wrong_edition", "false_refusal", "other"], index=None)
+                value["failure_type"] = st.selectbox(
+                    "主要问题（用于分析原因，单独更改分类不会算作改判）", list(PROBLEMS),
+                    format_func=lambda key: f"{PROBLEMS[key]} · {key}", index=None)
             why = st.text_area("判定依据，写出原文位置、条件、数字与单位或不可答理由")
             save = st.form_submit_button("保存本项", disabled=not ready)
         if save:

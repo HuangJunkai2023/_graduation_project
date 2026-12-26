@@ -1,9 +1,9 @@
 {
   "file": "OCS_QA_source.zip",
-  "sha256": "09f193e812bc173ff70dc6a454c313437b4ab1d50325c90d55d83a7e6c4e8f41",
+  "sha256": "e211031c4016e00e61d4b4bbea909a56eed27603d814207587e8203dafe52909",
   "environment": "Extracted application with existing Windows Python dependencies. Empty local DB. No private .env.",
   "tests": 249,
-  "seconds": 93.43,
+  "seconds": 44.207,
   "files": [
     ".env.example",
     ".streamlit/config.toml",

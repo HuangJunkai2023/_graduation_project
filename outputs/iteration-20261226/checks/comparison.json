@@ -1,0 +1,22 @@
+{
+  "purpose": "Software check of two encodings of the same provisional scores. No student ratings.",
+  "grades_sha256": "f9b16e8cb71c8f212685e57253ef9dcfa737607f55b63f8dad33d51d48bba6d5",
+  "records": 296,
+  "slots": 400,
+  "claims": 534,
+  "legacy_false_to_null": {
+    "records": 21,
+    "slots": 41,
+    "fields": {
+      "false_refusal": 21,
+      "wrong_edition": 16
+    }
+  },
+  "score_changes": 0,
+  "unchanged_metric_pairs": 30,
+  "repeated_subset_mapping": 20,
+  "diagnostic_code_separate": true,
+  "invalid_comparisons_rejected": 6,
+  "distinct_decision_mutations_detected": 2,
+  "student_records_written": 0
+}

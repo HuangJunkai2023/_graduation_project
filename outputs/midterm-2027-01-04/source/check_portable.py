@@ -32,9 +32,14 @@ with ZipFile(ZIP,'w') as archive:
 Python 3.12 on Windows. Use PowerShell from this folder.
 
     Set-Location project/qa_system
-    py -3.12 -m venv .venv-win
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        py -3.12 -m venv .venv-win
+    } else {
+        & "$HOME\\anaconda3\\python.exe" -m venv .venv-win
+    }
     .\\.venv-win\\Scripts\\python.exe -m pip install -r requirements-lock-windows.txt
-    .\\.venv-win\\Scripts\\python.exe -X utf8 -m pytest -q
+    .\\.venv-win\\Scripts\\python.exe -m pip check
+    .\\.venv-win\\Scripts\\python.exe -I -B -X utf8 -m pytest -q
     .\\.venv-win\\Scripts\\python.exe -I -X utf8 tools/offline_example.py
     .\\start_windows.cmd
 

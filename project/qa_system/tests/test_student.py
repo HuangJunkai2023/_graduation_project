@@ -1,7 +1,7 @@
 """Synthetic decisions in temporary directories, with no student data or model calls."""
 import pytest
 from ocs_qa.study import _atomic_jsonl, load_questions
-from ocs_qa.student import Packet, Review, batch_ids, unmarked, workload
+from ocs_qa.student import Packet, Review, batch_ids, grade_differences, unmarked, workload
 
 
 @pytest.fixture()
@@ -65,6 +65,18 @@ def test_save_repeat_and_detect_tampering(review_packet):
     assert Review(p).status()["passages"] == 1 and Review(p).status()["delayed_self_check"] == 1
     path = p.local / "manual.jsonl"
     rows = load_questions(path)
+    second = Review(p).repeats
+    assert grade_differences(p.tasks, rows, second)["changed_records"] == []
+    relabel = [dict(second[0], failure_type="other")]
+    result = grade_differences(p.tasks, rows, relabel)
+    assert result["changed_slots"] == 0 and len(result["diagnostic_changes"]) == 1
+    changed = grade_differences(p.tasks, rows, [dict(second[0], claim_support=[False])])
+    assert changed["changed_slots"] == 1
+    assert changed["changed_records"][0]["changed"] == {"claim_support": [[True], [False]]}
+    with pytest.raises(ValueError, match="重复盲号"):
+        grade_differences(p.tasks, rows, second + second)
+    with pytest.raises(ValueError, match="缺项"):
+        grade_differences(p.tasks, rows, [])
     rows[0]["correct"] = False
     _atomic_jsonl(path, rows)
     with pytest.raises(ValueError, match="事件"):

@@ -5,14 +5,14 @@
     "failures": 0,
     "errors": 0,
     "pip_check": true,
-    "seconds": 107.523,
+    "seconds": 47.026,
     "python": "3.12.7"
   },
   "isolated_source_zip": {
-    "sha256": "09f193e812bc173ff70dc6a454c313437b4ab1d50325c90d55d83a7e6c4e8f41",
+    "sha256": "e211031c4016e00e61d4b4bbea909a56eed27603d814207587e8203dafe52909",
     "environment": "Extracted application with existing Windows Python dependencies. Empty local DB. No private .env.",
     "tests": 249,
-    "seconds": 93.43,
+    "seconds": 44.207,
     "offline_example": {
       "synthetic": true,
       "provider_calls": 0,
@@ -46,6 +46,8 @@
     "disabled_until_reference": true,
     "selected_passage_screen": true,
     "ungraded_extra": 8,
-    "student_judgements_created": 0
+    "student_judgements_created": 0,
+    "diagnostic_choices": 12,
+    "diagnostic_search": "clarification_miss"
   }
 }

@@ -135,14 +135,19 @@ def progress_rows(path, originals, key, reason):
     return rows
 
 
+def applicable_fields(question):
+    answerable = question["answerable"]
+    return {"correct": answerable, "false_refusal": answerable,
+            "justified_refusal": not answerable, "wrong_edition": bool(question["requested_edition"])}
+
+
 def valid_decision(t, g):
     q, res = t["question_snapshot"], t["result"]
     checked(g["question_id"] == t["question_id"] and g["run_slots"] == t["run_slots"], "评分映射与原始回答不符。")
     checked(len(g["claim_support"]) == len(res["claims"]) and all(type(b) is bool for b in g["claim_support"]),
             "需要判断每条主张。")
-    checked(all(type(g.get(k)) is bool if applicable else g.get(k) is None for k, applicable in
-                [("correct", q["answerable"]), ("false_refusal", q["answerable"]),
-                 ("justified_refusal", not q["answerable"]), ("wrong_edition", bool(q["requested_edition"]))]),
+    checked(all(type(g.get(k)) is bool if applicable else g.get(k) is None
+                for k, applicable in applicable_fields(q).items()),
             "评分与题目类型不一致。")
     checked(not g["correct"] or (not g["wrong_edition"] and not g["false_refusal"]
             and res["status"] in ("answered", "partial")), "完整正确与版本或回答状态矛盾。")
@@ -150,6 +155,38 @@ def valid_decision(t, g):
             "接口、格式、引用错误不能计作拒答。")
     checked(not g["wrong_edition"] or res["status"] in ("answered", "partial"), "未回答的槽位不能计为错版作答。")
     checked(bool(g.get("failure_type")), "请填写主要问题。")
+
+
+def grade_differences(tasks, before, after, *, legacy=False, partial=False):
+    """Compare applicable decisions. Leave historical records and diagnostic codes intact."""
+    def indexed(rows):
+        index = {r["blind_id"]: r for r in rows}
+        checked(len(index) == len(rows), "评分比较中存在重复盲号。")
+        return index
+
+    source, prior, new = map(indexed, (tasks, before, after))
+    checked(source.keys() == prior.keys() and new.keys() <= source.keys() and
+            (partial or new.keys() == source.keys()), "评分比较缺项或含未知盲号。")
+    outcome, diagnosis, encoding = [], [], []
+    for uid, g in new.items():
+        t, a = source[uid], prior[uid]
+        valid_decision(t, g)
+        row = dict(blind_id=uid, question_id=t["question_id"], mapped_slots=len(t["run_slots"]))
+        normalized = dict(a)
+        for key, applicable in applicable_fields(t["question_snapshot"]).items():
+            if legacy and not applicable and a[key] is False and key in ("false_refusal", "wrong_edition"):
+                normalized[key] = None
+        valid_decision(t, normalized)
+        for dest, left, right, keys in (
+                (outcome, normalized, g, FIELDS[:-1]),
+                (diagnosis, a, g, ("failure_type",)),
+                (encoding, a, normalized, ("false_refusal", "wrong_edition"))):
+            delta = {k: [left[k], right[k]] for k in keys if left[k] != right[k]}
+            if delta:
+                dest.append(dict(row, changed=delta))
+    return dict(changed_records=outcome, diagnostic_changes=diagnosis, not_applicable_encoding=encoding,
+                compared_records=len(new), compared_slots=sum(len(g["run_slots"]) for g in after),
+                changed_slots=sum(row["mapped_slots"] for row in outcome))
 
 
 def grade_rows(path, tasks):
@@ -261,9 +298,11 @@ class Review:
         original = load_questions(DATA / "scoring/grades.jsonl")
         receipt = read_json(RECEIPT)
         checked(canonical_hash(original) == receipt["grades_sha256"], "原始评分身份不符。")
-        prior = {g["blind_id"]: g for g in original}
-        first = {g["blind_id"]: g for g in self.grades}
-        state = canonical_hash([self.questions, self.grades, self.labels, self.repeats, self.resolved])
+        delta = grade_differences(self.p.tasks, original, self.grades, legacy=True)
+        repeated = (grade_differences(self.p.tasks, self.grades, self.repeats, partial=True)
+                    if self.repeats else None)
+        state = canonical_hash(["student-comparison-v2", self.questions, self.grades,
+                                self.labels, self.repeats, self.resolved])
         folder = self.root / "comparisons" / state
         folder.mkdir(parents=True, exist_ok=True)
         target = folder / "scores.json"
@@ -278,27 +317,22 @@ class Review:
             checked(canonical_hash(old) == LABEL_HASH, "开发候选身份变化。")
             label_changes = [b["label_id"] for a, b in zip(old, self.labels) if a["relevant"] != b["relevant"]]
 
-        def differences(before, after):
-            return [dict(blind_id=g["blind_id"], question_id=g["question_id"],
-                         changed={k: [before[g["blind_id"]][k], g[k]] for k in FIELDS
-                                  if before[g["blind_id"]][k] != g[k]},
-                         mapped_slots=len(g["run_slots"])) for g in after
-                    if any(before[g["blind_id"]][k] != g[k] for k in FIELDS)]
-
         comparison = dict(status=self.status(), fingerprint=state,
                           method="Single-student retrospective check. Neither independent nor an agreement study.",
-                          changed_records=differences(prior, self.grades),
-                          repeated_self_check=differences(first, self.repeats) if self.repeats else None,
+                          comparison_rule="Applicable decisions and individual claim support only. Diagnostic codes and legacy false/null encoding are listed separately.",
+                          **delta, repeated_self_check=repeated["changed_records"] if repeated else None,
+                          repeat_summary=repeated,
                           changed_passage_ids=label_changes,
                           effects={k: {metric: {"initial": receipt["configurations"][k][metric],
                                                "student": group[metric]}
                                        for metric in ["answer_correctness", "citation_support", "wrong_edition_rate",
-                                                      "refusal_recall", "false_refusal"]}
+                                                      "refusal_recall", "false_refusal", "unsupported_answer_incidence"]}
                                    for k, group in scores["configurations"].items()})
         output = folder / "differences.json"
         if not output.exists():
             with output.open("x", encoding="utf-8") as fp:
                 json.dump(comparison, fp, ensure_ascii=False, indent=2)
+        checked(read_json(output) == comparison, "差异汇总与原始核查记录不一致。")
         return folder
 
 
