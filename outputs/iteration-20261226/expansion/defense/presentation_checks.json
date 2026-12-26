@@ -1,6 +1,6 @@
 {
   "OCS_Midterm_Flash_EN": {
-    "reference": "ed0b29378a5178c93c724767694bd8080110db618ffc4f6c2bc12f089750b480",
+    "reference": "4c530d8909e17d8484f13169605205818b4bf73740ad3140e169e64388543882",
     "slides": 17,
     "live": 8,
     "hidden": 9,
@@ -62,11 +62,11 @@
     },
     "midterm_projection_check": "pixel comparison outside the two updated demo pages",
     "seconds": 275,
-    "words": 469,
+    "words": 462,
     "overflow": [],
     "clipped": [],
-    "sha256": "84f0bb18e0f78a5aba64ca6ea8a612619998004c5cb0ebb5f41a218061d58be3",
-    "pdf_sha256": "0d4b476bb02844e7162c23764491f078b078304f1ccb4bcb38efec4cb39daadf"
+    "sha256": "2e37b2ba54888f62a5fb6d141b7e351b119fac7c37b7538cd3fa16c617a92506",
+    "pdf_sha256": "2778b01e9688c9aa97e7f710631f072cc30f97ba9ca9fb62b67c6bfc40aaec50"
   },
   "OCS_Viva_Flash_EN": {
     "reference": "3d00bffc86713ce789fbae531086e41f8d79bc4a2f8384a76d8e2dcc53859fd8",

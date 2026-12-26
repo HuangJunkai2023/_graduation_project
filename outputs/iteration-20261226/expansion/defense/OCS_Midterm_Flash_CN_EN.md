@@ -1,6 +1,6 @@
 # 交大中期答辩中英对照讲稿
 
-主讲到第 8 页，英文按空格计约 469 词。练习时长 4:35，不含备答。以本人排练计时为准。
+主讲到第 8 页，英文按空格计约 462 词。练习时长 4:35，不含备答。以本人排练计时为准。
 
 十二月 Flash 实验独立于十一月首次实验。系统采用了更新后的展示检查，所有语义判分均待本人复核。
 
@@ -36,25 +36,25 @@ How accurate must the tester be? The PDF says “better than plus or minus three
 
 依据　TB/T 2074-2020, clause 5.6.2, PDF p. 10. Archived B3 test-041 and display-population.csv. Later checks on 64 displayed replies flagged 7 symbol, 3 quantity, 1 range and 1 device issue. The Flash screenshot is from the separate 26 December E1 run, test-041.B3.1.
 
-## 04　How I tested five configurations　1:31–2:09
+## 04　Five ways to answer the same 80 questions　1:31–2:09
 
-That check runs after generation. My main experiment tested three steps before Flash answers. I used twenty questions to choose settings, then ran eighty more five ways. That’s four hundred first attempts. I compared three search methods. Then I kept Hybrid and switched off either the edition filter or the Evidence Gate. The same AI assistant drafted the questions and graded the answers, so the scores are provisional.
+What does Flash see before it answers? Each row uses the same eighty questions. B1 matches words. B2 matches meaning. B3, in blue, combines both. It checks the requested year and screens passages for relevance. A1 allows any year of the same standard. A2 skips screening but keeps the year check. The same AI wrote the questions and graded the answers, so scores are provisional.
 
-刚才核对的是已经生成的答案。主实验研究的是 Flash 回答之前的几个步骤。我先用二十道题选参数，再把另外八十道题用五种配置各跑一遍，一共四百次首次运行。前三组比较检索方法，后两组保留混合检索，分别关掉版本过滤和证据门控。同一个 AI 助手参与了出题和评分，所以这些分数仍是初评。
+在 Flash 回答之前，它能读到哪些段落？表里每一行跑的都是同样的八十道题。B1 按关键词找，B2 按意思找，蓝色的 B3 把两种分数合起来。它还会核对指定年份，筛掉相关性不足的段落。和 B3 相比，A1 仍限同一标准，但哪一版都可以查。A2 只跳过相关性筛选，年份照查。出题和评分用的是同一个 AI 助手，所以分数还要复核。
 
-提示　指 B3 为参照。A1 保留标准系列，关闭版次检查。A2 只关门控。400 次首次运行包括 9 次引用失败。评分时隐藏配置名，仍有同源偏差。
+提示　横着指 B3，再指两个橙格。以 TB/T 2074-2020 为例，A1 认 2074，不限 2020。A2 仍限 2020，保留提示词和引用校验。20 题选参数，另外 80 题各跑 5 次，共 400 次首次运行，含 9 次引用失败。
 
 依据　Proposal, pp. 2–3, O3–O4. closing-v1 manifest, calibration.json and first-attempt results. grading_audit.json. A1 retains family filtering. A2 retains the prompt, citation checks and error handling.
 
 ## 05　RQ1    Which search found the right passage?　2:09–2:48
 
-First, I counted a hit if the right passage appeared in the top five. BM25 uses keywords. Dense searches by meaning. Hybrid combines them. With a known standard and year, BM25 led Hybrid by one hit. On twelve everyday questions without a standard number or year, Hybrid found nine passages and BM25 found two. The standards differed too, so wording alone may not explain the change.
+Back to the tester. I split Chinese into words with Jieba. BM25 favours rare matches like “accuracy”. BGE-M3 turns questions and passages into vectors. Dense compares their directions using cosine similarity. It picked torque tolerance. Hybrid averaged both scaled scores and put accuracy first. BM25 led by one hit on the main test. Hybrid led on twelve everyday questions from other standards.
 
-第一，哪种方法能在前五条结果里找到指定的那一段？BM25 靠关键词，Dense 看意思，Hybrid 把两者结合起来。知道标准编号和年份时，BM25 比混合检索多命中一道。右边这十二道题用了日常说法，也没给编号和年份。这次混合检索命中九道，BM25 只命中两道。不过两批题用的标准也换了，不能把差距全归到问法上。
+回到测试仪这道题。我用结巴把中文切成词。像“精度”这样较少见的词，匹配上时，BM25 给的分更高。BGE-M3 把问题和段落变成向量，Dense 用余弦相似度比较向量的方向。这次它把扭矩允许误差排到了第一。Hybrid 先把两种分数各自缩放到零到一，再取平均，排第一的就成了测试仪精度。主测试里 BM25 多命中一道。另选其他标准的十二道口语题，Hybrid 领先。
 
-提示　先看左图的 64 题，再看右图的 12 题。若追问语义为何会错，指页底。041 问精度，Dense 找到的却是以牛米为单位的扭矩允许误差。
+提示　指第一名的单位，% 对应仪器精度，N·m 对应扭矩误差。下图看正确段落能否进前五，在门控前统计。左图 62 比 61，右图 9 比 2。两批题的标准和问法都不同。
 
-依据　November Recall@5, measured_results.json, B1–B3. Of 64 answerable questions, 52 named the scope and 12 inherited it. December rankings.csv, 12 open-plain queries. Slide 10 holds facts and scope fixed in the last two rows.
+依据　closing-v1, test-041, B1/B2/B3 retrieved_sources before the gate. TB/T 2074-2020, PDF p. 10. ocs_qa/preprocessing.py and retrieval.py. November measured_results.json, Recall@5. December rankings.csv, 12 open-plain queries. See slide 10 for the same facts across four wordings.
 
 ## 06　RQ2    Did filtering prevent wrong-edition answers?　2:48–3:28
 
@@ -96,15 +96,15 @@ Take the bolt question. Before anyone asks it, I’ve already split the standard
 
 依据　OCS QA 0.2.0, documents.py, dialogue.py, retrieval.py, grounding.py and quantities.py. December interface. Proposal O1–O2. Flash build recorded in reproduce/clean-install.json.
 
-## 10　Hybrid weights and the 48 extra queries　备答
+## 10　How Hybrid combines the two scores　备答
 
-A keyword score and a similarity score use different scales. I first rescale each one to the same range. A weight of one half gives them equal influence in the formula. All three weights tied on the development set, so I followed the tie-break rule. For the effect of wording, compare the bottom two rows. The same twelve facts appear without identifiers. Switching to everyday language cut keyword hits from ten to two. Hybrid went from ten to nine.
+For the tester question, I scaled the keyword and cosine scores separately from zero to one. At equal weights, the accuracy passage scored point eight seven three. Torque tolerance scored point eight five nine. That put accuracy first. All three weights tied on the development set, so I used the preset tie-break rule. Compare the last two rows. For the same twelve facts without identifiers, everyday wording cut keyword hits from ten to two. Hybrid went from ten to nine.
 
-关键词分数和语义相似度的尺度不同。我先把两种分数分别缩放到相同范围。权重取零点五，公式里两边就各占一半。三个候选权重在开发集上并列，我按预先定好的规则选了中间值。如果想看问法的影响，请看右侧最后两行。同样十二个事实，都不给编号和年份，只把专业问法换成日常说法，关键词命中从十道降到两道，混合检索从十道变成九道。
+以测试仪这道题为例，我先在候选范围内把关键词分和余弦相似度分别缩放到零到一。各占一半时，仪器精度这段得 0.873，扭矩允许误差那段得 0.859，所以精度排在前面。三个权重在开发集上打平，我按预设规则选了 0.50。再看右下两行，同样十二个事实，都去掉编号和年份，只把问法换成口语，BM25 从十次命中降到两次，Hybrid 从十次降到九次。
 
-提示　问选参看左图，问口语改写看右表。开发集先比 Recall@5，再比 MRR@5。四十八次提问只涉及十二个事实。去掉编号和年份也会扩大检索范围。
+提示　BM25 还考虑词频和段落长度。3,341 段中“精度”出现在 9 段，“试验”出现在 467 段。Dense 预存段落向量，提问时只编码问题。开发集先比 Recall@5，再比 MRR@5。表中分数先计算后取三位小数。
 
-依据　closing-v1 calibration.json and weight trials, Recall@5 then MRR@5. December rankings.csv, 12 facts across four question forms. The test set was not used to select weights.
+依据　closing-v1 corpus, Jieba document frequencies from preprocessing.tokens. B3 test-041, first two retrieved passages, bm25_normalized, dense_normalized and score. closing-v1 calibration.json, Recall@5 then MRR@5. December rankings.csv, 12 facts in four forms. The test set did not determine the weights.
 
 ## 11　What the Evidence Gate can filter　备答
 

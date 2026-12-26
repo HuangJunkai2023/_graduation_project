@@ -27,7 +27,7 @@ from panel_objects import (E,el,xml,rel,Page,A,P,C,R,PK,CT,NS,BLUE,NAVY,GREY,WHI
                           SKY,SAND,MINT,RUST,LIGHT,lines,edit_chart,openpyxl)
 from talk import CARDS
 from panel_copy import ROWS as MID_NOTES
-DIGESTS={MID:"ed0b29378a5178c93c724767694bd8080110db618ffc4f6c2bc12f089750b480",
+DIGESTS={MID:"4c530d8909e17d8484f13169605205818b4bf73740ad3140e169e64388543882",
          VIVA:"3d00bffc86713ce789fbae531086e41f8d79bc4a2f8384a76d8e2dcc53859fd8"}
 NAMES=["OCS_Midterm_Flash_EN","OCS_Viva_Flash_EN"]
 PAGES={"midterm":[14,15,16,17],"viva":[16,28,29,30]}

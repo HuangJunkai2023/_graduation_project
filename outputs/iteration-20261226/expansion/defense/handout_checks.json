@@ -12,11 +12,11 @@
   "OCS_Midterm_Flash_CN_EN": {
     "pages": 9,
     "items": 17,
-    "min_gap_px": 86,
+    "min_gap_px": 70,
     "max_overflow_px": 0,
     "bottom_margin_px": 41,
-    "source": "f1482a85a9b36807467a6830577a104d52e300d876b6742421f6b524d784642e",
-    "output": "796ceccc6fa0847f92f706040f6334aed9222ea8156b6adbbb507f2dcf52a427",
+    "source": "2e961ce4c3a5bb9cf76406c21a2ed93b19f0e2d1802ee4192719b4337c7df1e4",
+    "output": "b973396eea15ffc5d275c8a8db9bc5e2b3b8d5b4d89771a71e41dd1f08af477d",
     "all_bilingual_text_checked": true
   },
   "OCS_Viva_Flash_CN_EN": {
