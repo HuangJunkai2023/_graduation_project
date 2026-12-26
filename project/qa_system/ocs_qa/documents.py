@@ -14,11 +14,41 @@ STANDARD = re.compile(
     r"\s*(?P<number>\d+(?:\.\d+)*)(?:\s*[-—–－−‐‑]\s*(?P<year>\d{4})(?!\d))?", re.I)
 
 
+# Fold only characters in identified spans. Global NFKC changes engineering units.
+_WIDTH = str.maketrans({chr(code): chr(code-0xFEE0) for code in range(0xFF01,0xFF5F)})
+_YEAR = r"(?:19|20)[0-9]{2}"
+_SUFFIX = re.compile(
+    rf"(?:\s*\(\s*(?P<paren>{_YEAR})\s*(?:年版?|版)?\s*\)"
+    rf"|\s*:\s*(?P<colon>{_YEAR})(?:年版?|版)?"
+    rf"|\s+(?P<bare>{_YEAR})(?:\s*年版?|版)?)"
+    r"(?![\d.年版])")
+_DATE_OR_VALUE = re.compile(r"\s*(?:[0-9]{1,2}月|现场|实际|发生|发布|施工|投入|记录|[a-zA-Z]|[℃°%])")
+_FREE_YEAR = re.compile(r"(?<!\d)[１２12][９０90]\d{2}(?=\s*(?:年|版))")
+
+
+def normalize_scope(text):
+    view = text.translate(_WIDTH)
+    pieces, cursor = [], 0
+    for match in STANDARD.finditer(view):
+        pieces.append(text[cursor:match.start()])
+        name = match.group()
+        cursor = match.end()
+        if not match["year"]:
+            extra = _SUFFIX.match(view, cursor)
+            if extra and (extra["paren"] or not _DATE_OR_VALUE.match(view, extra.end())):
+                name += "-" + next(v for v in extra.groupdict().values() if v)
+                cursor = extra.end()
+        pieces.append(name)
+    pieces.append(text[cursor:])
+    result = "".join(pieces)
+    return _FREE_YEAR.sub(lambda m: m.group().translate(_WIDTH), result)
+
+
 def standards(text):
     # Canonicalise identifiers only. A minus sign or full-width symbol in a quoted
     # engineering value must remain exactly as it appeared in the source.
     pairs = []
-    for match in STANDARD.finditer(text):
+    for match in STANDARD.finditer(normalize_scope(text)):
         prefix = re.sub(r"[^A-Za-z]", "", match["prefix"]).upper()
         family = prefix + unicodedata.normalize("NFKC", match["number"])
         year = unicodedata.normalize("NFKC", match["year"] or "")

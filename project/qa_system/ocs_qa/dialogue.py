@@ -1,9 +1,9 @@
 """Resolve scope from user utterances only, never from generated facts."""
 import re
-from .documents import standards, STANDARD
+from .documents import standards, STANDARD, normalize_scope
 
 
-FOLLOW_UP = re.compile(r"(?:上面|刚才|前面|前述|上文|之前)(?:的)?(?:这|那|提到的)?(?:一)?(?:个|版|份|条|标准|文件)|它|该标准|该规范|这份|这个|上述|其中|还有|继续|其.{0,6}(要求|规定)|^\s*那|^是否.{0,20}[？?呢]?$")
+FOLLOW_UP = re.compile(r"(?:上面|刚才|前面|前述|上文|之前)(?:的)?(?:这|那|提到的)?(?:一)?(?:个|版|份|条|标准|文件)|它|该标准|该规范|这份|这个|上述|其中|还有|继续|其.{0,6}(要求|规定)|^\s*那|^是否(?:需要|允许|可以|有|符合|适用|一致|合格|可用|还有|一样|满足)?(?:呢)?[？?]?$")
 PLURAL_SCOPE = re.compile(r"两者|二者|两份(?:标准|规范|文件)|两项标准|两个标准|各自的规定|两版|两个版本")
 CHOICE_ONLY = re.compile(r"\s*(?:我(?:指|说|选|想查|要查)(?:的)?(?:是)?|指的是|请(?:查询|查)|用|选|就|按|是)?\s*[。？！?吧的]*\s*")
 EDITION = re.compile(
@@ -19,19 +19,17 @@ def scope_labels(query):
 
 def separate_years(question):
     """Collect edition cues independently of their order, ignoring ordinary event dates."""
+    question = normalize_scope(question)
     reply = YEAR_REPLY.fullmatch(question)
     if reply:
         return [reply[1]]
-    years = EDITION.findall(STANDARD.sub(" ", question))
+    rest = STANDARD.sub(" ", question)
+    years = EDITION.findall(rest)
+    years.extend(re.findall(r"(?:年份|版次|版本)\s*(?:为|是|[:：])?\s*((?:19|20)\d{2})(?!\d)", rest))
     for match in STANDARD.finditer(question):
-        # Two common spellings without a hyphen: 按2010年TB/T 2073 and TB/T 2073 2010.
-        before = re.search(r"(?:按|依据|用|查)\s*((?:19|20)\d{2})\s*年\s*$", question[:match.start()])
+        before = re.search(r"(?<!\d)((?:19|20)\d{2})\s*年(?:的)?\s*$", question[:match.start()])
         if before:
             years.append(before[1])
-        if not match["year"]:
-            after = re.match(r"\s+((?:19|20)\d{2})(?=\s|[，。？、?]|$)", question[match.end():])
-            if after:
-                years.append(after[1])
     return list(dict.fromkeys(years))
 
 
@@ -81,9 +79,10 @@ def pending_selection(question, requested, choices, pending):
 
 def resolve_query(question, history, edition_filter=True):
     # Explicit standard overrides the previous topic. A bare edition can inherit it.
+    question = normalize_scope(question)
     requested = standards(question)
     last = history[-1] if history else {}
-    previous = last.get("resolved_query", last.get("question", ""))
+    previous = normalize_scope(last.get("resolved_query", last.get("question", "")))
     choices = last.get("clarification_options", [])
     pending = last.get("pending_question", "")
     if pending and choices:

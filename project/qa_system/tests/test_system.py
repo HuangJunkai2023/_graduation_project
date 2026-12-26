@@ -102,6 +102,8 @@ def test_exact_missing_edition_never_calls_model(store):
 
 @pytest.mark.parametrize("label", [
     "TB/T 2073－2010", "TB／T ２０７３−２０１０", "TB/T 2073 2010", "按2010年TB/T 2073",
+    "ＴＢ／Ｔ ２０７３－２０１０","TB/T 2073（２０１０）","TB/T2073:2010",
+    "TB/T2073：2010年版","TB/T 2073 2010年","2010年的TB/T 2073","TB/T 2073 年份为2010的",
 ])
 def test_unavailable_year_spelling_stops_before_retrieval_or_generation(store, label):
     p = Pipeline(store, object())  # No embed/chat methods. Neither may be called.
@@ -337,3 +339,27 @@ def test_streamlit_question_flow(store,monkeypatch):
     assert at.session_state["history"][-1]["status"]=="missing_edition"
     next(b for b in at.button if b.label=="清空本次对话").click().run()
     assert at.session_state["history"]==[]
+
+def test_complete_question_vs_pronoun(store):
+    p=Pipeline(store, object())
+    r=p.answer("是否需要进行紧固力矩试验？")
+    assert r["status"] != "clarify_context"
+    assert p.answer("它有什么要求？")["status"]=="clarify_context"
+    assert p.answer("是否适用？")["status"]=="clarify_context"
+
+
+def test_fullwidth_id_keeps_original_text_and_a1_family(store,tmp_path):
+    store.ingest(document(tmp_path,"GB T 2222-2020.docx",TEXT+"其它。"))
+    question="ＴＢ／Ｔ ２０７３（２０１０） 表面裂纹要求 ±３％、≥６００ ｍｍ"
+    r=Pipeline(store,object()).answer(question,edition_filter=False,evidence_check=False)
+    assert r["question"]==question and "±３％、≥６００ ｍｍ" in r["resolved_query"]
+    assert {s["document"]["standard"] for s in r["sources"]}=={"TBT2073"}
+
+
+def test_explicit_choice_and_comparison(store):
+    p=Pipeline(store,object())
+    assert p.answer("TB/T2073（2010）或TB/T2073:2020的表面要求")["status"]=="clarify_edition"
+    assert p.answer("对比TB/T2073（2010）与TB/T2073:2020的表面要求")["status"]=="missing_edition"
+    assert p.answer("TB/T2073 2026年11月现场裂纹")["status"]!="missing_edition"
+    assert p.answer("TB/T2073 2010 mm 表面裂纹")["status"]!="missing_edition"
+    assert standards("Ｑ／ＣＲ ９７９．１７：２０２３")==[("QCR979.17","2023")]
