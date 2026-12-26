@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .config import Settings
+from .protection import demo_settings
 from .store import Store
 from .api import ModelClient, APIError
 from .pipeline import Pipeline
@@ -33,7 +34,7 @@ def main():
         p.add_argument("--no-evidence-check",action="store_true",help="消融：关闭检索证据门槛")
     args=parser.parse_args()
     try:
-        settings=Settings.load(args.db)
+        settings=Settings.load(args.db) if args.db else demo_settings(Settings.load())
         if getattr(args, "model", None):
             settings=replace(settings, chat_model=args.model)
         store=Store(settings); client=ModelClient(settings)

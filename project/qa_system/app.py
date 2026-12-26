@@ -4,6 +4,8 @@ from html import escape
 import streamlit as st
 from ocs_qa.config import Settings
 from ocs_qa.store import Store
+from ocs_qa.protection import demo_settings, DEMO
+import sqlite3
 from ocs_qa.library_ui import library, session_log
 from ocs_qa.pipeline import Pipeline
 from ocs_qa.reader import preview
@@ -39,14 +41,17 @@ st.html("""<style>
 state = st.session_state
 state.setdefault("history", [])
 try:
-    base = Settings.load()
-except (ValueError, OSError):
+    base = demo_settings(Settings.load())
+except (ValueError, OSError, sqlite3.Error):
     st.error("本机配置无效，请检查项目的 .env。")
     st.stop()
 
 with st.sidebar:
     st.html('<div class="eyebrow">OCS   /   REFERENCE LIBRARY</div>')
     st.subheader("查阅设置")
+    if base.db_path == DEMO:
+        st.caption("当前为演示副本，原始研究库只读。")
+    st.caption(f"Top {base.top_k}　混合权重 {base.vector_weight:.2f}　词项门槛 {base.min_coverage:.2f}　余弦门槛 {base.min_cosine:.2f}")
     retrieval = st.selectbox("检索方式", ["关键词 BM25", "语义 Dense", "混合 Hybrid"])
     mode = retrieval.split()[-1].lower()
     generate = st.toggle("使用 DeepSeek 生成答案", value=False)

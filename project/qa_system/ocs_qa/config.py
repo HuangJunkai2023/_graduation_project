@@ -19,9 +19,9 @@ class Settings:
     chunk_size: int = 600
     chunk_overlap: int = 80
     top_k: int = 5
-    vector_weight: float = .6
+    vector_weight: float = .5
     min_coverage: float = .2
-    min_cosine: float = .35
+    min_cosine: float = .5
 
     def __post_init__(self):
         if not 0 <= self.chunk_overlap < self.chunk_size or self.chunk_size < 50:
@@ -48,7 +48,7 @@ class Settings:
             embedding_model=env.get("EMBEDDING_MODEL", "") or "",
             timeout=float(env.get("API_TIMEOUT_SECONDS", 60)),
             chunk_size=int(env.get("CHUNK_SIZE", 600)), chunk_overlap=int(env.get("CHUNK_OVERLAP", 80)),
-            top_k=int(env.get("TOP_K", 5)), vector_weight=float(env.get("VECTOR_WEIGHT", .6)),
+            top_k=int(env.get("TOP_K", 5)), vector_weight=float(env.get("VECTOR_WEIGHT", .5)),
             min_coverage=float(env.get("MIN_LEXICAL_COVERAGE", .2)),
-            min_cosine=float(env.get("MIN_COSINE_SIMILARITY", .35)),
+            min_cosine=float(env.get("MIN_COSINE_SIMILARITY", .5)),
         )

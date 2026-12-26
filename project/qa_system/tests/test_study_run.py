@@ -1,5 +1,7 @@
 """Study orchestration tests use synthetic sources and never call paid services."""
 import copy
+from hashlib import sha256
+from ocs_qa.primary import ARMS, METADATA
 import json
 from dataclasses import replace
 
@@ -152,6 +154,17 @@ def test_concurrent_run_directory_is_locked(tmp_path):
             with _exclusive_run(tmp_path): pass
 
 
+def seal_fixture(folder):
+    # Synthetic study generated for this test, not the local research dataset.
+    lock = {"freeze_sha256":canonical_hash(json.loads((folder.parent/"manifest.json").read_text())),
+            "run_files_sha256":{f"{a}.jsonl":sha256((folder/f"{a}.jsonl").read_bytes()).hexdigest() for a in ARMS}}
+    (folder.parent/"receipt.json").write_text(json.dumps(lock),encoding="utf8")
+
+
+def score_fixture(folder, path, output, **kwargs):
+    return summarize_scored(folder,path,output,freeze=folder.parent,receipt=folder.parent/"receipt.json",**kwargs)
+
+
 @pytest.fixture
 def scored(tmp_path):
     folder=tmp_path/'results';folder.mkdir()
@@ -174,6 +187,33 @@ def scored(tmp_path):
                 'metrics':{'recall_at_5':1. if answerable else None,'mrr_at_5':.5 if answerable else None},
                 'result':result})
         write_rows(folder/f'{label}.jsonl', rows)
+    configs = {a:dict(zip(("mode","edition_filter","evidence_check"),f)) for a,f in ARMS.items()}
+    questions = []
+    by_arm = {}
+    for label in ARMS:
+        slots = load_questions(folder/f"{label}.jsonl")
+        for row in slots:
+            row.update(split="test", attempt_id=1, configuration=label)
+            snapshot = row["question_snapshot"]
+            snapshot.update({k:row[k] for k in METADATA})
+            snapshot["evidence_units"] = [{"document_id":"fixture","location":"p1","quote":"Synthetic fixture evidence"}] if row["answerable"] else []
+            res = row["result"]
+            res.update(**configs[label], generation_enabled=True, question=snapshot["question"],
+                       retrieved_sources=res["sources"])
+            if row["answerable"]:
+                row["metrics"]["mrr_at_5"] = 1.
+            if label=="B1":
+                questions.append(snapshot)
+        by_arm[label] = slots
+    questions.extend({"split":"dev","question_id":f"dev-{i}", "answerable":i<16} for i in range(20))
+    manifest = {"configurations":configs,"config":{"top_k":5},"dataset_sha256":canonical_hash(questions)}
+    write_rows(tmp_path/"questions.jsonl",questions)
+    (tmp_path/"manifest.json").write_text(json.dumps(manifest), encoding="utf8")
+    for label, slots in by_arm.items():
+        for row in slots:
+            row["freeze_sha256"] = canonical_hash(manifest)
+        write_rows(folder/f"{label}.jsonl", slots)
+    seal_fixture(folder)
     tasks=blind_tasks([folder/f'{label}.jsonl' for label in ['B1','B2','B3','A1','A2']])
     def grade(task):
         return {k:task[k] for k in ['blind_id','question_id','run_slots']} | {
@@ -189,7 +229,7 @@ def scored(tmp_path):
 
 def test_scored_metrics_keep_predeclared_denominators(scored, tmp_path):
     folder,path,_=scored
-    result=summarize_scored(folder,path,tmp_path/'summary.json')
+    result=score_fixture(folder,path,tmp_path/'summary.json')
     assert result['analysis']['seed'] == 3801
     assert result['analysis']['replicates'] == 2000
     for label,metrics in result['configurations'].items():
@@ -215,15 +255,16 @@ def test_missing_grade_rejected(scored, tmp_path):
     folder,path,grades=scored
     write_rows(path,grades[:-1])
     with pytest.raises(ValueError, match='覆盖全部400'):
-        summarize_scored(folder,path,tmp_path/'summary.json')
+        score_fixture(folder,path,tmp_path/'summary.json')
 
 
 def test_stale_answer_or_evidence_invalidates_old_grade(scored, tmp_path):
     folder,path,_=scored
     rows=load_questions(folder/'B1.jsonl');rows[0]['result']['answer']='Changed answer'
     write_rows(folder/'B1.jsonl',rows)
+    seal_fixture(folder)
     with pytest.raises(ValueError, match='过期评分'):
-        summarize_scored(folder,path,tmp_path/'summary.json')
+        score_fixture(folder,path,tmp_path/'summary.json')
 
 
 @pytest.mark.parametrize('status,field', [('api_error','correct'),('api_error','false_refusal'),
@@ -243,8 +284,9 @@ def test_failure_states_cannot_be_scored_as_success(scored, tmp_path, status, fi
             g['correct']=False if field!='correct' else True
             g[field]=True
     write_rows(path,grades)
+    seal_fixture(folder)
     with pytest.raises(ValueError, match='不能标为'):
-        summarize_scored(folder,path,tmp_path/'summary.json')
+        score_fixture(folder,path,tmp_path/'summary.json')
 
 
 def test_groups_must_use_same_test_questions(scored, tmp_path):
@@ -252,4 +294,29 @@ def test_groups_must_use_same_test_questions(scored, tmp_path):
     rows=load_questions(folder/'A2.jsonl');rows[0]['reference_answer']='Different gold answer'
     write_rows(folder/'A2.jsonl',rows)
     with pytest.raises(ValueError, match='题目或冻结版本不一致'):
-        summarize_scored(folder,path,tmp_path/'summary.json')
+        score_fixture(folder,path,tmp_path/'summary.json')
+
+@pytest.mark.parametrize("field,value,reason",[
+    ("configuration","A2","配置名"),("attempt_id",2,"首次尝试"),("split","dev","冻结版本"),
+    ("metrics",{"recall_at_5":0,"mrr_at_5":0},"复算"),("mode","dense","消融开关"),
+    ("retrieved_sources",None,"门控前"),("timings",{},"摘要")])
+def test_first_attempt_tampering(scored,tmp_path,field,value,reason):
+    folder,path,_=scored
+    file=folder/"B3.jsonl"
+    rows=load_questions(file)
+    (rows[0] if field in rows[0] else rows[0]["result"])[field]=value
+    write_rows(file,rows)
+    output=tmp_path/"new.json"
+    with pytest.raises(ValueError,match=reason):
+        score_fixture(folder,path,output)
+    assert not output.exists()
+
+
+def test_no_output_or_grade_overwrite(scored):
+    folder,path,_=scored
+    before=path.read_bytes()
+    with pytest.raises(ValueError,match="不能覆盖"):
+        score_fixture(folder,path,path)
+    assert path.read_bytes()==before
+    with pytest.raises(ValueError,match="不允许混用"):
+        score_fixture(folder,path,path.parent/"manual.json",manual=True)

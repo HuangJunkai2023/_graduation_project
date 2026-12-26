@@ -78,13 +78,15 @@ def _main():
     report = sub.add_parser('report', help='从完整人工评分汇总生成英文补充实验报告')
     report.add_argument('--results', required=True)
     report.add_argument('--output', required=True)
+    from .study_run import add_summary_options
+    add_summary_options(score)
     args = parser.parse_args()
     if args.action == 'report':
         from .reporting import render_report
         result = render_report(args.results, args.output)
     elif args.action == 'summarize':
         from .study_run import summarize_scored
-        result = summarize_scored(args.runs, args.grades, args.output)
+        result = summarize_scored(args.runs, args.grades, args.output, freeze=args.freeze, receipt=args.receipt, manual=args.manual)
     else:
         store = selected_store(args.db, getattr(args, 'calibration', None), getattr(args, 'freeze', None))
         if args.action == 'status':

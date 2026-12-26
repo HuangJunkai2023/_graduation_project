@@ -11,6 +11,9 @@ import os
 import statistics
 from .config import Settings,APP_ROOT
 from .api import ModelClient
+from .protection import writable
+from .primary import validate_primary
+from .study import blind_rows
 from .pipeline import Pipeline,SYSTEM,compact
 from .evaluation import retrieval_metrics
 from .study import (canonical_hash,corpus_fingerprint,vector_fingerprint,runtime_identity,load_questions,
@@ -55,6 +58,7 @@ def _budget_review(path):
 @contextmanager
 def _exclusive_run(output_dir):
     """The OS releases this byte lock after a crash; no stale PID guessing."""
+    writable(output_dir)
     path=Path(output_dir)/'execution.lock'
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('a+b') as handle:
@@ -158,6 +162,16 @@ def _execute_slots(manifest, tests, store, output_dir, budget_path, client=None,
              'total_slots':sum(counts.values()),'blind_tasks':len(tasks),'freeze_sha256':identity,
              'primary_attempt':attempt_id,'split':tests[0]['split'],
              'paid_calls_note':'Run slots include early refusals and are not equal to generation requests.'}
+    if attempt_id == 1 and tests[0]["split"] == "test":
+        summary["run_files_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+        receipt = output_dir / "primary_receipt.json"
+        locked = {k: summary[k] for k in ("freeze_sha256", "run_files_sha256")}
+        if receipt.exists():
+            if json.loads(receipt.read_text(encoding="utf8")) != locked:
+                raise ValueError("已封存的首次文件发生改变。")
+        else:
+            with receipt.open("x", encoding="utf8") as f:
+                json.dump(locked, f, indent=2)
     (output_dir/'execution_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
     return summary
 
@@ -257,10 +271,20 @@ def _citation_counts(rows):
                         and compact(quote) in compact(source.get('text',''))):resolved+=1
     return claims,cited,references,resolved
 
-def summarize_scored(run_dir,grade_path,output_path):
-    run_dir=Path(run_dir);grades=load_questions(grade_path);lookup={}
-    labels=['B1','B2','B3','A1','A2']
-    tasks={t['blind_id']:t for t in blind_tasks([run_dir/f'{label}.jsonl' for label in labels])}
+def summarize_scored(run_dir, grade_path, output_path, *, freeze=None, receipt=None, manual=False):
+    output = Path(output_path)
+    writable(output)
+    if output.exists():
+        raise ValueError("汇总文件已存在，不能覆盖。请使用新的文件名。")
+    loaded_rows_by_label, hashes, lock = validate_primary(run_dir, freeze, receipt)
+    grades = load_questions(grade_path)
+    if manual:
+        if any(g.get("review_method") != "human" for g in grades):
+            raise ValueError("本人重评不允许混用助手或无来源评分。")
+    elif lock.get("grades_sha256") and canonical_hash(grades) != lock["grades_sha256"]:
+        raise ValueError("原评分与回执不一致。重评须明确使用 --manual。")
+    lookup = {}
+    tasks = {t["blind_id"]: t for t in blind_rows({f"{k}.jsonl": v for k,v in loaded_rows_by_label.items()})}
     for grade in grades:
         if not grade.get('reviewer') or not grade.get('reviewed_at') or not grade.get('reason'):raise ValueError('人工评分缺少审核身份、时间或依据。')
         task=tasks.get(grade.get('blind_id'))
@@ -273,17 +297,8 @@ def summarize_scored(run_dir,grade_path,output_path):
             key=(slot['run_file'],slot['question_id'])
             if key in lookup:raise ValueError('人工评分槽位重复。')
             lookup[key]=grade
-    groups={};loaded_rows_by_label={}
-    expected_questions=None
-    for label in labels:
-        rows=load_questions(run_dir/f'{label}.jsonl')
-        loaded_rows_by_label[label]=rows
-        if len(rows)!=80 or len({r['question_id'] for r in rows})!=80:raise ValueError(f'{label}主要槽位不是80个。')
-        if sum(r['answerable'] for r in rows)!=64:raise ValueError('主要测试题须64可回答、16不可回答。')
-        if any(not isinstance(r.get('question_snapshot'),dict) or r['question_snapshot'].get('question_id')!=r['question_id'] for r in rows):raise ValueError('正式结果缺少匹配题号的冻结题目快照。')
-        question_identity={r['question_id']:canonical_hash({k:r.get(k) for k in ['question_snapshot','split','category','answerable','reference_answer','required_facts','requested_standard','requested_edition','edition_stratum','expected_action','freeze_sha256']}) for r in rows}
-        if expected_questions is None:expected_questions=question_identity
-        elif question_identity!=expected_questions:raise ValueError('五组测试的题目或冻结版本不一致。')
+    groups = {}
+    for label, rows in loaded_rows_by_label.items():
         for r in rows:
             if (f'{label}.jsonl',r['question_id']) not in lookup:raise ValueError('人工评分尚未覆盖全部400槽位。')
         answerable=[r for r in rows if r['answerable']];unanswerable=[r for r in rows if not r['answerable']]
@@ -333,26 +348,38 @@ def summarize_scored(run_dir,grade_path,output_path):
     result={'status':'source_reviewed' if source_reviewed else 'human_scored',
             'review_methods':methods,'configurations':groups,'grades_sha256':canonical_hash(grades),
             'freeze_sha256':loaded_rows_by_label['B1'][0]['freeze_sha256'],
-            'run_files_sha256':{f'{label}.jsonl':hashlib.sha256((run_dir/f'{label}.jsonl').read_bytes()).hexdigest() for label in labels},
+            'run_files_sha256':hashes,
             'citation_counting_note':'Coverage and resolvability use displayed structured claims and retrieved sources. Semantic support and atomic-fact adequacy use the recorded source-review method.',
             'note':'Measured observations; planned thresholds do not determine whether results are reported.'}
     from .analysis import paired_analysis
     result['analysis']=paired_analysis(loaded_rows_by_label,lookup)
-    Path(output_path).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    if manual:
+        result["status"] = "student_posthoc_review"
+        result["note"] = "Single-student retrospective scoring. No independent reader."
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf8") as fp:
+        json.dump(result, fp, ensure_ascii=False, indent=2)
     return result
+
+def add_summary_options(parser):
+    parser.add_argument("--freeze", help="冻结目录，与 --receipt 配套，省略时使用原研究")
+    parser.add_argument("--receipt", help="独立留存的首次文件摘要")
+    parser.add_argument("--manual", action="store_true", help="仅接受另存的本人事后评分")
+
 
 def main():
     parser=argparse.ArgumentParser(description='冻结后的五组主要实验与人工评分汇总')
     sub=parser.add_subparsers(dest='action',required=True)
     run=sub.add_parser('run');run.add_argument('--freeze',required=True);run.add_argument('--db',required=True);run.add_argument('--output',required=True);run.add_argument('--budget',required=True)
     score=sub.add_parser('summarize');score.add_argument('--runs',required=True);score.add_argument('--grades',required=True);score.add_argument('--output',required=True)
+    add_summary_options(score)
     args=parser.parse_args()
     if args.action=='run':
         from .store import Store
         manifest=json.loads((Path(args.freeze)/'manifest.json').read_text(encoding='utf-8'))
         store=Store(replace(Settings.load(args.db),**manifest['config']))
         result=run_frozen(args.freeze,store,args.output,args.budget)
-    else:result=summarize_scored(args.runs,args.grades,args.output)
+    else:result=summarize_scored(args.runs,args.grades,args.output,freeze=args.freeze,receipt=args.receipt,manual=args.manual)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

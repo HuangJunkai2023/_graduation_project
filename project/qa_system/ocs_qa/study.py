@@ -62,6 +62,8 @@ def load_questions(path):
 
 
 def _atomic_jsonl(path, rows):
+    from .protection import writable
+    writable(path)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
@@ -363,9 +365,14 @@ def freeze_study(dataset_path, store, calibration_path, output_dir):
 
 def blind_tasks(run_paths, *, seed=20261111):
     """Group only byte-equivalent answer/evidence tuples; do not expose labels."""
+    return blind_rows({Path(p).name: load_questions(p) for p in run_paths}, seed=seed)
+
+
+def blind_rows(groups_by_file, *, seed=20261111):
+    """Build tasks from the exact bytes already verified by the summariser."""
     groups = {}
-    for path in sorted(map(Path, run_paths)):
-        for row in load_questions(path):
+    for name, rows in sorted(groups_by_file.items()):
+        for row in rows:
             result = row.get("result", {})
             sources = [{k: s.get(k) for k in ["document_id", "location", "text"]}
                        for s in result.get("sources", [])]
@@ -378,7 +385,7 @@ def blind_tasks(run_paths, *, seed=20261111):
                     "answerable": row.get("answerable"), "reference_answer": row.get("reference_answer"),
                     "question_snapshot": row.get("question_snapshot"),
                     "result": result, "run_slots": []}
-            groups[fingerprint]["run_slots"].append({"run_file": path.name, "question_id": row.get("question_id")})
+            groups[fingerprint]["run_slots"].append({"run_file": name, "question_id": row.get("question_id")})
     tasks = list(groups.values())
     random.Random(seed).shuffle(tasks)
     return tasks

@@ -5,11 +5,14 @@ import json
 import sqlite3
 from .documents import parse_file
 from .api import APIError
+from .protection import protected, read_db, writable
 
 
 class Store:
     def __init__(self, settings):
         self.settings = settings
+        if protected(settings.db_path):
+            return
         settings.db_path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript('''
@@ -22,7 +25,8 @@ class Store:
 
     @contextmanager
     def connect(self):
-        db = sqlite3.connect(self.settings.db_path, timeout=30)
+        db = (read_db(self.settings.db_path) if protected(self.settings.db_path)
+              else sqlite3.connect(self.settings.db_path, timeout=30))
         db.execute("PRAGMA foreign_keys=ON")
         try:
             with db:
@@ -61,6 +65,7 @@ class Store:
         return result
 
     def ingest(self, path, **kwargs):
+        writable(self.settings.db_path)
         try:
             document, chunks = parse_file(path, self.settings, **kwargs)
             with self.connect() as db:
@@ -84,6 +89,7 @@ class Store:
         with self.connect() as db: return [json.loads(r[0]) for r in db.execute("SELECT payload FROM imports ORDER BY id DESC LIMIT 100")]
 
     def set_cloud_permission(self, document_ids, allowed):
+        writable(self.settings.db_path)
         with self.connect() as db:
             for doc_id in document_ids:
                 row = db.execute("SELECT payload FROM documents WHERE id=?", (doc_id,)).fetchone()
@@ -92,9 +98,11 @@ class Store:
                 db.execute("UPDATE documents SET payload=? WHERE id=?", (json.dumps(document, ensure_ascii=False), doc_id))
 
     def remove(self, document_id):
+        writable(self.settings.db_path)
         with self.connect() as db: db.execute("DELETE FROM documents WHERE id=?", (document_id,))
 
     def embed_pending(self, client, batch_size=8):
+        writable(self.settings.db_path)
         if batch_size < 1: raise ValueError("batch_size must be positive")
         identity = self.settings.embedding_identity
         records = self.records()
@@ -104,6 +112,11 @@ class Store:
         expected_dim = next((len(r["vector"]) for r in records if r["vector_identity"] == identity), None)
         for start in range(0, len(pending), batch_size):
             batch = pending[start:start+batch_size]
+            # Re-read mutable permissions after each network round trip.
+            allowed = {d["id"] for d in self.documents() if d.get("allow_cloud") is True}
+            batch = [r for r in batch if r["document_id"] in allowed]
+            if not batch:
+                continue
             vectors = client.embed([r["text"] for r in batch])
             if len(vectors) != len(batch): raise APIError("invalid_embedding", "向量数量与文本数量不一致。")
             for vector in vectors:
@@ -112,4 +125,5 @@ class Store:
             with self.connect() as db:
                 db.executemany("INSERT OR REPLACE INTO vectors VALUES (?,?,?)", [(r["id"], identity, json.dumps(v)) for r,v in zip(batch,vectors)])
             done += len(batch)
-        return {"embedded": done, "blocked_chunks": sum(not r["document"]["allow_cloud"] for r in records)}
+        current = {d["id"] for d in self.documents() if d.get("allow_cloud") is True}
+        return {"embedded": done, "blocked_chunks": sum(r["document_id"] not in current for r in records)}

@@ -157,9 +157,9 @@ EMBEDDING_MODEL=该服务的文本向量模型名
 
 输出包含每题结果及同名 `.summary.json`。已有结果不会覆盖。Recall@5 按 gold 证据单元覆盖计算，MRR@5 为首个正确证据的排名倒数；必须同时满足文档、位置与原文片段匹配，仅同页不算命中。分母为 0 输出 null。证据门槛之前的检索结果单独保存，拒答题不会被移出检索评测分母。
 
-2026-11-12已完成25份来源、3341块／3341个1024维向量的研究库，以及100题两轮助手原文核查、开发校准和400槽位正式实验。核查与评分使用 `assistant_source_review` 并保留执行者、时间和依据。方法调整由学生在本次计划中授权，研究报告记录共享助手准备与评价带来的局限。本机默认知识库指向 `runtime/research/kb.sqlite3`。
+2026-11-12已完成25份来源、3341块／3341个1024维向量的研究库，以及100题两轮助手原文核查、开发校准和400槽位正式实验。核查与评分使用 `assistant_source_review` 并保留执行者、时间和依据。方法调整由学生在本次计划中授权，研究报告记录共享助手准备与评价带来的局限。原库 `runtime/research/kb.sqlite3` 已封存。查阅界面和默认 CLI 在首次启动时复制到 `runtime/demo/kb.sqlite3`，以后复用副本。
 
-研究命令见[开题计划执行说明](../../outputs/research/WORKFLOW_CN.md)，已完成结果见[实测汇总](../../outputs/research/closing-experiment/measured_results.json)。双击 `start_review.cmd` 打开本机核查台 <http://127.0.0.1:8502>。统一命令 `python -m ocs_qa.research` 支持状态检查、补建向量、开发校准、冻结、正式执行、独立恢复、评分汇总与参数启用。冻结检查核查记录及实际数据身份。历史费用未知时记录明确预算预留与依据。本次原实验设计及核查方式调整共同构成执行协议。
+研究命令见[开题计划执行说明](../../outputs/research/WORKFLOW_CN.md)，已完成结果见[实测汇总](../../outputs/research/closing-experiment/measured_results.json)。双击 `start_review.cmd` 打开本机本人复核台 <http://127.0.0.1:8516>。旧核查台仅供练习库使用。统一命令 `python -m ocs_qa.research` 支持状态检查、补建向量、开发校准、冻结、正式执行、独立恢复、评分汇总与参数启用。冻结检查核查记录及实际数据身份。历史费用未知时记录明确预算预留与依据。本次原实验设计及核查方式调整共同构成执行协议。
 
 ## 测试与边界
 
@@ -176,3 +176,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest project/qa_system/te
 ## 来源与个人工作记录
 
 算法路线沿用资料包中的 BM25 + 向量融合 RAG 思路。实现参考来源：`毕设资料/01_主要代码/vector_store.py`、`document_parser.py`、`rag_pipeline.py`。新模块补充了持久化、来源定位、版本约束、DeepSeek 接口、输出校验、隔离会话、管理界面及评测入口。不要将通用 RAG/BM25 算法写成个人原创；实际改动与验证情况以 Git 和测试记录为准。
+
+### 只读复算与重评
+
+从本目录运行 `./.venv-win/Scripts/python.exe -I -X utf8 -m ocs_qa.research summarize --output runtime/reports/recomputed-01.json`。默认使用原始冻结目录和 Git 留存的首次结果摘要，核对 400 条记录后才输出。汇总不能覆盖已有文件。移植的研究材料需同时传入 `--freeze`、独立留存的 `--receipt`、`--runs` 和 `--grades`。本人另存评分用 `--manual`，要求所有记录明确标明 human，勿将部分评分拼接成全量人工评分。新实验须在历史研究目录外建库及保存结果，首次回执应另行保管。

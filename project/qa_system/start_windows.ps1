@@ -3,9 +3,11 @@ $ErrorActionPreference = 'Stop'
 $appDir = $PSScriptRoot
 $pythonExe = Join-Path $appDir '.venv-win/Scripts/python.exe'
 $runtimeDir = Join-Path $appDir 'runtime'
-$port = if ($Review) {8502} else {8501}
-$entrypoint = if ($Review) {'review_app.py'} else {'app.py'}
-$prefix = if ($Review) {'review-windows'} else {'streamlit-windows'}
+$manual = Join-Path $appDir '../../outputs/midterm-2027-01-04/source/manual_review.py'
+$student = $Review -and (Test-Path -LiteralPath $manual) -and (Test-Path -LiteralPath (Join-Path $runtimeDir 'research/freezes/closing-v1/manifest.json'))
+$port = if ($student) {8516} elseif ($Review) {8502} else {8501}
+$entrypoint = if ($student) {'"'+(Resolve-Path -LiteralPath $manual).Path+'"'} elseif ($Review) {'review_app.py'} else {'app.py'}
+$prefix = if ($student) {'student-review'} elseif ($Review) {'review-windows'} else {'streamlit-windows'}
 $address = "http://127.0.0.1:$port"
 if (-not (Test-Path -LiteralPath $pythonExe)) {
     throw 'Windows environment missing. Create .venv-win and install this project first; see README.'

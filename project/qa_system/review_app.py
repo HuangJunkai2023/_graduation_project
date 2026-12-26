@@ -8,13 +8,17 @@ import streamlit as st
 
 from ocs_qa.config import Settings, APP_ROOT
 from ocs_qa.store import Store
+from ocs_qa.protection import protected
 from ocs_qa.study import (load_questions, validate_questions, save_review,
                           blind_tasks, save_grade, development_hash, save_passage_label, source_units)
 from ocs_qa.calibration import passage_review_material
 
 ROOT = APP_ROOT / "runtime/research"
+if protected(ROOT):
+    ROOT = APP_ROOT / "runtime/rehearsal"
 st.set_page_config(page_title="接触网研究核查台", page_icon="📋", layout="wide")
 st.title("接触网研究核查台")
+st.info("此页仅供独立练习库使用。正式核查请运行 start_review.cmd，使用 8516 本人复核入口。")
 st.caption("题目原文核查 → 开发集校准 → 冻结 → 五组实验 → 盲评。此页面不调用模型服务。")
 with st.sidebar:
     st.header("本地材料")
@@ -26,6 +30,9 @@ with st.sidebar:
     grades_path = Path(st.text_input("盲评记录", str(ROOT / "scoring/grades.jsonl")))
     st.caption("保存时记录本人输入的姓名和实际时间；未审核不会自动计为通过。")
 
+if any(protected(path) for path in (dataset, database, grades_path, result_dir, prepared_path)):
+    st.error("旧核查台禁止加载已封存的正式研究。请使用本人复核入口。")
+    st.stop()
 if not database.is_file():
     st.info("研究知识库尚未准备好。请先完成语料整理，或在左侧选择已有研究数据库。")
     st.stop()
