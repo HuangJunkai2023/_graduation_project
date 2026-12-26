@@ -1,0 +1,20 @@
+{
+  "video": "8461bfca9b859c38384458a629c4b886e7865885b346fb63da2cd8562dd0af61",
+  "player": "da45db933df825e86a3c117f2a9801650c32c050e6832194600be3569cc1d2fd",
+  "browser": "Chrome",
+  "seconds_elapsed": 267.11,
+  "external_requests": 0,
+  "javascript_errors": [],
+  "viewport_widths": [
+    1536,
+    1366,
+    768,
+    390
+  ],
+  "sections": 21,
+  "cues": 44,
+  "current": 267,
+  "rate": 1,
+  "error": false,
+  "mic_permission_requested": false
+}

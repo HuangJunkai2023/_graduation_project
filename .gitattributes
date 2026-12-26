@@ -13,3 +13,11 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+outputs/iteration-20261226/**/*.srt text eol=lf
+outputs/iteration-20261226/**/*.html text eol=lf
+outputs/iteration-20261226/**/*.html.in text eol=lf
+outputs/iteration-20261226/**/*.csv text eol=lf
+outputs/iteration-20261226/**/*.svg text eol=lf
+outputs/iteration-20261226/**/*.cmd text eol=crlf
+outputs/iteration-20261226/**/*.mp4 binary
+outputs/iteration-20261226/**/*.pptx binary

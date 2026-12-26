@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:06,000
+I am Junkai Huang. This is my question-answering
+system for railway overhead contact standards.
+
+2
+00:00:06,000 --> 00:00:11,000
+It helps a reader find a
+requirement and inspect the source.
+
+3
+00:00:11,000 --> 00:00:18,000
+These two devices share a number. Only the first
+limit includes exactly six hundred millimetres.
+
+4
+00:00:18,000 --> 00:00:24,000
+A correct page number can still lead to
+the wrong engineering interpretation.
+
+5
+00:00:24,000 --> 00:00:31,000
+The system indexes permitted PDF and Word documents,
+retaining their editions and exact locations.
+
+6
+00:00:31,000 --> 00:00:38,000
+It ranks passages, checks the evidence and
+verifies quotations in responses from DeepSeek.
+
+7
+00:00:38,000 --> 00:00:44,000
+The local index contains twenty-five standards
+and 3,341 passages with matching vectors.
+
+8
+00:00:44,000 --> 00:00:49,000
+Generation is off. This keyword
+search stays on the computer.
+
+9
+00:00:49,000 --> 00:00:55,000
+I select the torque instrument question. BM25 looks
+for matching terms within the requested edition.
+
+10
+00:00:55,000 --> 00:01:00,000
+The result identifies the source file and page ten.
+
+11
+00:01:00,000 --> 00:01:06,000
+I open the magnified passage. The reader can compare
+the original symbol with the extracted text.
+
+12
+00:01:06,000 --> 00:01:12,000
+Instrument precision and assembly tolerance describe
+different things. Only a narrow excerpt is shown here.
+
+13
+00:01:12,000 --> 00:01:18,000
+Next, I mention two years without choosing one.
+The conversation retains the standard number.
+
+14
+00:01:18,000 --> 00:01:23,000
+The interface asks me to choose which edition to search.
+
+15
+00:01:23,000 --> 00:01:29,000
+I choose the older edition. The collection
+does not contain it, so the request stops.
+
+16
+00:01:29,000 --> 00:01:34,000
+No replacement edition is used
+and no generation call is made.
+
+17
+00:01:34,000 --> 00:01:40,000
+I clear the conversation and mention
+two different standards in a new query.
+
+18
+00:01:40,000 --> 00:01:45,000
+This deliberately creates two possible
+references for my next question.
+
+19
+00:01:45,000 --> 00:01:51,000
+I ask for the minimum length in that standard.
+Which document does that mean?
+
+20
+00:01:51,000 --> 00:01:56,000
+Both document identifiers are offered for clarification.
+
+21
+00:01:56,000 --> 00:02:02,000
+Selecting the first standard resolves the reference,
+but no passage clears the evidence threshold.
+
+22
+00:02:02,000 --> 00:02:07,000
+This stop has a different cause from the missing edition.
+
+23
+00:02:07,000 --> 00:02:13,000
+For reproducibility, I now replay a stored
+response. There is no new model call.
+
+24
+00:02:13,000 --> 00:02:20,000
+The answer includes a source number. The quotation
+below links it to page six of the document.
+
+25
+00:02:20,000 --> 00:02:26,000
+For the instrument question,
+the saved response fails a quantity check.
+
+26
+00:02:26,000 --> 00:02:32,000
+The warning directs the user back to the source.
+It does not prove the draft was false.
+
+27
+00:02:32,000 --> 00:02:39,000
+Here both questions use the same passage.
+The first asks about length, the second about mass.
+
+28
+00:02:39,000 --> 00:02:45,000
+Both passed the gate. The second draft
+gave a length when asked for mass.
+
+29
+00:02:45,000 --> 00:02:51,000
+A revised display check now holds that draft.
+This example helped design the fix.
+
+30
+00:02:51,000 --> 00:02:57,000
+In this pair the second question needs an
+adjacent clause that the passage lacks.
+
+31
+00:02:57,000 --> 00:03:03,000
+This time the model declined.
+The gate had already admitted the passage.
+
+32
+00:03:03,000 --> 00:03:10,000
+Twenty development questions fixed the settings.
+Eighty test questions ran under five configurations.
+
+33
+00:03:10,000 --> 00:03:16,000
+All four hundred first attempts count,
+including nine citation failures.
+
+34
+00:03:16,000 --> 00:03:23,000
+Matching evidence and answers yielded 296
+distinct grading records, covering 534 claims.
+
+35
+00:03:23,000 --> 00:03:30,000
+The same assistant prepared and graded the questions.
+Masking configuration names cannot remove shared bias.
+
+36
+00:03:30,000 --> 00:03:36,000
+Hybrid found sixty-one targets,
+more than Dense and one fewer than BM25.
+
+37
+00:03:36,000 --> 00:03:42,000
+Every answerable item already identified its standard
+and year, directly or through the conversation.
+
+38
+00:03:42,000 --> 00:03:49,000
+I also compared twelve facts across four
+wording conditions. Look at the last row.
+
+39
+00:03:49,000 --> 00:03:56,000
+For everyday wording without identifiers, Hybrid found
+nine targets and BM25 found two. The sample is small.
+
+40
+00:03:56,000 --> 00:04:02,000
+The gate saved four calls. Both configurations had
+one provisionally unsupported answer in eighty.
+
+41
+00:04:02,000 --> 00:04:08,000
+The evidence supports a reduction in calls.
+A safety improvement remains unproven.
+
+42
+00:04:08,000 --> 00:04:14,000
+Local lookup limits exposure. Remote processing
+requires permission for the source material.
+
+43
+00:04:14,000 --> 00:04:20,000
+Skipping calls also reduces remote work.
+I did not measure energy savings.
+
+44
+00:04:20,000 --> 00:04:27,000
+Use this tool for study and consultation only. Certification
+and operational decisions remain outside its scope.

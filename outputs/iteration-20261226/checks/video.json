@@ -1,0 +1,32 @@
+{
+  "mp4_sha256": "8461bfca9b859c38384458a629c4b886e7865885b346fb63da2cd8562dd0af61",
+  "decode": "OpenCV continuous read through EOF",
+  "frames": 8010,
+  "seconds": 267,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "codec": "H.264",
+  "bytes": 13338566,
+  "silent": true,
+  "fast_start": true,
+  "matching_cues_per_language": 44,
+  "sampled_subtitle_errors": 0,
+  "validated_scenes": 21,
+  "motion_samples": {
+    "home": 4,
+    "local": 11,
+    "page": 10,
+    "year": 15,
+    "absent": 9,
+    "compare": 16,
+    "context": 18,
+    "stop": 8,
+    "cited": 12,
+    "held": 13,
+    "mass": 14,
+    "refusal": 11
+  },
+  "max_image_error_255": 1.912,
+  "official_video_ready": false
+}
