@@ -212,3 +212,7 @@ These are assistant-prepared technical records. They do not establish student ho
 | E14-07 | [Item checks](../../outputs/midterm-v2/research/item_checks.json) and [review sample](../../outputs/midterm-v2/research/sample_design.json), 13 December | Reconciled 400 first attempts and 296 unique masked assessments. A targeted 20-item review set is available locally. No independent labels are claimed. |
 | E14-08 | [Separate clause check](../../outputs/midterm-v2/research/双版本条款验证.md) and [recorded outputs](../../outputs/midterm-v2/research/clause_result.json), 13 December | Eight pairs of selected clauses from two standard families. With identifiers in the indexed text, top-one clause and edition matches were 13/16 without and 16/16 with a year constraint. No generation or amendment of the November results. |
 | E14-09 | [Threshold replay on archived rankings](../../outputs/midterm-v2/research/逐题分析与复核方案.md), 13 December | Applied both gate settings to each stored list in B3 and A2. Each arm retained 320/320 candidate occurrences on answerable items and 28/50 on unanswerable items. No new model responses or changes to thresholds. |
+
+## Week 16 · 26 December 2026
+
+[E16-02 to E16-05](evidence/week16/2026-12-26.md) document the isolated demo, browser and display checks, the student review workflow and a separate diagnostic. The 23 December draft, submitted entries and weekly plan remain unchanged. No student hours, human decisions or supervisor approvals are inferred.
