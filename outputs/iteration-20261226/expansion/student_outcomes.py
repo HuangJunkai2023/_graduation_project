@@ -33,6 +33,10 @@ def status(data, jobs, records, approved, prior_people):
             shared_content_pending=len(dependencies(data,q,records)))
     return dict(old_test_ready=len(old & approved), old_test_total=len(old),
                 new_approved=ok,new_total=len(needed["references"]),
+                changes=sum(r.get("revision",0) for r in records.values()),
+                content_changed_after_citation=sum(r.get("after_citation",False) for r in records.values()),
+                references_in_dispute=sum(r["decision"]=="需要修订" for (stage,_),r in records.items()
+                                          if stage=="references"),
                 saved=dict(Counter(k for k,_ in records)),
                 required={k:len(v) for k,v in needed.items()}, by_batch=by_batch,
                 ready=bool(old<=approved and ok==len(needed["references"]) and
@@ -82,6 +86,18 @@ def rebuild(data, info, jobs, records, approved, previous):
         review=progress,rows=rows,totals=totals,strict_B3_minus_D0=contrasts)
 
 
+def export_latest():
+    data,info,_,jobs=bundle()
+    records=saved(data,info)
+    prior=Review(packet())
+    out=rebuild(data,info,jobs,records,prior.ready,prior.people)
+    out["primary_reference_sha256"]=hashed(prior.qfile)
+    out["prior_disputes_sha256"]=hashed(prior.disputes) if prior.disputes.exists() else None
+    file=QUEUE/"student-results"/(canonical_hash(out)+".json")
+    once(file,out)
+    return file
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--export",action="store_true",help="Write private results only after complete review")
@@ -91,12 +107,7 @@ def main():
     prior=Review(packet())
     print(json.dumps(status(data,jobs,records,prior.ready,prior.people),ensure_ascii=False,indent=2))
     if args.export:
-        out=rebuild(data,info,jobs,records,prior.ready,prior.people)
-        out["primary_reference_sha256"]=hashed(prior.qfile)
-        out["prior_disputes_sha256"]=hashed(prior.disputes) if prior.disputes.exists() else None
-        file=QUEUE/"student-results"/(canonical_hash(out)+".json")
-        once(file,out)
-        print(file)
+        print(export_latest())
 
 
 if __name__=="__main__":

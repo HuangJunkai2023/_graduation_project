@@ -73,22 +73,60 @@ def valid(r, data, info):
     require(when.tzinfo is not None and when <= datetime.now(timezone.utc),"无效的核对时间")
 
 
+def cited_before_change(kind,uid,data,records):
+    return kind=="content" and any(("citations",claim) in records
+        for link in data["links"].values() if link["content"]==uid for claim in link["citations"])
+
+
 def saved(data,info,home=HOME):
-    records = {}
+    events = []
     for file in home.glob("*/*.json"):
         r = read(file)
         valid(r,data,info)
-        require(file.name==r["uid"]+".json" and file.parent.name==r["kind"],"记录位置异常")
-        records[r["kind"],r["uid"]] = r
-    require(len({r["reviewer"].strip() for r in records.values()})<=1,"多名执行者请另建独立复核批次")
-    # Saving a claim after viewing the evidence must never unlock an unmarked response.
-    order = sorted(records.values(),key=lambda r:(datetime.fromisoformat(r["time"]),list(PHASES).index(r["kind"])))
+        require("previous" not in r and "revision" not in r and
+                file.name==r["uid"]+".json" and file.parent.name==r["kind"],"记录位置异常")
+        events.append(r)
+    for file in (home/"changes").glob("*/*/*.json"):
+        r = read(file)
+        valid(r,data,info)
+        require(type(r.get("revision"))==int and r["revision"]>0 and
+                file==home/"changes"/r["kind"]/r["uid"]/f"{r['revision']:06}.json","更正记录位置异常")
+        events.append(r)
+    require(len({r["reviewer"].strip() for r in events})<=1,"多名执行者请另建独立复核批次")
+    # Test eligibility at each decision time. A later dispute can pause an already
+    # graded question without destroying its earlier evidence or original verdict.
+    order = sorted(events,key=lambda r:(datetime.fromisoformat(r["time"]),list(PHASES).index(r["kind"]),
+                                        r.get("revision",0)))
     preceding = {}
     for r in order:
         k,uid = r["kind"],r["uid"]
+        before = preceding.get((k,uid))
+        if "revision" in r:
+            require(r.get("after_citation") is cited_before_change(k,uid,data,preceding),
+                    "更正时间与引文判定顺序不符")
+            require(before and r["revision"]==before.get("revision",0)+1 and
+                    r.get("previous")==canonical_hash(before),"更正记录不连续或原判已变化")
+        else:
+            require(before is None,"重复初判")
         require(ready(k,uid,data,preceding),"复核记录不完整或顺序异常，请检查同一条引文关联的回答")
         preceding[k,uid] = r
-    return records
+    return preceding
+
+
+def amend(data,info,prior,person,decision,reason,persons,home=HOME):
+    kind,uid = prior["kind"],prior["uid"]
+    current = saved(data,info,home)
+    require(current.get((kind,uid))==prior,"原判已变化，请刷新后再核对")
+    require(person.strip()==prior["reviewer"] and (not persons or person.strip() in persons),
+            "请使用本人原有的复核姓名")
+    require(ready(kind,uid,data,current),"前置资料待核实")
+    require(reason.strip() and reason.strip()!=prior["reason"],"请另写更正理由，说明查阅位置与改变判断的依据")
+    revision = prior.get("revision",0)+1
+    r = dict(prior, decision=decision, reason=reason.strip(), revision=revision,
+             previous=canonical_hash(prior), after_citation=cited_before_change(kind,uid,data,current),
+             time=datetime.now(timezone.utc).isoformat())
+    valid(r,data,info)
+    once(home/"changes"/kind/uid/f"{revision:06}.json",r)
 
 
 def ready(kind, uid, data, records):
@@ -115,12 +153,51 @@ def record(data,info,kind,uid,person,decision,reason,persons,home=HOME):
     once(home/kind/(uid+".json"),r)
 
 
+def show_progress(st,lock,data,info,jobs):
+    from student_outcomes import status, export_latest
+    from ocs_qa.student import Review, packet
+    with lock:
+        rows=saved(data,info)
+        primary=Review(packet())
+        current=status(data,jobs,rows,primary.ready,primary.people)
+    st.subheader("本人复核进度")
+    st.caption("仅计本人的保存记录，不读取软件初判。补充实验可单独导出，原 400 次仍需在主界面完成复核。")
+    approved=current["new_approved"]
+    st.write(f"原测试题可用依据 {current['old_test_ready']}/80　·　新题已通过 {approved}/40　·　新题待处理争议 {current['references_in_dispute']}")
+    for k,label in PHASES.items():
+        total=current["required"][k]
+        count=current["saved"].get(k,0)
+        st.progress(count/total,text=f"{label}　已保存 {count}/{total} 项")
+    st.caption(f"已追加 {current['changes']} 次更正，其中 {current['content_changed_after_citation']} 份内容判断在相关引文已判后更正。更正会另记，不能视为独立盲评。")
+    pending=sorted(uid for (k,uid),r in rows.items() if k=="references" and r["decision"]=="需要修订")
+    if pending:
+        st.warning("待复核题号　"+"、".join(pending))
+        st.write("请返回核对新增题，选「仅看需修订的题」。只有复读原件后确认按冻结依据可判，才追加通过记录。原题若确实有误，保留争议，不能改写题目或强行通过。")
+    st.table([{"批次":label,"覆盖位置":f"{b['slots_covered']} / {b['slots']}",
+               "不同回答":b["unique_content"],"不同引文判定":b["unique_claims"],
+               "跨批次待判回答":b["shared_content_pending"]}
+              for k,label in GROUPS.items() for b in [current["by_batch"][k]]])
+    st.caption("记录可能跨批次共用。只按最后一行计算总工作量。原测试题依据在关闭 Flash 模式后核对。")
+    if not current["ready"]:
+        st.info("原测试题依据、新题依据、回答内容及引文全部完成后，才可在本机单独导出。")
+    if st.button("导出本人 Flash 结果",disabled=not current["ready"]):
+        with lock:
+            dest=export_latest()
+        st.success("已保存独立版本。请在本机核对后再引用。")
+        st.code(str(dest),language=None)
+
+
+GROUPS={"core":"原题配对 · 160 个位置","transfer":"新题 · 80 个位置",
+        "controls":"检索与消融 · 320 个位置","repeat":"重复 · 160 个位置",
+        "stress":"固定证据 · 24 个位置","all":"全部补充实验"}
+
+
 def render(st,lock,persons,name,panel):
     data,info,docs,jobs = st.cache_resource(show_spinner=False)(bundle)()
+    if st.sidebar.checkbox("补充实验进度与导出"):
+        return show_progress(st,lock,data,info,jobs)
     mode = st.sidebar.radio("补充复核阶段",list(PHASES),format_func=PHASES.get)
-    group_names = {"core":"原题配对 · 160 个位置","transfer":"新题 · 80 个位置",
-                   "controls":"检索与消融 · 320 个位置","repeat":"重复 · 160 个位置",
-                   "stress":"固定证据 · 24 个位置","all":"全部补充实验"}
+    group_names = GROUPS
     group = st.sidebar.selectbox("补充批次",list(group_names),format_func=group_names.get) if mode!="references" else "core"
     with lock:
         records = saved(data,info)
@@ -151,6 +228,8 @@ def render(st,lock,persons,name,panel):
     pool = remaining if focus else queue[mode]
     active = sorted(i for i in pool if (include or (mode,i) not in records)
                     and ready(mode,i,data,records))
+    if mode=="references" and st.sidebar.checkbox("仅看需修订的题"):
+        active=sorted(uid for (k,uid),row in records.items() if k==mode and row["decision"]=="需要修订")
     if not active:
         st.info("当前没有可核对项。请检查本批进度或先完成对应题目和内容判断。")
         return
@@ -183,8 +262,21 @@ def render(st,lock,persons,name,panel):
             st.text(item["reference_answer"])
         if (mode,uid) in records:
             r = records[mode,uid]
-            st.success(r["decision"])
+            st.write(f"本人已保存　·　{r['decision']}　·　更正 {r.get('revision',0)} 次")
             st.text(r["reason"])
+            with st.expander("重新核对并追加更正"):
+                st.caption("先复读原件。旧记录始终保留，改判要说明原因。若冻结依据本身不成立，保留争议并另立版本。")
+                if cited_before_change(mode,uid,data,records):
+                    st.warning("关联引文已经判过。更正将注明发生在核对引文之后。")
+                with st.form(tag+"-change-"+str(r.get("revision",0))):
+                    decision = st.radio("重新核对后的判断",choices(mode,task,item),index=None)
+                    why = st.text_area("更正依据及原文位置")
+                    submit = st.form_submit_button("保留原判并追加更正",disabled=not name.strip())
+                if submit:
+                    with lock:
+                        amend(data,info,r,name,decision,why,persons)
+                    st.session_state.saved_review="更正已单独保存。"
+                    st.rerun()
         else:
             with st.form(tag):
                 decision = st.radio("本人的判断",choices(mode,task,item),index=None)

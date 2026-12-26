@@ -1,0 +1,15 @@
+{
+  "default_flash": true,
+  "local_only": true,
+  "saved_pair": true,
+  "progress_ui": true,
+  "no_grade_submitted": true,
+  "loopback_ports": [
+    8501,
+    8516
+  ],
+  "external_requests": 0,
+  "frozen_db_unchanged": true,
+  "review_files_unchanged": true,
+  "javascript_errors": 0
+}
