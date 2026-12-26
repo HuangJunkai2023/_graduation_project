@@ -1,0 +1,22 @@
+{
+  "study": "ocs-comparison-flash-01",
+  "run_sha256": "0c34ee3b8c6ea2bb2f9ae1bf7e7a7e584983fa163a96740b0392085124f7e6a8",
+  "batch": "controls",
+  "slots": 320,
+  "calls": 285,
+  "distinct_vectors_referenced": 76,
+  "records_sha256": "cd6547e23ed3e6111aa288dfce8f2e0c30bb2a03ab4f3bfb7300497ada27a552",
+  "inputs_sha256": "1b1b9ebdcc6409172c8791555f40dc1a64cfdc0ff5b08d8f162745a4b07d1892",
+  "status": {
+    "answered": 204,
+    "invalid_quantity": 38,
+    "clarify_context": 16,
+    "insufficient_evidence": 44,
+    "invalid_citation": 4,
+    "missing_edition": 12,
+    "partial": 2
+  },
+  "tokens": 632181,
+  "estimated_yuan": 0.41744476,
+  "unpriced_calls": 0
+}
