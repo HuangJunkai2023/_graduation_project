@@ -1,0 +1,44 @@
+{
+  "OCS_Midterm_Flash_EN": {
+    "reference": "ed0b29378a5178c93c724767694bd8080110db618ffc4f6c2bc12f089750b480",
+    "slides": 17,
+    "live": 8,
+    "hidden": 9,
+    "bilingual_notes": 17,
+    "added_slides": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "source_parts_preserved": true,
+    "midterm_projection_check": "pixel comparison",
+    "seconds": 275,
+    "words": 469,
+    "overflow": [],
+    "clipped": [],
+    "sha256": "60f0619a58805e9145a09646a504b0cb80a54ab12e76a2a77d0763a5ab100f12",
+    "pdf_sha256": "e5b5e48097c2e153a8ba02e4b6a13e2ab0bf0970a259a57bda6d097a7abb4c2c"
+  },
+  "OCS_Viva_Flash_EN": {
+    "reference": "3d00bffc86713ce789fbae531086e41f8d79bc4a2f8384a76d8e2dcc53859fd8",
+    "slides": 30,
+    "live": 20,
+    "hidden": 10,
+    "bilingual_notes": 30,
+    "added_slides": [
+      16,
+      28,
+      29,
+      30
+    ],
+    "source_parts_preserved": true,
+    "midterm_projection_check": "not applicable",
+    "seconds": 480,
+    "words": 883,
+    "overflow": [],
+    "clipped": [],
+    "sha256": "d1af728923a80cc5bdf226e91f7f07627d738316a4944d8dcd25770705abf361",
+    "pdf_sha256": "ce1eb16bdc436091506434d4d93bf87815f5a4bd5c3969b7fb0c81b186e8e244"
+  }
+}
