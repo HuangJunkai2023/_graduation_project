@@ -32,6 +32,8 @@ def main():
             expect(tab.locator(".answer .body").last).to_contain_text(reason)
             expect(tab.get_by_text("门控通过",exact=False)).to_have_count(2)
             tab.screenshot(path=captures/"show"/f"{pair}.png")
+            if pair=="G4":
+                tab.get_by_test_id("stHorizontalBlock").last.screenshot(path=captures/"show"/"G4-outcomes.png")
             result["checks"].append(dict(key=pair,status=label,live=False))
         # Focus a real tab and navigate through its radio group without a pointer.
         current = page.get_by_role("tab", name="对照案例")

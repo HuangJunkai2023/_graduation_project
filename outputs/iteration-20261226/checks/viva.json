@@ -1,0 +1,16 @@
+{
+  "slides": 26,
+  "main": 19,
+  "appendix": 7,
+  "matched_template_images": 10,
+  "notes_match": 26,
+  "total_text_runs": 410,
+  "verified_results_cells": 35,
+  "seconds": 440,
+  "english_words": 834,
+  "powerpoint_text_overflow": [],
+  "pdf_glyph_issues": [],
+  "pdf_outside": [],
+  "pptx_sha256": "e05bf18cfbfb50340e6bec4d0245645f27597888219c784f08476ceabd8d87ec",
+  "pdf_sha256": "6c990120b48391c97638b5e2c7166a40b9e8be7b8cc62c4bda22c06a49fe389d"
+}
