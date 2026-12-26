@@ -10,7 +10,7 @@ import math
 import os
 import statistics
 from .config import Settings,APP_ROOT
-from .api import ModelClient
+from .api import ModelClient, request_scope
 from .protection import writable
 from .primary import validate_primary
 from .study import blind_rows
@@ -111,7 +111,8 @@ def _execute_slots(manifest, tests, store, output_dir, budget_path, client=None,
     if context.exists():
         if json.loads(context.read_text(encoding='utf-8'))['freeze_sha256']!=identity:raise ValueError('该运行目录属于另一冻结版本。')
     else:context.write_text(json.dumps({'freeze_sha256':identity,'created_at':utc_now(),'budget_review_sha256':canonical_hash(budget)},indent=2),encoding='utf-8')
-    client=client or ModelClient(store.settings)
+    run_id = canonical_hash(json.loads(context.read_text(encoding="utf-8")))
+    client=client or ModelClient(store.settings, event_sink=output_dir / "api_usage.jsonl")
     paths=[]
     completed={}
     # Validate every resumed file before making another paid request.
@@ -151,7 +152,9 @@ def _execute_slots(manifest, tests, store, output_dir, budget_path, client=None,
                 json.dump({'configuration':label,'question_id':q['question_id'],
                            'freeze_sha256':identity,'started_at':utc_now()},handle)
                 handle.flush();os.fsync(handle.fileno())
-            result=pipeline.answer(q['question'],history=q.get('history',[]),generate=True,top_k=5,**configuration)
+            with request_scope(run_id, q["question_id"], label, attempt_id) as request_ids:
+                result=pipeline.answer(q['question'],history=q.get('history',[]),generate=True,top_k=5,**configuration)
+            result.update(run_id=run_id, request_ids=request_ids)
             # Never replace a paid/failed first attempt with a preferred retry.
             _append_result(path,_result_row(q,result,label,identity,attempt_id))
             inflight.unlink()

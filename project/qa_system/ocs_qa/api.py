@@ -3,10 +3,40 @@ import json
 import math
 import time
 import uuid
+import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 import httpx
+from .protection import protected, writable, DEMO
+
+_SCOPE = ContextVar("ocs_request_scope", default=None)
+
+
+@contextmanager
+def request_scope(run_id, question_id, configuration, attempt_id):
+    """Bind only short identifiers. Never log question text, prompts, keys or evidence."""
+    if any(not isinstance(s, str) or not re.fullmatch(r"[A-Za-z0-9_.+-]{1,96}", s)
+           for s in [run_id, question_id, configuration]) or type(attempt_id) is not int or attempt_id < 1:
+        raise ValueError("运行、题号、配置或尝试编号无效。")
+    ids = []
+    token = _SCOPE.set((dict(run_id=run_id, question_id=question_id,
+                             configuration=configuration, attempt_id=attempt_id), ids))
+    try:
+        yield ids
+    finally:
+        _SCOPE.reset(token)
+
+
+def token_usage(raw):
+    """Restrict telemetry to counts from known fields, including cache information."""
+    if not isinstance(raw, dict):
+        return {}
+    return {k: v for k, v in raw.items() if k in {"total_tokens", "prompt_tokens", "completion_tokens",
+            "prompt_cache_hit_tokens", "prompt_cache_miss_tokens", "input_tokens", "output_tokens"}
+            and type(v) is int and v >= 0}
 
 
 class APIError(RuntimeError):
@@ -19,20 +49,33 @@ class ModelClient:
     def __init__(self, settings, transport=None, event_sink=None):
         self.settings = settings
         self.transport = transport
-        self.event_sink = Path(event_sink) if event_sink else (settings.db_path.parent / 'api_usage.jsonl' if transport is None else None)
+        base = DEMO.parent if protected(settings.db_path) else settings.db_path.parent
+        self.event_sink = Path(event_sink) if event_sink else (base / 'api_usage.jsonl' if transport is None else None)
+        if self.event_sink:
+            writable(self.event_sink)
         self.last_request_metadata = None
 
-    def _post(self, base, endpoint, key, payload):
-        if not key: raise APIError("missing_key", "未配置相应 API Key，请在本机 .env 中填写。")
-        if not base.startswith("https://") and not base.startswith(("http://localhost:", "http://127.0.0.1:")):
-            raise APIError("invalid_endpoint", "API 地址须使用 HTTPS，本机测试地址除外。")
+    def _post(self, base, endpoint, key, payload, parse=None):
         started = time.perf_counter()
         event = {'request_id':uuid.uuid4().hex,'created_at':datetime.now(timezone.utc).isoformat(),
                  'host':urlsplit(base).hostname,'endpoint':endpoint,'requested_model':payload.get('model'),
                  'input_items':len(payload['input']) if isinstance(payload.get('input'),list) else None,
                  'http_status':None,'returned_model':None,'usage':{},'error_code':None}
-        if self.event_sink:self.event_sink.parent.mkdir(parents=True,exist_ok=True)
+        scope = _SCOPE.get()
+        if scope:
+            event.update(scope[0])
+            scope[1].append(event["request_id"])
+        if self.event_sink:
+            writable(self.event_sink)
+            self.event_sink.parent.mkdir(parents=True,exist_ok=True)
         try:
+            if not key:
+                raise APIError("missing_key", "未配置相应 API Key，请在本机 .env 中填写。")
+            parts = urlsplit(base)
+            if (not parts.hostname or parts.username or parts.password or parts.query or parts.fragment or
+                    (parts.scheme != "https" and not (parts.scheme == "http" and
+                     parts.hostname in ("localhost", "127.0.0.1") and parts.port))):
+                raise APIError("invalid_endpoint", "API 地址须使用 HTTPS，本机测试地址除外。")
             with httpx.Client(timeout=self.settings.timeout, transport=self.transport, follow_redirects=False) as client:
                 response = client.post(base.rstrip("/")+endpoint, headers={"Authorization": f"Bearer {key}"}, json=payload)
             event['http_status']=response.status_code
@@ -43,10 +86,11 @@ class ModelClient:
                 raise APIError(f"http_{code}", f"{message}（HTTP {code}）。")
             result = response.json()
             if not isinstance(result, dict): raise ValueError("not an object")
-            event['returned_model']=result.get('model')
-            usage=result.get('usage',{})
-            if isinstance(usage,dict):event['usage']=usage
-            return result
+            model = result.get("model")
+            if isinstance(model, str) and re.fullmatch(r"[A-Za-z0-9._/+:\-]{1,128}", model):
+                event["returned_model"] = model
+            event["usage"] = token_usage(result.get("usage"))
+            return parse(result) if parse else result
         except APIError as exc:
             event['error_code']=exc.code
             raise
@@ -67,12 +111,15 @@ class ModelClient:
                     handle.write(json.dumps(event,ensure_ascii=False)+'\n')
 
     def chat(self, system, prompt):
-        data = self._post(self.settings.chat_url, "/chat/completions", self.settings.chat_key, {
+        return self._post(self.settings.chat_url, "/chat/completions", self.settings.chat_key, {
             "model": self.settings.chat_model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             "thinking": {"type": "disabled"}, "temperature": 0, "max_tokens": 2400,
             "response_format": {"type": "json_object"}, "stream": False,
-        })
+        }, self._parse_chat)
+
+    @staticmethod
+    def _parse_chat(data):
         try:
             choice = data["choices"][0]
             if choice.get("finish_reason") == "length": raise ValueError("truncated")
@@ -80,7 +127,7 @@ class ModelClient:
             if not isinstance(content, str) or not content.strip(): raise ValueError("empty")
             answer = json.loads(content)
             if not isinstance(answer, dict): raise ValueError("not object")
-            return answer, data.get("usage", {})
+            return answer, token_usage(data.get("usage"))
         except (KeyError, IndexError, ValueError, TypeError) as exc:
             raise APIError("invalid_response", "模型输出为空、截断或不符合 JSON 结构，未作为正常答案展示。") from exc
 
@@ -88,16 +135,21 @@ class ModelClient:
         if not self.settings.embedding_url or not self.settings.embedding_model:
             raise APIError("embedding_not_configured", "尚未配置独立的 Embedding 服务；可先使用 BM25。")
         if not texts: return []
-        data = self._post(self.settings.embedding_url, "/embeddings", self.settings.embedding_key,
-                          {"model": self.settings.embedding_model, "input": texts})
+        return self._post(self.settings.embedding_url, "/embeddings", self.settings.embedding_key,
+                          {"model": self.settings.embedding_model, "input": texts},
+                          lambda data: self._parse_vectors(data, len(texts)))
+
+    @staticmethod
+    def _parse_vectors(data, count):
         try:
             items = sorted(data["data"], key=lambda x: x["index"])
-            if [x["index"] for x in items] != list(range(len(texts))): raise ValueError("indices")
+            if any(type(x["index"]) is not int for x in items) or [x["index"] for x in items] != list(range(count)):
+                raise ValueError("indices")
             vectors = [x["embedding"] for x in items]
             dimensions = {len(v) for v in vectors}
             if len(dimensions) != 1 or not next(iter(dimensions)): raise ValueError("dimensions")
             for vector in vectors:
-                if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in vector) or sum(v*v for v in vector) == 0:
+                if any(type(v) not in (int, float) or not math.isfinite(v) for v in vector) or sum(v*v for v in vector) == 0:
                     raise ValueError("invalid vector")
             return vectors
         except (KeyError, TypeError, ValueError) as exc:
