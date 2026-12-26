@@ -8,6 +8,7 @@ import io
 import json
 import sys
 from pathlib import Path
+from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
 PREVIOUS = ROOT.parents[1]/"midterm-2027-01-04"
@@ -98,10 +99,16 @@ def extension():
     return csv_file("december",rows)
 
 
+def issued_receipt():
+    # Match the original issue (CRLF) across checkouts with a different core.autocrlf.
+    body=(PREVIOUS/"validation/grading_audit.json").read_bytes()
+    return sha256(body.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")).hexdigest()
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     report=dict(november=earlier(),december=extension(),source_receipts=dict(
-       november=hashed(PREVIOUS/"validation/grading_audit.json"),
+       november=issued_receipt(),
        december=hashed(ROOT/"receipts/provisional.json")))
     (OUT/"exports.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf8",newline="\n")
     print(report)

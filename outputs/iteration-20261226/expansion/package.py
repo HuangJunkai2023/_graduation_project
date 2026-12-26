@@ -73,6 +73,9 @@ FILENAMES = {
 def content(path):
     require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT),path.name)
     data=path.read_bytes()
+    if path==M/"validation/grading_audit.json":
+        # The first worksheet was issued with Windows newlines, even on LF checkouts.
+        return data.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
     if path.suffix.lower()==".cmd":
         return data.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
     return data
