@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright, expect
 from guide import BASE, MID, ROOT, read, receipt, data, GUIDE, table
 from verify_guide import exercise, digest
 
-DEST=BASE/'OCS_个人审阅包_20261226_双语讲稿版.zip'
+DEST=BASE/'OCS_个人审阅包_20261226_检索讲解版.zip'
 WORK=ROOT/'project/qa_system/runtime/iteration-20261226'
 CORE='OCS_QA_source.zip'
 MIDNAME='交大中期'

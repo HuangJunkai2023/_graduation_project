@@ -24,23 +24,25 @@ But look at the sign. During text extraction, it became a Chinese character. My 
 
 In a separate December replay, the warning tells readers to check the PDF. Of twelve replies blocked overall, nine had initially been marked correct.
 
-## 04　1:31–2:09　How I tested five configurations
+## 04　1:31–2:09　Five ways to answer the same 80 questions
 
-That check runs after generation. My main experiment tested three steps before Flash answers.
+What does Flash see before it answers? Each row uses the same eighty questions.
 
-I used twenty questions to choose settings, then ran eighty more five ways. That’s four hundred first attempts.
+B1 matches words. B2 matches meaning. B3, in blue, combines both. It checks the requested year and screens passages for relevance.
 
-I compared three search methods. Then I kept Hybrid and switched off either the edition filter or the Evidence Gate.
+A1 allows any year of the same standard. A2 skips screening but keeps the year check.
 
-The same AI assistant drafted the questions and graded the answers, so the scores are provisional.
+The same AI wrote the questions and graded the answers, so scores are provisional.
 
 ## 05　2:09–2:48　RQ1    Which search found the right passage?
 
-First, I counted a hit if the right passage appeared in the top five. BM25 uses keywords. Dense searches by meaning. Hybrid combines them.
+Back to the tester. I split Chinese into words with Jieba. BM25 favours rare matches like “accuracy”.
 
-With a known standard and year, BM25 led Hybrid by one hit.
+BGE-M3 turns questions and passages into vectors. Dense compares their directions using cosine similarity. It picked torque tolerance.
 
-On twelve everyday questions without a standard number or year, Hybrid found nine passages and BM25 found two. The standards differed too, so wording alone may not explain the change.
+Hybrid averaged both scaled scores and put accuracy first.
+
+BM25 led by one hit on the main test. Hybrid led on twelve everyday questions from other standards.
 
 ## 06　2:48–3:28　RQ2    Did filtering prevent wrong-edition answers?
 
@@ -78,15 +80,15 @@ DeepSeek writes from the passages that pass. My program then checks the citation
 
 The system passed 249 automated tests and 21 browser checks.
 
-## 10　Q&A　Hybrid weights and the 48 extra queries
+## 10　Q&A　How Hybrid combines the two scores
 
-**How did you choose the weight and test the effect of wording?**
+**Why did the top passage change, how did you choose the weight, and does wording matter?**
 
-A keyword score and a similarity score use different scales. I first rescale each one to the same range. A weight of one half gives them equal influence in the formula.
+For the tester question, I scaled the keyword and cosine scores separately from zero to one. At equal weights, the accuracy passage scored point eight seven three. Torque tolerance scored point eight five nine. That put accuracy first.
 
-All three weights tied on the development set, so I followed the tie-break rule.
+All three weights tied on the development set, so I used the preset tie-break rule.
 
-For the effect of wording, compare the bottom two rows. The same twelve facts appear without identifiers. Switching to everyday language cut keyword hits from ten to two. Hybrid went from ten to nine.
+Compare the last two rows. For the same twelve facts without identifiers, everyday wording cut keyword hits from ten to two. Hybrid went from ten to nine.
 
 ## 11　Q&A　What the Evidence Gate can filter
 

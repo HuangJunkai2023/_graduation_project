@@ -9,7 +9,7 @@
   },
   "English": {
     "pages": 4,
-    "min_footer_gap_px": 61
+    "min_footer_gap_px": 42
   },
   "中文问答30题": {
     "pages": 10,
@@ -17,7 +17,7 @@
   },
   "大白话项目手册": {
     "pages": 4,
-    "min_footer_gap_px": 172
+    "min_footer_gap_px": 146
   },
   "考前一页卡": {
     "pages": 1,

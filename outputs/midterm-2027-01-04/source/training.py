@@ -40,7 +40,7 @@ pdfs={}
 panel_handout(panel,frame,write,words,pdfs,plan)
 prompts={
     9:('系统收到问题后，怎么一步步找到原文？','How does the system get from a question to the source?'),
-    10:('权重为什么取一半？换个问法真的会影响检索吗？','How did you choose the weight and test the effect of wording?'),
+    10:('Q041 的第一名为什么会变？权重怎么选？换个问法有何影响？','Why did the top passage change, how did you choose the weight, and does wording matter?'),
     11:('门控实际筛掉了什么？为什么还会混淆装置？','What does the gate remove, and why did it miss the device error?'),
     12:('400 次首次运行，为什么只有 296 条评分记录？','Why are there 296 grades for 400 first attempts?'),
     13:('为什么界面用 Pro，主实验却用 Flash？换模型更准吗？','Why do the examples show Pro? Was it more accurate than Flash?')
@@ -118,8 +118,8 @@ for i,word in enumerate([
     'If it cites the right page, can we trust the answer?',
     '003. Point to the answer, then clause 3.4 on PDF page six.',
     '041. The answer was correct. The check used text that had lost the ± sign.',
-    '20 to choose settings, 80 to test, 400 attempts. Explain provisional grading.',
-    'BM25 led 62 to 61. The 12 extra examples came from other standards.',
+    'Read B3 across. A1 drops the year check. A2 skips the relevance screen.',
+    'Q041. Words, vector directions, then both. Compare % with N·m.',
     '0/68 in both groups. Four missing editions. The excerpts test search only.',
     'Four fewer calls. Only the first device allows exactly 600 mm.',
     'Answer the opening question. Check 100 questions and rescore 296 records.'],1):
@@ -127,7 +127,7 @@ for i,word in enumerate([
 card+="""
 <h2>追问时用 PDF 页码直达</h2>
 <p><b>09　系统</b>　核对标准与年份，查找证据，检查引用并定位到原文。</p>
-<p><b>10　权重</b>　同样 12 个事实，不给编号年份，换口语后 BM25 从 10 降到 2。</p>
+<p><b>10　混合</b>　Q041 两分各占一半。精度 0.873，扭矩允许误差 0.859。</p>
 <p><b>11　门控</b>　覆盖率 ≥ 0.20 或余弦 ≥ 0.50。不可答题 50 段留 28 段。</p>
 <p><b>12　评分</b>　240 条各覆盖一次，56 条覆盖 160 次。初评存在同源偏差。</p>
 <p><b>13　模型</b>　Flash 50/64，Pro 56/64。引文匹配无法证明答案正确。</p>
