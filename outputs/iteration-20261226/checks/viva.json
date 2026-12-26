@@ -7,10 +7,10 @@
   "total_text_runs": 410,
   "verified_results_cells": 35,
   "seconds": 440,
-  "english_words": 834,
+  "english_words": 829,
   "powerpoint_text_overflow": [],
   "pdf_glyph_issues": [],
   "pdf_outside": [],
-  "pptx_sha256": "e05bf18cfbfb50340e6bec4d0245645f27597888219c784f08476ceabd8d87ec",
-  "pdf_sha256": "6c990120b48391c97638b5e2c7166a40b9e8be7b8cc62c4bda22c06a49fe389d"
+  "pptx_sha256": "3d00bffc86713ce789fbae531086e41f8d79bc4a2f8384a76d8e2dcc53859fd8",
+  "pdf_sha256": "097967fbdeefb17495a521b78ea34bea394777b9dca4ca40f4c87c6dad9308a4"
 }

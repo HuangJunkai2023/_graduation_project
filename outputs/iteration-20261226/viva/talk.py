@@ -80,9 +80,9 @@ page("Conclusions and discussion",5,
      src="Project report, Section V",template=12,
      edits={"Three research questions":"Engineering trade-offs","Scope and limitations":"Strength of the evidence","Delivered system and evidence":"Priorities for the next study"})
 page("Stricter checks can also hide useful answers",32,
-     "I replayed the newer checks on the sixty-four Hybrid responses to answerable questions. Twelve were held. Nine of those had previously received full credit. The separate Pro replay on the right illustrates a hold when an extracted symbol is uncertain. That is why the system explains the decision and keeps the source available. A hold alone is a poor measure of safety.",
-     "把新检查用在 64 条可答题的 Hybrid 存档回答上，12 条会被拦下，其中 9 条原先被初评为完整正确。右图另用 Pro 的独立回放说明抽取符号不清时的拦截，不属于左边统计的样本。因此界面要说明为什么暂缓展示，并且能回到原页。单数拦截次数不足以评价安全性。",
-     "Post-study replay · 64 archived B3 responses · Original manual verification remains outstanding")
+     "The archived Hybrid outputs include sixty-two answers to answerable questions and two partial responses to ambiguous questions. The new screen would hold twelve outputs, nine previously graded correct. On the right, a separate Pro replay shows why an uncertain sign sends the reader back to the page. Counting holds alone cannot tell us how often they help.",
+     "64 条 Hybrid 存档输出里，62 条来自可答题，2 条是歧义题的部分回答。新版检查会拦下 12 条，其中 9 条原先初评正确。右侧另用 Pro 的回放解释符号不清时为何需要看原页。还要检查有多少有用答案也被挡住了。",
+     "Display replay · 62 answerable + 2 ambiguous · 11 + 1 holds · See tables/display-population.csv")
 page("What the current evidence supports",30,
      "The main contribution is a trace from a question to the exact passage and the decision to answer. BM25 is a reasonable local default for well-specified searches. Hybrid merits further tests on everyday language. Edition checks and the gate reduced avoidable calls in these cases. A stronger study needs competing full editions, new user questions and verification against the originals.",
      "主要成果是把提问、证据位置和回答决定连成可以核查的一条线。范围明确时，BM25 适合作为本地默认。口语表达值得进一步试 Hybrid。版本检查和门控在这些案例里都省下了调用。下一步需要真实双版本材料、独立的新问题和逐项原文核验。",

@@ -142,39 +142,39 @@ O4 completed the five comparisons. B3 reached 95.3% for recall, 89.1% for comple
 
 For RQ1 the hybrid gain over Dense did not extend to BM25 on the main benchmark. The wording study favours testing Hybrid for informal searches. Its 48 queries represent only twelve facts. Language style, question length and document choice also change the difficulty, so the larger gain cannot be assigned to vocabulary alone. RQ2 demonstrated earlier detection of absent editions but no reduction in observed wrong-edition answers. RQ3 showed a saving in generation calls without a measured reduction in unsupported answers. O5 remains in progress. Personal review, approved Portfolio evidence, the narrated video and scheduled course activities must be confirmed separately.
 
-The missing edition pairs set the strongest limit on the conclusions. Zero observed errors in both arms cannot show that both would remain error-free when two relevant editions compete. Similarly, label masking reduces the opportunity to favour an arm but cannot remove a shared misconception in question writing and grading. A student reviewing the records can find mistakes and document disagreements. It cannot supply inter-rater agreement.
+One edition per family limits RQ2. A zero count cannot predict errors when two valid editions compete. Masking configuration labels also leaves shared mistakes in the questions and initial grades. A student review can document disagreements but cannot establish agreement between independent raters.
 
 ### B. Significant technical achievement
 
-The most useful contribution is a trace from a question to the ranked passages, admitted evidence, quoted claim and actual file location. This trace distinguishes an alternate source in 008 from a wrong object in 050 and a citation failure in 059. Those failures require different interventions. Training a larger model or adding more passages would not directly fix a misplaced comparator or an overly narrow reference set.
+Each question can be traced through ranking, admitted evidence and a quoted claim to its original location. That trace distinguishes an alternative source in 008 from a wrong device in 050 and a citation failure in 059. Each needs a different correction.
 
 ### C. Priorities for further work
 
-The first priority is source review of all 100 questions and 296 answer records. Where a rubric exceeds the wording of the question, keep the frozen score and report a separate sensitivity analysis. The next experiment needs authorised, searchable edition pairs and questions written independently of the indexed text. Repeated generation on identical prompts would help estimate residual variation. A railway specialist could then challenge both the question and the accepted source.
+Review all 100 questions and 296 answer records against their sources. If the rubric asks for more than the question, preserve the original score and report a sensitivity analysis. Future tests need permitted edition pairs, independent questions and repeated generation on identical prompts. A railway specialist could challenge both the questions and the accepted evidence.
 
 ### D. Reflection
 
 Question 051 exposed a weakness in the assessment. It asks for a speed range. The frozen rubric also demands smooth running without vibration or creeping. All five answers lost credit for omitting that condition. Crediting the range alone would change B3 from 57 to 58 correct and each comparator by the same one item. The ranking would survive but the headline score would change. A better design would test each necessary condition explicitly before freezing the question.
 
-A second lesson concerns conservative validation. File page 10 of [10] distinguishes an instrument’s precision from an assembly tolerance. Its extracted text also corrupts a plus-or-minus sign. Guessing the symbol would hide uncertainty. Applying a stricter display check to 64 archived Hybrid answers held 12, nine previously judged correct. The interface therefore points back to the page and explains the hold. The later mass check caught the observed length error on replay, but that example helped design the rule and cannot establish its general performance.
+The extracted text on page 10 of [10] corrupted a plus-or-minus sign. Guessing the sign would hide uncertainty, so the reader sees a warning and a link to the page. The stricter display check held 11 of 62 Hybrid outputs from answerable questions and one of two from ambiguous questions. Nine had provisional full credit. The mass check caught the length error on replay. As that case prompted the fix, fresh cases are needed to assess it.
 
-The design also underestimated the effect of timing. The main experiment predated the stricter checks. Replacing the original failure cases with recovered answers would make the demonstration look better while weakening the comparison. Separating the original results, later diagnostics and demonstration code preserves the reason for each change. A future study should collect a unique request identifier from the first run and retain rejected drafts under an explicit data policy.
+Later fixes exposed a weakness in the original logging. Without the rejected drafts, I could not establish why 059 failed. Retaining every first attempt prevents successful retries from masking failures. Future work should link each attempt to its request identifier and specify a retention period for rejected drafts.
 
-The practical choice depends on the reader. Exact identifiers make local BM25 attractive for cost, privacy and latency. Informal queries make the vector option worth offering. Avoiding unnecessary calls reduces external processing, although no energy measurement supports a carbon estimate. Text labels accompany colour. In an automated Chrome check, the paired cases were reachable from the active tab by keyboard. Their controls fitted widths of 768 and 1,024 pixels. Reading difficulty and assistive technology still require user testing.
+Exact identifiers favour local BM25 for cost, privacy and latency. Informal queries justify offering vector search. Fewer calls reduce external processing, but carbon savings were not measured. The interface pairs colour with text. In Chrome the paired controls worked by keyboard and fitted widths of 768 and 1,024 pixels. Readability and assistive technology still need user testing.
 
 TABLE III
 Evidence for the sixteen learning outcomes
 
 | Outcome | Focus | Evidence |
 | --- | --- | --- |
-| LO1 | Apply principles | II-B explains similarity, token coverage and score normalisation. |
+| LO1 | Apply principles | II-B defines term coverage and cosine similarity. |
 | LO2 | Analyse problems | IV-A separates a location miss from a device mismatch. |
 | LO3 | Computation | III-C and Fig. 2 describe paired group resampling. |
-| LO4 | Evaluate literature | I links railway search, versioning and evidence sufficiency [2], [7], [8]. |
-| LO5 | Design constraints | II-A records which source formats and editions can be indexed. |
+| LO4 | Evaluate literature | I compares search and version control [2], [7], [8]. |
+| LO5 | Design constraints | II-A identifies file formats and edition limits. |
 | LO6 | Systems approach | Fig. 1 joins indexing, retrieval, generation and traceability. |
 | LO7 | Wider impacts | V-D weighs local lookup against remote computation. |
-| LO8 | Ethical concerns | III-A discloses the common origin of items and provisional grades. |
+| LO8 | Ethical concerns | III-A discloses the shared question writer and grader. |
 | LO9 | Manage risk | IV-B and V-A identify the missing edition comparison. |
 | LO10 | Security risks | II-C limits remote use and separates the protected study. |
 | LO11 | Inclusion and EDI | V-D tests keyboard selection and two viewport widths. |
@@ -182,7 +182,7 @@ Evidence for the sixteen learning outcomes
 | LO13 | Technologies | II-A and II-C connect PDF, DOCX, SQLite and Streamlit. |
 | LO14 | Management | III-B fixes the test plan. IV-D tracks calls and cost exposure. |
 | LO15 | Communication | Fig. 3 explains wording effects with matched questions. |
-| LO16 | Ongoing learning | V-D explains the rubric and display revisions after error analysis. |
+| LO16 | Ongoing learning | V-D uses 051 to reconsider the scoring rule. |
 
 ## Acknowledgment
 

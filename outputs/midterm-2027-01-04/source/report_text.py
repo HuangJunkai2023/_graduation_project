@@ -50,12 +50,12 @@ sub('RQ3. Evidence screening'),
 [
 sub('Source verification and error analysis'),
 'I plan to check all 100 reference decisions against the source material and manually score all 296 records using the same rubric, with configuration labels and prior grades hidden. I will document differences from the initial grades and their effect on the findings. I have seen the results, so this is a retrospective review by one reader.',
-'I will review errors introduced by later checks. Replaying the 64 Hybrid cases with the revised display rules withheld 12 answers, nine initially graded correct. I will check these against the originals, including alternative evidence for 008 and the symbol in 041.',
+'The display replay covered 62 Hybrid outputs from answerable questions and two partial responses to ambiguous questions. The revised rules held 11 and one respectively. Nine had initial full credit. I will check those cases against the sources, including the sign in 041.',
 'The older scans lack extractable text. I will keep the edition comparison at clause level unless I obtain usable, permitted copies. By Week 24 I will report the student review separately from the initial grades and document any changes to the conclusions.'
 ],
 [
 sub('Coverage and interpretation'),
 'The 64 answerable questions draw on five PDFs. All specify the standard and year, 52 directly and 12 through earlier turns. In a separate December diagnostic, each of 12 facts had four query forms. For the 12 plain-language queries without an identifier, BM25, Dense and Hybrid found 2, 8 and 9 target passages respectively. These selected cases test retrieval only.',
 'The cited passages supported 140 of the 141 claims in Hybrid answers. That measure overlooks missing facts. An answer can quote a correct passage and still omit the condition that determines when it applies. Whole-answer scoring therefore remains essential.',
-'Initial rankings differed on 006 and 069. With rankings fixed, the gate kept 320/320 candidate passages on answerable questions and 28/50 on unanswerable ones. In four further pairs, all eight passages passed, including four designed to lack a required fact. The model declined two of those four. A draft giving length when asked for mass led to a later display check.'
+'Initial rankings differed on 006 and 069. With rankings fixed, the gate kept 320/320 candidate passages on answerable questions and 28/50 on unanswerable ones. In four fixed-passage pairs, all eight questions passed, including four deliberately missing a required fact in the supplied text. The model declined two of those four. A draft giving length when asked for mass led to a later display check.'
 ]]

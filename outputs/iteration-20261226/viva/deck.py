@@ -262,7 +262,7 @@ def build(cards,draw):
         stamp=clock(elapsed)+"–"+clock(elapsed+card["seconds"]) if i<=MAIN else "备答"
         elapsed+=card["seconds"]
         script.extend([f"\n## {i:02d}　{card['title']}　{stamp}\n",card["en"]+"\n",card["cn"]+"\n",
-                       "依据见 "+card["source"]+"。"])
+                       "依据见 "+card["source"].rstrip(".。")+"。"])
     count=sum(len(t["en"].split()) for t in cards[:MAIN])
     script.insert(2,f"\n主讲英文共 {count} 词，预计 {clock(elapsed)}。按空格分词，数字、缩写和页间停顿需本人实际计时。")
     (HERE/"OCS_Viva_CN_EN_Script.md").write_text("\n".join(script)+"\n",encoding="utf8",newline="\n")

@@ -45,6 +45,7 @@ The [restoration receipt](../checks/restoration.json) records both checksums and
 $env:OPENBLAS_NUM_THREADS = '1'
 & $py -B -X utf8 "$dir\control_checks.py"
 & $py -B -X utf8 "$dir\screen_checks.py"
+& $py -B -X utf8 "$dir\replay_population.py"
 & $py -B -X utf8 "$dir\postcheck.py"
 & $py -B -X utf8 "$dir\analyse.py"
 & $docs -B -X utf8 "$dir\browser_check.py"

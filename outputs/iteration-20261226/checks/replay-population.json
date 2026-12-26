@@ -1,0 +1,74 @@
+{
+  "freeze": "929f09cbd8fa1add989543488045a3fbb92fc913014b7c545ed2741120865fe6",
+  "counts": {
+    "B1": {
+      "first_attempts": 80,
+      "answerable": 64,
+      "displayed": 64,
+      "displayed_answerable": 62,
+      "displayed_unanswerable": 2,
+      "withheld_answerable": 8,
+      "withheld_unanswerable": 1,
+      "withheld_previously_correct": 7,
+      "withheld": 9
+    },
+    "B2": {
+      "first_attempts": 80,
+      "answerable": 64,
+      "displayed": 55,
+      "displayed_answerable": 54,
+      "displayed_unanswerable": 1,
+      "withheld_answerable": 12,
+      "withheld_unanswerable": 1,
+      "withheld_previously_correct": 7,
+      "withheld": 13
+    },
+    "B3": {
+      "first_attempts": 80,
+      "answerable": 64,
+      "displayed": 64,
+      "displayed_answerable": 62,
+      "displayed_unanswerable": 2,
+      "withheld_answerable": 11,
+      "withheld_unanswerable": 1,
+      "withheld_previously_correct": 9,
+      "withheld": 12,
+      "answerable_without_output": [
+        "test-007",
+        "test-059"
+      ],
+      "unanswerable_with_partial_output": [
+        "test-079",
+        "test-080"
+      ],
+      "unanswerable_held": [
+        "test-079"
+      ]
+    },
+    "A1": {
+      "first_attempts": 80,
+      "answerable": 64,
+      "displayed": 65,
+      "displayed_answerable": 63,
+      "displayed_unanswerable": 2,
+      "withheld_answerable": 10,
+      "withheld_unanswerable": 1,
+      "withheld_previously_correct": 8,
+      "withheld": 11
+    },
+    "A2": {
+      "first_attempts": 80,
+      "answerable": 64,
+      "displayed": 64,
+      "displayed_answerable": 62,
+      "displayed_unanswerable": 2,
+      "withheld_answerable": 10,
+      "withheld_unanswerable": 1,
+      "withheld_previously_correct": 8,
+      "withheld": 11
+    }
+  },
+  "first_attempts": 400,
+  "displayed": 312,
+  "use": "Post-study check on surviving full and partial responses. No changes to first attempts or grades."
+}

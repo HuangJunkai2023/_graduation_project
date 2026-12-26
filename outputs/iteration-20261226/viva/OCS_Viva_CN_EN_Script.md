@@ -2,7 +2,7 @@
 
 英文主讲 19 页，含目录与四个过渡页。第 20 页起为隐藏备答。时长为练习分配，服从导师的实际安排。具体技术数字采用已冻结的初评和另行标识的补充实验。
 
-主讲英文共 834 词，预计 7:20。按空格分词，数字、缩写和页间停顿需本人实际计时。
+主讲英文共 829 词，预计 7:20。按空格分词，数字、缩写和页间停顿需本人实际计时。
 
 ## 01　A Study on a Large-Model-Based Intelligent Question-Answering System for the Overhead Contact System Field　0:00–0:16
 
@@ -74,7 +74,7 @@ A grade can be reused only for the same question, answer, claims, status and ord
 
 只有同一题的冻结信息、答案、主张、状态和有序证据都相同，才能共用一次评分。56 条重复记录对应 160 次，另 240 条各对应一次，因此是 296 条。制题和初评用了同一软件助手，虽然隐藏了配置名，仍可能存在共同偏差。涉及语义的分数都标为初评，等本人另行逐项复核。
 
-依据见 grading_audit.json and PROTOCOL_ADJUSTMENT.md. The intended manual procedure has not been completed.。
+依据见 grading_audit.json and PROTOCOL_ADJUSTMENT.md. The intended manual procedure has not been completed。
 
 ## 10　Results and limitations　3:13–3:18
 
@@ -134,11 +134,11 @@ What should a reader take away from these findings?
 
 ## 17　Stricter checks can also hide useful answers　6:10–6:42
 
-I replayed the newer checks on the sixty-four Hybrid responses to answerable questions. Twelve were held. Nine of those had previously received full credit. The separate Pro replay on the right illustrates a hold when an extracted symbol is uncertain. That is why the system explains the decision and keeps the source available. A hold alone is a poor measure of safety.
+The archived Hybrid outputs include sixty-two answers to answerable questions and two partial responses to ambiguous questions. The new screen would hold twelve outputs, nine previously graded correct. On the right, a separate Pro replay shows why an uncertain sign sends the reader back to the page. Counting holds alone cannot tell us how often they help.
 
-把新检查用在 64 条可答题的 Hybrid 存档回答上，12 条会被拦下，其中 9 条原先被初评为完整正确。右图另用 Pro 的独立回放说明抽取符号不清时的拦截，不属于左边统计的样本。因此界面要说明为什么暂缓展示，并且能回到原页。单数拦截次数不足以评价安全性。
+64 条 Hybrid 存档输出里，62 条来自可答题，2 条是歧义题的部分回答。新版检查会拦下 12 条，其中 9 条原先初评正确。右侧另用 Pro 的回放解释符号不清时为何需要看原页。还要检查有多少有用答案也被挡住了。
 
-依据见 Post-study replay · 64 archived B3 responses · Original manual verification remains outstanding。
+依据见 Display replay · 62 answerable + 2 ambiguous · 11 + 1 holds · See tables/display-population.csv。
 
 ## 18　What the current evidence supports　6:42–7:12
 

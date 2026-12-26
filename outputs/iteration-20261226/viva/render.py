@@ -59,6 +59,9 @@ def document_checks():
 
 def render():
     info=document_checks()
+    # Speaker notes are not on the projected PDF. Reuse a previous export only
+    # after verifying a fresh Office export has identical content and images.
+    previous=PDF.read_bytes() if PDF.is_file() else None
     overflow=[]
     pres=Dispatch("PowerPoint.Application").Presentations.Open(str(PPT),ReadOnly=True,Untitled=True,WithWindow=False)
     try:
@@ -78,6 +81,15 @@ def render():
     finally:
         pres.Saved=True
         pres.Close()
+    if previous:
+        with fitz.open(stream=previous,filetype="pdf") as old, fitz.open(PDF) as new:
+            same=len(old)==len(new) and all(
+                a.rect==b.rect and a.get_text()==b.get_text() and
+                a.get_pixmap(matrix=fitz.Matrix(2,2)).digest==b.get_pixmap(matrix=fitz.Matrix(2,2)).digest
+                for a,b in zip(old,new))
+        if same:
+            PDF.write_bytes(previous)
+            print("PowerPoint re-export matches every page. Retained original PDF bytes.")
     PRE.mkdir(exist_ok=True)
     outside=[]
     missing=[]

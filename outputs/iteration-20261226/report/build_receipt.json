@@ -1,7 +1,7 @@
 {
   "template_sha256": "5bf90d04ec795552b0855c6ed43a12395de5e2deacfebb56cb77c103af210a45",
-  "report_sha256": "04500afd40d4d300159b711a1a9de22e9a9a335f959b93fb07263c0ca2063e66",
-  "word_count": 3989,
+  "report_sha256": "064fddfb5e437aafeea9d75f4e20dd123b28d3527d3bb6dae36fe76057ee3e72",
+  "word_count": 3861,
   "modified_package_parts": [
     "word/_rels/document.xml.rels",
     "word/document.xml"
