@@ -1,6 +1,7 @@
 """Check the real presentation files, then test a clean offline extraction."""
 from narration import narratives
 from facts import OUT, read, write, audit
+from check_school import NAME as report_name, check as check_school
 from pathlib import Path
 import json, re, unicodedata, hashlib, tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -18,7 +19,9 @@ def inspect(root):
     checks=json.loads(read(root/'practice_checks.json'))
     assert sum(checks['timing']['target'])==285
     assert digest(root/'OCS_Offline_Demo.mp4')==checks['video']['sha256']
-    result={}
+    school=check_school(root/'school')
+    assert school==json.loads(read(root/'school/checks.json'))
+    result={'report_pages':len(school['pages'])}
     for tag,rows in zip(['EN','Explained'],narratives()):
         name='OCS_Midterm_Progress_'+tag
         path=root/(name+'.pptx')
@@ -66,6 +69,8 @@ def main():
         files+=['OCS_Midterm_Progress_'+tag+ext for ext in ['.pptx','_Script.pdf','_Script.md']]
     files+=[f'previews/{n:02}.png' for n in range(1,18)]
     files+=['source/'+f for f in ('facts.py','design.py','narration.py','produce.py','check_slides.py','practice.py','release.py','library.png','talk.txt')]
+    files+=['school/'+report_name+ext for ext in ('.docx','.pdf')]
+    files+=['school/checks.json','source/school_report.py','source/check_school.py']
     report=inspect(OUT)
     report['sha256']={f:digest(OUT/f) for f in files}
     write(OUT/'release_checks.json',json.dumps(report,ensure_ascii=False,indent=2)+'\n')

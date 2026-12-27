@@ -2,7 +2,7 @@
 
 **现场打开 [OCS_Midterm_Progress_EN.pptx](OCS_Midterm_Progress_EN.pptx)**。英文讲 5 分钟，停在第 8 页，中文问答 3–5 分钟。建议提前打开 [17 页投影 PDF](OCS_Midterm_Progress_EN.pdf)，问答时在 PDF 页码框直接跳转。别把含备注的讲稿投给评委。
 
-按群通知另带两份交大版中期检查报告纸质件。原报告在项目的 `outputs/midterm-2027-01-04/school/5.2023115799_黄俊凯_中期检查报告.pdf`，本次未改动或打包报告。
+按群通知携带两份纸质中期检查报告。使用本包 school 目录中的 [五页黑白打印版](school/5.2023115799_黄俊凯_中期检查报告.pdf) 或 [Word 原件](school/5.2023115799_黄俊凯_中期检查报告.docx)。按实际填写封面日期，依据教务登记或签署版开题材料核实第 2 页的题目来源和题目类型。第 5 页由本人和导师分别签字并填写日期。若使用 Word 修改，先重新导出并检查页数和签字区。
 
 ## 排练
 
@@ -42,7 +42,9 @@
 
 ## 本机重建
 
-离线展示无需联网、密钥或 Python。压缩包只含演示和排练材料、局部出处图、构建脚本和检查记录。完整重建需要原项目目录、交大模板、旧版素材、冻结记录、原录屏及本机的 Python 依赖、PowerPoint、浏览器、SAPI 语音和 Presentations 检查工具。请在项目根目录用 PowerShell 执行下列命令。重建会更新本目录的同名输出，手工改稿请先另存。
+报告沿用学院附件二。第 2 页展示 12 月 Flash 回放与 Q041 检索对比。第 3 页列出进度，并解释 296 条评分怎样覆盖 400 次首次运行。第 4 页是 11 月主实验和单独的双版条款比较，第 5 页为后续计划、局限和 12 月补充结果。第 22–23 周安排是建议的计划。含标准原文节选，仅供获准的答辩和审阅使用。
+
+离线展示无需联网、密钥或 Python。压缩包只含中期报告、演示和排练材料、局部出处图、构建脚本和检查记录。完整重建需要原项目目录、交大模板、旧版素材、冻结记录、原录屏及本机的 Python 依赖、PowerPoint、浏览器、SAPI 语音和 Presentations 检查工具。请在项目根目录用 PowerShell 执行下列命令。重建会更新本目录的同名输出，手工改稿请先另存。
 
 ```powershell
 $src = 'outputs/midterm-2027-01-04/progress-edition/source'
@@ -52,5 +54,7 @@ foreach ($task in @('produce','check_slides','practice','release')) {
     if ($LASTEXITCODE) { throw "$task failed" }
 }
 ```
+
+上述命令使用已经导出的中期报告。若需重新生成未签字的报告，在 practice 之后、release 之前用安装了 python-docx 的 Python 运行 source/school_report.py。它读取项目内 12 月的 expansion/school 底稿及本目录下的 PPT，覆盖本包 school 中的 Word 副本。再用 Microsoft Word 导出同名 PDF，运行 source/check_school.py 检查页数、文字、表格及黑白输出。已签署或手工修改的文件请另存。
 
 presentation_checks.json 记录两版的版面和文件检查。封面的原模板装饰有四处越界提示，保留模板裁切，投影预览未见文字遮挡。practice_checks.json 记录合成语音估时和录屏帧数。release_checks.json 记录讲稿比对和文件摘要，打包后程序会独立解压再检查。

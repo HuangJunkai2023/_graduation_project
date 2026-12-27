@@ -1,4 +1,5 @@
 {
+  "report_pages": 5,
   "EN": {
     "bilingual_pairs_checked": 58,
     "script_pages": 18,
@@ -13,7 +14,7 @@
   },
   "qa_questions": 36,
   "sha256": {
-    "README.md": "43e9494496d1d33ce86f3d54c95f46121ca97e839bbb340b2577ed70d739e90c",
+    "README.md": "8b89b0a9172551e65b2021aacf5d177cdf2b1455be1421534340abe3e39059e3",
     "Overview.png": "179402566d4f5fd70b448a600d35ade294d8a9c475ab8cbf9632fd1b8e087f9c",
     "OCS_Midterm_Progress_EN.pdf": "6ff185cd293aae17455a8c471c516f966143ad86366f7b6ac5d898a5879ecef6",
     "OCS_Offline_Demo.mp4": "30588840a79e0a7b340b1a88174d4267241fea033068303f1700c5e547e1fef8",
@@ -50,8 +51,13 @@
     "source/produce.py": "531724280170cc9e2b06f0e1c9f51ebb763e7e133229df016ccbfb6002025299",
     "source/check_slides.py": "b00458355a2e643f71517ca9f006fb2fd1746b34a8583d97d4bf569712300c08",
     "source/practice.py": "0641e9d9a45291befd4f1189bab5ca71d0d1794d6f62ab5f32f924f6707020e4",
-    "source/release.py": "44e709e5dac3778552a7367ca6b1bc05f77b7abc46f7911d902137fc3a02ae04",
+    "source/release.py": "ad595344c76ac07ea0619417f2b63f966e03134c3282e1b031da91d5c7e5415a",
     "source/library.png": "09993de897a126ad30957c70921b0c6200a61d8019b90165a79fba7a90acbcaa",
-    "source/talk.txt": "655fb8e944d882b14371efd83c9b9947046dcfde3df0441468d1e153f5903ad9"
+    "source/talk.txt": "655fb8e944d882b14371efd83c9b9947046dcfde3df0441468d1e153f5903ad9",
+    "school/5.2023115799_黄俊凯_中期检查报告.docx": "d36d48862bc4e7003d8acc83b8c79f2ddbfdeed3d090526fb4cb64497d511d20",
+    "school/5.2023115799_黄俊凯_中期检查报告.pdf": "5d5f0e6644913e633efea2899a218bf94e4b53f21694d0f767cf0a5c1dc132b3",
+    "school/checks.json": "a1071e110b56038cd9479404d578626e60f39b308300e5936f89067e7eebbe59",
+    "source/school_report.py": "db683324710d5f6d81198f191f0aa008875193d4dfd7fae10a2716761ab33877",
+    "source/check_school.py": "b3202c05ddbeb91b3d1ba31b7f0d213d0d78b5b44977b9581602361eb66bf14d"
   }
 }
