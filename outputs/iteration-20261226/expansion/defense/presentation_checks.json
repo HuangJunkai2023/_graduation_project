@@ -1,6 +1,6 @@
 {
   "OCS_Midterm_Flash_EN": {
-    "reference": "4c530d8909e17d8484f13169605205818b4bf73740ad3140e169e64388543882",
+    "reference": "cedde5ce16c255dc28fb0d0b6da88d8d73d0e8acb8e1af1803b9efe3bc6cc2d9",
     "slides": 17,
     "live": 8,
     "hidden": 9,
@@ -65,7 +65,7 @@
     "words": 462,
     "overflow": [],
     "clipped": [],
-    "sha256": "2e37b2ba54888f62a5fb6d141b7e351b119fac7c37b7538cd3fa16c617a92506",
+    "sha256": "40ef878e6e8ba8ba53866ca3e735ae9a2e564388a4dc43d91c61254bc4bb1847",
     "pdf_sha256": "2778b01e9688c9aa97e7f710631f072cc30f97ba9ca9fb62b67c6bfc40aaec50"
   },
   "OCS_Viva_Flash_EN": {
