@@ -6,23 +6,23 @@ Good morning. I’m Junkai Huang. I’ll show you the system I built, how I test
 先指前两行的成品，然后沿着状态列往下看。讲到人工复核时停一下。
 Readers can now ask a question in Chinese about railway overhead line standards and open the page behind the answer.
 我做的是接触网标准问答系统。读者可以直接用中文提问，再点开回答所依据的原文页。
-I’ve built the library, connected it to the application and run the planned tests. I still need to review the grades. Let’s start with the library.
-目前我已经建好资料库，打通了从提问到查看原文的整个流程，也跑完了计划中的对照实验。评分还需要我本人复核。先来看资料库是怎么建起来的。
-# 3 | From source files to searchable passages | 35
+I’ve built the library, connected it to the application and run the planned tests. I still need to review the grades. The library has one edition of each standard. Let’s start with the library.
+目前我已经建好资料库，打通了从提问到查看原文的整个流程，也跑完了计划中的对照实验。评分还需要我本人复核。库里每份标准目前也只有一个版本。先来看资料库是怎么建起来的。
+# 3 | From source files to searchable passages | 30
 先看左边筛选过程，再指右侧真实界面上的三个计数。15 个原文件中有一本合订本，入选的 11 个分部分标准有各自编号。
 I screened over a thousand files, excluding duplicates, drafts and unreadable scans. I selected twenty-five standards for this experiment. Readers can add more later.
 我从一千多份 PDF 和 Word 文件开始筛选。里面有重复文件、草稿，还有很难提取正文的扫描件。这次实验选了二十五份标准，以后还可以继续添加。
 I split them into 3,341 passages. Each keeps its edition and source location so readers can check the original.
 我把它们拆成了三千三百四十一段短文本。每一段都保留了版本和在原文件里的位置。这样用户看到回答以后，就能回到原文核实。
-# 4 | How the system finds evidence | 45
+# 4 | How the system finds evidence | 55
 顺着流程读。讲检索时点出右边三种做法。最后明确 DeepSeek 负责根据筛出的材料起草回答。
 How accurate must a measuring instrument be? My program checks the requested edition before searching.
 假设我问，测量仪器的精度要达到什么要求？程序先核对我指定的版本，再去找相关段落。
-I implemented three search methods. BM25 looks for matching words like “accuracy”. Dense turns the question and each passage into lists of numbers to compare their meaning. Hybrid combines the two scores.
-我实现了三种检索方法。BM25 找相同的词，比如“精度”。Dense 把问题和段落分别变成一串数字，用它们比较意思是否接近。Hybrid 把这两种分数合起来。
-My program screens the top five passages. If none looks relevant, it stops. Otherwise, DeepSeek writes an answer from the passages that pass. My program then checks the citations.
-程序把排在最前面的五段再筛一遍。如果没有一段看起来相关，就停下来。否则，DeepSeek 根据筛出来的原文写回答，程序再检查它的引用。
-# 5 | A question, an answer and the original page | 55
+I implemented three search methods. BM25 uses Jieba to split Chinese text into words and rewards rare matches like “accuracy”. For Dense search, BGE-M3 turns text into vectors. I compare their directions to estimate similarity. Hybrid combines the two scores.
+我实现了三种检索方法。BM25 这一路用结巴分词，匹配到“精度”这样的少见词时得分更高。Dense 这一路用 BGE-M3 把文字变成向量，程序再比较向量的方向，看意思有多接近。Hybrid 把这两种分数合起来。
+The Evidence Gate screens the top five passages. If none looks relevant, it stops. Otherwise, DeepSeek writes an answer from the passages that pass. My program then checks the citations.
+证据门控会把排在最前面的五段再筛一遍。如果没有一段看起来相关，就停下来。否则，DeepSeek 根据筛出来的原文写回答，程序再检查它的引用。
+# 5 | A question, an answer and the original page | 50
 按编号指图，绿色区域是回答，来源 1 对应下方的原件。给评委几秒钟看“缓慢施加”和“破损”。截图来自 12 月 26 日 Flash 回放。
 Here’s a real example. Look at the question above. During a bolt test, how should I apply the turning force, and what should I check afterwards?
 这是系统一次实际运行的画面。请看上方的问题。做紧固力矩试验时，应该怎样给螺栓施加力矩，之后又要检查什么？
@@ -30,13 +30,13 @@ The system found five passages in the 2020 edition I requested. In green, the an
 我指定了二〇二〇年版。系统在这个版本中找到了五段。绿色区域是回答，提到要缓慢施加力矩，并检查零件有没有破损。
 How can I check that? I open the citation. It takes me to page six of the PDF. At the bottom, you can see both instructions in clause three point four. I can now check the answer against the standard myself.
 我怎么核对？点开引用就能找到 PDF 第六页。请看最下方的原文，刚才那两点都能在第 3.4 条里找到。这样读者就能自己对照标准核实回答。
-# 6 | When the program misreads a symbol | 40
+# 6 | When the program misreads a symbol | 35
 先指原文和两个不同符号，再指右侧警告。新检查用于生成后的展示环节，与生成前的门控分开。十一月正确回答来自存档，右图是十二月单独回放。
 Checking the original page helped me spot a problem. Look at the green sign. The PDF requires accuracy better than plus or minus three percent. My program copied that sign as the Chinese character in red.
 核对原件时，我发现了一个问题。请看绿色的正负号。PDF 中写的是“精度优于正负百分之三”，程序提取文字时把正负号读成了红色的汉字“士”。
 I added a warning when numbers, symbols or units don’t match. It even blocked a correct saved answer because the extracted text was wrong.
 我加了一步检查，核对数值、符号和单位。对不上时，系统会提醒用户。可我拿以前保存的正确回答试了一遍，它也被拦住了。这次出错的是提取出来的文字。
-# 7 | What the first tests showed | 45
+# 7 | What the November tests showed | 50
 指顶行区分开发题和测试题，左图先解释命中，再报数字。右边两个四次指不同请求，不能相加。底部评分局限必须说明。
 I used twenty questions to choose settings, then ran eighty other questions five ways. That gave four hundred first attempts.
 我用二十道题选参数，然后用五种设置分别跑另外八十道题，一共记录四百次首次运行。

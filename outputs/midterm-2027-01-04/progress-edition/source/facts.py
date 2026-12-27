@@ -14,6 +14,7 @@ BASE=E/'defense/OCS_Midterm_Flash_EN.pptx'
 TEMPLATE=ROOT/'docs/交大ppt模板-1.pptx'
 CORPUS=ROOT/'outputs/research/corpus'
 sys.path.insert(0,str(O/'source'))
+sys.path.append(str(E))
 from panel_deck import check_sources
 def read(p):return p.read_text('utf-8-sig')
 def write(p,t):p.write_text(t,encoding='utf8',newline='\n')
