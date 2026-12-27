@@ -4,17 +4,21 @@ Slides 1–8 form the five-minute talk. Use slides 9–13 only for questions.
 
 ## 01　0:00–0:16　Midterm presentation
 
-Good morning. I’m Junkai Huang. My system answers questions about railway overhead line standards.
+Good morning. I’m Junkai Huang.
 
-If it cites the right page, can we trust the answer?
+First, I’ll show you how my system answers questions about railway overhead line standards.
+
+Then I’ll explain how I tested it.
 
 ## 02　0:16–0:44　A working system for 25 standards
 
-I indexed twenty-five standards. How should I tighten a bolt during a torque test?
+My system now searches twenty-five standards. Here’s an example. How should I tighten a bolt?
 
-My system sends relevant passages from the requested edition to DeepSeek.
+The green answer says to apply torque slowly and check for damage.
 
-The green answer says to apply torque slowly and check for damage. Click the citation, and both instructions appear on page six.
+The citation takes us to page six. Both instructions are there.
+
+Does a correct citation guarantee a correct answer?
 
 ## 03　0:44–1:31　When a symbol needs a second look
 

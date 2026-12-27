@@ -115,8 +115,8 @@ write('大白话项目手册.md','\n\n'.join(md))
 card="""<aside><b>英文主讲 4:35　　中文问答 3–5 分钟　　交大报告纸质两份</b><br>1 月 4 日暂定，核实教室、场次、签字和填表信息。只共享放映窗口。</aside>
 <h2>8 页主讲节奏</h2>"""
 for i,word in enumerate([
-    'If it cites the right page, can we trust the answer?',
-    '003. Point to the answer, then clause 3.4 on PDF page six.',
+    'First show how the system answers a question. Then explain the tests.',
+    'Q003. Point to the answer and page six. Does a correct citation guarantee a correct answer?',
     '041. The answer was correct. The check used text that had lost the ± sign.',
     'Read B3 across. A1 drops the year check. A2 skips the relevance screen.',
     'Q041. Words, vector directions, then both. Compare % with N·m.',

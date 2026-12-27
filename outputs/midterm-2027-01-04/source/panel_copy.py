@@ -3,14 +3,14 @@
 # Title, target seconds (including the slide change), English, Chinese, delivery cue, source locator.
 ROWS = [
 ("Midterm presentation", 16,
-"Good morning. I’m Junkai Huang. My system answers questions about railway overhead line standards. If it cites the right page, can we trust the answer?",
-"各位老师好，我是黄俊凯。我做了一套接触网标准问答系统。今天我想请大家一起看一个问题。如果系统引用的页码是对的，答案就一定可信吗？",
-"问完停半拍，让评委带着这个问题看两个例子。下午场改用 Good afternoon。",
+"Good morning. I’m Junkai Huang. First, I’ll show you how my system answers questions about railway overhead line standards. Then I’ll explain how I tested it.",
+"各位老师好，我是黄俊凯。下面我先通过一个实例，展示我开发的接触网标准问答系统是怎么回答问题的。接着，我会介绍我是怎么测试这套系统的。",
+"说完 First 稍作停顿。说完测试安排就翻页，下一页直接展示系统。下午场改用 Good afternoon。",
 "Project title and objectives. ELEC3801 Project Proposal Form, pp. 1–2. SWJTU presentation template, cover."),
 ("A working system for 25 standards", 28,
-"I indexed twenty-five standards. How should I tighten a bolt during a torque test? My system sends relevant passages from the requested edition to DeepSeek. The green answer says to apply torque slowly and check for damage. Click the citation, and both instructions appear on page six.",
-"我把二十五份标准建成了索引。这里，读者想知道做紧固力矩试验时，螺栓该怎么拧。系统先找到指定版本，再把相关段落交给 DeepSeek。绿色回答里说，要缓慢施加力矩，还要检查有没有破损。点开引用，翻到 PDF 第六页，这两点在原文里都能找到。",
-"先指左上绿色回答，再指下面第 3.4 条中的“缓慢施加”和“破损”。右边是英文节译。截图来自 12 月 Pro 回放。",
+"My system now searches twenty-five standards. Here’s an example. How should I tighten a bolt? The green answer says to apply torque slowly and check for damage. The citation takes us to page six. Both instructions are there. Does a correct citation guarantee a correct answer?",
+"目前，这套系统已经能检索二十五份标准。拿屏幕上这道题来说，做紧固力矩试验时，螺栓该怎么拧？请看绿色的回答，它说要缓慢施加力矩，还要检查有没有破损。点开引用，就能看到下方 PDF 第六页的原文，这两点都能核实。那么，引用找对了，答案就一定对吗？",
+"先指上方问题，再指绿色回答和下方第 3.4 条。问完最后一句，停半拍再翻页。右侧是英文节译。截图来自 12 月 Pro 回放。",
 "TB/T 2074-2020, clause 3.4, PDF p. 6 (printed p. 2). December V4 Pro replay, test-003. Corpus manifest and closing-v1 index. English wording summarises the Chinese text."),
 ("When a symbol needs a second look", 47,
 "How accurate must the tester be? The PDF says “better than plus or minus three percent”. In November, Flash got it right. But look at the sign. During text extraction, it became a Chinese character. My new check compared the saved answer with that faulty text. The symbols didn’t match, so it blocked a correct answer. In a separate December replay, the warning tells readers to check the PDF. Of twelve replies blocked overall, nine had initially been marked correct.",
@@ -74,8 +74,8 @@ assert all('|' not in v and '\n' not in v for row in ROWS for v in row if isinst
 
 
 BREAKS = [
-    ["If it cites"],
-    ["My system sends", "The green answer"],
+    ["First, I’ll show","Then I’ll explain"],
+    ["The green answer", "The citation takes", "Does a correct citation"],
     ["But look at the sign.", "In a separate December replay"],
     ["B1 matches", "A1 allows", "The same AI wrote"],
     ["BGE-M3 turns", "Hybrid averaged", "BM25 led by one"],

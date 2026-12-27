@@ -12,9 +12,9 @@
   "native_layout_warnings": [],
   "template_source_sha256": "1550eb53f954d44b48b253076114382135769367301705c0dafe27768c796794",
   "files": {
-    ".pptx": "4c530d8909e17d8484f13169605205818b4bf73740ad3140e169e64388543882",
+    ".pptx": "cedde5ce16c255dc28fb0d0b6da88d8d73d0e8acb8e1af1803b9efe3bc6cc2d9",
     ".pdf": "0ee835c65c5d644c80fb1bf5785c2551c391f1fb537b8ebce86c20e7befca5a4",
-    ".md": "4d24b6db0a66307c2790dcc6f33f7078780237afc949bdbfd9aa98273f92515a"
+    ".md": "b47f3db615d8f8202993b3777c83fb04e00c90645f3c329ee6c212717dc9fa55"
   },
   "integrity": {
     "findings": 0,
