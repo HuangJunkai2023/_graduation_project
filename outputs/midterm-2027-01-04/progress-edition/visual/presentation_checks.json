@@ -1,0 +1,38 @@
+{
+  "EN": {
+    "sha256": "8f65d4c3cf3c9066d839148d0da343a0b1ed4d30589e8c4830e06140c874bc38",
+    "layout_geometry": {
+      "findings": 0,
+      "original_cover_warnings": 4
+    },
+    "package_integrity": {
+      "findings": 0,
+      "original_cover_warnings": 0
+    },
+    "charts": 3,
+    "tables": 7,
+    "overflow": [],
+    "minimum_notes_clearance_pt": 113.8,
+    "bilingual_notes": 17,
+    "visible": 8,
+    "hidden": 9
+  },
+  "Explained": {
+    "sha256": "66b10b43a76d6933522778824b75be1393f8f65cee8e56b101b1ebbc94cbedd9",
+    "layout_geometry": {
+      "findings": 0,
+      "original_cover_warnings": 4
+    },
+    "package_integrity": {
+      "findings": 0,
+      "original_cover_warnings": 0
+    },
+    "charts": 3,
+    "tables": 7,
+    "overflow": [],
+    "minimum_notes_clearance_pt": 113.8,
+    "bilingual_notes": 17,
+    "visible": 8,
+    "hidden": 9
+  }
+}

@@ -8,7 +8,7 @@ import openpyxl
 from io import BytesIO
 
 def run():
-    helper=Path.home()/'.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools'
+    helper=max((Path.home()/'.codex/plugins/cache/openai-primary-runtime/presentations').glob('*/skills/presentations/container_tools'),key=lambda f:f.parents[2].name)
     output=OUT/'previews'
     output.mkdir(exist_ok=True)
     result={}
@@ -20,7 +20,7 @@ def run():
         for check in ['layout_geometry','package_integrity']:
             cmd=[sys.executable,'-B','-X','utf8',str(helper/f'inspect_presentation_{check}.py'),str(path)]
             if check=='layout_geometry':
-                cmd+=['--expected-slide-count','17','--cover-exhibit-source',str(BASE)]
+                cmd+=['--expected-slide-count','17','--cover-role','preserve','--cover-exhibit-source',str(BASE)]
             obj=json.loads(subprocess.check_output(cmd))
             print(variant,check,obj['finding_count'],str(obj.get('findings'))[:600],flush=True)
             assert obj['finding_count']==0 and all(w['slide']==1 and w['kind']=='object_outside_slide_boundary' for w in obj.get('warnings',[]))

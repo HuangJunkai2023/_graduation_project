@@ -1,0 +1,35 @@
+{
+  "timing": {
+    "voice": "SAPI Zira -2, synthetic, not student rehearsal",
+    "seconds": [
+      9.97,
+      24.71,
+      26.42,
+      52.79,
+      44.57,
+      29.1,
+      46.89,
+      22.28
+    ],
+    "total": 256.73,
+    "target": [
+      10,
+      30,
+      30,
+      55,
+      50,
+      35,
+      50,
+      25
+    ]
+  },
+  "video": {
+    "frames": 990,
+    "seconds": 33,
+    "source_start": 127,
+    "source_end": 160,
+    "sha256": "30588840a79e0a7b340b1a88174d4267241fea033068303f1700c5e547e1fef8",
+    "silent": true
+  },
+  "questions": 36
+}
