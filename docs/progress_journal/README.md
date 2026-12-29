@@ -13,7 +13,7 @@
 | [15](WEEK_15.md) | Evidence Gate 与引用检查 | 用同一条引文检验换对象、漏条件和边界变化，核对 050 与两组实际保留数。[本周证据](evidence/week15/README.md) |
 | [16](WEEK_16.md) | M3 系统集成 | 12 月 23 日[本机浏览器检查](evidence/week16/browser_2026-12-23.json)，14 步，学生核对中。 |
 | [17](WEEK_17.md) | M4 冻结核验与交大中期准备 | 12 月 28–29 日[中期图例、开发集选参与版本对照](evidence/week17/README.md)。英文稿待本人核对。 |
-| [18](preparation/Week_18.md) | Symposium 与五组实验 | 单列真实参会情况、400 个首次记录与 9 个恢复记录。 |
+| [18](preparation/Week_18.md) | Symposium 与五组实验 | 英文预备稿含两道重试案例。待当周补入实际核查和活动记录，交大中期与 Leeds Symposium 分开写。 |
 | [19](preparation/Week_19.md) | 检索与版本 | 解释 008 替代证据，区分版本检索与完整回答。 |
 | [20](preparation/Week_20.md) | M5 答案及消融分析 | 分清 64 道可答题、141 条引用陈述和 80 道测试题的分母。 |
 | [21](preparation/Week_21.md) | M6 报告与演示 | 核实本次报告、16 项 LO、本人视频及 Portfolio 的实际状态。 |
