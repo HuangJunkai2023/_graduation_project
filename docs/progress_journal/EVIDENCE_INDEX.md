@@ -216,3 +216,7 @@ These are assistant-prepared technical records. They do not establish student ho
 ## Week 16 · 26 December 2026
 
 [E16-02 to E16-05](evidence/week16/2026-12-26.md) document the isolated demo, browser and display checks, the student review workflow and a separate diagnostic. The 23 December draft, submitted entries and weekly plan remain unchanged. No student hours, human decisions or supervisor approvals are inferred.
+
+## Week 17 · 28–29 December 2026
+
+[E17-01 to E17-03](evidence/week17/README.md) cover the revised SWJTU midterm example, the November archive comparison and the local word-coverage check. The archived scores retain their original date. No personal rehearsal, human grading or Symposium attendance is inferred.
