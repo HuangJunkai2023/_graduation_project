@@ -253,25 +253,9 @@ for i in (10,11):
     for p in paras[i][2:]:
         setspace(p._p,301,82)
 
-# Retain the official signature labels and provide clear spaces for handwriting.
-rows[10].height=Pt(249)
-rows[11].height=Pt(254)
-sig=doc.paragraphs[-1]
-sig.clear()
-fmt=sig.paragraph_format
-fmt.tab_stops.clear_all()
-fmt.tab_stops.add_tab_stop(Pt(251))
-fmt.space_before=Pt(16)
-fmt.keep_together=True
-fmt.space_after=Pt(0)
-fmt.line_spacing=Pt(28)
-for i,name in enumerate(('学生（签字）','指导教师（签字）')):
-    if i:
-        sig.add_run().add_break()
-    run=sig.add_run(name+'：\t       年        月        日')
-    run.font.size=Pt(11)
-    run.font.name='Times New Roman'
-    run._r.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'宋体')
+# Keep the original Annex 2 signature paragraph untouched at the template position.
+rows[10].height=Pt(292)
+rows[11].height=Pt(298.4)
 doc.core_properties.title='西南交通大学-利兹学院毕业设计（论文）中期报告'
 doc.core_properties.subject='基于大模型的接触网领域智能问答系统研究'
 doc.core_properties.author='黄俊凯'
