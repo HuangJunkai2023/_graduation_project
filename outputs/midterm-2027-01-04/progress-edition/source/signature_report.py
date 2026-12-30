@@ -11,6 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from docx import Document
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
@@ -144,8 +145,64 @@ assert len(date_runs)==2 and not date_runs[1].text
 date_runs[1].text='2026 年 12 月 30 日'
 edit(3,1,'The project aims to help readers verify answers against the requested edition of an overhead contact system (OCS) standard. In Q003, the cited clause specifies how to apply torque and what damage to check for.')
 edit(3,5,'Q041 asks about instrument accuracy. Two passages on the same page describe different quantities.')
-edit(4,2,'The retrieval-augmented generation (RAG) system links answers to source pages. All five configurations have been tested. The Week 17 milestone remains open because the frozen questions still require human review.')
-edit(4,12,'All 252 software tests passed in a clean environment on the same computer. These tests check the software, while the study evaluates the answers.')
+edit(4,1,'Week 17 progress as of 30 December 2026')
+edit(4,2,'The system works and all five configurations have run on the same 80 questions. The Week 17 milestone remains open. I still need to verify 100 questions and 296 grading records by Week 20.')
+edit(4,3,'Table 1.  ','Gantt chart of planned work (black bars) and actual progress at Week 17.')
+with (ROOT/'开题材料/进度计划.csv').open(encoding='utf-8-sig') as src:
+    plan={r['id']:(int(r['start_week']),int(r['end_week'])) for r in csv.DictReader(src)
+          if r['id'] in {f'T{i:02}' for i in range(6,16)}}
+tasks=[
+    ('T06','Corpus and index','25 standards'),
+    ('T07','Benchmark','Review pending'),
+    ('T08','Edition filter','Implemented'),
+    ('T09','Evidence Gate','Implemented'),
+    ('T10','Integration','Operational'),
+    ('T11','Tuning and freeze','Provisional'),
+    ('T12','Evaluation','400 runs complete'),
+    ('T13','Final report','Draft in progress'),
+    ('T14','Video','Planned'),
+    ('T15','Submission','Planned')]
+weeks=list(range(9,25))
+data=[['Task / week',*map(str,weeks),'Status at W17']]
+data.extend([[name,*['']*16,status] for _,name,status in tasks])
+chart=table([92]+[12]*16+[96],data,left=(0,17),sz=19,lh=231)
+def attr(parent,tag,**atts):
+    el=OxmlElement('w:'+tag)
+    for k,v in atts.items():
+        el.set(qn('w:'+k),v)
+    parent.append(el)
+for m in chart.find('.//'+qn('w:tblCellMar')):
+    m.set(qn('w:w'),'0' if m.tag in (qn('w:left'),qn('w:right')) else '25')
+for i,tr in enumerate(chart.findall(qn('w:tr'))):
+    for j,tc in enumerate(tr.findall(qn('w:tc'))):
+        pr=tc.find(qn('w:tcPr'))
+        if j==17:
+            attr(tc.find('.//'+qn('w:pPr')),'ind',left='100')
+        if not 1<=j<=16:
+            continue
+        week=weeks[j-1]
+        start,end=plan[tasks[i-1][0]] if i else (17,17)
+        borders=pr.find(qn('w:tcBorders'))
+        if borders is None:
+            borders=OxmlElement('w:tcBorders')
+            pr.append(borders)
+        if i:
+            for edge in ('top','bottom'):
+                attr(borders,edge,val='single',sz='10',color='FFFFFF')
+        if week==17:
+            for edge in ('left','right'):
+                attr(borders,edge,val='single',sz='5',color='000000')
+        if start<=week<=end:
+            attr(pr,'shd',val='clear',fill='000000')
+        rp=tc.find('.//'+qn('w:rPr'))
+        rp.find(qn('w:sz')).set(qn('w:val'),'17')
+        if not i and week==17:
+            rp.find(qn('w:color')).set(qn('w:val'),'FFFFFF')
+replace_table(4,chart)
+edit(4,6,'Of 1,051 files screened, 138 were candidates and 27 editions were eligible. The index covers 25 standards in 15 files, including one volume with 11 numbered parts.')
+edit(4,9,'SQLite links each passage and vector to its edition and source. Citations identify the PDF file page or the Word paragraph or table.')
+edit(4,11,'On 23 December, the system asked which standard “the minimum length” referred to. After clarification, no passage passed the gate, so it stopped before generation.')
+edit(4,12,'All 252 software tests passed. Answer quality requires separate review.')
 # Under the outer form, continue the same section with a project-specific design page.
 newrow=deepcopy(rows[6]._tr)
 sec=newrow.find(qn('w:tc'))
