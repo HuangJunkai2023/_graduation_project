@@ -170,7 +170,18 @@ legend(c,3,'Streamlit library with 25 standards, 3,341 passages and 3,341 vector
 prose(c,'SQLite links each passage and BGE-M3 vector to a standard, edition and source location. PDF citations use file pages because printed numbering can restart in a collection. Word citations identify a paragraph or table.')
 section(c,'Integration checks')
 prose(c,'In a browser test on 23 December, a reader asked for “the minimum length” after discussing two standards. The application asked which standard to use. After selection, no passage passed the relevance check. The system stopped before calling the model.')
-prose(c,'All 252 software tests passed in a clean environment on the same computer. The next section evaluates answer quality separately.')
+prose(c,'All 252 software tests passed in a clean environment on the same computer. Figure 4 shows how the implemented components work together.')
+
+# Keep progress and the evaluation separate. The December reader adds a post-generation check.
+from pipeline_figure import pipeline
+c = continued(rows[5],'二、毕业设计（论文）整体安排及进度（续）')
+section(c,'Implemented question-answering pipeline')
+prose(c,'The application builds the index when a standard is imported. Each new question searches the stored passages. The dashed boxes show where the system can pause or stop.',after=60)
+pipeline(c)
+legend(c,4,'Implemented workflow with edition checking and the Evidence Gate enabled.')
+section(c,'Tracing a question through the system')
+prose(c,'For the bolt test in Fig. 1, the reader specified TB/T 2074-2020. Hybrid search returned five passages and all five passed the gate. DeepSeek Flash cited the definition in clause 3.4. Opening the citation took the reader to PDF page 6.',after=65)
+prose(c,'The Evidence Gate decides which passages can reach the model. The December application also checks the draft before display. A warning at this later stage can therefore appear even when all five passages passed the gate.',after=45)
 
 # An additional row for each continuation keeps the form boundaries and the original order.
 c = continued(rows[5],'三、毕业设计（论文）已完成的研究部分')
@@ -204,14 +215,14 @@ prose(c,'Two questions illustrate why a reader needs access to the original page
 section(c,'Q041. A correct answer can trigger a warning')
 photo(c,media['instrument'],365,'The original standard prints the plus-or-minus sign before 3%.')
 photo(c,case.read_bytes(),365,'A Flash replay withholds the answer and directs the reader to verify the symbol on the page.')
-legend(c,4,'TB/T 2074-2020, clause 5.6.2, and the December warning for Q041.')
+legend(c,5,'TB/T 2074-2020, clause 5.6.2, and the December warning for Q041.')
 prose(c,'The original page says “better than ±3%”. The extracted text contained the Chinese character “士” in place of “±”. The November answer preserved the correct sign. A later display check flagged the mismatch when applied to the saved reply, without making another model call.')
 prose(c,'This check runs after generation. It can direct readers back to the source, but it can also hide a correct answer. It is separate from the Evidence Gate evaluated in RQ3.')
 section(c,'Q050. The same number refers to two different devices')
 photo(c,media['shift'],335,'Clause 4.10.5 sets a minimum of 600 mm on each side.')
 photo(c,media['lift_title'],105,'Clause 4.10.11 concerns a lifting and shifting device.')
 photo(c,media['lift'],375,'Clause 4.10.11.2 uses a strict inequality for the other device.')
-legend(c,5,'TB/T 2180-2018. The two limits apply to different devices.')
+legend(c,6,'TB/T 2180-2018. The two limits apply to different devices.')
 prose(c,'Q050 asks about the wire shifting device in clause 4.10.5. Its required range is at least 600 mm on each side. The reply also quoted a limit of more than 600 mm for the lifting and shifting device in clause 4.10.11.2. Exactly 600 mm satisfies the first comparison and fails the second. Applying both to one device changes the meaning.')
 prose(c,'All five retrieved passages passed the gate. The same unsupported statement appeared with screening on and off. A check for a matching number and unit would miss this error. For each numerical answer, I will record which device the clause names, whether the limit includes the boundary and which operating conditions apply.')
 
@@ -219,7 +230,7 @@ c = continued(rows[6],'三、毕业设计（论文）已完成的研究部分（
 section(c,'Supplementary evaluation in December')
 prose(c,'The December study recorded 744 attempts and 692 model calls. It compared direct answers from DeepSeek Flash (D0) with the revised Hybrid system (B3). Different prompts, source access and checks make this a comparison of complete workflows.')
 photo(c,capture.read_bytes(),373,'Offline replay of the two archived answers to Q003. The left answer adds a holding period. The right answer cites the definition.')
-legend(c,6,'Q003 replay. Direct answer on the left and cited system answer on the right.')
+legend(c,7,'Q003 replay. Direct answer on the left and cited system answer on the right.')
 prose(c,'The direct answer mentions holding the torque for a specified time. Clause 3.4 in Fig. 1 does not state a holding time. The reader would need another clause to verify that detail. The system answer links the loading instruction and inspection criteria to the definition.')
 data_table(c,'Table 4.','Provisional results on answerable questions in the December study.',[103,81,82,114],[
     ('Question set','D0 correct','B3 correct','B3 fully supported'),
