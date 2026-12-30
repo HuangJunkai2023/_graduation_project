@@ -170,13 +170,13 @@ legend(c,3,'Streamlit library with 25 standards, 3,341 passages and 3,341 vector
 prose(c,'SQLite links each passage and BGE-M3 vector to a standard, edition and source location. PDF citations use file pages because printed numbering can restart in a collection. Word citations identify a paragraph or table.')
 section(c,'Integration checks')
 prose(c,'In a browser test on 23 December, a reader asked for “the minimum length” after discussing two standards. The application asked which standard to use. After selection, no passage passed the relevance check. The system stopped before calling the model.')
-prose(c,'All 252 software tests passed in a clean environment on the same computer. Figure 4 shows how the implemented components work together.')
+prose(c,'All 252 software tests passed in a clean environment on the same computer. Human review of the answers against the original standards remains outstanding.')
 
-# Keep progress and the evaluation separate. The December reader adds a post-generation check.
+# Open the completed research section with the implementation, then present its evaluation.
 from pipeline_figure import pipeline
-c = continued(rows[5],'二、毕业设计（论文）整体安排及进度（续）')
+c = continued(rows[5],'三、毕业设计（论文）已完成的研究部分')
 section(c,'Implemented question-answering pipeline')
-prose(c,'The application builds the index when a standard is imported. Each new question searches the stored passages. The dashed boxes show where the system can pause or stop.',after=60)
+prose(c,'Figure 4 shows the two stages of the working system. The application indexes each standard on import and searches the stored passages at query time. Dashed boxes show when it asks for clarification or stops.',after=60)
 pipeline(c)
 legend(c,4,'Implemented workflow with edition checking and the Evidence Gate enabled.')
 section(c,'Tracing a question through the system')
@@ -184,7 +184,7 @@ prose(c,'For the bolt test in Fig. 1, the reader specified TB/T 2074-2020. Hybri
 prose(c,'The Evidence Gate decides which passages can reach the model. The December application also checks the draft before display. A warning at this later stage can therefore appear even when all five passages passed the gate.',after=45)
 
 # An additional row for each continuation keeps the form boundaries and the original order.
-c = continued(rows[5],'三、毕业设计（论文）已完成的研究部分')
+c = continued(rows[5],'三、毕业设计（论文）已完成的研究部分（续）')
 section(c,'Benchmark design and selection of settings')
 prose(c,'The 100 questions cover definitions, clauses, editions and follow-up exchanges. The development set contains 16 answerable and four unanswerable questions. The test set contains 64 and 16 respectively. A check on 29 December found no shared group identifiers between the six development groups and the 50 test groups.')
 prose(c,'Only development questions informed parameter selection. Dense weights of 0.25, 0.50 and 0.75 all ranked a reference passage first on the 16 answerable questions. The tie rule selected 0.50. Of 12 threshold pairs, the highest mean passage F1 was 0.325, with term coverage of at least 0.20 or raw cosine similarity of at least 0.50.')
